@@ -13,6 +13,7 @@ function App() {
   const [balloons, setBalloons] = useState(0);
   const [bet, setBet] = useState(0);
   const [player, setPlayer] = useState(0);
+  const [credits. setCredits] = useState(0);
 
   return (
     <div className="App">
