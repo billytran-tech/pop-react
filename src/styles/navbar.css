@@ -1,0 +1,27 @@
+.navbar {
+  background-color: #455159;
+  z-index: 1;
+  position: fixed;
+  width: 100vw;
+}
+
+.navbar-header {
+  display: flex;
+  padding: 15px;
+  justify-content: center;
+  align-items: center;
+}
+
+#wallet {
+  margin-left: auto;
+  margin-right: 10px;
+}
+
+.logo-div {
+  max-width: 50px;
+}
+
+.logo-div img {
+  max-width: 100px;
+  margin-left: 50px;
+}

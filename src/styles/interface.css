@@ -1,0 +1,13 @@
+.interface {
+  background-color: #455159;
+  width: 90vw;
+  height: 10vw;
+  left: 10vw;
+  position: fixed;
+  bottom: 0;
+  z-index: -1;
+}
+
+.container {
+ 
+}
