@@ -12,7 +12,7 @@ function App() {
       <Navbar />
       <Sidebar />
       <Arena />
-      <Interface />
+      {/* <Interface /> */}
     </div>
   );
 }
