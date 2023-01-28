@@ -6,15 +6,13 @@ let gameClient;
 // Place to put colyseus client build up stuff?
 const getPopGameClient = ({ setPlayers }) => {
   if (!gameClient) {
-    logger.debug("Creating new game Client");
     gameClient = new Colyseus.Client("ws://localhost:2567");
 
     // Attempt to join the game here
     gameClient.joinOrCreate("state_handler").then((room_instance) => {
       const room = room_instance;
 
-      let dart; // Dart aka Ballista or thng that can pop balloons
-      const players = {};
+      console.log("Room Players", Array.from(room.state.players.keys()));
 
       room.state.darts.onAdd = (dart) => {
         dart.onChange = function (changes) {};
@@ -25,9 +23,19 @@ const getPopGameClient = ({ setPlayers }) => {
         logger.debug("Player Added", player);
 
         const newPlayer = {};
-        newPlayer[sessionId] = player;
+        newPlayer[sessionId] = {
+          balloons: [],
+          credits: 0,
+        };
 
         setPlayers((currentPlayers) => {
+          console.log("Setting player");
+          console.log("new Player", newPlayer);
+          console.log("Current Players", currentPlayers);
+          // console.log("Current Players", ...currentPlayers);
+          const updatedPlayers = { ...currentPlayers, ...newPlayer };
+          console.log("Updated Players", updatedPlayers);
+
           return {
             ...currentPlayers,
             ...newPlayer,

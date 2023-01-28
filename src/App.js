@@ -7,21 +7,27 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import getPopGameClient from "./getPopGameClient";
 import logger from "loglevel";
 import Debug from "./components/Debug";
-
+let client;
 logger.setLevel(logger.levels.DEBUG);
-
 function App() {
   const [playing, setPlaying] = useState(false);
   const [betting, setBetting] = useState(false);
   const [starting, setStarting] = useState(false);
   const [balloons, setBalloons] = useState(0);
   const [bet, setBet] = useState(0);
-  const [players, setPlayers] = useState([]);
+  const [players, setPlayers] = useState({});
   const [credits, setCredits] = useState(0);
   const [player, setPlayer] = useState({});
 
-  const gameState = { setPlayers };
-  const popGameClient = getPopGameClient(gameState);
+  const gameStateFunctions = {
+    setPlayers,
+  };
+
+  useEffect(() => {
+    if (!client) {
+      client = getPopGameClient(gameStateFunctions);
+    }
+  }, []);
 
   return (
     <div className="App">

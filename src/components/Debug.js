@@ -1,6 +1,7 @@
-imo;
 // Just something to render out stuff for testing
 function Debug({ enableDebug, players }) {
+  console.log("Debug Players", players);
+
   return (
     <div>
       {true && (
@@ -14,9 +15,11 @@ function Debug({ enableDebug, players }) {
           }}
         >
           <div>Players</div>
-          {players.map((player) => {
-            return <></>;
-          })}
+          {players &&
+            Object.entries(players).map((keyValue) => {
+              console.log("Logging out players", keyValue);
+              return <>{`Test`}</>;
+            })}
         </div>
       )}
     </div>
