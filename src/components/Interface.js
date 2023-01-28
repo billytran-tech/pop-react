@@ -1,13 +1,9 @@
-import '../styles/interface.css';
+import "../styles/interface.css";
 
-
-function Interface() {
-
-
+function Interface({ player }) {
   return (
     <div className="interface">
-      <div className="container">
-      </div>
+      <div className="container">{player && <div>{player.sessionId}</div>}</div>
     </div>
   );
 }

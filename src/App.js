@@ -1,10 +1,14 @@
-import logo from './logo.svg';
-import './App.css';
-import Navbar from './components/Navbar';
-import Sidebar from './components/Sidebar';
-import Arena from './components/Arena';
-import Interface from './components/Interface';
+import "./App.css";
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
+import Arena from "./components/Arena";
+import Interface from "./components/Interface";
+import { useEffect, useMemo, useState, useCallback } from "react";
+import getPopGameClient from "./getPopGameClient";
+import logger from "loglevel";
+import Debug from "./components/Debug";
 
+logger.setLevel(logger.levels.DEBUG);
 
 function App() {
   const [playing, setPlaying] = useState(false);
@@ -12,15 +16,20 @@ function App() {
   const [starting, setStarting] = useState(false);
   const [balloons, setBalloons] = useState(0);
   const [bet, setBet] = useState(0);
-  const [player, setPlayer] = useState(0);
+  const [players, setPlayers] = useState([]);
   const [credits, setCredits] = useState(0);
+  const [player, setPlayer] = useState({});
+
+  const gameState = { setPlayers };
+  const popGameClient = getPopGameClient(gameState);
 
   return (
     <div className="App">
       <Navbar />
       <Sidebar />
       <Arena />
-      <Interface />
+      <Debug players={players} />
+      <Interface player={player} />
     </div>
   );
 }
