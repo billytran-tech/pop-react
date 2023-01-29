@@ -38,3 +38,7 @@
     transform: rotate(360deg);
   }
 }
+
+.debug-column {
+  margin-left: 1vw;
+}

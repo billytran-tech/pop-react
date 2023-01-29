@@ -4,7 +4,7 @@ import logger from "loglevel";
 let gameClient;
 
 // Place to put colyseus client build up stuff?
-const getPopGameClient = ({ setPlayers }) => {
+const getPopGameClient = ({ setPlayers, setBalloons }) => {
   if (!gameClient) {
     gameClient = new Colyseus.Client("ws://localhost:2567");
 
@@ -22,28 +22,35 @@ const getPopGameClient = ({ setPlayers }) => {
         // Do stuff for when a "Player" joins
         logger.debug("Player Added", player);
 
-        const newPlayer = {};
-        newPlayer[sessionId] = {
-          balloons: [],
-          credits: 0,
+        const newPlayer = {
+          startingBalloons: player.startingBalloons,
+          credits: player.credits,
+          remainingBalloons: player.remainingBalloons,
         };
 
         setPlayers((currentPlayers) => {
-          console.log("Setting player");
-          console.log("new Player", newPlayer);
-          console.log("Current Players", currentPlayers);
-          // console.log("Current Players", ...currentPlayers);
-          const updatedPlayers = { ...currentPlayers, ...newPlayer };
-          console.log("Updated Players", updatedPlayers);
-
           return {
             ...currentPlayers,
-            ...newPlayer,
+            [sessionId]: newPlayer,
           };
         });
 
         player.onChange = function (changes) {
           // Hook in stuff for when a "Player Changes"
+        };
+
+        // For when balloons change
+        player.balloons.onAdd = (balloon, sessionId) => {
+          // Add it to the game
+          setBalloons((currentBalloons) => {
+            return { ...currentBalloons, [balloon.label]: balloon };
+          });
+
+          // Register the on changes
+          balloon.onChange = (change) => {
+            // Handle the field change
+            // Do we have to do a dot thing down here too?
+          };
         };
       };
 

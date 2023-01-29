@@ -13,7 +13,7 @@ function App() {
   const [playing, setPlaying] = useState(false);
   const [betting, setBetting] = useState(false);
   const [starting, setStarting] = useState(false);
-  const [balloons, setBalloons] = useState(0);
+  const [balloons, setBalloons] = useState({});
   const [bet, setBet] = useState(0);
   const [players, setPlayers] = useState({});
   const [credits, setCredits] = useState(0);
@@ -21,6 +21,7 @@ function App() {
 
   const gameStateFunctions = {
     setPlayers,
+    setBalloons,
   };
 
   useEffect(() => {
