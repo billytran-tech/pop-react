@@ -1,70 +1,146 @@
 // Just something to render out stuff for testing
-function Debug({ enableDebug, players }) {
-  console.log("Debug Players", players);
+function Debug({ enableDebug, players, balloons }) {
+  const renderPlayers = (players) => {
+    return (
+      <div
+        style={{
+          display: "flex",
+          border: "solid",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div>Players</div>
+          {players &&
+            Object.entries(players).map((keyValue) => {
+              return <div>{`${keyValue[0]}`}</div>;
+            })}
+        </div>
+        <div
+          className="debug-column"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div>Credits</div>
+          {players &&
+            Object.entries(players).map((keyValue) => {
+              return <div>{`${keyValue[1].credits}`}</div>;
+            })}
+        </div>
+        <div
+          className="debug-column"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div>StartingBalloons</div>
+          {players &&
+            Object.entries(players).map((keyValue) => {
+              return <div>{`${keyValue[1].startingBalloons}`}</div>;
+            })}
+        </div>
+        <div
+          className="debug-column"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div>Remaining Balloons</div>
+          {players &&
+            Object.entries(players).map((keyValue) => {
+              return <div>{`${keyValue[1].remainingBalloons}`}</div>;
+            })}
+        </div>
+      </div>
+    );
+  };
+
+  const renderBalloons = (balloons) => {
+    return (
+      <div
+        style={{
+          display: "flex",
+          border: "solid",
+          marginTop: "1vh",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div>Balloon Label</div>
+          {balloons &&
+            Object.entries(balloons).map((keyValue) => {
+              return <div>{`${keyValue[0]}`}</div>;
+            })}
+        </div>
+        <div
+          className="debug-column"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div>X</div>
+          {balloons &&
+            Object.entries(balloons).map((keyValue) => {
+              return <div>{`${keyValue[1].x.toFixed(4)}`}</div>;
+            })}
+        </div>
+        <div
+          className="debug-column"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div>Y</div>
+          {balloons &&
+            Object.entries(balloons).map((keyValue) => {
+              return <div>{`${keyValue[1].y.toFixed(4)}`}</div>;
+            })}
+        </div>
+        <div
+          className="debug-column"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div>Popped</div>
+          {balloons &&
+            Object.entries(balloons).map((keyValue) => {
+              return <div>{`${keyValue[1].popped}`}</div>;
+            })}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div>
       {true && (
         <div
           style={{
-            display: "flex",
-            position: "absolute",
             left: "500px",
             top: "500px",
-            border: "solid",
+            display: "flex",
+            position: "absolute",
+            flexDirection: "column",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <div>Players</div>
-            {players &&
-              Object.entries(players).map((keyValue) => {
-                return <>{`${keyValue[0]}`}</>;
-              })}
-          </div>
-          <div
-            className="debug-column"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <div>Credits</div>
-            {players &&
-              Object.entries(players).map((keyValue) => {
-                return <>{`${keyValue[1].credits}`}</>;
-              })}
-          </div>
-          <div
-            className="debug-column"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <div>StartingBalloons</div>
-            {players &&
-              Object.entries(players).map((keyValue) => {
-                return <>{`${keyValue[1].startingBalloons}`}</>;
-              })}
-          </div>
-          <div
-            className="debug-column"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <div>Remaining Balloons</div>
-            {players &&
-              Object.entries(players).map((keyValue) => {
-                return <>{`${keyValue[1].remainingBalloons}`}</>;
-              })}
-          </div>
+          {renderPlayers(players)}
+          {renderBalloons(balloons)}
         </div>
       )}
     </div>

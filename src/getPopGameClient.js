@@ -38,19 +38,27 @@ const getPopGameClient = ({ setPlayers, setBalloons }) => {
         player.onChange = function (changes) {
           // Hook in stuff for when a "Player Changes"
         };
+      };
 
-        // For when balloons change
-        player.balloons.onAdd = (balloon, sessionId) => {
-          // Add it to the game
-          setBalloons((currentBalloons) => {
-            return { ...currentBalloons, [balloon.label]: balloon };
+      // For when balloons change
+      room.state.balloons.onAdd = (balloon, sessionId) => {
+        // Add it to the game
+        setBalloons((currentBalloons) => {
+          return { ...currentBalloons, [balloon.label]: balloon };
+        });
+
+        // Register the on changes
+        balloon.onChange = (change) => {
+          setBalloons((currentBalloonValues) => {
+            const currentValue = currentBalloonValues[balloon.label];
+            currentValue.x = balloon.x;
+            currentValue.y = balloon.y;
+
+            return {
+              ...currentBalloonValues,
+              [balloon.label]: currentValue,
+            };
           });
-
-          // Register the on changes
-          balloon.onChange = (change) => {
-            // Handle the field change
-            // Do we have to do a dot thing down here too?
-          };
         };
       };
 

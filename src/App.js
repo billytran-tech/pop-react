@@ -35,7 +35,7 @@ function App() {
       <Navbar />
       <Sidebar />
       <Arena />
-      <Debug players={players} />
+      <Debug players={players} balloons={balloons} />
       <Interface player={player} />
     </div>
   );
