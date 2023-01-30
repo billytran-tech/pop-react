@@ -7,6 +7,7 @@ function Debug({ enableDebug, players, balloons, currentState }) {
           display: "flex",
           border: "solid",
         }}
+        id="debug"
       >
         <div
           style={{
@@ -71,6 +72,7 @@ function Debug({ enableDebug, players, balloons, currentState }) {
           border: "solid",
           marginTop: "1vh",
         }}
+        id="debug-balloons"
       >
         <div
           style={{
