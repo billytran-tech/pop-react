@@ -11,6 +11,7 @@ const getPopGameClient = ({ setPlayers, setBalloons, setGameState }) => {
     // Attempt to join the game here
     gameClient.joinOrCreate("state_handler").then((room_instance) => {
       const room = room_instance;
+      console.log(room_instance.state)
 
       console.log("Room Players", Array.from(room.state.players.keys()));
 
