@@ -4,7 +4,7 @@ import logger from "loglevel";
 let gameClient;
 
 // Place to put colyseus client build up stuff?
-const getPopGameClient = ({ setPlayers, setBalloons }) => {
+const getPopGameClient = ({ setPlayers, setBalloons, setGameState }) => {
   if (!gameClient) {
     gameClient = new Colyseus.Client("ws://localhost:2567");
 
@@ -14,10 +14,12 @@ const getPopGameClient = ({ setPlayers, setBalloons }) => {
 
       console.log("Room Players", Array.from(room.state.players.keys()));
 
+      // Set up darts
       room.state.darts.onAdd = (dart) => {
         dart.onChange = function (changes) {};
       };
 
+      // Set up player Stuff
       room.state.players.onAdd = function (player, sessionId) {
         // Do stuff for when a "Player" joins
         logger.debug("Player Added", player);
@@ -40,7 +42,7 @@ const getPopGameClient = ({ setPlayers, setBalloons }) => {
         };
       };
 
-      // For when balloons change
+      // Set up Balloon Stuff
       room.state.balloons.onAdd = (balloon, sessionId) => {
         // Add it to the game
         setBalloons((currentBalloons) => {
@@ -51,6 +53,7 @@ const getPopGameClient = ({ setPlayers, setBalloons }) => {
         balloon.onChange = (change) => {
           setBalloons((currentBalloonValues) => {
             const currentValue = currentBalloonValues[balloon.label];
+
             currentValue.x = balloon.x;
             currentValue.y = balloon.y;
 
@@ -62,9 +65,11 @@ const getPopGameClient = ({ setPlayers, setBalloons }) => {
         };
       };
 
+      // General Room Infomation
       room.state.onChange = (changes) => {
         changes.map((change) => {
           if (change.field == "currentGameState") {
+            setGameState(change.value);
           }
 
           if (change.field == "winningPlayer") {

@@ -1,5 +1,5 @@
 // Just something to render out stuff for testing
-function Debug({ enableDebug, players, balloons }) {
+function Debug({ enableDebug, players, balloons, currentState }) {
   const renderPlayers = (players) => {
     return (
       <div
