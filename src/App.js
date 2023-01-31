@@ -44,7 +44,7 @@ function App() {
     <div className="App">
       <Navbar />
       <Sidebar />
-      <Arena balloons={balloons} />
+      <Arena balloons={balloons} darts={darts}/>
       <Debug players={players} balloons={balloons} />
       <Interface />
     </div>
