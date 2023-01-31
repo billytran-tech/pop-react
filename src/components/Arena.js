@@ -1,30 +1,38 @@
-import { useEffect, useState } from 'react';
-import '../styles/arena.css';
+import { useEffect, useState } from "react";
+import "../styles/arena.css";
 
+function Arena({ balloons }) {
+  const [board, setBoard] = useState();
 
-function Arena() {
+  useEffect(() => {
+    if (!board) {
+      let temp = document.getElementById("board");
+      setBoard(temp);
+    }
+  }, []);
 
-  const [board, setBoard] = useState()
-
-  useEffect(()=> {
-    if(!board) {
-      let temp = document.getElementById("board")
-      setBoard(temp)
-    }  
-  },[])
-
-    // const coordinates = temp.getBoundingClientRect();
-
-  
-  
-  
-
-
-
+  console.log(balloons);
   return (
     <div className="arena">
       <div id="board">
-        <div id="test"></div>
+        {balloons &&
+          Object.values(balloons).map((balloon) => {
+            const coordinates = board.getBoundingClientRect();
+
+            return (
+              <div
+                style={{
+                  top: `${balloon.y + coordinates.top}px`,
+
+                  left: `${balloon.x + coordinates.left}px`,
+                  position: "absolute",
+                  height: "100px",
+                  width: "100px",
+                  background: "blue",
+                }}
+              ></div>
+            );
+          })}
       </div>
     </div>
   );

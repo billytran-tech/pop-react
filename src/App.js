@@ -25,11 +25,13 @@ function App() {
   const [players, setPlayers] = useState({}); // All of the players
   const [credits, setCredits] = useState(0);
   const [player, setPlayer] = useState({}); // This player
+  const [darts, setDarts] = useState({});
 
   const gameStateFunctions = {
     setPlayers,
     setBalloons,
     setGameState,
+    setDarts,
   };
 
   useEffect(() => {
@@ -42,7 +44,7 @@ function App() {
     <div className="App">
       <Navbar />
       <Sidebar />
-      <Arena />
+      <Arena balloons={balloons} />
       <Debug players={players} balloons={balloons} />
       <Interface />
     </div>
