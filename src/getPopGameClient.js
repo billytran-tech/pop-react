@@ -44,8 +44,8 @@ const getPopGameClient = ({
             const currentValue = currentDarts[dart.label];
 
             console.log("CurrentValue", currentValue);
-            currentValue.x = dart.x - 25 + 20;
-            currentValue.y = dart.y - 25 + 20;
+            currentValue.x = dart.x - 50 + 20;
+            currentValue.y = dart.y - 50 + 20;
 
             return {
               ...currentDarts,

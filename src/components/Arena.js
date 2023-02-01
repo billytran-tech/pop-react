@@ -32,6 +32,7 @@ function Arena({ balloons, darts }) {
                       position: "absolute",
                       height: "100px",
                       width: "100px",
+                      borderRadius: "50px",
                       background: "blue",
                     }}
                   ></div>
