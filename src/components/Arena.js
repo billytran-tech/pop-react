@@ -11,55 +11,54 @@ function Arena({ balloons, darts }) {
     }
   }, []);
 
-  console.log(balloons);
-  console.log(darts);
+  // console.log(balloons);
+  // console.log(darts);
+
   return (
     <div className="arena">
       <div id="board">
         <>
-        {balloons &&
-          Object.values(balloons).map((balloon) => {
-            const coordinates = board.getBoundingClientRect();
+          {balloons &&
+            Object.values(balloons).map((balloon) => {
+              const coordinates = board.getBoundingClientRect();
 
-            return (
-              <>
-                <div
-                  style={{
-                    top: `${balloon.y + coordinates.top}px`,
+              return (
+                <>
+                  <div
+                    style={{
+                      top: `${balloon.y + coordinates.top}px`,
 
-                    left: `${balloon.x + coordinates.left}px`,
-                    position: "absolute",
-                    height: "100px",
-                    width: "100px",
-                    background: "blue",
-                  }}
-                ></div>
-              </>
-            );
-          })}
+                      left: `${balloon.x + coordinates.left}px`,
+                      position: "absolute",
+                      height: "100px",
+                      width: "100px",
+                      background: "blue",
+                    }}
+                  ></div>
+                </>
+              );
+            })}
 
-          {darts && 
+          {darts &&
             Object.values(darts).map((dart) => {
               const coordinates = board.getBoundingClientRect();
 
-            return (
-              <>
-                <div
-                  style={{ 
-                    top: `${dart.y + coordinates.top}px`,
-                    left: `${dart.x + coordinates.left}px`,
-                    position: "absolute",
-                    height: "25px",
-                    width: "25px",
-                    background: "yellow",
-                  }}
-                  >
-                  </div>
-              </>
-            )
-          })}
+              return (
+                <>
+                  <div
+                    style={{
+                      top: `${dart.y + coordinates.top}px`,
+                      left: `${dart.x + coordinates.left}px`,
+                      position: "absolute",
+                      height: "25px",
+                      width: "25px",
+                      background: "yellow",
+                    }}
+                  ></div>
+                </>
+              );
+            })}
         </>
-
       </div>
     </div>
   );

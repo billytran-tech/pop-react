@@ -17,13 +17,31 @@ const getPopGameClient = ({ setPlayers, setBalloons, setGameState }) => {
 
       // Set up darts
       room.state.darts.onAdd = (dart) => {
-        dart.onChange = function (changes) {};
+        // Do stuff for when a "Player" joins
+        logger.debug("Dart Added", dart);
+        console.log(dart);
+
+        const newDart = {
+          x: dart.x,
+          y: dart.y,
+        };
+
+        // setPlayers((currentDarts) => {
+        //   return {
+        //     ...currentDarts,
+        //     newDart,
+        //   };
+        // });
+
+        // player.onChange = function (changes) {
+        //   // Hook in stuff for when a "Player Changes"
+        // };
       };
 
       // Set up player Stuff
       room.state.players.onAdd = function (player, sessionId) {
         // Do stuff for when a "Player" joins
-        logger.debug("Player Added", player);
+        // logger.debug("Player Added", player);
 
         const newPlayer = {
           startingBalloons: player.startingBalloons,

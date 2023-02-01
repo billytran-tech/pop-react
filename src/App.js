@@ -20,12 +20,12 @@ logger.setLevel(logger.levels.DEBUG);
 
 function App() {
   const [gameState, setGameState] = useState("purgatory"); // starting, betting, ...
-  const [balloons, setBalloons] = useState({});
+  const [balloons, setBalloons] = useState();
   const [bet, setBet] = useState(0);
   const [players, setPlayers] = useState({}); // All of the players
   const [credits, setCredits] = useState(0);
   const [player, setPlayer] = useState({}); // This player
-  const [darts, setDarts] = useState({});
+  const [darts, setDarts] = useState([]);
 
   const gameStateFunctions = {
     setPlayers,
@@ -44,7 +44,7 @@ function App() {
     <div className="App">
       <Navbar />
       <Sidebar />
-      <Arena balloons={balloons} darts={darts}/>
+      <Arena balloons={balloons} darts={darts} />
       <Debug players={players} balloons={balloons} />
       <Interface />
     </div>
