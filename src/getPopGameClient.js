@@ -29,6 +29,10 @@ const getPopGameClient = ({
         const newDart = {
           x: dart.x,
           y: dart.y,
+          velocity: {
+            x: dart.velocity.x,
+            y: dart.velocity.y,
+          },
         };
 
         setDarts((currentDarts) => {
@@ -46,6 +50,8 @@ const getPopGameClient = ({
             console.log("CurrentValue", currentValue);
             currentValue.x = dart.x - 50 + 20;
             currentValue.y = dart.y - 50 + 20;
+            currentValue.velocity.x = dart.velocity.x;
+            currentValue.velocity.y = dart.velocity.y;
 
             return {
               ...currentDarts,

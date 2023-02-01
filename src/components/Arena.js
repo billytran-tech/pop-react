@@ -20,20 +20,29 @@ function Arena({ balloons, darts }) {
   }, []);
 
   const getDartVisibility = (dart, coordinates) => {
+    const insideLeftAndRight =
+      dart.x + coordinates.left < coordinates.right &&
+      dart.x + coordinates.left > coordinates.left;
+    const insideTopAndBottom =
+      dart.y + coordinates.top < coordinates.bottom &&
+      dart.y + coordinates.top > coordinates.top;
 
-    const insideLeftAndRight = ((dart.x + coordinates.left < coordinates.right) && (dart.x + coordinates.left > coordinates.left));
-    const insideTopAndBottom = ((dart.y + coordinates.top < coordinates.bottom) && (dart.y + coordinates.top > coordinates.top));
-
-    if(insideLeftAndRight && insideTopAndBottom) {
-      return "block"
+    if (insideLeftAndRight && insideTopAndBottom) {
+      return "block";
     } else {
       return "none";
     }
-  }
+  };
 
-  const getDartAngle = () => {
-    
-  }
+  const getDartAngle = (x, y) => {
+    const tan = Math.tan(x / (y * -1));
+
+    const inverse = 1 / tan;
+
+    const adjustedInverse = x < 0 ? inverse + Math.PI : inverse;
+
+    return adjustedInverse;
+  };
 
   // console.log(balloons);
   console.log(darts);
@@ -61,7 +70,7 @@ function Arena({ balloons, darts }) {
                       minWidth: "77px",
                     }}
                   ></div> */}
-                   <img
+                  <img
                     style={{
                       top: `${balloon.y + coordinates.top}px`,
                       left: `${balloon.x + coordinates.left}px`,
@@ -99,15 +108,18 @@ function Arena({ balloons, darts }) {
                     style={{
                       top: `${dart.y + coordinates.top}px`,
                       left: `${dart.x + coordinates.left}px`,
+                      transform: `rotate(${getDartAngle(
+                        dart.velocity.x,
+                        dart.velocity.y
+                      )}rad)`,
                       position: "absolute",
                       className: "dart",
                       height: "50px",
                       minWidth: "5px",
-                      display: `${getDartVisibility(dart, coordinates)}`
+                      display: `${getDartVisibility(dart, coordinates)}`,
                     }}
                     src={arrow}
-                  ></img> 
-                  
+                  ></img>
                 </>
               );
             })}
