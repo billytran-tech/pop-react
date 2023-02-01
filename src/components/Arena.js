@@ -19,6 +19,22 @@ function Arena({ balloons, darts }) {
     }
   }, []);
 
+  const getDartVisibility = (dart, coordinates) => {
+
+    const insideLeftAndRight = ((dart.x + coordinates.left < coordinates.right) && (dart.x + coordinates.left > coordinates.left));
+    const insideTopAndBottom = ((dart.y + coordinates.top < coordinates.bottom) && (dart.y + coordinates.top > coordinates.top));
+
+    if(insideLeftAndRight && insideTopAndBottom) {
+      return "block"
+    } else {
+      return "none";
+    }
+  }
+
+  const getDartAngle = () => {
+    
+  }
+
   // console.log(balloons);
   console.log(darts);
 
@@ -51,7 +67,6 @@ function Arena({ balloons, darts }) {
                       left: `${balloon.x + coordinates.left}px`,
                       className: "balloon",
                       position: "absolute",
-                      borderRadius: "50%",
                       height: "100px",
                       minWidth: "77px",
                     }}
@@ -88,9 +103,11 @@ function Arena({ balloons, darts }) {
                       className: "dart",
                       height: "50px",
                       minWidth: "5px",
+                      display: `${getDartVisibility(dart, coordinates)}`
                     }}
                     src={arrow}
                   ></img> 
+                  
                 </>
               );
             })}
