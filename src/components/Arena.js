@@ -51,6 +51,7 @@ function Arena({ balloons, darts }) {
                       left: `${balloon.x + coordinates.left}px`,
                       className: "balloon",
                       position: "absolute",
+                      borderRadius: "50%",
                       height: "100px",
                       minWidth: "77px",
                     }}
