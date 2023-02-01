@@ -12,7 +12,7 @@ function Arena({ balloons, darts }) {
   }, []);
 
   // console.log(balloons);
-  // console.log(darts);
+  console.log(darts);
 
   return (
     <div className="arena">
@@ -50,8 +50,8 @@ function Arena({ balloons, darts }) {
                       top: `${dart.y + coordinates.top}px`,
                       left: `${dart.x + coordinates.left}px`,
                       position: "absolute",
-                      height: "25px",
-                      width: "25px",
+                      height: "50px",
+                      width: "50px",
                       background: "yellow",
                     }}
                   ></div>

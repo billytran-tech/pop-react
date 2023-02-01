@@ -4,7 +4,12 @@ import logger from "loglevel";
 let gameClient;
 
 // Place to put colyseus client build up stuff?
-const getPopGameClient = ({ setPlayers, setBalloons, setGameState }) => {
+const getPopGameClient = ({
+  setPlayers,
+  setBalloons,
+  setGameState,
+  setDarts,
+}) => {
   if (!gameClient) {
     gameClient = new Colyseus.Client("ws://localhost:2567");
 
@@ -26,16 +31,28 @@ const getPopGameClient = ({ setPlayers, setBalloons, setGameState }) => {
           y: dart.y,
         };
 
-        // setPlayers((currentDarts) => {
-        //   return {
-        //     ...currentDarts,
-        //     newDart,
-        //   };
-        // });
+        setDarts((currentDarts) => {
+          return {
+            ...currentDarts,
+            [dart.label]: newDart,
+          };
+        });
 
-        // player.onChange = function (changes) {
-        //   // Hook in stuff for when a "Player Changes"
-        // };
+        dart.onChange = function (changes) {
+          // Hook in stuff for when a "Player Changes"
+          setDarts((currentDarts) => {
+            const currentValue = currentDarts[dart.label];
+
+            console.log("CurrentValue", currentValue);
+            currentValue.x = dart.x - 25 + 20;
+            currentValue.y = dart.y - 25 + 20;
+
+            return {
+              ...currentDarts,
+              [dart.label]: currentValue,
+            };
+          });
+        };
       };
 
       // Set up player Stuff

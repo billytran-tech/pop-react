@@ -25,7 +25,7 @@ function App() {
   const [players, setPlayers] = useState({}); // All of the players
   const [credits, setCredits] = useState(0);
   const [player, setPlayer] = useState({}); // This player
-  const [darts, setDarts] = useState([]);
+  const [darts, setDarts] = useState({});
 
   const gameStateFunctions = {
     setPlayers,
