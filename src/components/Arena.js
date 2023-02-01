@@ -34,14 +34,26 @@ function Arena({ balloons, darts }) {
     }
   };
 
-  const getDartAngle = (x, y) => {
-    const tan = Math.tan(x / (y * -1));
+  const getDartAngle = (x, oldY) => {
+    let y = oldY * -1;
+    let radAdjustment;
+    const arctan = Math.atan((oldY * -1) / x);
 
-    const inverse = 1 / tan;
+    if (x > 0 && y > 0) {
+      radAdjustment = 0;
+    } else if (x > 0 && y < 0) {
+      radAdjustment = Math.PI / 4;
+    } else if (x < 0 && y < 0) {
+      radAdjustment = Math.PI / 2 + (Math.PI / 4 - arctan);
+    } else if (x < 0 && y > 0) {
+      radAdjustment = (3 * Math.PI) / 2 + arctan;
+    }
 
-    const adjustedInverse = x < 0 ? inverse + Math.PI : inverse;
+    // const inverse = 1 / tan;
 
-    return adjustedInverse;
+    // const adjustedInverse = x < 0 ? arctan + Math.PI : arctan;
+
+    return arctan + radAdjustment;
   };
 
   // console.log(balloons);
@@ -78,6 +90,7 @@ function Arena({ balloons, darts }) {
                       position: "absolute",
                       height: "100px",
                       minWidth: "77px",
+                      display: `${balloon.popped ? "none" : "block"}`,
                     }}
                     src={redBalloon}
                   ></img>
@@ -108,10 +121,7 @@ function Arena({ balloons, darts }) {
                     style={{
                       top: `${dart.y + coordinates.top}px`,
                       left: `${dart.x + coordinates.left}px`,
-                      transform: `rotate(${getDartAngle(
-                        dart.velocity.x,
-                        dart.velocity.y
-                      )}rad)`,
+                      transform: `rotate(${dart.angle * (Math.PI / 180)}rad)`,
                       position: "absolute",
                       className: "dart",
                       height: "50px",
