@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
 import "../styles/arena.css";
 
+import arrow from "../img/arrow.png";
+
+import redBalloon from "../img/balloons/red_balloon.png";
+
 function Arena({ balloons, darts }) {
   const [board, setBoard] = useState();
+
+  // let balloonColors = {
+  //   player1: redBalloon,
+  // }
 
   useEffect(() => {
     if (!board) {
@@ -24,17 +32,30 @@ function Arena({ balloons, darts }) {
 
               return (
                 <>
-                  <div
+                  {/* <div
                     style={{
                       top: `${balloon.y + coordinates.top}px`,
-
                       left: `${balloon.x + coordinates.left}px`,
+                      className: "balloon",
+                      position: "absolute",
+                      backgroundImage: `url(${redBalloon})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                      height: "100px",
+                      minWidth: "77px",
+                    }}
+                  ></div> */}
+                   <img
+                    style={{
+                      top: `${balloon.y + coordinates.top}px`,
+                      left: `${balloon.x + coordinates.left}px`,
+                      className: "balloon",
                       position: "absolute",
                       height: "100px",
-                      width: "100px",
-                      background: "blue",
+                      minWidth: "77px",
                     }}
-                  ></div>
+                    src={redBalloon}
+                  ></img>
                 </>
               );
             })}
@@ -45,16 +66,30 @@ function Arena({ balloons, darts }) {
 
               return (
                 <>
-                  <div
+                  {/* <div
                     style={{
                       top: `${dart.y + coordinates.top}px`,
                       left: `${dart.x + coordinates.left}px`,
                       position: "absolute",
+                      className: "dart",
                       height: "50px",
-                      width: "50px",
-                      background: "yellow",
+                      minWidth: "5px",
+                      backgroundImage: `url(${arrow})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
                     }}
-                  ></div>
+                  ></div> */}
+                  <img
+                    style={{
+                      top: `${dart.y + coordinates.top}px`,
+                      left: `${dart.x + coordinates.left}px`,
+                      position: "absolute",
+                      className: "dart",
+                      height: "50px",
+                      minWidth: "5px",
+                    }}
+                    src={arrow}
+                  ></img> 
                 </>
               );
             })}

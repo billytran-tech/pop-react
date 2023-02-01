@@ -43,3 +43,7 @@
   bottom: 25px;
   left: 700px;
 }
+
+.balloon {
+  background: url('../img/balloons/red_balloon.png') center cover/center !important;
+}
