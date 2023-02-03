@@ -35,6 +35,7 @@ function App() {
   };
 
   useEffect(() => {
+    console.log("Balloons in App", balloons);
     if (!client) {
       client = getPopGameClient(gameStateFunctions);
     }

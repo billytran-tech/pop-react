@@ -90,7 +90,9 @@ function Arena({ balloons, darts }) {
                       position: "absolute",
                       height: "100px",
                       minWidth: "77px",
-                      display: `${balloon.popped ? "none" : "block"}`,
+                      display: `${
+                        balloon.balloonState == "popped" ? "none" : "block"
+                      }`,
                     }}
                     src={redBalloon}
                   ></img>
