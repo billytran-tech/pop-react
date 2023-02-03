@@ -56,8 +56,8 @@ function Arena({ balloons, darts }) {
     return arctan + radAdjustment;
   };
 
-  // console.log(balloons);
-  console.log(darts);
+  console.log(balloons);
+  // console.log(darts);
 
   return (
     <div className="arena">

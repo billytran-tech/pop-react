@@ -3,6 +3,12 @@ import logger from "loglevel";
 
 let gameClient;
 
+const translateBalloonState = {
+  1: "unpopped",
+  2: "popping",
+  3: "popped"
+}
+
 // Place to put colyseus client build up stuff?
 const getPopGameClient = ({
   setPlayers,
@@ -89,8 +95,9 @@ const getPopGameClient = ({
       // Set up Balloon Stuff
       room.state.balloons.onAdd = (balloon, sessionId) => {
         // Add it to the game
+        console.log("added", balloon)
         setBalloons((currentBalloons) => {
-          return { ...currentBalloons, [balloon.label]: balloon };
+          return { ...currentBalloons, [balloon.label]: { ...balloon, balloonState: translateBalloonState[balloon.balloonState] } };
         });
 
         // Register the on changes
@@ -100,6 +107,8 @@ const getPopGameClient = ({
 
             currentValue.x = balloon.x - 50 + 20;
             currentValue.y = balloon.y - 50 + 20;
+            currentValue.balloonState = translateBalloonState[balloon.balloonState];
+            console.log("change", currentValue)
 
             return {
               ...currentBalloonValues,
