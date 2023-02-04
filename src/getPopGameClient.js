@@ -3,7 +3,7 @@ import logger from "loglevel";
 
 let gameClient;
 
-const translateBalloonState = {
+export const translateBalloonState = {
   1: "unpopped",
   2: "popping",
   3: "popped",
@@ -55,8 +55,8 @@ const getPopGameClient = ({
             const currentValue = currentDarts[dart.label];
 
             console.log("CurrentValue", currentValue);
-            currentValue.x = dart.x - 50 + 20;
-            currentValue.y = dart.y - 50 + 20;
+            currentValue.x = dart.x;
+            currentValue.y = dart.y;
             currentValue.velocity.x = dart.velocity.x;
             currentValue.velocity.y = dart.velocity.y;
             currentValue.angle = dart.angle;
@@ -97,26 +97,62 @@ const getPopGameClient = ({
         // Add it to the game
         console.log("added", balloon);
         setBalloons((currentBalloons) => {
+          const newBalloon = {
+            ...balloon,
+            balloonState: translateBalloonState[balloon.balloonState],
+            poppedAnimationRun: false,
+          };
+
           return {
             ...currentBalloons,
             [balloon.label]: {
               ...balloon,
-              balloonState: translateBalloonState[balloon.balloonState],
+              [balloon.label]: newBalloon,
             },
           };
         });
 
         // Register the on changes
-        balloon.onChange = (change) => {
+        balloon.onChange = (changes) => {
           setBalloons((currentBalloonValues) => {
             const currentValue = currentBalloonValues[balloon.label];
 
-            currentValue.x = balloon.x - 50 + 20;
-            currentValue.y = balloon.y - 50 + 20;
+            currentValue.x = balloon.x;
+            currentValue.y = balloon.y;
 
-            currentValue.balloonState =
-              translateBalloonState[balloon.balloonState];
-            console.log("change", currentValue);
+            console.log("Balloon change", changes);
+
+            changes.map((change) => {
+              if (change.field == "balloonState") {
+                const newBalloonSate = translateBalloonState[change.value];
+                const previousBallonState =
+                  translateBalloonState[change.previousValue];
+                currentValue.balloonState = newBalloonSate;
+
+                // Catch the popping edge
+                if (
+                  newBalloonSate == "popped" &&
+                  previousBallonState == "unpopped"
+                ) {
+                  console.log("Balloon Popped");
+
+                  setTimeout(() => {
+                    console.log(
+                      "Balloon Popped Finishing Animation",
+                      balloon.label
+                    );
+
+                    const balloonElement = document.getElementById(
+                      `${balloon.label}`
+                    );
+
+                    balloonElement.style.display = "none";
+
+                    // console.log("Balloon Image", balloonImage);
+                  }, 700);
+                }
+              }
+            });
 
             return {
               ...currentBalloonValues,

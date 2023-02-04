@@ -1,3 +1,5 @@
+import { translateBalloonState } from "../getPopGameClient";
+
 // Just something to render out stuff for testing
 function Debug({ enableDebug, players, balloons, currentState }) {
   const renderPlayers = (players) => {
@@ -119,10 +121,10 @@ function Debug({ enableDebug, players, balloons, currentState }) {
             flexDirection: "column",
           }}
         >
-          <div>Popped</div>
+          <div>Balloon State</div>
           {balloons &&
             Object.entries(balloons).map((keyValue) => {
-              return <div>{`${keyValue[1].popped}`}</div>;
+              return <div>{`${keyValue[1].balloonState}`}</div>;
             })}
         </div>
       </div>

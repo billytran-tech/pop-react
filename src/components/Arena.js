@@ -4,6 +4,8 @@ import "../styles/arena.css";
 import arrow from "../img/arrow.png";
 
 import redBalloon from "../img/balloons/red_balloon.png";
+import pinkBalloon from "../img/balloons/pink_balloon.png";
+import poppingBalloon from "../img/balloons/popping_no_loop.gif";
 
 function Arena({ balloons, darts }) {
   const [board, setBoard] = useState();
@@ -34,30 +36,14 @@ function Arena({ balloons, darts }) {
     }
   };
 
-  const getDartAngle = (x, oldY) => {
-    let y = oldY * -1;
-    let radAdjustment;
-    const arctan = Math.atan((oldY * -1) / x);
+  // console.log("Balloons", balloons);
+  console.log("Darts", darts);
 
-    if (x > 0 && y > 0) {
-      radAdjustment = 0;
-    } else if (x > 0 && y < 0) {
-      radAdjustment = Math.PI / 4;
-    } else if (x < 0 && y < 0) {
-      radAdjustment = Math.PI / 2 + (Math.PI / 4 - arctan);
-    } else if (x < 0 && y > 0) {
-      radAdjustment = (3 * Math.PI) / 2 + arctan;
-    }
-
-    // const inverse = 1 / tan;
-
-    // const adjustedInverse = x < 0 ? arctan + Math.PI : arctan;
-
-    return arctan + radAdjustment;
-  };
-
-  console.log(balloons);
-  // console.log(darts);
+  // const runBaloonAnimation = (balloon) => {
+  //   const balloonImage =
+  //     document.querySelector < HTMLImageElement > `#${balloon.label}`;
+  //   console.log("Balloon Image", balloonImage);
+  // };
 
   return (
     <div className="arena">
@@ -66,35 +52,43 @@ function Arena({ balloons, darts }) {
           {balloons &&
             Object.values(balloons).map((balloon) => {
               const coordinates = board.getBoundingClientRect();
-
+              console.log("coorinates", coordinates);
               return (
                 <>
                   {/* <div
                     style={{
-                      top: `${balloon.y + coordinates.top}px`,
-                      left: `${balloon.x + coordinates.left}px`,
+                      top: `${balloon.y + coordinates.top - 23}px`,
+                      left: `${balloon.x + coordinates.left - 23}px`,
                       className: "balloon",
                       position: "absolute",
-                      backgroundImage: `url(${redBalloon})`,
-                      backgroundSize: 'cover',
-                      backgroundPosition: 'center',
-                      height: "100px",
-                      minWidth: "77px",
+                      // backgroundImage: `url(${redBalloon})`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                      height: "34px",
+                      minWidth: "34px",
+                      backgroundColor: "blue",
+                      borderRadius: "17px",
+                      zIndex: "10",
                     }}
                   ></div> */}
+
                   <img
+                    id={`${balloon.label}`}
                     style={{
-                      top: `${balloon.y + coordinates.top}px`,
-                      left: `${balloon.x + coordinates.left}px`,
+                      top: `${balloon.y + coordinates.top - 24}px`,
+                      left: `${balloon.x + coordinates.left - 24}px`,
                       className: "balloon",
                       position: "absolute",
                       height: "100px",
-                      minWidth: "77px",
-                      display: `${
-                        balloon.balloonState == "popped" ? "none" : "block"
-                      }`,
+                      minWidth: "34px",
+                      marginLeft: "-32px",
+                      marginTop: "-26px",
                     }}
-                    src={redBalloon}
+                    src={
+                      balloon.balloonState == "unpopped"
+                        ? pinkBalloon
+                        : poppingBalloon
+                    }
                   ></img>
                 </>
               );
@@ -108,15 +102,14 @@ function Arena({ balloons, darts }) {
                 <>
                   {/* <div
                     style={{
-                      top: `${dart.y + coordinates.top}px`,
-                      left: `${dart.x + coordinates.left}px`,
+                      top: `${dart.y + coordinates.top - 10 - 25}px`,
+                      left: `${dart.x + coordinates.left - 10 - 2.5}px`,
                       position: "absolute",
                       className: "dart",
                       height: "50px",
                       minWidth: "5px",
-                      backgroundImage: `url(${arrow})`,
-                      backgroundSize: 'cover',
-                      backgroundPosition: 'center',
+                      backgroundColor: "lightblue",
+                      transform: `rotate(${dart.angle * (Math.PI / 180)}rad)`,
                     }}
                   ></div> */}
                   <img
@@ -128,6 +121,8 @@ function Arena({ balloons, darts }) {
                       className: "dart",
                       height: "50px",
                       minWidth: "5px",
+                      marginLeft: "-13px",
+                      marginTop: "-35px",
                       display: `${getDartVisibility(dart, coordinates)}`,
                     }}
                     src={arrow}

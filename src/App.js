@@ -41,11 +41,26 @@ function App() {
     }
   }, []);
 
+  const markPoppedAnimationRun = (balloon) => {
+    balloon.poppedAnimationRun = true;
+
+    setBalloons((currentBalloons) => {
+      return {
+        ...currentBalloons,
+        [balloon.label]: balloon,
+      };
+    });
+  };
+
   return (
     <div className="App">
       <Navbar />
       <Sidebar />
-      <Arena balloons={balloons} darts={darts} />
+      <Arena
+        balloons={balloons}
+        darts={darts}
+        setAnimationRun={markPoppedAnimationRun} // This feels wrong
+      />
       <Debug players={players} balloons={balloons} />
       <Interface />
     </div>
