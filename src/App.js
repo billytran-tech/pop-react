@@ -7,7 +7,6 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import getPopGameClient from "./getPopGameClient";
 import logger from "loglevel";
 import Debug from "./components/Debug";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 let client;
 logger.setLevel(logger.levels.DEBUG);

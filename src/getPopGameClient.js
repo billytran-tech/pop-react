@@ -40,6 +40,7 @@ const getPopGameClient = ({
             y: dart.velocity.y,
           },
           angle: dart.angle,
+          label: dart.label,
         };
 
         setDarts((currentDarts) => {
@@ -54,7 +55,7 @@ const getPopGameClient = ({
           setDarts((currentDarts) => {
             const currentValue = currentDarts[dart.label];
 
-            console.log("CurrentValue", currentValue);
+            // console.log("CurrentValue", currentValue);
             currentValue.x = dart.x;
             currentValue.y = dart.y;
             currentValue.velocity.x = dart.velocity.x;
@@ -120,7 +121,7 @@ const getPopGameClient = ({
             currentValue.x = balloon.x;
             currentValue.y = balloon.y;
 
-            console.log("Balloon change", changes);
+            // console.log("Balloon change", changes);
 
             changes.map((change) => {
               if (change.field == "balloonState") {

@@ -37,7 +37,7 @@ function Arena({ balloons, darts }) {
   };
 
   // console.log("Balloons", balloons);
-  console.log("Darts", darts);
+  // console.log("Darts", darts);
 
   // const runBaloonAnimation = (balloon) => {
   //   const balloonImage =
@@ -52,45 +52,65 @@ function Arena({ balloons, darts }) {
           {balloons &&
             Object.values(balloons).map((balloon) => {
               const coordinates = board.getBoundingClientRect();
-              console.log("coorinates", coordinates);
-              return (
-                <>
-                  {/* <div
-                    style={{
-                      top: `${balloon.y + coordinates.top - 23}px`,
-                      left: `${balloon.x + coordinates.left - 23}px`,
-                      className: "balloon",
-                      position: "absolute",
-                      // backgroundImage: `url(${redBalloon})`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                      height: "34px",
-                      minWidth: "34px",
-                      backgroundColor: "blue",
-                      borderRadius: "17px",
-                      zIndex: "10",
-                    }}
-                  ></div> */}
 
-                  <img
-                    id={`${balloon.label}`}
-                    style={{
-                      top: `${balloon.y + coordinates.top - 24}px`,
-                      left: `${balloon.x + coordinates.left - 24}px`,
-                      className: "balloon",
-                      position: "absolute",
-                      height: "100px",
-                      minWidth: "34px",
-                      marginLeft: "-32px",
-                      marginTop: "-26px",
-                    }}
-                    src={
-                      balloon.balloonState == "unpopped"
-                        ? pinkBalloon
-                        : poppingBalloon
-                    }
-                  ></img>
-                </>
+              return (
+                // <div>
+                //   {/* <div
+                //     style={{
+                //       top: `${balloon.y + coordinates.top - 23}px`,
+                //       left: `${balloon.x + coordinates.left - 23}px`,
+                //       className: "balloon",
+                //       position: "absolute",
+                //       // backgroundImage: `url(${redBalloon})`,
+                //       backgroundSize: "cover",
+                //       backgroundPosition: "center",
+                //       height: "34px",
+                //       minWidth: "34px",
+                //       backgroundColor: "blue",
+                //       borderRadius: "17px",
+                //       zIndex: "10",
+                //     }}
+                //   ></div> */}
+
+                //   <img
+                //     key={balloon.label}
+                //     id={`${balloon.label}`}
+                //     style={{
+                //       top: `${balloon.y + coordinates.top - 24}px`,
+                //       left: `${balloon.x + coordinates.left - 24}px`,
+                //       className: "balloon",
+                //       position: "absolute",
+                //       height: "100px",
+                //       minWidth: "34px",
+                //       marginLeft: "-32px",
+                //       marginTop: "-26px",
+                //     }}
+                //     src={
+                //       balloon.balloonState == "unpopped"
+                //         ? pinkBalloon
+                //         : poppingBalloon
+                //     }
+                //   ></img>
+                // </div>
+                <img
+                  key={`${balloon.label}`}
+                  id={`${balloon.label}`}
+                  style={{
+                    top: `${balloon.y + coordinates.top - 24}px`,
+                    left: `${balloon.x + coordinates.left - 24}px`,
+                    className: "balloon",
+                    position: "absolute",
+                    height: "100px",
+                    minWidth: "34px",
+                    marginLeft: "-32px",
+                    marginTop: "-26px",
+                  }}
+                  src={
+                    balloon.balloonState == "unpopped"
+                      ? pinkBalloon
+                      : poppingBalloon
+                  }
+                ></img>
               );
             })}
 
@@ -99,35 +119,52 @@ function Arena({ balloons, darts }) {
               const coordinates = board.getBoundingClientRect();
 
               return (
-                <>
-                  {/* <div
-                    style={{
-                      top: `${dart.y + coordinates.top - 10 - 25}px`,
-                      left: `${dart.x + coordinates.left - 10 - 2.5}px`,
-                      position: "absolute",
-                      className: "dart",
-                      height: "50px",
-                      minWidth: "5px",
-                      backgroundColor: "lightblue",
-                      transform: `rotate(${dart.angle * (Math.PI / 180)}rad)`,
-                    }}
-                  ></div> */}
-                  <img
-                    style={{
-                      top: `${dart.y + coordinates.top}px`,
-                      left: `${dart.x + coordinates.left}px`,
-                      transform: `rotate(${dart.angle * (Math.PI / 180)}rad)`,
-                      position: "absolute",
-                      className: "dart",
-                      height: "50px",
-                      minWidth: "5px",
-                      marginLeft: "-13px",
-                      marginTop: "-35px",
-                      display: `${getDartVisibility(dart, coordinates)}`,
-                    }}
-                    src={arrow}
-                  ></img>
-                </>
+                // <>
+                //   {/* <div
+                //     style={{
+                //       top: `${dart.y + coordinates.top - 10 - 25}px`,
+                //       left: `${dart.x + coordinates.left - 10 - 2.5}px`,
+                //       position: "absolute",
+                //       className: "dart",
+                //       height: "50px",
+                //       minWidth: "5px",
+                //       backgroundColor: "lightblue",
+                //       transform: `rotate(${dart.angle * (Math.PI / 180)}rad)`,
+                //     }}
+                //   ></div> */}
+                //   <img
+                //     key={dart.label}
+                //     style={{
+                //       top: `${dart.y + coordinates.top}px`,
+                //       left: `${dart.x + coordinates.left}px`,
+                //       transform: `rotate(${dart.angle * (Math.PI / 180)}rad)`,
+                //       position: "absolute",
+                //       className: "dart",
+                //       height: "50px",
+                //       minWidth: "5px",
+                //       marginLeft: "-13px",
+                //       marginTop: "-35px",
+                //       display: `${getDartVisibility(dart, coordinates)}`,
+                //     }}
+                //     src={arrow}
+                //   ></img>
+                // </>
+                <img
+                  key={`${dart.label}`}
+                  style={{
+                    top: `${dart.y + coordinates.top}px`,
+                    left: `${dart.x + coordinates.left}px`,
+                    transform: `rotate(${dart.angle * (Math.PI / 180)}rad)`,
+                    position: "absolute",
+                    className: "dart",
+                    height: "50px",
+                    minWidth: "5px",
+                    marginLeft: "-13px",
+                    marginTop: "-35px",
+                    display: `${getDartVisibility(dart, coordinates)}`,
+                  }}
+                  src={arrow}
+                ></img>
               );
             })}
         </>

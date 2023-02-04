@@ -1,30 +1,69 @@
 import "../styles/interface.css";
-import { Container, Row, Col, Button } from "react-bootstrap";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import redBalloon from "../img/balloons/red_balloon.png";
 import pinkBalloon from "../img/balloons/pink_balloon.png";
+import { range } from "lodash";
+
+const maxBalloonCount = 5;
 
 function Interface({ player }) {
-  const [balloonCount, setBalloonCount] = useState(0);
+  const [balloonCount, setBalloonCount] = useState(5);
+
+  const onRemoveClick = () => {
+    if (!(balloonCount > 0)) return;
+
+    setBalloonCount((currentBalloonCount) => {
+      return --currentBalloonCount;
+    });
+  };
+
+  const onAdd = () => {
+    if (balloonCount >= maxBalloonCount) return;
+
+    setBalloonCount((currentBalloonCount) => {
+      return ++currentBalloonCount;
+    });
+  };
+
+  useEffect(() => {}, []);
+
   return (
     <div className="interface">
-      <Container>
-        <Row className="justify-content-center">
-          <Col className="col-md-auto">
-            <img style={{ maxHeight: "45px" }} src={redBalloon} />
-          </Col>
-          <Col className="col-md-auto">
-            <img style={{ maxHeight: "45px" }} src={redBalloon} />
-          </Col>
-          <Col></Col>
-        </Row>
-        <Row>
-          <Col>Buying Balloons: {balloonCount}</Col>
-          <Col>
-            <Button>Buy Bulloons</Button>
-          </Col>
-        </Row>
-      </Container>
+      <div
+        id="balloon-counter"
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          marginTop: "10px",
+        }}
+      >
+        {range(balloonCount).map((idx) => {
+          return (
+            <img
+              key={idx}
+              style={{ height: "45px", marginLeft: "5px" }}
+              src={redBalloon}
+            />
+          );
+        })}
+      </div>
+      <h2>{`x${balloonCount}`}</h2>
+      <div
+        style={{ display: "flex", justifyContent: "center", marginTop: "10px" }}
+      >
+        <button type="button" onClick={onRemoveClick}>
+          Remove
+        </button>
+        <button
+          type="button"
+          style={{ marginLeft: "5px", pointerEvents: "auto" }}
+        >
+          Confirm
+        </button>
+        <button type="button" style={{ marginLeft: "5px" }} onClick={onAdd}>
+          Add
+        </button>
+      </div>
     </div>
   );
 }
