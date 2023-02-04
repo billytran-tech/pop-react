@@ -4,9 +4,9 @@ import redBalloon from "../img/balloons/red_balloon.png";
 import pinkBalloon from "../img/balloons/pink_balloon.png";
 import { range } from "lodash";
 
-const maxBalloonCount = 5;
+const maxBalloonCount = 3;
 
-function Interface({ player }) {
+function Interface({ player, roomClient }) {
   const [balloonCount, setBalloonCount] = useState(5);
 
   const onRemoveClick = () => {
@@ -25,6 +25,12 @@ function Interface({ player }) {
     });
   };
 
+  const onConfirm = () => {
+    console.log("Sending Buy balloons");
+
+    roomClient.send("buy-balloons", { balloonCount: balloonCount });
+  };
+
   useEffect(() => {}, []);
 
   return (
@@ -34,7 +40,8 @@ function Interface({ player }) {
         style={{
           display: "flex",
           justifyContent: "center",
-          marginTop: "10px",
+          marginTop: "15px",
+          minHeight: "45px",
         }}
       >
         {range(balloonCount).map((idx) => {
@@ -47,20 +54,38 @@ function Interface({ player }) {
           );
         })}
       </div>
-      <h2>{`x${balloonCount}`}</h2>
+      <h2 style={{ marginTop: "20px", fontFamily: "balloons" }}>
+        {`x${balloonCount}`}{" "}
+      </h2>
       <div
-        style={{ display: "flex", justifyContent: "center", marginTop: "10px" }}
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          marginTop: "20px",
+          // marginBottom: "30px",
+        }}
       >
-        <button type="button" onClick={onRemoveClick}>
+        <button
+          className="interface-button"
+          type="button"
+          onClick={onRemoveClick}
+        >
           Remove
         </button>
         <button
           type="button"
-          style={{ marginLeft: "5px", pointerEvents: "auto" }}
+          className="interface-button"
+          style={{ marginLeft: "15px", pointerEvents: "auto" }}
+          onClick={onConfirm}
         >
           Confirm
         </button>
-        <button type="button" style={{ marginLeft: "5px" }} onClick={onAdd}>
+        <button
+          className="interface-button"
+          type="button"
+          style={{ marginLeft: "15px" }}
+          onClick={onAdd}
+        >
           Add
         </button>
       </div>

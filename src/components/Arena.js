@@ -3,11 +3,11 @@ import "../styles/arena.css";
 
 import arrow from "../img/arrow.png";
 
-import redBalloon from "../img/balloons/red_balloon.png";
+import redBalloon from "../img/balloons/blue_balloon.png";
 import pinkBalloon from "../img/balloons/pink_balloon.png";
 import poppingBalloon from "../img/balloons/popping_no_loop.gif";
 
-function Arena({ balloons, darts }) {
+function Arena({ balloons, darts, players }) {
   const [board, setBoard] = useState();
 
   // let balloonColors = {
@@ -52,6 +52,12 @@ function Arena({ balloons, darts }) {
           {balloons &&
             Object.values(balloons).map((balloon) => {
               const coordinates = board.getBoundingClientRect();
+              const owner = players[balloon.owner.sessionId];
+
+              const unpopped =
+                owner.balloonColor == "pink" ? pinkBalloon : redBalloon;
+              const popped =
+                owner.balloonColor == "pink" ? poppingBalloon : poppingBalloon;
 
               return (
                 // <div>
@@ -105,11 +111,7 @@ function Arena({ balloons, darts }) {
                     marginLeft: "-32px",
                     marginTop: "-26px",
                   }}
-                  src={
-                    balloon.balloonState == "unpopped"
-                      ? pinkBalloon
-                      : poppingBalloon
-                  }
+                  src={balloon.balloonState == "unpopped" ? unpopped : popped}
                 ></img>
               );
             })}

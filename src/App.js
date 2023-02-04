@@ -4,9 +4,10 @@ import Sidebar from "./components/Sidebar";
 import Arena from "./components/Arena";
 import Interface from "./components/Interface";
 import { useEffect, useMemo, useState, useCallback } from "react";
-import getPopGameClient from "./getPopGameClient";
+import gameClient from "./getPopGameClient";
 import logger from "loglevel";
 import Debug from "./components/Debug";
+import "./fonts/JiSolidBalloonCaps-lddX.ttf";
 
 let client;
 logger.setLevel(logger.levels.DEBUG);
@@ -36,8 +37,10 @@ function App() {
 
   useEffect(() => {
     console.log("Balloons in App", balloons);
+
     if (!client) {
-      client = getPopGameClient(gameStateFunctions);
+      client = gameClient.getPopGameClient(gameStateFunctions);
+      console.log("PopRoom", gameClient.popRoom);
     }
   }, []);
 
@@ -57,12 +60,13 @@ function App() {
       <Navbar />
       <Sidebar />
       <Arena
+        players={players}
         balloons={balloons}
         darts={darts}
         setAnimationRun={markPoppedAnimationRun} // This feels wrong
       />
       {/* <Debug players={players} balloons={balloons} /> */}
-      <Interface />
+      <Interface roomClient={gameClient.popRoom} />
     </div>
   );
 }

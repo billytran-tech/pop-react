@@ -42,3 +42,9 @@
 .debug-column {
   margin-left: 1vw;
 }
+
+@font-face {
+  font-family: "balloons"; /*Can be any text*/
+  src: local("JiSolidBalloonCaps-lddX"),
+    url("./fonts/JiSolidBalloonCaps-lddX.ttf") format("truetype");
+}

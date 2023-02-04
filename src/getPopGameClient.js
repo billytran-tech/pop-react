@@ -2,6 +2,9 @@ import * as Colyseus from "colyseus.js";
 import logger from "loglevel";
 
 let gameClient;
+let popRoom;
+
+const balloonColors = ["pink", "red"];
 
 export const translateBalloonState = {
   1: "unpopped",
@@ -10,7 +13,7 @@ export const translateBalloonState = {
 };
 
 // Place to put colyseus client build up stuff?
-const getPopGameClient = ({
+const getPopGameClient = async ({
   setPlayers,
   setBalloons,
   setGameState,
@@ -20,11 +23,15 @@ const getPopGameClient = ({
     gameClient = new Colyseus.Client("ws://localhost:2567");
 
     // Attempt to join the game here
-    gameClient.joinOrCreate("state_handler").then((room_instance) => {
+    await gameClient.joinOrCreate("state_handler").then((room_instance) => {
       const room = room_instance;
       console.log(room_instance.state);
 
       console.log("Room Players", Array.from(room.state.players.keys()));
+
+      popRoom = room;
+
+      console.log("Room Instance", room);
 
       // Set up darts
       room.state.darts.onAdd = (dart) => {
@@ -68,6 +75,14 @@ const getPopGameClient = ({
             };
           });
         };
+
+        dart.onRemove = () => {
+          setDarts((currentDarts) => {
+            delete currentDarts[dart.label];
+
+            return { ...currentDarts };
+          });
+        };
       };
 
       // Set up player Stuff
@@ -79,7 +94,10 @@ const getPopGameClient = ({
           startingBalloons: player.startingBalloons,
           credits: player.credits,
           remainingBalloons: player.remainingBalloons,
+          balloonColor: balloonColors.shift(balloonColors),
         };
+
+        console.log(newPlayer);
 
         setPlayers((currentPlayers) => {
           return {
@@ -97,6 +115,7 @@ const getPopGameClient = ({
       room.state.balloons.onAdd = (balloon, sessionId) => {
         // Add it to the game
         console.log("added", balloon);
+
         setBalloons((currentBalloons) => {
           const newBalloon = {
             ...balloon,
@@ -161,6 +180,16 @@ const getPopGameClient = ({
             };
           });
         };
+
+        balloon.onRemove = () => {
+          console.log("Balloon Was removed ", balloon);
+
+          setBalloons((currentBalloons) => {
+            delete currentBalloons[balloon.label];
+
+            return { ...currentBalloons };
+          });
+        };
       };
 
       // General Room Infomation
@@ -183,4 +212,8 @@ const getPopGameClient = ({
   return gameClient;
 };
 
-export default getPopGameClient;
+export default {
+  getPopGameClient,
+  gameClient,
+  popRoom,
+};
