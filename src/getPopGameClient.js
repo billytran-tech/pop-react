@@ -18,6 +18,7 @@ const getPopGameClient = async ({
   setBalloons,
   setGameState,
   setDarts,
+  setPlayerSessionId,
 }) => {
   if (!gameClient) {
     gameClient = new Colyseus.Client("ws://localhost:2567");
@@ -32,6 +33,7 @@ const getPopGameClient = async ({
       popRoom = room;
 
       console.log("Room Instance", room);
+      setPlayerSessionId(room.sessionId);
 
       // Set up darts
       room.state.darts.onAdd = (dart) => {

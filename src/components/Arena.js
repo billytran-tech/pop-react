@@ -5,7 +5,8 @@ import arrow from "../img/arrow.png";
 
 import redBalloon from "../img/balloons/blue_balloon.png";
 import pinkBalloon from "../img/balloons/pink_balloon.png";
-import poppingBalloon from "../img/balloons/popping_no_loop.gif";
+import pinkPoppingBalloon from "../img/balloons/popping_no_loop.gif";
+import bluePoppingBalloon from "../img/balloons/blue_balloon_popping.gif";
 
 function Arena({ balloons, darts, players }) {
   const [board, setBoard] = useState();
@@ -57,7 +58,9 @@ function Arena({ balloons, darts, players }) {
               const unpopped =
                 owner.balloonColor == "pink" ? pinkBalloon : redBalloon;
               const popped =
-                owner.balloonColor == "pink" ? poppingBalloon : poppingBalloon;
+                owner.balloonColor == "pink"
+                  ? pinkPoppingBalloon
+                  : bluePoppingBalloon;
 
               return (
                 // <div>

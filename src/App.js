@@ -25,7 +25,7 @@ function App() {
   const [bet, setBet] = useState(0);
   const [players, setPlayers] = useState({}); // All of the players
   const [credits, setCredits] = useState(0);
-  const [player, setPlayer] = useState({}); // This player
+  const [playerSessionId, setPlayerSessionId] = useState(); // This player
   const [darts, setDarts] = useState({});
 
   const gameStateFunctions = {
@@ -33,6 +33,7 @@ function App() {
     setBalloons,
     setGameState,
     setDarts,
+    setPlayerSessionId,
   };
 
   useEffect(() => {
@@ -66,7 +67,10 @@ function App() {
         setAnimationRun={markPoppedAnimationRun} // This feels wrong
       />
       {/* <Debug players={players} balloons={balloons} /> */}
-      <Interface roomClient={gameClient.popRoom} />
+      <Interface
+        player={players[playerSessionId]}
+        roomClient={gameClient.popRoom}
+      />
     </div>
   );
 }

@@ -1,13 +1,17 @@
 import "../styles/interface.css";
 import { useEffect, useState } from "react";
 import redBalloon from "../img/balloons/red_balloon.png";
-import pinkBalloon from "../img/balloons/pink_balloon.png";
+import pinkBalloon from "../img/balloons/interface_pink_balloon.png";
+import blueBalloon from "../img/balloons/interface_blue_balloon.png";
+
 import { range } from "lodash";
 
 const maxBalloonCount = 3;
 
 function Interface({ player, roomClient }) {
   const [balloonCount, setBalloonCount] = useState(5);
+
+  console.log("Player", player);
 
   const onRemoveClick = () => {
     if (!(balloonCount > 0)) return;
@@ -49,7 +53,7 @@ function Interface({ player, roomClient }) {
             <img
               key={idx}
               style={{ height: "45px", marginLeft: "5px" }}
-              src={redBalloon}
+              src={player?.balloonColor == "pink" ? pinkBalloon : blueBalloon}
             />
           );
         })}
