@@ -1,6 +1,8 @@
 import * as Colyseus from "colyseus.js";
 import logger from "loglevel";
 
+import balloonAssets from "./assetObjects/balloons";
+
 let gameClient;
 let popRoom;
 
@@ -30,12 +32,14 @@ const runPopppingAnimation = (balloon, frame) => {
   console.log("animation balloon", balloon);
 
   const balloonColor = balloon.owner.balloonColor;
-  const poppingFrame = `${color}_balloon_popping_${frame}.png`;
+  
+  const poppingFrame = `${balloonAssets.redBalloon.poppingFrames[`frame${frame}`]}`;
 
   console.log("Popping Frame", poppingFrame);
+  balloonElement.src = poppingFrame;
   console.log("Balloon Element", balloonElement);
 
-  balloonElement.src = poppingFrame;
+ 
 
   setTimeout(runPopppingAnimation(balloon, frame + 1), 18);
 };
