@@ -4,7 +4,7 @@ import logger from "loglevel";
 let gameClient;
 let popRoom;
 
-const balloonColors = ["pink", "red"];
+const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
 
 export const translateBalloonState = {
   1: "unpopped",

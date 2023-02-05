@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import "../styles/arena.css";
 
-import arrow from "../img/arrow.png";
-import ballista from "../img/ballista.png"
-
 import redBalloon from "../img/balloons/red_balloon.png";
 import blueBalloon from "../img/balloons/blue_balloon.png";
 import pinkBalloon from "../img/balloons/pink_balloon.png";
@@ -15,6 +12,9 @@ import bluePoppingBalloon from "../img/balloons/popping/blue_balloon_popping_fas
 import pinkPoppingBalloon from "../img/balloons/popping/pink_balloon_popping_fast.gif";
 import yellowPoppingBalloon from "../img/balloons/popping/yellow_balloon_popping_fast.gif";
 import purplePoppingBalloon from "../img/balloons/popping/purple_balloon_popping_fast.gif";
+
+import arrow from "../img/arrow.png";
+import ballista from "../img/ballista.png"
 
 
 function Arena({ balloons, darts, players }) {

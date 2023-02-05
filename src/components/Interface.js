@@ -1,8 +1,11 @@
 import "../styles/interface.css";
 import { useEffect, useState } from "react";
+
 import redBalloon from "../img/balloons/red_balloon.png";
-import pinkBalloon from "../img/balloons/interface_pink_balloon.png";
-import blueBalloon from "../img/balloons/interface_blue_balloon.png";
+import blueBalloon from "../img/balloons/blue_balloon.png";
+import pinkBalloon from "../img/balloons/pink_balloon.png";
+import yellowBalloon from "../img/balloons/yellow_balloon.png";
+import purpleBalloon from "../img/balloons/purple_balloon.png"
 
 import { range } from "lodash";
 
@@ -53,7 +56,17 @@ function Interface({ player, roomClient }) {
             <img
               key={idx}
               style={{ height: "45px", marginLeft: "5px" }}
-              src={player?.balloonColor == "pink" ? pinkBalloon : blueBalloon}
+              src={
+              player?.balloonColor == "red" ? 
+                redBalloon : 
+              player?.balloonColor == "blue" ? 
+                blueBalloon :
+              player?.balloonColor == "pink" ? 
+                pinkBalloon : 
+              player?.balloonColor == "yellow" ?
+                yellowBalloon :
+                purpleBalloon 
+              }
             />
           );
         })}
