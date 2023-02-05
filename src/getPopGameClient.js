@@ -171,7 +171,7 @@ const getPopGameClient = async ({
                     balloonElement.style.display = "none";
 
                     // console.log("Balloon Image", balloonImage);
-                  }, 700);
+                  }, 180);
                 }
               }
             });

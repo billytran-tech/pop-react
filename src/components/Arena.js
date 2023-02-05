@@ -2,11 +2,20 @@ import { useEffect, useState } from "react";
 import "../styles/arena.css";
 
 import arrow from "../img/arrow.png";
+import ballista from "../img/ballista.png"
 
-import redBalloon from "../img/balloons/blue_balloon.png";
+import redBalloon from "../img/balloons/red_balloon.png";
+import blueBalloon from "../img/balloons/blue_balloon.png";
 import pinkBalloon from "../img/balloons/pink_balloon.png";
-import pinkPoppingBalloon from "../img/balloons/popping_no_loop.gif";
-import bluePoppingBalloon from "../img/balloons/blue_balloon_popping.gif";
+import yellowBalloon from "../img/balloons/yellow_balloon.png";
+import purpleBalloon from "../img/balloons/purple_balloon.png"
+
+import redPoppingBalloon from "../img/balloons/popping/red_balloon_popping_fast.gif";
+import bluePoppingBalloon from "../img/balloons/popping/blue_balloon_popping_fast.gif";
+import pinkPoppingBalloon from "../img/balloons/popping/pink_balloon_popping_fast.gif";
+import yellowPoppingBalloon from "../img/balloons/popping/yellow_balloon_popping_fast.gif";
+import purplePoppingBalloon from "../img/balloons/popping/purple_balloon_popping_fast.gif";
+
 
 function Arena({ balloons, darts, players }) {
   const [board, setBoard] = useState();
@@ -15,6 +24,7 @@ function Arena({ balloons, darts, players }) {
   //   player1: redBalloon,
   // }
 
+  
   useEffect(() => {
     if (!board) {
       let temp = document.getElementById("board");
@@ -46,21 +56,106 @@ function Arena({ balloons, darts, players }) {
   //   console.log("Balloon Image", balloonImage);
   // };
 
+  const getPlayerBalloonColor = (balloonColor) => {
+    let playerBalloonColor;
+    switch(balloonColor) {
+      case "red":
+          playerBalloonColor = redBalloon;
+          break;
+      case "blue":
+          playerBalloonColor = blueBalloon;
+          break;
+      case "pink": 
+          playerBalloonColor = pinkBalloon;
+        break;
+      case "yellow":
+          playerBalloonColor = yellowBalloon;
+          break;
+      case "purple":
+          playerBalloonColor = purpleBalloon;
+    }
+    return playerBalloonColor;
+  }
+
+
   return (
     <div className="arena">
       <div id="board">
         <>
+          <>
+            <img
+            id="ballista-top-left"
+            src={ballista}
+            style={{
+              maxWidth: "50px",
+              position: "absolute",
+              top: `72px`,
+              left: `310px`,
+              transform: `rotate(135deg)`,
+            }}
+            />
+            <img
+            id="ballista-top-right"
+            src={ballista}
+            style={{
+              maxWidth: "50px",
+              position: "absolute",
+              top: `72px`,
+              left: `903px`,
+              transform: `rotate(225deg)`,
+            }}
+            />
+            <img
+            id="ballista-bottom-left"
+            src={ballista}
+            style={{
+              maxWidth: "50px",
+              position: "absolute",
+              top: `660px`,
+              left: `310px`,
+              transform: `rotate(45deg)`,
+            }}
+            />
+            <img 
+            id="ballista-bottom-right"
+            src={ballista}
+            style={{
+              maxWidth: "50px",
+              position: "absolute",
+              top: `660px`,
+              left: `903px`,
+              transform: `rotate(315deg)`,
+            }}/>
+          </>
+            
+
           {balloons &&
             Object.values(balloons).map((balloon) => {
               const coordinates = board.getBoundingClientRect();
               const owner = players[balloon.owner.sessionId];
+              console.log(coordinates)
 
               const unpopped =
-                owner.balloonColor == "pink" ? pinkBalloon : redBalloon;
+                owner.balloonColor == "red" ? 
+                  redBalloon : 
+                owner.balloonColor == "blue" ? 
+                  blueBalloon :
+                owner.balloonColor == "pink" ? 
+                  pinkBalloon : 
+                owner.balloonColor == "yellow" ?
+                  yellowBalloon :
+                  purpleBalloon
+
               const popped =
-                owner.balloonColor == "pink"
-                  ? pinkPoppingBalloon
-                  : bluePoppingBalloon;
+                owner.balloonColor == "red" ? 
+                  redPoppingBalloon : 
+                owner.balloonColor == "blue" ? 
+                  bluePoppingBalloon :
+                owner.balloonColor == "pink" ? 
+                  pinkPoppingBalloon : 
+                owner.balloonColor == "yellow" ?
+                  yellowPoppingBalloon :
+                  purplePoppingBalloon
 
               return (
                 // <div>
@@ -104,10 +199,11 @@ function Arena({ balloons, darts, players }) {
                 <img
                   key={`${balloon.label}`}
                   id={`${balloon.label}`}
+                  className={"balloon"}
                   style={{
                     top: `${balloon.y + coordinates.top - 24}px`,
                     left: `${balloon.x + coordinates.left - 24}px`,
-                    className: "balloon",
+                    transition: 'all 0.05s',
                     position: "absolute",
                     height: "100px",
                     minWidth: "34px",
@@ -156,12 +252,13 @@ function Arena({ balloons, darts, players }) {
                 // </>
                 <img
                   key={`${dart.label}`}
+                  className={"dart"}
                   style={{
                     top: `${dart.y + coordinates.top}px`,
                     left: `${dart.x + coordinates.left}px`,
+                    transition: 'all 0.05s',
                     transform: `rotate(${dart.angle * (Math.PI / 180)}rad)`,
                     position: "absolute",
-                    className: "dart",
                     height: "50px",
                     minWidth: "5px",
                     marginLeft: "-13px",
@@ -177,5 +274,6 @@ function Arena({ balloons, darts, players }) {
     </div>
   );
 }
+
 
 export default Arena;
