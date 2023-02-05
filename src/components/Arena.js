@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react";
-import "../styles/arena.css";
+import "../assets/styles/arena.css";
 
-import redBalloon from "../assets/img/balloons/red_balloon.png";
-import blueBalloon from "../assets/img/balloons/blue_balloon.png";
-import pinkBalloon from "../assets/img/balloons/pink_balloon.png";
-import yellowBalloon from "../assets/img/balloons/yellow_balloon.png";
-import purpleBalloon from "../assets/img/balloons/purple_balloon.png"
+// import redBalloon from "../assets/img/balloons/red_balloon.png";
+// import blueBalloon from "../assets/img/balloons/blue_balloon.png";
+// import pinkBalloon from "../assets/img/balloons/pink_balloon.png";
+// import yellowBalloon from "../assets/img/balloons/yellow_balloon.png";
+// import purpleBalloon from "../assets/img/balloons/purple_balloon.png"
 
-import redPoppingBalloon from "../assets/img/balloons/popping/red_balloon_popping_fast.gif";
-import bluePoppingBalloon from "../assets/img/balloons/popping/blue_balloon_popping_fast.gif";
-import pinkPoppingBalloon from "../assets/img/balloons/popping/pink_balloon_popping_fast.gif";
-import yellowPoppingBalloon from "../assets/img/balloons/popping/yellow_balloon_popping_fast.gif";
-import purplePoppingBalloon from "../assets/img/balloons/popping/purple_balloon_popping_fast.gif";
+// import redPoppingBalloon from "../assets/img/balloons/popping/red_balloon_popping_fast.gif";
+// import bluePoppingBalloon from "../assets/img/balloons/popping/blue_balloon_popping_fast.gif";
+// import pinkPoppingBalloon from "../assets/img/balloons/popping/pink_balloon_popping_fast.gif";
+// import yellowPoppingBalloon from "../assets/img/balloons/popping/yellow_balloon_popping_fast.gif";
+// import purplePoppingBalloon from "../assets/img/balloons/popping/purple_balloon_popping_fast.gif";
+
+import balloonAssets from "../assetObjects/balloons";
 
 import arrow from "../assets/img/arrow.png";
 import ballista from "../assets/img/ballista.png"
@@ -140,28 +142,29 @@ function Arena({ balloons, darts, players }) {
             Object.values(balloons).map((balloon) => {
               const coordinates = board.getBoundingClientRect();
               const owner = players[balloon.owner.sessionId];
+              console.log(balloons.redBalloon)
 
               const unpopped =
                 owner.balloonColor == "red" ? 
-                  redBalloon : 
+                  balloonAssets.redBalloon.img : 
                 owner.balloonColor == "blue" ? 
-                  blueBalloon :
+                  balloonAssets.blueBalloon.img :
                 owner.balloonColor == "pink" ? 
-                  pinkBalloon : 
+                  balloonAssets.pinkBalloon.img : 
                 owner.balloonColor == "yellow" ?
-                  yellowBalloon :
-                  purpleBalloon
+                  balloonAssets.yellowBalloon.img :
+                  balloonAssets.purpleBalloon.img
 
               const popped =
                 owner.balloonColor == "red" ? 
-                  redPoppingBalloon : 
+                  balloonAssets.redBalloon.popping : 
                 owner.balloonColor == "blue" ? 
-                  bluePoppingBalloon :
+                  balloonAssets.blueBalloon.popping :
                 owner.balloonColor == "pink" ? 
-                  pinkPoppingBalloon : 
+                  balloonAssets.pinkBalloon.popping : 
                 owner.balloonColor == "yellow" ?
-                  yellowPoppingBalloon :
-                  purplePoppingBalloon
+                  balloonAssets.yellowBalloon.popping :
+                  balloonAssets.purpleBalloon.popping
 
               return (
                 // <div>

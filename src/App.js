@@ -7,7 +7,6 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import gameClient from "./getPopGameClient";
 import logger from "loglevel";
 import Debug from "./components/Debug";
-import "./assets/fonts/JiSolidBalloonCaps-lddX.ttf";
 
 let client;
 logger.setLevel(logger.levels.DEBUG);

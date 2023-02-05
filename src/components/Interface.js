@@ -1,4 +1,4 @@
-import "../styles/interface.css";
+import "../assets/styles/interface.css";
 import { useEffect, useState } from "react";
 
 import redBalloon from "../assets/img/balloons/red_balloon.png";
@@ -71,7 +71,7 @@ function Interface({ player, roomClient }) {
           );
         })}
       </div>
-      <h2 style={{ marginTop: "20px", fontFamily: "balloons" }}>
+      <h2 style={{ marginTop: "20px" }}>
         {`x${balloonCount}`}{" "}
       </h2>
       <div
