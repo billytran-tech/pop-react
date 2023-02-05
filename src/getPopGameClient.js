@@ -18,7 +18,7 @@ const msPerFrame = 18;
 
 // Is the display set to none?
 // If the image src is correct then its something else
-const runPopppingAnimation = (balloon, frame) => {
+const runPoppingAnimation = (balloon, frame) => {
   console.log("Running animation frame", frame);
   const balloonElement = document.getElementById(`${balloon.label}`);
 
@@ -41,7 +41,7 @@ const runPopppingAnimation = (balloon, frame) => {
 
  
 
-  setTimeout(runPopppingAnimation(balloon, frame + 1), 18);
+  setTimeout(runPoppingAnimation(balloon, frame + 1), 18);
 };
 
 // Place to put colyseus client build up stuff?
@@ -188,7 +188,7 @@ const getPopGameClient = async ({
                 ) {
                   console.log("Balloon Popped");
 
-                  runPopppingAnimation(balloon, 1);
+                  runPoppingAnimation(balloon, 1);
                 }
               }
             });
