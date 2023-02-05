@@ -33,6 +33,7 @@ function App() {
     setGameState,
     setDarts,
     setPlayerSessionId,
+    players,
   };
 
   useEffect(() => {

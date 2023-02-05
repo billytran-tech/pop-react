@@ -16,8 +16,7 @@ import "../assets/styles/arena.css";
 import balloonAssets from "../assetObjects/balloons";
 
 import arrow from "../assets/img/arrow.png";
-import ballista from "../assets/img/ballista.png"
-
+import ballista from "../assets/img/ballista.png";
 
 function Arena({ balloons, darts, players }) {
   const [board, setBoard] = useState();
@@ -27,7 +26,6 @@ function Arena({ balloons, darts, players }) {
   //   player1: redBalloon,
   // }
 
-  
   useEffect(() => {
     if (!board) {
       let temp = document.getElementById("board");
@@ -35,10 +33,8 @@ function Arena({ balloons, darts, players }) {
     }
     window.onresize = () => {
       setWindowSize(`${window.innerWidth}x${window.innerHeight}`);
-    }
+    };
   }, [windowSize]);
-
-
 
   const getDartVisibility = (dart, coordinates) => {
     const insideLeftAndRight =
@@ -59,7 +55,7 @@ function Arena({ balloons, darts, players }) {
   // console.log("Darts", darts);
 
   // const runBaloonAnimation = (balloon) => {
-  //   const balloonImage =
+  //   const balloonImage = return;
   //     document.querySelector < HTMLImageElement > `#${balloon.label}`;
   //   console.log("Balloon Image", balloonImage);
   // };
@@ -73,7 +69,7 @@ function Arena({ balloons, darts, players }) {
   //     case "blue":
   //         playerBalloonColor = blueBalloon;
   //         break;
-  //     case "pink": 
+  //     case "pink":
   //         playerBalloonColor = pinkBalloon;
   //       break;
   //     case "yellow":
@@ -85,14 +81,13 @@ function Arena({ balloons, darts, players }) {
   //   return playerBalloonColor;
   // }
 
-
   return (
     <div className="arena">
       <div id="board">
         <>
-          {board && 
-              <>
-                <img
+          {board && (
+            <>
+              <img
                 id="ballista-top-left"
                 src={ballista}
                 style={{
@@ -102,8 +97,8 @@ function Arena({ balloons, darts, players }) {
                   left: `${board.getBoundingClientRect().left - 18}px`,
                   transform: `rotate(135deg)`,
                 }}
-                />
-                <img
+              />
+              <img
                 id="ballista-top-right"
                 src={ballista}
                 style={{
@@ -113,8 +108,8 @@ function Arena({ balloons, darts, players }) {
                   left: `${board.getBoundingClientRect().right - 30}px`,
                   transform: `rotate(225deg)`,
                 }}
-                />
-                <img
+              />
+              <img
                 id="ballista-bottom-left"
                 src={ballista}
                 style={{
@@ -124,8 +119,8 @@ function Arena({ balloons, darts, players }) {
                   left: `${board.getBoundingClientRect().left - 18}px`,
                   transform: `rotate(45deg)`,
                 }}
-                />
-                <img 
+              />
+              <img
                 id="ballista-bottom-right"
                 src={ballista}
                 style={{
@@ -134,37 +129,38 @@ function Arena({ balloons, darts, players }) {
                   top: `${board.getBoundingClientRect().bottom - 30}px`,
                   left: `${board.getBoundingClientRect().right - 30}px`,
                   transform: `rotate(315deg)`,
-                }}/>
-              </>
-          }
+                }}
+              />
+            </>
+          )}
 
           {balloons &&
             Object.values(balloons).map((balloon) => {
               const coordinates = board.getBoundingClientRect();
               const owner = players[balloon.owner.sessionId];
-              console.log(balloons.redBalloon)
+              // console.log(balloons.redBalloon);
 
               const unpopped =
-                owner.balloonColor == "red" ? 
-                  balloonAssets.redBalloon.img : 
-                owner.balloonColor == "blue" ? 
-                  balloonAssets.blueBalloon.img :
-                owner.balloonColor == "pink" ? 
-                  balloonAssets.pinkBalloon.img : 
-                owner.balloonColor == "yellow" ?
-                  balloonAssets.yellowBalloon.img :
-                  balloonAssets.purpleBalloon.img
+                owner.balloonColor == "red"
+                  ? balloonAssets.redBalloon.img
+                  : owner.balloonColor == "blue"
+                  ? balloonAssets.blueBalloon.img
+                  : owner.balloonColor == "pink"
+                  ? balloonAssets.pinkBalloon.img
+                  : owner.balloonColor == "yellow"
+                  ? balloonAssets.yellowBalloon.img
+                  : balloonAssets.purpleBalloon.img;
 
               const popped =
-                owner.balloonColor == "red" ? 
-                  balloonAssets.redBalloon.popping : 
-                owner.balloonColor == "blue" ? 
-                  balloonAssets.blueBalloon.popping :
-                owner.balloonColor == "pink" ? 
-                  balloonAssets.pinkBalloon.popping : 
-                owner.balloonColor == "yellow" ?
-                  balloonAssets.yellowBalloon.popping :
-                  balloonAssets.purpleBalloon.popping
+                owner.balloonColor == "red"
+                  ? balloonAssets.redBalloon.popping
+                  : owner.balloonColor == "blue"
+                  ? balloonAssets.blueBalloon.popping
+                  : owner.balloonColor == "pink"
+                  ? balloonAssets.pinkBalloon.popping
+                  : owner.balloonColor == "yellow"
+                  ? balloonAssets.yellowBalloon.popping
+                  : balloonAssets.purpleBalloon.popping;
 
               return (
                 // <div>
@@ -212,14 +208,14 @@ function Arena({ balloons, darts, players }) {
                   style={{
                     top: `${balloon.y + coordinates.top - 24}px`,
                     left: `${balloon.x + coordinates.left - 24}px`,
-                    transition: 'all 0.05s',
+                    transition: "all 0.05s",
                     position: "absolute",
                     height: "100px",
                     minWidth: "34px",
                     marginLeft: "-32px",
                     marginTop: "-26px",
                   }}
-                  src={balloon.balloonState == "unpopped" ? unpopped : popped}
+                  src={unpopped}
                 ></img>
               );
             })}
@@ -265,7 +261,7 @@ function Arena({ balloons, darts, players }) {
                   style={{
                     top: `${dart.y + coordinates.top}px`,
                     left: `${dart.x + coordinates.left}px`,
-                    transition: 'all 0.05s',
+                    transition: "all 0.05s",
                     transform: `rotate(${dart.angle * (Math.PI / 180)}rad)`,
                     position: "absolute",
                     height: "50px",
@@ -283,6 +279,5 @@ function Arena({ balloons, darts, players }) {
     </div>
   );
 }
-
 
 export default Arena;

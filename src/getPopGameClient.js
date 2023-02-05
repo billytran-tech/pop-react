@@ -12,6 +12,34 @@ export const translateBalloonState = {
   3: "popped",
 };
 
+const msPerFrame = 180;
+
+// Is the display set to none?
+// If the image src is correct then its something else
+const runPopppingAnimation = (balloon, frame) => {
+  console.log("Running animation frame", frame);
+  const balloonElement = document.getElementById(`${balloon.label}`);
+
+  const color = balloonElement.src.split("_")[0].split("/").slice(-1)[0];
+
+  // if (frame == 11) {
+  //   balloonElement.style.display = "none";
+  //   return;
+  // }
+
+  // console.log("animation balloon", balloon);
+
+  // const balloonColor = balloon.owner.balloonColor;
+  // const poppingFrame = `${color}_balloon_popping_${frame}.png`;
+
+  // console.log("Popping Frame", poppingFrame);
+  // console.log("Balloon Element", balloonElement);
+
+  balloonElement.src = poppingFrame;
+
+  setTimeout(runPopppingAnimation(balloon, frame + 1), 180);
+};
+
 // Place to put colyseus client build up stuff?
 const getPopGameClient = async ({
   setPlayers,
@@ -19,6 +47,7 @@ const getPopGameClient = async ({
   setGameState,
   setDarts,
   setPlayerSessionId,
+  players,
 }) => {
   if (!gameClient) {
     gameClient = new Colyseus.Client("ws://localhost:2567");
@@ -26,7 +55,7 @@ const getPopGameClient = async ({
     // Attempt to join the game here
     await gameClient.joinOrCreate("state_handler").then((room_instance) => {
       const room = room_instance;
-      console.log(room_instance.state);
+      // console.log(room_instance.state);
 
       console.log("Room Players", Array.from(room.state.players.keys()));
 
@@ -39,7 +68,7 @@ const getPopGameClient = async ({
       room.state.darts.onAdd = (dart) => {
         // Do stuff for when a "Player" joins
         logger.debug("Dart Added", dart);
-        console.log(dart);
+        // console.log(dart);
 
         const newDart = {
           x: dart.x,
@@ -115,9 +144,6 @@ const getPopGameClient = async ({
 
       // Set up Balloon Stuff
       room.state.balloons.onAdd = (balloon, sessionId) => {
-        // Add it to the game
-        console.log("added", balloon);
-
         setBalloons((currentBalloons) => {
           const newBalloon = {
             ...balloon,
@@ -158,20 +184,7 @@ const getPopGameClient = async ({
                 ) {
                   console.log("Balloon Popped");
 
-                  setTimeout(() => {
-                    console.log(
-                      "Balloon Popped Finishing Animation",
-                      balloon.label
-                    );
-
-                    const balloonElement = document.getElementById(
-                      `${balloon.label}`
-                    );
-
-                    balloonElement.style.display = "none";
-
-                    // console.log("Balloon Image", balloonImage);
-                  }, 180);
+                  runPopppingAnimation(balloon, 1);
                 }
               }
             });
