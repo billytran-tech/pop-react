@@ -12,7 +12,7 @@ export const translateBalloonState = {
   3: "popped",
 };
 
-const msPerFrame = 180;
+const msPerFrame = 18;
 
 // Is the display set to none?
 // If the image src is correct then its something else
@@ -22,22 +22,22 @@ const runPopppingAnimation = (balloon, frame) => {
 
   const color = balloonElement.src.split("_")[0].split("/").slice(-1)[0];
 
-  // if (frame == 11) {
-  //   balloonElement.style.display = "none";
-  //   return;
-  // }
+  if (frame == 11) {
+    balloonElement.style.display = "none";
+    return;
+  }
 
-  // console.log("animation balloon", balloon);
+  console.log("animation balloon", balloon);
 
-  // const balloonColor = balloon.owner.balloonColor;
-  // const poppingFrame = `${color}_balloon_popping_${frame}.png`;
+  const balloonColor = balloon.owner.balloonColor;
+  const poppingFrame = `${color}_balloon_popping_${frame}.png`;
 
-  // console.log("Popping Frame", poppingFrame);
-  // console.log("Balloon Element", balloonElement);
+  console.log("Popping Frame", poppingFrame);
+  console.log("Balloon Element", balloonElement);
 
   balloonElement.src = poppingFrame;
 
-  setTimeout(runPopppingAnimation(balloon, frame + 1), 180);
+  setTimeout(runPopppingAnimation(balloon, frame + 1), 18);
 };
 
 // Place to put colyseus client build up stuff?
