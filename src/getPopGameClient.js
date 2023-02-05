@@ -8,6 +8,8 @@ let popRoom;
 
 const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
 
+const poppingAudio = new Audio("./assets/sounds/balloon_pop.mp3")
+
 export const translateBalloonState = {
   1: "unpopped",
   2: "popping",
@@ -187,7 +189,7 @@ const getPopGameClient = async ({
                   previousBallonState == "unpopped"
                 ) {
                   console.log("Balloon Popped");
-
+                  poppingAudio.play();
                   runPoppingAnimation(balloon, 1);
                 }
               }
