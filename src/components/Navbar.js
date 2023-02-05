@@ -1,6 +1,6 @@
 import Wallet from "./Wallet";
-import "../styles/navbar.css";
-import logo from "../img/pop_logo.png";
+import "../assets/styles/navbar.css";
+import logo from "../assets/img/pop_logo.png";
 
 function Navbar() {
   return (

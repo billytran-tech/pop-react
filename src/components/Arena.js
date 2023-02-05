@@ -1,24 +1,25 @@
 import { useEffect, useState } from "react";
 import "../styles/arena.css";
 
-import redBalloon from "../img/balloons/red_balloon.png";
-import blueBalloon from "../img/balloons/blue_balloon.png";
-import pinkBalloon from "../img/balloons/pink_balloon.png";
-import yellowBalloon from "../img/balloons/yellow_balloon.png";
-import purpleBalloon from "../img/balloons/purple_balloon.png"
+import redBalloon from "../assets/img/balloons/red_balloon.png";
+import blueBalloon from "../assets/img/balloons/blue_balloon.png";
+import pinkBalloon from "../assets/img/balloons/pink_balloon.png";
+import yellowBalloon from "../assets/img/balloons/yellow_balloon.png";
+import purpleBalloon from "../assets/img/balloons/purple_balloon.png"
 
-import redPoppingBalloon from "../img/balloons/popping/red_balloon_popping_fast.gif";
-import bluePoppingBalloon from "../img/balloons/popping/blue_balloon_popping_fast.gif";
-import pinkPoppingBalloon from "../img/balloons/popping/pink_balloon_popping_fast.gif";
-import yellowPoppingBalloon from "../img/balloons/popping/yellow_balloon_popping_fast.gif";
-import purplePoppingBalloon from "../img/balloons/popping/purple_balloon_popping_fast.gif";
+import redPoppingBalloon from "../assets/img/balloons/popping/red_balloon_popping_fast.gif";
+import bluePoppingBalloon from "../assets/img/balloons/popping/blue_balloon_popping_fast.gif";
+import pinkPoppingBalloon from "../assets/img/balloons/popping/pink_balloon_popping_fast.gif";
+import yellowPoppingBalloon from "../assets/img/balloons/popping/yellow_balloon_popping_fast.gif";
+import purplePoppingBalloon from "../assets/img/balloons/popping/purple_balloon_popping_fast.gif";
 
-import arrow from "../img/arrow.png";
-import ballista from "../img/ballista.png"
+import arrow from "../assets/img/arrow.png";
+import ballista from "../assets/img/ballista.png"
 
 
 function Arena({ balloons, darts, players }) {
   const [board, setBoard] = useState();
+  const [windowSize, setWindowSize] = useState();
 
   // let balloonColors = {
   //   player1: redBalloon,
@@ -30,7 +31,12 @@ function Arena({ balloons, darts, players }) {
       let temp = document.getElementById("board");
       setBoard(temp);
     }
-  }, []);
+    window.onresize = () => {
+      setWindowSize(`${window.innerWidth}x${window.innerHeight}`);
+    }
+  }, [windowSize]);
+
+
 
   const getDartVisibility = (dart, coordinates) => {
     const insideLeftAndRight =
@@ -56,84 +62,84 @@ function Arena({ balloons, darts, players }) {
   //   console.log("Balloon Image", balloonImage);
   // };
 
-  const getPlayerBalloonColor = (balloonColor) => {
-    let playerBalloonColor;
-    switch(balloonColor) {
-      case "red":
-          playerBalloonColor = redBalloon;
-          break;
-      case "blue":
-          playerBalloonColor = blueBalloon;
-          break;
-      case "pink": 
-          playerBalloonColor = pinkBalloon;
-        break;
-      case "yellow":
-          playerBalloonColor = yellowBalloon;
-          break;
-      case "purple":
-          playerBalloonColor = purpleBalloon;
-    }
-    return playerBalloonColor;
-  }
+  // const getPlayerBalloonColor = (balloonColor) => {
+  //   let playerBalloonColor;
+  //   switch(balloonColor) {
+  //     case "red":
+  //         playerBalloonColor = redBalloon;
+  //         break;
+  //     case "blue":
+  //         playerBalloonColor = blueBalloon;
+  //         break;
+  //     case "pink": 
+  //         playerBalloonColor = pinkBalloon;
+  //       break;
+  //     case "yellow":
+  //         playerBalloonColor = yellowBalloon;
+  //         break;
+  //     case "purple":
+  //         playerBalloonColor = purpleBalloon;
+  //   }
+  //   return playerBalloonColor;
+  // }
 
 
   return (
     <div className="arena">
       <div id="board">
         <>
-          <>
-            <img
-            id="ballista-top-left"
-            src={ballista}
-            style={{
-              maxWidth: "50px",
-              position: "absolute",
-              top: `72px`,
-              left: `310px`,
-              transform: `rotate(135deg)`,
-            }}
-            />
-            <img
-            id="ballista-top-right"
-            src={ballista}
-            style={{
-              maxWidth: "50px",
-              position: "absolute",
-              top: `72px`,
-              left: `903px`,
-              transform: `rotate(225deg)`,
-            }}
-            />
-            <img
-            id="ballista-bottom-left"
-            src={ballista}
-            style={{
-              maxWidth: "50px",
-              position: "absolute",
-              top: `660px`,
-              left: `310px`,
-              transform: `rotate(45deg)`,
-            }}
-            />
-            <img 
-            id="ballista-bottom-right"
-            src={ballista}
-            style={{
-              maxWidth: "50px",
-              position: "absolute",
-              top: `660px`,
-              left: `903px`,
-              transform: `rotate(315deg)`,
-            }}/>
-          </>
-            
+          {board && 
+              <>
+                <img
+                id="ballista-top-left"
+                src={ballista}
+                style={{
+                  maxWidth: "50px",
+                  position: "absolute",
+                  top: `${board.getBoundingClientRect().top - 18}px`,
+                  left: `${board.getBoundingClientRect().left - 18}px`,
+                  transform: `rotate(135deg)`,
+                }}
+                />
+                <img
+                id="ballista-top-right"
+                src={ballista}
+                style={{
+                  maxWidth: "50px",
+                  position: "absolute",
+                  top: `${board.getBoundingClientRect().top - 18}px`,
+                  left: `${board.getBoundingClientRect().right - 30}px`,
+                  transform: `rotate(225deg)`,
+                }}
+                />
+                <img
+                id="ballista-bottom-left"
+                src={ballista}
+                style={{
+                  maxWidth: "50px",
+                  position: "absolute",
+                  top: `${board.getBoundingClientRect().bottom - 30}px`,
+                  left: `${board.getBoundingClientRect().left - 18}px`,
+                  transform: `rotate(45deg)`,
+                }}
+                />
+                <img 
+                id="ballista-bottom-right"
+                src={ballista}
+                style={{
+                  maxWidth: "50px",
+                  position: "absolute",
+                  top: `${board.getBoundingClientRect().bottom - 30}px`,
+                  left: `${board.getBoundingClientRect().right - 30}px`,
+                  transform: `rotate(315deg)`,
+                }}/>
+              </>
+          }
 
           {balloons &&
             Object.values(balloons).map((balloon) => {
               const coordinates = board.getBoundingClientRect();
               const owner = players[balloon.owner.sessionId];
-              console.log(coordinates)
 
               const unpopped =
                 owner.balloonColor == "red" ? 

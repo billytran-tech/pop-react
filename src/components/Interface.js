@@ -1,11 +1,11 @@
 import "../styles/interface.css";
 import { useEffect, useState } from "react";
 
-import redBalloon from "../img/balloons/red_balloon.png";
-import blueBalloon from "../img/balloons/blue_balloon.png";
-import pinkBalloon from "../img/balloons/pink_balloon.png";
-import yellowBalloon from "../img/balloons/yellow_balloon.png";
-import purpleBalloon from "../img/balloons/purple_balloon.png"
+import redBalloon from "../assets/img/balloons/red_balloon.png";
+import blueBalloon from "../assets/img/balloons/blue_balloon.png";
+import pinkBalloon from "../assets/img/balloons/pink_balloon.png";
+import yellowBalloon from "../assets/img/balloons/yellow_balloon.png";
+import purpleBalloon from "../assets/img/balloons/purple_balloon.png"
 
 import { range } from "lodash";
 

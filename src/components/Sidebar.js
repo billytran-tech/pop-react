@@ -1,4 +1,4 @@
-import '../styles/sidebar.css';
+import '../assets/styles/sidebar.css';
 
 
 function Sidebar() {
