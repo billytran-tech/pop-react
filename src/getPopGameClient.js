@@ -8,7 +8,7 @@ let popRoom;
 
 const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
 
-const poppingAudio = new Audio("./assets/sounds/balloon_pop.mp3")
+const poppingAudio = new Audio("./assets/sounds/balloon_pop.mp3");
 
 export const translateBalloonState = {
   1: "unpopped",
@@ -34,14 +34,14 @@ const runPoppingAnimation = (balloon, frame) => {
   console.log("animation balloon", balloon);
 
   const balloonColor = balloon.owner.balloonColor;
-  
-  const poppingFrame = `${balloonAssets.redBalloon.poppingFrames[`frame${frame}`]}`;
+
+  const poppingFrame = `${
+    balloonAssets.redBalloon.poppingFrames[`frame${frame}`]
+  }`;
 
   console.log("Popping Frame", poppingFrame);
   balloonElement.src = poppingFrame;
   console.log("Balloon Element", balloonElement);
-
- 
 
   setTimeout(runPoppingAnimation(balloon, frame + 1), 18);
 };
