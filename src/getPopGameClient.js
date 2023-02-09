@@ -7,43 +7,14 @@ let gameClient;
 let popRoom;
 
 const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
+const balloonColorAssignments = {};
 
-const poppingAudio = new Audio("./assets/sounds/balloon_pop.mp3")
+const poppingAudio = new Audio("./assets/sounds/balloon_pop.mp3");
 
 export const translateBalloonState = {
   1: "unpopped",
   2: "popping",
   3: "popped",
-};
-
-const msPerFrame = 18;
-
-// Is the display set to none?
-// If the image src is correct then its something else
-const runPoppingAnimation = (balloon, frame) => {
-  console.log("Running animation frame", frame);
-  const balloonElement = document.getElementById(`${balloon.label}`);
-
-  const color = balloonElement.src.split("_")[0].split("/").slice(-1)[0];
-
-  if (frame == 11) {
-    balloonElement.style.display = "none";
-    return;
-  }
-
-  console.log("animation balloon", balloon);
-
-  const balloonColor = balloon.owner.balloonColor;
-  
-  const poppingFrame = `${balloonAssets.redBalloon.poppingFrames[`frame${frame}`]}`;
-
-  console.log("Popping Frame", poppingFrame);
-  balloonElement.src = poppingFrame;
-  console.log("Balloon Element", balloonElement);
-
- 
-
-  setTimeout(runPoppingAnimation(balloon, frame + 1), 18);
 };
 
 // Place to put colyseus client build up stuff?
@@ -53,7 +24,7 @@ const getPopGameClient = async ({
   setGameState,
   setDarts,
   setPlayerSessionId,
-  players,
+  getCurrentPlayers,
 }) => {
   if (!gameClient) {
     gameClient = new Colyseus.Client("ws://localhost:2567");
@@ -131,7 +102,6 @@ const getPopGameClient = async ({
           startingBalloons: player.startingBalloons,
           credits: player.credits,
           remainingBalloons: player.remainingBalloons,
-          balloonColor: balloonColors.shift(balloonColors),
         };
 
         console.log(newPlayer);
@@ -151,18 +121,26 @@ const getPopGameClient = async ({
       // Set up Balloon Stuff
       room.state.balloons.onAdd = (balloon, sessionId) => {
         setBalloons((currentBalloons) => {
+          const balloonOwner = balloon.owner.sessionId;
+          const currentAssignment = balloonColorAssignments[balloonOwner];
+
+          if (!currentAssignment) {
+            balloonColorAssignments[balloonOwner] =
+              balloonColors.shift(balloonColors);
+          }
+
           const newBalloon = {
             ...balloon,
             balloonState: translateBalloonState[balloon.balloonState],
             poppedAnimationRun: false,
+            color: balloonColorAssignments[balloonOwner],
           };
+
+          console.log("New Balloon", newBalloon);
 
           return {
             ...currentBalloons,
-            [balloon.label]: {
-              ...balloon,
-              [balloon.label]: newBalloon,
-            },
+            [balloon.label]: newBalloon,
           };
         });
 
@@ -174,7 +152,8 @@ const getPopGameClient = async ({
             currentValue.x = balloon.x;
             currentValue.y = balloon.y;
 
-            // console.log("Balloon change", changes);
+            console.log("Current balloon", currentValue);
+            console.log("Balloon change", changes);
 
             changes.map((change) => {
               if (change.field == "balloonState") {
@@ -190,7 +169,6 @@ const getPopGameClient = async ({
                 ) {
                   console.log("Balloon Popped");
                   poppingAudio.play();
-                  runPoppingAnimation(balloon, 1);
                 }
               }
             });

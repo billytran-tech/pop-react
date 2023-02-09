@@ -27,13 +27,17 @@ function App() {
   const [playerSessionId, setPlayerSessionId] = useState(); // This player
   const [darts, setDarts] = useState({});
 
+  const getCurrentPlayers = () => {
+    return players;
+  };
+
   const gameStateFunctions = {
     setPlayers,
     setBalloons,
     setGameState,
     setDarts,
     setPlayerSessionId,
-    players,
+    getCurrentPlayers,
   };
 
   useEffect(() => {
