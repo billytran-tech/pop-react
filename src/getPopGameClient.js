@@ -7,9 +7,8 @@ let gameClient;
 let popRoom;
 
 const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
-const balloonColorAssignments = {};
 
-const poppingAudio = new Audio("./assets/sounds/balloon_pop.mp3");
+const poppingAudio = new Audio("./assets/sounds/balloon_popping.mp3");
 
 export const translateBalloonState = {
   1: "unpopped",
@@ -102,9 +101,10 @@ const getPopGameClient = async ({
           startingBalloons: player.startingBalloons,
           credits: player.credits,
           remainingBalloons: player.remainingBalloons,
+          displayId: player.displayId,
         };
 
-        console.log(newPlayer);
+        console.log("New Player", newPlayer);
 
         setPlayers((currentPlayers) => {
           return {
@@ -121,19 +121,11 @@ const getPopGameClient = async ({
       // Set up Balloon Stuff
       room.state.balloons.onAdd = (balloon, sessionId) => {
         setBalloons((currentBalloons) => {
-          const balloonOwner = balloon.owner.sessionId;
-          const currentAssignment = balloonColorAssignments[balloonOwner];
-
-          if (!currentAssignment) {
-            balloonColorAssignments[balloonOwner] =
-              balloonColors.shift(balloonColors);
-          }
-
           const newBalloon = {
             ...balloon,
             balloonState: translateBalloonState[balloon.balloonState],
             poppedAnimationRun: false,
-            color: balloonColorAssignments[balloonOwner],
+            color: balloonColors[balloon.owner.displayId],
           };
 
           console.log("New Balloon", newBalloon);
@@ -168,7 +160,7 @@ const getPopGameClient = async ({
                   previousBallonState == "unpopped"
                 ) {
                   console.log("Balloon Popped");
-                  poppingAudio.play();
+                  poppingAudio.cloneNode(true).play();
                 }
               }
             });

@@ -96,7 +96,11 @@ function Arena({ balloons, darts, players }) {
               const coordinates = board.getBoundingClientRect();
 
               return (
-                <Balloon balloon={balloon} coordinateOffset={coordinates} />
+                <Balloon
+                  balloon={balloon}
+                  coordinateOffset={coordinates}
+                  isPopped={balloon.balloonState == "popped"}
+                />
               );
             })}
 

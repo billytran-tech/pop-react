@@ -13,44 +13,53 @@ const getBalloonImage = (balloon) => {
     : balloonAssets.purpleBalloon.img;
 };
 
-const getPoppingFrame = (balloon, currentPoppingFrame) => {
-  return balloonAssets[`${balloon.color}Balloon`].poppingFrames[
-    `frame${currentPoppingFrame}}`
-  ];
+const getPoppingFrame = (balloonColor, currentPoppingFrame) => {
+  console.log("Key", `${balloonColor}Balloon`);
+  if (typeof balloonColor !== "string") return;
+
+  const coloredBalloonAssets = balloonAssets[`${balloonColor}Balloon`];
+  console.log("Balloon Assets", coloredBalloonAssets);
+  const poppingFrames = coloredBalloonAssets.poppingFrames;
+  console.log("Frames", poppingFrames);
+
+  return poppingFrames[`frame${currentPoppingFrame}`];
 };
 
 const msPerFrame = 18;
 
-function Balloon({ balloon, coordinateOffset }) {
+function Balloon({ balloon, coordinateOffset, isPopped }) {
   const [currentPoppingFrame, setCurrentPoppingFrame] = useState();
-  const [runAnimation, setRunAnimation] = useState();
+  const [animationStarted, setAnimationStarted] = useState();
 
   // Is the display set to none?
   // If the image src is correct then its something else
   const runPoppingAnimation = (balloon, frame) => {
-    console.log("Running animation frame", frame);
+    if (frame == 11) return;
 
-    if (frame == 10) return;
-
-    const poppingFrame = getPoppingFrame(balloon, frame);
+    const poppingFrame = getPoppingFrame(balloon.color, frame);
     setCurrentPoppingFrame(poppingFrame);
 
-    setTimeout(runPoppingAnimation(balloon, frame + 1), 18);
+    setTimeout(() => {
+      runPoppingAnimation(balloon, frame + 1);
+    }, msPerFrame);
   };
 
-  const startAnimation =
-    balloon.balloonState == "popped" && !currentPoppingFrame;
+  if (balloon.balloonState == "popped" && !animationStarted) {
+    setAnimationStarted(true);
 
-  if (startAnimation) runPoppingAnimation(balloon, 1);
+    if (!currentPoppingFrame) {
+      runPoppingAnimation(balloon, 1);
+    }
+  }
 
   useEffect(() => {
     console.log("Balloon state", balloon);
 
-    if (startAnimation) {
-      console.log("Start5ing animation");
-      runPoppingAnimation(balloon, 1);
+    console.log("Current Popping Frame", currentPoppingFrame);
+    if (isPopped) {
+      console.log("This Balloon is popped");
     }
-  }, [runAnimation, currentPoppingFrame]);
+  }, [currentPoppingFrame]);
 
   return (
     <img
@@ -67,11 +76,7 @@ function Balloon({ balloon, coordinateOffset }) {
         marginLeft: "-32px",
         marginTop: "-26px",
       }}
-      src={
-        currentPoppingFrame
-          ? getPoppingFrame(balloon, currentPoppingFrame)
-          : getBalloonImage(balloon)
-      }
+      src={currentPoppingFrame ? currentPoppingFrame : getBalloonImage(balloon)}
       // src={balloonAssets.redBalloon.poppingFrames.frame}
     ></img>
   );
