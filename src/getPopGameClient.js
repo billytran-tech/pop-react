@@ -9,6 +9,9 @@ let popRoom;
 const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
 
 const poppingAudio = new Audio("./assets/sounds/balloon_popping.mp3");
+const poppingAlt = new Audio("./assets/sounds/balloon_popping_alt.mp3");
+
+const poppingSounds = [poppingAudio, poppingAlt];
 
 export const translateBalloonState = {
   1: "unpopped",
@@ -159,8 +162,13 @@ const getPopGameClient = async ({
                   newBalloonSate == "popped" &&
                   previousBallonState == "unpopped"
                 ) {
-                  console.log("Balloon Popped");
-                  poppingAudio.cloneNode(true).play();
+                  // Play a random popping sound from the popping sounds arrays
+                  const randomPopSoundsIndex = Math.floor(
+                    Math.random() * poppingSounds.length
+                  );
+                  const randomPoppingSound =
+                    poppingSounds[randomPopSoundsIndex];
+                  randomPoppingSound.cloneNode(true).play();
                 }
               }
             });
