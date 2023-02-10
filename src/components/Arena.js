@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "../assets/styles/arena.css";
 import Balloon from "./Balloon";
+import Ballista from "./Ballista";
 
 import arrow from "../assets/img/arrow.png";
 import ballista from "../assets/img/ballista.png";
@@ -44,7 +45,13 @@ function Arena({ balloons, darts, players }) {
         <>
           {board && (
             <>
-              <img
+              <Ballista
+                fireTrigger={0}
+                boundingClientRect={board.getBoundingClientRect()}
+                top={-18}
+                left={-18}
+              />
+              {/* <img
                 id="ballista-top-left"
                 src={ballista}
                 style={{
@@ -54,7 +61,7 @@ function Arena({ balloons, darts, players }) {
                   left: `${board.getBoundingClientRect().left - 18}px`,
                   transform: `rotate(135deg)`,
                 }}
-              />
+              /> */}
               <img
                 id="ballista-top-right"
                 src={ballista}
