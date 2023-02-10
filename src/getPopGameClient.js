@@ -81,7 +81,6 @@ const getPopGameClient = async ({
           return {
             ...currentBallistas,
             [cornerFiring]: ++currentBallistas[cornerFiring],
-            topLeftCorner: ++currentBallistas.topLeftCorner,
           };
         });
 
