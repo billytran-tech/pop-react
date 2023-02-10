@@ -26,7 +26,7 @@ const getPopGameClient = async ({
   setGameState,
   setDarts,
   setPlayerSessionId,
-  getCurrentPlayers,
+  setBallistas,
 }) => {
   if (!gameClient) {
     gameClient = new Colyseus.Client("ws://localhost:2567");
@@ -60,10 +60,28 @@ const getPopGameClient = async ({
           label: dart.label,
         };
 
+        // Add the dart to the arena
         setDarts((currentDarts) => {
           return {
             ...currentDarts,
             [dart.label]: newDart,
+          };
+        });
+
+        // We're setting the
+        const labelTokenLength = dart.label.split("_").length;
+        const cornerFiring = dart.label.split("_")[labelTokenLength - 1];
+
+        console.log("Corner firing", cornerFiring);
+
+        // Increment the dart toggle to trigger the ballista animation
+        setBallistas((currentBallistas) => {
+          console.log("Setting ballista value");
+
+          return {
+            ...currentBallistas,
+            [cornerFiring]: ++currentBallistas[cornerFiring],
+            topLeftCorner: ++currentBallistas.topLeftCorner,
           };
         });
 
@@ -131,7 +149,7 @@ const getPopGameClient = async ({
             color: balloonColors[balloon.owner.displayId],
           };
 
-          console.log("New Balloon", newBalloon);
+          // console.log("New Balloon", newBalloon);
 
           return {
             ...currentBalloons,
@@ -147,8 +165,8 @@ const getPopGameClient = async ({
             currentValue.x = balloon.x;
             currentValue.y = balloon.y;
 
-            console.log("Current balloon", currentValue);
-            console.log("Balloon change", changes);
+            // console.log("Current balloon", currentValue);
+            // console.log("Balloon change", changes);
 
             changes.map((change) => {
               if (change.field == "balloonState") {
@@ -181,7 +199,7 @@ const getPopGameClient = async ({
         };
 
         balloon.onRemove = () => {
-          console.log("Balloon Was removed ", balloon);
+          // console.log("Balloon Was removed ", balloon);
 
           setBalloons((currentBalloons) => {
             delete currentBalloons[balloon.label];

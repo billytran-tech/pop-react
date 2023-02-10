@@ -1,19 +1,43 @@
 import { useState, useEffect } from "react";
-import ballista from "../assets/img/ballista.png";
+import ballista from "../assetObjects/ballista";
 
-function Ballista({ fireTrigger, boundingClientRect, top, left }) {
-  useEffect(() => {}, [fireTrigger, boundingClientRect]);
+function Ballista({ ballistaId, fireTrigger, top, left, rotate }) {
+  const [animationRunning, setAnimationRunning] = useState(false);
+  const [currentBallistaFrame, setCurrentBallistaFrame] = useState();
+
+  const runFireBallistaAnimation = (frameNumber) => {
+    if (frameNumber == ballista.firingFrames.length) {
+      setAnimationRunning(false);
+      return;
+    }
+
+    const nextFrame = ballista.firingFrames[frameNumber];
+    setCurrentBallistaFrame(nextFrame);
+    console.log("Setting frame", nextFrame);
+
+    setTimeout(() => {
+      runFireBallistaAnimation(frameNumber + 1);
+    }, 60);
+  };
+
+  useEffect(() => {
+    if (!animationRunning && fireTrigger !== 0) {
+      setAnimationRunning(true);
+
+      runFireBallistaAnimation(0);
+    }
+  }, [fireTrigger, currentBallistaFrame]);
 
   return (
     <img
-      id="ballista-top-left"
-      src={ballista}
+      id={ballistaId}
+      src={animationRunning ? currentBallistaFrame : ballista.img}
       style={{
         maxWidth: "50px",
         position: "absolute",
-        top: `${boundingClientRect.top + top}px`,
-        left: `${boundingClientRect.left + left}px`,
-        transform: `rotate(135deg)`,
+        top: `${top}px`,
+        left: `${left}px`,
+        transform: `rotate(${rotate}deg)`,
       }}
     />
   );

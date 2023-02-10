@@ -53,7 +53,7 @@ function Balloon({ balloon, coordinateOffset, isPopped }) {
   }
 
   useEffect(() => {
-    console.log("Balloon state", balloon);
+    // console.log("Balloon state", balloon);
 
     console.log("Current Popping Frame", currentPoppingFrame);
     if (isPopped) {

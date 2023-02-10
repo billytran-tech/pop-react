@@ -6,13 +6,15 @@ import Ballista from "./Ballista";
 import arrow from "../assets/img/arrow.png";
 import ballista from "../assets/img/ballista.png";
 
-function Arena({ balloons, darts, players }) {
+function Arena({ balloons, darts, players, ballistas }) {
   const [board, setBoard] = useState();
   const [windowSize, setWindowSize] = useState();
 
   // let balloonColors = {
   //   player1: redBalloon,
   // }
+
+  // console.log("Ballistas", ballistas);
 
   useEffect(() => {
     if (!board) {
@@ -46,10 +48,12 @@ function Arena({ balloons, darts, players }) {
           {board && (
             <>
               <Ballista
-                fireTrigger={0}
-                boundingClientRect={board.getBoundingClientRect()}
-                top={-18}
-                left={-18}
+                id={"ballista-top-left"}
+                fireTrigger={ballistas.topLeftCorner}
+                // boundingClientRect={board.getBoundingClientRect()}
+                top={board.getBoundingClientRect().top - 18}
+                left={board.getBoundingClientRect().left - 18}
+                rotate={135}
               />
               {/* <img
                 id="ballista-top-left"
@@ -62,7 +66,7 @@ function Arena({ balloons, darts, players }) {
                   transform: `rotate(135deg)`,
                 }}
               /> */}
-              <img
+              {/* <img
                 id="ballista-top-right"
                 src={ballista}
                 style={{
@@ -72,8 +76,16 @@ function Arena({ balloons, darts, players }) {
                   left: `${board.getBoundingClientRect().right - 30}px`,
                   transform: `rotate(225deg)`,
                 }}
+              /> */}
+              <Ballista
+                id={"ballista-top-right"}
+                fireTrigger={ballistas.topRightCorner}
+                // boundingClientRect={board.getBoundingClientRect()}
+                top={board.getBoundingClientRect().top - 18}
+                left={board.getBoundingClientRect().right - 30}
+                rotate={225}
               />
-              <img
+              {/* <img
                 id="ballista-bottom-left"
                 src={ballista}
                 style={{
@@ -83,8 +95,16 @@ function Arena({ balloons, darts, players }) {
                   left: `${board.getBoundingClientRect().left - 18}px`,
                   transform: `rotate(45deg)`,
                 }}
+              /> */}
+              <Ballista
+                id={"ballista-bottom-left"}
+                fireTrigger={ballistas.bottomLeftCorner}
+                // boundingClientRect={board.getBoundingClientRect()}
+                top={board.getBoundingClientRect().bottom - 30}
+                left={board.getBoundingClientRect().left - 18}
+                rotate={45}
               />
-              <img
+              {/* <img
                 id="ballista-bottom-right"
                 src={ballista}
                 style={{
@@ -94,6 +114,14 @@ function Arena({ balloons, darts, players }) {
                   left: `${board.getBoundingClientRect().right - 30}px`,
                   transform: `rotate(315deg)`,
                 }}
+              /> */}
+              <Ballista
+                id={"ballista-bottom-right"}
+                fireTrigger={ballistas.bottomRightCorner}
+                // boundingClientRect={board.getBoundingClientRect()}
+                top={board.getBoundingClientRect().bottom - 30}
+                left={board.getBoundingClientRect().right - 30}
+                rotate={315}
               />
             </>
           )}

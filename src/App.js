@@ -6,7 +6,7 @@ import Interface from "./components/Interface";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import gameClient from "./getPopGameClient";
 import logger from "loglevel";
-import Debug from "./components/Debug";
+// import Debug from "./components/Debug";
 
 let client;
 logger.setLevel(logger.levels.DEBUG);
@@ -26,6 +26,12 @@ function App() {
   const [credits, setCredits] = useState(0);
   const [playerSessionId, setPlayerSessionId] = useState(); // This player
   const [darts, setDarts] = useState({});
+  const [ballistas, setBallistas] = useState({
+    topLeftCorner: 0,
+    topRightCorner: 0,
+    bottomRightCorner: 0,
+    bottomLeftCorner: 0,
+  });
 
   const getCurrentPlayers = () => {
     return players;
@@ -38,6 +44,7 @@ function App() {
     setDarts,
     setPlayerSessionId,
     getCurrentPlayers,
+    setBallistas,
   };
 
   useEffect(() => {
@@ -67,6 +74,7 @@ function App() {
       <Arena
         players={players}
         balloons={balloons}
+        ballistas={ballistas}
         darts={darts}
         setAnimationRun={markPoppedAnimationRun} // This feels wrong
       />
