@@ -9,12 +9,12 @@ import purpleBalloon from "../assets/img/balloons/purple_balloon.png";
 
 import { range } from "lodash";
 
-const maxBalloonCount = 3;
+const maxBalloonCount = 5;
 
 // TODO: Move this common lookup somewhere else
 const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
 
-function Interface({ player, roomClient }) {
+function Interface({ player, roomClient, gameState }) {
   const [balloonCount, setBalloonCount] = useState(5);
   const [playerBalloonColor, setPlayerBalloonColor] = useState();
 
@@ -49,67 +49,85 @@ function Interface({ player, roomClient }) {
 
   return (
     <div className="interface">
-      <div
-        id="balloon-counter"
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          marginTop: "15px",
-          minHeight: "45px",
-        }}
-      >
-        {range(balloonCount).map((idx) => {
-          return (
-            <img
-              key={idx}
-              style={{ height: "100px", margin: "-25px" }}
-              src={
-                playerBalloonColor == "red"
-                  ? redBalloon
-                  : playerBalloonColor == "blue"
-                  ? blueBalloon
-                  : playerBalloonColor == "pink"
-                  ? pinkBalloon
-                  : playerBalloonColor == "yellow"
-                  ? yellowBalloon
-                  : purpleBalloon
-              }
-            />
-          );
-        })}
-      </div>
-      <h2 style={{}}>{`x${balloonCount}`} </h2>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          marginTop: "20px",
-          // marginBottom: "30px",
-        }}
-      >
-        <button
-          className="interface-button"
-          type="button"
-          onClick={onRemoveClick}
+      <div style={{ display: "flex", flexDirection: "row" }}>
+        <div
+          style={{
+            display: "flex",
+            flexBasis: "33.33%",
+          }}
         >
-          Remove
-        </button>
-        <button
-          type="button"
-          className="interface-button"
-          style={{ marginLeft: "15px", pointerEvents: "auto" }}
-          onClick={onConfirm}
+          <div>Test</div>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            flexBasis: "33.33%",
+          }}
         >
-          Confirm
-        </button>
-        <button
-          className="interface-button"
-          type="button"
-          style={{ marginLeft: "15px" }}
-          onClick={onAdd}
-        >
-          Add
-        </button>
+          <div
+            id="balloon-counter"
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "15px",
+              minHeight: "45px",
+            }}
+          >
+            {range(balloonCount).map((idx) => {
+              return (
+                <img
+                  key={idx}
+                  style={{ height: "100px", margin: "-25px" }}
+                  src={
+                    playerBalloonColor == "red"
+                      ? redBalloon
+                      : playerBalloonColor == "blue"
+                      ? blueBalloon
+                      : playerBalloonColor == "pink"
+                      ? pinkBalloon
+                      : playerBalloonColor == "yellow"
+                      ? yellowBalloon
+                      : purpleBalloon
+                  }
+                />
+              );
+            })}
+          </div>
+          <h2 style={{}}>{`x${balloonCount}`} </h2>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "20px",
+              // marginBottom: "30px",
+            }}
+          >
+            <button
+              className="interface-button"
+              type="button"
+              onClick={onRemoveClick}
+            >
+              Remove
+            </button>
+            <button
+              type="button"
+              className="interface-button"
+              style={{ marginLeft: "15px", pointerEvents: "auto" }}
+              onClick={onConfirm}
+            >
+              Confirm
+            </button>
+            <button
+              className="interface-button"
+              type="button"
+              style={{ marginLeft: "15px" }}
+              onClick={onAdd}
+            >
+              Add
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

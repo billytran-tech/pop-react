@@ -80,6 +80,7 @@ function App() {
       />
       {/* <Debug players={players} balloons={balloons} /> */}
       <Interface
+        gameState={gameState}
         player={players[playerSessionId]}
         roomClient={gameClient.popRoom}
       />
