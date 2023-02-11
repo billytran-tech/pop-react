@@ -11,9 +11,14 @@ import { range } from "lodash";
 
 const maxBalloonCount = 3;
 
+// TODO: Move this common lookup somewhere else
+const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
+
 function Interface({ player, roomClient }) {
   const [balloonCount, setBalloonCount] = useState(5);
+  const [playerBalloonColor, setPlayerBalloonColor] = useState();
 
+  // console.log("interface Players", player);
   const onRemoveClick = () => {
     if (!(balloonCount > 0)) return;
 
@@ -36,7 +41,11 @@ function Interface({ player, roomClient }) {
     roomClient.send("buy-balloons", { balloonCount: balloonCount });
   };
 
-  useEffect(() => {}, []);
+  useEffect(() => {
+    if (typeof player?.displayId == "number") {
+      setPlayerBalloonColor(balloonColors[player.displayId]);
+    }
+  }, [player]);
 
   return (
     <div className="interface">
@@ -53,15 +62,15 @@ function Interface({ player, roomClient }) {
           return (
             <img
               key={idx}
-              style={{ height: "45px", marginLeft: "5px" }}
+              style={{ height: "100px", margin: "-25px" }}
               src={
-                player?.balloonColor == "red"
+                playerBalloonColor == "red"
                   ? redBalloon
-                  : player?.balloonColor == "blue"
+                  : playerBalloonColor == "blue"
                   ? blueBalloon
-                  : player?.balloonColor == "pink"
+                  : playerBalloonColor == "pink"
                   ? pinkBalloon
-                  : player?.balloonColor == "yellow"
+                  : playerBalloonColor == "yellow"
                   ? yellowBalloon
                   : purpleBalloon
               }
@@ -69,7 +78,7 @@ function Interface({ player, roomClient }) {
           );
         })}
       </div>
-      <h2 style={{ marginTop: "20px" }}>{`x${balloonCount}`} </h2>
+      <h2 style={{}}>{`x${balloonCount}`} </h2>
       <div
         style={{
           display: "flex",

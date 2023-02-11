@@ -115,7 +115,7 @@ const getPopGameClient = async ({
       // Set up player Stuff
       room.state.players.onAdd = function (player, sessionId) {
         // Do stuff for when a "Player" joins
-        // logger.debug("Player Added", player);
+        logger.debug("Player Added", player);
 
         const newPlayer = {
           startingBalloons: player.startingBalloons,

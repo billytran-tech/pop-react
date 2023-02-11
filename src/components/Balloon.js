@@ -25,7 +25,7 @@ const getPoppingFrame = (balloonColor, currentPoppingFrame) => {
   return poppingFrames[`frame${currentPoppingFrame}`];
 };
 
-const msPerFrame = 18;
+const msPerFrame = 50;
 
 function Balloon({ balloon, coordinateOffset, isPopped }) {
   const [currentPoppingFrame, setCurrentPoppingFrame] = useState();
@@ -36,7 +36,9 @@ function Balloon({ balloon, coordinateOffset, isPopped }) {
   const runPoppingAnimation = (balloon, frame) => {
     if (frame == 11) return;
 
+    console.log("Running animation", currentPoppingFrame);
     const poppingFrame = getPoppingFrame(balloon.color, frame);
+    console.log("Popping Frame", poppingFrame);
     setCurrentPoppingFrame(poppingFrame);
 
     setTimeout(() => {

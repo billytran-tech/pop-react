@@ -10,12 +10,6 @@ function Arena({ balloons, darts, players, ballistas }) {
   const [board, setBoard] = useState();
   const [windowSize, setWindowSize] = useState();
 
-  // let balloonColors = {
-  //   player1: redBalloon,
-  // }
-
-  // console.log("Ballistas", ballistas);
-
   useEffect(() => {
     if (!board) {
       let temp = document.getElementById("board");
@@ -55,28 +49,6 @@ function Arena({ balloons, darts, players, ballistas }) {
                 left={board.getBoundingClientRect().left - 18}
                 rotate={135}
               />
-              {/* <img
-                id="ballista-top-left"
-                src={ballista}
-                style={{
-                  maxWidth: "50px",
-                  position: "absolute",
-                  top: `${board.getBoundingClientRect().top - 18}px`,
-                  left: `${board.getBoundingClientRect().left - 18}px`,
-                  transform: `rotate(135deg)`,
-                }}
-              /> */}
-              {/* <img
-                id="ballista-top-right"
-                src={ballista}
-                style={{
-                  maxWidth: "50px",
-                  position: "absolute",
-                  top: `${board.getBoundingClientRect().top - 18}px`,
-                  left: `${board.getBoundingClientRect().right - 30}px`,
-                  transform: `rotate(225deg)`,
-                }}
-              /> */}
               <Ballista
                 id={"ballista-top-right"}
                 fireTrigger={ballistas.topRightCorner}
@@ -85,17 +57,6 @@ function Arena({ balloons, darts, players, ballistas }) {
                 left={board.getBoundingClientRect().right - 30}
                 rotate={225}
               />
-              {/* <img
-                id="ballista-bottom-left"
-                src={ballista}
-                style={{
-                  maxWidth: "50px",
-                  position: "absolute",
-                  top: `${board.getBoundingClientRect().bottom - 30}px`,
-                  left: `${board.getBoundingClientRect().left - 18}px`,
-                  transform: `rotate(45deg)`,
-                }}
-              /> */}
               <Ballista
                 id={"ballista-bottom-left"}
                 fireTrigger={ballistas.bottomLeftCorner}
@@ -104,17 +65,6 @@ function Arena({ balloons, darts, players, ballistas }) {
                 left={board.getBoundingClientRect().left - 18}
                 rotate={45}
               />
-              {/* <img
-                id="ballista-bottom-right"
-                src={ballista}
-                style={{
-                  maxWidth: "50px",
-                  position: "absolute",
-                  top: `${board.getBoundingClientRect().bottom - 30}px`,
-                  left: `${board.getBoundingClientRect().right - 30}px`,
-                  transform: `rotate(315deg)`,
-                }}
-              /> */}
               <Ballista
                 id={"ballista-bottom-right"}
                 fireTrigger={ballistas.bottomRightCorner}
@@ -144,36 +94,6 @@ function Arena({ balloons, darts, players, ballistas }) {
               const coordinates = board.getBoundingClientRect();
 
               return (
-                // <>
-                //   {/* <div
-                //     style={{
-                //       top: `${dart.y + coordinates.top - 10 - 25}px`,
-                //       left: `${dart.x + coordinates.left - 10 - 2.5}px`,
-                //       position: "absolute",
-                //       className: "dart",
-                //       height: "50px",
-                //       minWidth: "5px",
-                //       backgroundColor: "lightblue",
-                //       transform: `rotate(${dart.angle * (Math.PI / 180)}rad)`,
-                //     }}
-                //   ></div> */}
-                //   <img
-                //     key={dart.label}
-                //     style={{
-                //       top: `${dart.y + coordinates.top}px`,
-                //       left: `${dart.x + coordinates.left}px`,
-                //       transform: `rotate(${dart.angle * (Math.PI / 180)}rad)`,
-                //       position: "absolute",
-                //       className: "dart",
-                //       height: "50px",
-                //       minWidth: "5px",
-                //       marginLeft: "-13px",
-                //       marginTop: "-35px",
-                //       display: `${getDartVisibility(dart, coordinates)}`,
-                //     }}
-                //     src={arrow}
-                //   ></img>
-                // </>
                 <img
                   key={`${dart.label}`}
                   className={"dart"}
