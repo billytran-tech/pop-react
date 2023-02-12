@@ -78,7 +78,54 @@ function Navbar() {
                   History
                 </li>
               </ul>
-              <div className="account-item"></div>
+              <div className="account-item">
+                {accountItem == 1 ? (
+                  <div className="deposit-item">
+                    <h5>
+                      (Sol Balance: <img src={solanaLogo} />
+                      10.910)
+                    </h5>
+                    <div className="container">
+                      <input value="0"></input>
+                      <button>Deposit</button>
+                    </div>
+                  </div>
+                ) : accountItem == 2 ? (
+                  <div className="withdraw-item">
+                    <h5>
+                      (Sol Balance: <img src={solanaLogo} />
+                      10.910)
+                    </h5>
+                    <div className="container">
+                      <input value="0"></input>
+                      <button>Withdraw</button>
+                    </div>
+                  </div>
+                ) : (
+                  <table>
+                    <tr>
+                      <th>Type</th>
+                      <th>Amount</th>
+                      <th>Time</th>
+                    </tr>
+                    <tr>
+                      <td>Withdraw</td>
+                      <td>0.2 SOL</td>
+                      <td> 11/11/11</td>
+                    </tr>
+                    <tr>
+                      <td>Deposit</td>
+                      <td>0.2 SOL</td>
+                      <td> 11/11/11</td>
+                    </tr>
+                    <tr>
+                      <td>Deposit</td>
+                      <td>0.2 SOL</td>
+                      <td> 11/11/11</td>
+                    </tr>
+                  </table>
+                )}
+              </div>
             </div>
           </div>
         </div>

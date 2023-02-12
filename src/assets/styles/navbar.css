@@ -4,7 +4,12 @@
   position: fixed;
   width: 100vw;
   font-family: 'Roboto Mono', monospace;
+}
 
+input:active, 
+input:focus {
+  border: none;
+  outline: none;
 }
 
 .unopened {
@@ -182,8 +187,8 @@
   position: fixed;
   top: 33vh;
   left: 35%;
-  width: 413px;
-  height: 213px;
+  width: 450px;
+  height: 285px;
   background-color: #15181d;
   z-index: 2;
   flex-direction: column;
@@ -219,9 +224,64 @@
   opacity: 1;
 }
 
+.account-item {
+  color: white;
+}
+
 .account-item-tabs li:hover {
   opacity: 0.8;
   cursor: pointer;
+}
+
+.account-item .deposit-item,
+.account-item .withdraw-item {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.account-item .deposit-item h5,
+.account-item .withdraw-item h5 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.deposit-item input,
+.withdraw-item input {
+  height: 30px;
+  padding: 4px;
+  border-radius: 2px;
+  border: none;
+}
+
+.account-item div img {
+  max-height: 15px;
+  margin-right: 2px;
+}
+
+.container button {
+  background-color: #109bfe;
+  color: #ffffff;
+  padding: 8px;
+  border: none;
+  margin-left: 5px;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+
+.container button:hover {
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+table {
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 6px 14px;
 }
 
 @media(min-width: 1200px) {
