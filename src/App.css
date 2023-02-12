@@ -2,6 +2,7 @@
   text-align: center;
   display: flex;
   flex-direction: column;
+  font-family: 'Roboto Mono', monospace;
 }
 
 .App-logo {

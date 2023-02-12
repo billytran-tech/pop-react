@@ -25,7 +25,7 @@ const getPoppingFrame = (balloonColor, currentPoppingFrame) => {
   return poppingFrames[`frame${currentPoppingFrame}`];
 };
 
-const msPerFrame = 50;
+const msPerFrame = 18;
 
 function Balloon({ balloon, coordinateOffset, isPopped }) {
   const [currentPoppingFrame, setCurrentPoppingFrame] = useState();

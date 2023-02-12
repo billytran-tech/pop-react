@@ -11,10 +11,10 @@ a {
   display: block;
 }
 
-a:hover {
+/* a:hover {
   color: #b0d1e9;
   transform: scale(1.2);
-}
+} */
 
 li {
   list-style: none;

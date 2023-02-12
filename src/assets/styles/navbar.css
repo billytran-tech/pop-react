@@ -3,6 +3,28 @@
   z-index: 1;
   position: fixed;
   width: 100vw;
+  font-family: 'Roboto Mono', monospace;
+
+}
+
+.unopened {
+  border-radius: 10px;
+}
+
+.opened {
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
+}
+
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
 }
 
 .navbar-header {
@@ -10,10 +32,10 @@
   padding: 15px;
   justify-content: center;
   align-items: center;
+  z-index: 2;
 }
 
 #wallet {
-  margin-left: auto;
   margin-right: 10px;
 }
 
@@ -24,4 +46,186 @@
 .logo-div img {
   max-width: 8vw;
   margin-left: 5px;
+}
+
+.navbar-balance {
+  margin: auto;
+}
+
+.dropdown-arrow {
+  filter: invert();
+  height: 50%;
+  margin-left: auto;
+}
+
+.navbar-balance, 
+.balance-div,
+.game-wallet {
+  z-index: 2;
+}
+
+.balance-div {
+  width: 20vw;
+  height: 40px;
+  border: none;
+  background-color: #15181d;
+  color: white;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: bold;
+  position: absolute;
+  top: 2vh;
+  left: 45vw;
+}
+
+.game-wallet {
+  position: absolute;
+  top: 2vh;
+  left: 65vw;
+  height: 38px;
+  border-radius: 5px;
+  border: none;
+  width: 50px;
+  margin-left: 10px;
+  background-color: #109bfe;
+  color: #ffffff;
+}
+
+.game-wallet:hover {
+  cursor: pointer;
+}
+
+
+.balance-div img {
+  max-height: 70%;
+  margin-right: 2px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background-color: #15181d;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  /* padding: 0 10px; */
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 20vw;
+  height: 40px;
+  font-size: 14px;
+  font-weight: bold;
+  
+}
+
+.dropdownItem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #15181d;
+  color: white;
+  justify-content: flex-start;
+  height: 100%;
+  width: 19.5vw;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: bold;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  transition: all 0.2s;
+}
+
+.dropdownItem:hover {
+  opacity: 0.7;
+}
+
+.dropdownItem img {
+  max-height: 70%;
+  margin-right: 2px;
+}
+
+.account-interface {
+  position: absolute;
+}
+
+
+.active {
+  display: block;
+}
+
+.inactive {
+  display: none;
+}
+
+.game-wallet {
+  position: absolute;
+  top: 2vh;
+  left: 65vw;
+  height: 38px;
+  border-radius: 5px;
+  border: none;
+  width: 50px;
+  margin-left: 10px;
+  background-color: #109bfe;
+  color: #ffffff;
+}
+
+.account-interface-content {
+  position: fixed;
+  top: 33vh;
+  left: 35%;
+  width: 413px;
+  height: 213px;
+  background-color: #15181d;
+  z-index: 2;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 4px solid black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.account-item-tabs {
+  position: absolute;
+  top: 20px;
+  display: flex;
+  background-color: #455159;
+  border-radius: 5px;
+}
+
+.account-item-tabs li {
+  border-radius: 5px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  margin: 2px;
+  padding: 20px;
+}
+
+.tab-active {
+  background-color: #57656e;
+  color: white;
+  opacity: 1;
+}
+
+.account-item-tabs li:hover {
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+@media(min-width: 1200px) {
+  .account-interface-content {
+    left: 45%;
+  }
 }
