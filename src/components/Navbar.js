@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Wallet from "./Wallet";
 import "../assets/styles/navbar.css";
 import logo from "../assets/img/pop_logo.png";
@@ -9,6 +9,24 @@ function Navbar() {
   const [dropDownOpen, setDropDownOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountItem, setAccountItem] = useState(1);
+
+  const menuRefOne = useRef();
+  const menuRefTwo = useRef();
+  const accountRef = useRef();
+
+  useEffect(() => {
+    let handler = (e) => {
+      if (!accountRef.current.contains(e.target)) {
+        setAccountOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handler);
+
+    return () => {
+      document.removeEventListener("mousedown", handler);
+    };
+  });
 
   return (
     <div className="navbar">
@@ -25,6 +43,7 @@ function Navbar() {
             onClick={() => {
               setDropDownOpen(!dropDownOpen);
             }}
+            ref={menuRef}
           >
             <img src={solanaLogo} />
             0.000
@@ -51,7 +70,7 @@ function Navbar() {
             }`}
           >
             <div className="overlay"></div>
-            <div className="account-interface-content">
+            <div className="account-interface-content" ref={accountRef}>
               <ul className="account-item-tabs">
                 <li
                   className={accountItem == 1 ? `tab-active` : `tab`}
