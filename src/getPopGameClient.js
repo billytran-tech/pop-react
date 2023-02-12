@@ -20,25 +20,27 @@ export const translateBalloonState = {
 };
 
 // Place to put colyseus client build up stuff?
-const getPopGameClient = async ({
+const getPopGameClient = ({
   setPlayers,
   setBalloons,
   setGameState,
   setDarts,
   setPlayerSessionId,
   setBallistas,
+  setPopRoom,
 }) => {
   if (!gameClient) {
     gameClient = new Colyseus.Client("ws://localhost:2567");
 
     // Attempt to join the game here
-    await gameClient.joinOrCreate("state_handler").then((room_instance) => {
+    gameClient.joinOrCreate("state_handler").then((room_instance) => {
       const room = room_instance;
       // console.log(room_instance.state);
 
       console.log("Room Players", Array.from(room.state.players.keys()));
 
       popRoom = room;
+      setPopRoom(popRoom);
 
       console.log("Room Instance", room);
       setPlayerSessionId(room.sessionId);
@@ -135,6 +137,15 @@ const getPopGameClient = async ({
 
         player.onChange = function (changes) {
           // Hook in stuff for when a "Player Changes"
+          setPlayers((currentPlayers) => {
+            const changingPlayer = currentPlayers[sessionId];
+            changingPlayer.credits = player.credits;
+
+            return {
+              ...currentPlayers,
+              [player.sessionId]: changingPlayer,
+            };
+          });
         };
       };
 
@@ -161,11 +172,9 @@ const getPopGameClient = async ({
           setBalloons((currentBalloonValues) => {
             const currentValue = currentBalloonValues[balloon.label];
 
+            console.log("Update Baloon", new Date());
             currentValue.x = balloon.x;
             currentValue.y = balloon.y;
-
-            // console.log("Current balloon", currentValue);
-            // console.log("Balloon change", changes);
 
             changes.map((change) => {
               if (change.field == "balloonState") {

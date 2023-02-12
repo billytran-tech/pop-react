@@ -56,7 +56,10 @@ function Interface({ player, roomClient, gameState }) {
             flexBasis: "33.33%",
           }}
         >
-          <div>Test</div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div>Game State: {gameState}</div>
+            <div>Player Credits: {player?.credits}</div>
+          </div>
         </div>
         <div
           style={{

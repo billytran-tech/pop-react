@@ -32,12 +32,14 @@ function App() {
     bottomRightCorner: 0,
     bottomLeftCorner: 0,
   });
+  const [popRoom, setPopRoom] = useState();
 
   const getCurrentPlayers = () => {
     return players;
   };
 
   const gameStateFunctions = {
+    setPopRoom,
     setPlayers,
     setBalloons,
     setGameState,
@@ -52,7 +54,7 @@ function App() {
 
     if (!client) {
       client = gameClient.getPopGameClient(gameStateFunctions);
-      console.log("PopRoom", gameClient.popRoom);
+      console.log("PopRoom", gameClient);
     }
   }, []);
 
@@ -82,7 +84,7 @@ function App() {
       <Interface
         gameState={gameState}
         player={players[playerSessionId]}
-        roomClient={gameClient.popRoom}
+        roomClient={popRoom}
       />
     </div>
   );
