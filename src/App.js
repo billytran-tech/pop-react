@@ -6,6 +6,7 @@ import Interface from "./components/Interface";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import gameClient from "./getPopGameClient";
 import logger from "loglevel";
+import GameTabs from "./components/GameTabs";
 // import Debug from "./components/Debug";
 
 let client;
@@ -72,20 +73,24 @@ function App() {
   return (
     <div className="App">
       <Navbar />
-      <Sidebar />
+      {/* <Sidebar /> */}
       <Arena
         players={players}
         balloons={balloons}
         ballistas={ballistas}
         darts={darts}
-        setAnimationRun={markPoppedAnimationRun} // This feels wrong
-      />
-      {/* <Debug players={players} balloons={balloons} /> */}
-      <Interface
+        setAnimationRun={markPoppedAnimationRun}
         gameState={gameState}
         player={players[playerSessionId]}
         roomClient={popRoom}
+        // This feels wrong
       />
+      {/* <Debug players={players} balloons={balloons} /> */}
+      {/* <Interface
+        gameState={gameState}
+        player={players[playerSessionId]}
+        roomClient={popRoom}
+      /> */}
     </div>
   );
 }

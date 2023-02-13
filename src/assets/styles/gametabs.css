@@ -1,0 +1,62 @@
+.game-tabs {
+  z-index: 100;
+  display: flex;
+  position: relative;
+  width: 100.05%;
+  background-color: #4e4e4e;
+  border-top: 1px solid #4e4e4e;
+  justify-content: center;
+  border-radius: 10px;
+  justify-self: flex-start;
+  align-self: flex-start;
+}
+
+.game-tabs-items {
+  cursor: pointer;
+  display: flex;
+}
+
+.game-tabs-items li:nth-child(1) {
+ border-top-left-radius: 10px;
+ /* border-left:  2px solid #4e4e4e; */
+ /* padding: 29px; */
+}
+
+.game-tabs-items li:nth-child(10) {
+  border-top-right-radius: 10px;
+  /* border-right: 2px solid #4e4e4e; */
+  /* padding-right: 38px; */
+ }
+
+.game-tab, 
+.game-tab-active {
+  font-weight: 200;
+  font-size: 14px;
+  margin: 0;
+  padding: 12px 22px;
+}
+
+.game-tab-active {
+  background-color: #1b1b1b;
+  border-top-right-radius: 20px;
+  border-top-left-radius: 20px;
+}
+
+.game-tab {
+  background-color: #4e4e4e;
+}
+
+.arena-container {
+  background-color: #1b1b1b;
+  border-radius: 10px;
+  height: 1000px;
+  width: 1000px;
+  display: grid;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 10px;
+  padding: 0px 0px 60px;
+  border-bottom: 2px solid #4e4e4e;
+  border-right: 2px solid #4e4e4e;
+  border-left: 2px solid #4e4e4e;
+}
