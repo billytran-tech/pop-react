@@ -8,7 +8,8 @@
   justify-content: center;
   font-size: calc(10px + 2vmin);
   color: white;
-  z-index: -1;
+  /* z-index: -1; */
+  padding-top: 100px;
 }
 
 #board {
@@ -16,11 +17,12 @@
   background-size: cover;
   width: 600px;
   height: 600px;
-  margin-right: -10%;
+  /* margin-right: -10%; */
   border-radius: 10px;
-  margin-top: -5%;
+  /* margin-top: -5%; */
   border: 4px solid black;
   display: flex;
+  justify-self: center;
 }
 
 #test {
@@ -48,3 +50,5 @@
 .balloon {
   background: url('../img/balloons/red_balloon.png') center cover/center !important;
 }
+
+

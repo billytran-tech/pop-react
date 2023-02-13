@@ -172,7 +172,7 @@ const getPopGameClient = ({
           setBalloons((currentBalloonValues) => {
             const currentValue = currentBalloonValues[balloon.label];
 
-            console.log("Update Baloon", new Date());
+            // console.log("Update Baloon", new Date());
             currentValue.x = balloon.x;
             currentValue.y = balloon.y;
 

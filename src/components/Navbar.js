@@ -43,7 +43,7 @@ function Navbar() {
             onClick={() => {
               setDropDownOpen(!dropDownOpen);
             }}
-            ref={menuRef}
+            ref={menuRefOne}
           >
             <img src={solanaLogo} />
             0.000
@@ -105,7 +105,7 @@ function Navbar() {
                       10.910)
                     </h5>
                     <div className="container">
-                      <input value="0"></input>
+                      <input defaultValue="0"></input>
                       <button>Deposit</button>
                     </div>
                   </div>
@@ -116,7 +116,7 @@ function Navbar() {
                       10.910)
                     </h5>
                     <div className="container">
-                      <input value="0"></input>
+                      <input defaultValue="0"></input>
                       <button>Withdraw</button>
                     </div>
                   </div>

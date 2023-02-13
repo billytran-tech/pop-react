@@ -1,14 +1,3 @@
-.interface {
-  background-color: #455159;
-  width: 90vw;
-  height: 175px;
-  left: 10vw;
-  position: fixed;
-  bottom: 0;
-}
-
-.container {
-}
 
 .interface-button {
   display: inline-block;
@@ -22,4 +11,8 @@
   font-weight: 700;
   color: white;
   line-height: 26px;
+}
+
+.interface div {
+  justify-content: center;
 }
