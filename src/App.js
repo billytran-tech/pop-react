@@ -73,7 +73,7 @@ function App() {
   return (
     <div className="App">
       <Navbar />
-      {/* <Sidebar /> */}
+      <Sidebar />
       <Arena
         players={players}
         balloons={balloons}
@@ -86,11 +86,11 @@ function App() {
         // This feels wrong
       />
       {/* <Debug players={players} balloons={balloons} /> */}
-      {/* <Interface
+      <Interface
         gameState={gameState}
         player={players[playerSessionId]}
         roomClient={popRoom}
-      /> */}
+      />
     </div>
   );
 }

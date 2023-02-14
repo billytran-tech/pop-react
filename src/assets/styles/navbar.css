@@ -1,9 +1,12 @@
 .navbar {
-  background-color: #455159;
+  background-color: transparent;
   z-index: 1;
   position: fixed;
   width: 100vw;
   font-family: 'Roboto Mono', monospace;
+  height: 7.5vh;
+  top: 0;
+  left: 0;
 }
 
 input:active, 
@@ -196,7 +199,7 @@ input:focus {
   border: none;
   width: 50px;
   margin-left: 10px;
-  background-color: #109bfe;
+  background-color: #dd525b;
   color: #ffffff;
   font-weight: 600;
 }
@@ -280,7 +283,7 @@ input:focus {
 }
 
 .container button {
-  background-color: #109bfe;
+  background-color: #dd525b;
   color: #ffffff;
   padding: 8px;
   border: none;
@@ -300,6 +303,11 @@ table {
 
 th, td {
   padding: 6px 14px;
+}
+
+.wallet-adapter-button-trigger {
+    background-color: #dd525b;
+  
 }
 
 

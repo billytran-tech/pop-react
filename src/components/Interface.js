@@ -49,7 +49,7 @@ function Interface({ player, roomClient, gameState }) {
 
   return (
     <div className="interface">
-      <div style={{ display: "flex", flexDirection: "row" }}>
+      <div style={{ display: "flex", flexDirection: "column" }}>
         <div
           style={{
             display: "flex",
@@ -97,7 +97,17 @@ function Interface({ player, roomClient, gameState }) {
               );
             })}
           </div>
-          <h2 style={{}}>{`x${balloonCount}`} </h2>
+          <div className="flex-container">
+            <button className="interface-button" type="button">
+              -
+            </button>
+            <h2 style={{}}>{`x${balloonCount}`} </h2>
+            <button className="interface-button" type="button">
+              +
+            </button>
+          </div>
+
+          <div className="plus-minus"></div>
           <div
             style={{
               display: "flex",
@@ -106,28 +116,23 @@ function Interface({ player, roomClient, gameState }) {
               // marginBottom: "30px",
             }}
           >
-            <button
-              className="interface-button"
-              type="button"
-              onClick={onRemoveClick}
-            >
-              Remove
+            <button className="interface-button" type="button">
+              +1
             </button>
-            <button
-              type="button"
-              className="interface-button"
-              style={{ marginLeft: "15px", pointerEvents: "auto" }}
-              onClick={onConfirm}
-            >
-              Confirm
+            <button className="interface-button" type="button">
+              +2
             </button>
-            <button
-              className="interface-button"
-              type="button"
-              style={{ marginLeft: "15px" }}
-              onClick={onAdd}
-            >
-              Add
+            <button type="button" className="interface-button">
+              +3
+            </button>
+            <button className="interface-button" type="button">
+              +5
+            </button>
+            <button className="interface-button" type="button">
+              +10
+            </button>
+            <button className="interface-button" type="button">
+              +MAX
             </button>
           </div>
         </div>

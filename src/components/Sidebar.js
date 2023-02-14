@@ -1,16 +1,47 @@
-import '../assets/styles/sidebar.css';
+import React, { useState } from "react";
+import "../assets/styles/sidebar.css";
+import hamburger from "../assets/img/hamburger.png";
+import GameTabs from "./GameTabs";
 
+function Sidebar(menuopen) {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-function Sidebar() {
   return (
-    <div className="sidebar">
-      {/* <aside>
-        <ul>
-          <li><a href="#">Play</a></li>
-          <li><a href="#">Leaderboard</a></li>
-        </ul>
-      </aside> */}
-    </div>
+    <>
+      <div className="menu-container">
+        <img
+          src={hamburger}
+          alt="arrow"
+          className="menu-toggle"
+          onClick={() => {
+            setMenuOpen(!menuOpen);
+          }}
+        />
+      </div>
+      <div className={`${menuOpen ? "sidebar" : "sidebar-collapsed"}`}>
+        <div className="flex-container">
+          <aside className={`${menuOpen ? "show" : "hide"}`}>
+            <ul className="main-menu">
+              <li>
+                <a href="#">Home</a>
+              </li>
+              <li>
+                <a href="#">Leaderboard</a>
+              </li>
+              <li>
+                <a href="#">How to Play</a>
+              </li>
+              <li>
+                <a href="#">FAQ</a>
+              </li>
+            </ul>
+          </aside>
+          <aside>
+            <GameTabs />
+          </aside>
+        </div>
+      </div>
+    </>
   );
 }
 

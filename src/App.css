@@ -3,6 +3,14 @@
   display: flex;
   flex-direction: column;
   font-family: 'Roboto Mono', monospace;
+  justify-content: center;
+  align-items: center;
+  background: url('./assets/img/arena.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 100vh;
+  gap: 70px;
 }
 
 .App-logo {

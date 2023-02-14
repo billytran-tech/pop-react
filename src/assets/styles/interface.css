@@ -6,13 +6,35 @@
   cursor: pointer;
   background-color: #dd525b;
   border-radius: 4px;
-  padding: 8px 16px;
+  padding: 4px 25px;
   font-size: 16px;
   font-weight: 700;
   color: white;
   line-height: 26px;
+  margin: 10px 20px;
 }
 
 .interface div {
   justify-content: center;
+}
+
+.interface {
+  /* position: absolute;
+  bottom: 2vh;
+  left: 25%; */
+  min-height: 20vh;
+  min-width: 60vw;
+  background-color: #1b1b1b;
+  padding: 10px 200px;
+  margin-bottom: -80px;
+  color: antiquewhite;
+  border-radius: 10px;
+}
+
+.plus-minus {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  margin-left: -100px;
+  margin-bottom: -70px;
 }
