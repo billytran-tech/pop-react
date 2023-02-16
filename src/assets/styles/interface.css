@@ -14,6 +14,10 @@
   margin: 10px 20px;
 }
 
+.interface-button.button-confirm {
+  background-color: #5acb1f;
+}
+
 .interface div {
   justify-content: center;
 }
@@ -37,4 +41,8 @@
   flex-direction: column;
   margin-left: -100px;
   margin-bottom: -70px;
+}
+
+.player-balloon-count {
+  margin: 10px;
 }
