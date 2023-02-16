@@ -4,8 +4,9 @@ import "../assets/styles/navbar.css";
 import logo from "../assets/img/pop_logo.png";
 import solanaLogo from "../assets/img/solana_image_transparent.png";
 import dropdownArrow from "../assets/img/dropdown_arrow.png";
+import { useWallet } from "@solana/wallet-adapter-react";
 
-function Navbar() {
+function Navbar({ setWalletContext }) {
   const [dropDownOpen, setDropDownOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountItem, setAccountItem] = useState(1);
@@ -149,7 +150,7 @@ function Navbar() {
           </div>
         </div>
         <div id="wallet">
-          <Wallet />
+          <Wallet setWalletContext={setWalletContext} />
         </div>
       </header>
     </div>

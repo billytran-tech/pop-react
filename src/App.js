@@ -7,6 +7,19 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import gameClient from "./getPopGameClient";
 import logger from "loglevel";
 import GameTabs from "./components/GameTabs";
+import {
+  WalletProvider,
+  useWallet,
+  ConnectionProvider,
+} from "@solana/wallet-adapter-react";
+import { WalletAdapterNetwork } from "@solana/wallet-adapter-base";
+import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
+import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
+import {
+  WalletModalProvider,
+  WalletModal,
+  WalletMultiButton,
+} from "@solana/wallet-adapter-react-ui";
 // import Debug from "./components/Debug";
 
 let client;
@@ -35,6 +48,18 @@ function App() {
   });
   const [popRoom, setPopRoom] = useState();
   const [loggedIn, setLoggedIn] = useState(false);
+  const [walletContext, setWalletContext] = useState();
+  const [showWalletModal, setShowWalletModal] = useState(false);
+  const [accessToken, setAccessToken] = useState();
+
+  // TODO: Move this out of here
+  const network = WalletAdapterNetwork.Mainnet;
+  const endpoint =
+    "https://polished-green-meadow.solana-mainnet.quiknode.pro/1f6da89ca415d7fc83e2173513ed2f81dd0780b8/";
+  const wallets = useMemo(
+    () => [new PhantomWalletAdapter(), new SolflareWalletAdapter({ network })],
+    [network]
+  );
 
   const getCurrentPlayers = () => {
     return players;
@@ -52,24 +77,31 @@ function App() {
   };
 
   useEffect(() => {
-    console.log("Balloons in App", balloons);
+    // If we're not logged in try to do the login flow
+    if (!loggedIn && walletContext) {
+      console.log("Wallet Context", walletContext);
 
-    if (!loggedIn) {
-      // If wallet is not connected
-      // Show Wallet Connect Prompt
-      // If Wallet is connected and there is a access token
-      // Set logged in to true
-      // If wallet is connected and there is no access token
-      // Prompt signature for the message 'pop!' and send to the backend
-      // Receive the access token back and put it in local storage
-      // Set the state to logged in
+      if (walletContext.connected && walletContext.publicKey) {
+        // Check if the access token is in localstorage
+        const accessToken = localStorage.getItem("pop-access-token");
+
+        if (accessToken) {
+          // Probably need to check if its expired
+          setAccessToken(accessToken);
+          setLoggedIn(true);
+        } else {
+          walletContext.signMessage("test").then((res) => {
+            console.log("Sign Result", res);
+          });
+        }
+      }
     }
 
     if (!client) {
       client = gameClient.getPopGameClient(gameStateFunctions);
       console.log("PopRoom", gameClient);
     }
-  }, []);
+  }, [walletContext]);
 
   const markPoppedAnimationRun = (balloon) => {
     balloon.poppedAnimationRun = true;
@@ -83,27 +115,33 @@ function App() {
   };
 
   return (
-    <div className="App">
-      <Navbar />
-      <Sidebar />
-      <Arena
-        players={players}
-        balloons={balloons}
-        ballistas={ballistas}
-        darts={darts}
-        setAnimationRun={markPoppedAnimationRun}
-        gameState={gameState}
-        player={players[playerSessionId]}
-        roomClient={popRoom}
-        // This feels wrong
-      />
-      {/* <Debug players={players} balloons={balloons} /> */}
-      <Interface
-        gameState={gameState}
-        player={players[playerSessionId]}
-        roomClient={popRoom}
-      />
-    </div>
+    <ConnectionProvider endpoint={endpoint}>
+      <WalletProvider wallets={wallets} autoConnect>
+        <WalletModalProvider>
+          <div className="App">
+            <Navbar setWalletContext={setWalletContext} />
+            <Sidebar />
+            <Arena
+              players={players}
+              balloons={balloons}
+              ballistas={ballistas}
+              darts={darts}
+              setAnimationRun={markPoppedAnimationRun}
+              gameState={gameState}
+              player={players[playerSessionId]}
+              roomClient={popRoom}
+              // This feels wrong
+            />
+            {/* <Debug players={players} balloons={balloons} /> */}
+            <Interface
+              gameState={gameState}
+              player={players[playerSessionId]}
+              roomClient={popRoom}
+            />
+          </div>
+        </WalletModalProvider>
+      </WalletProvider>
+    </ConnectionProvider>
   );
 }
 
