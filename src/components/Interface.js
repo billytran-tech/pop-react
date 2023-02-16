@@ -9,7 +9,7 @@ import purpleBalloon from "../assets/img/balloons/purple_balloon.png";
 
 import { range } from "lodash";
 
-const maxBalloonCount = 5;
+const maxBalloonCount = 10;
 
 // TODO: Move this common lookup somewhere else
 const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
@@ -27,7 +27,7 @@ function Interface({ player, roomClient, gameState }) {
     });
   };
 
-  const onAdd = () => {
+  const onAdd = (amount) => {
     if (balloonCount >= maxBalloonCount) return;
 
     setBalloonCount((currentBalloonCount) => {
@@ -61,81 +61,169 @@ function Interface({ player, roomClient, gameState }) {
             <div>Player Credits: {player?.credits}</div>
           </div>
         </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            flexBasis: "33.33%",
-          }}
-        >
+        {gameState == "betting" && (
           <div
-            id="balloon-counter"
             style={{
               display: "flex",
-              justifyContent: "center",
-              marginTop: "15px",
-              minHeight: "45px",
+              flexDirection: "column",
+              flexBasis: "33.33%",
             }}
           >
-            {range(balloonCount).map((idx) => {
-              return (
-                <img
-                  key={idx}
-                  style={{ height: "100px", margin: "-25px" }}
-                  src={
-                    playerBalloonColor == "red"
-                      ? redBalloon
-                      : playerBalloonColor == "blue"
-                      ? blueBalloon
-                      : playerBalloonColor == "pink"
-                      ? pinkBalloon
-                      : playerBalloonColor == "yellow"
-                      ? yellowBalloon
-                      : purpleBalloon
-                  }
-                />
-              );
-            })}
-          </div>
-          <div className="flex-container">
-            <button className="interface-button" type="button">
-              -
-            </button>
-            <h2 style={{}}>{`x${balloonCount}`} </h2>
-            <button className="interface-button" type="button">
-              +
-            </button>
-          </div>
+            <div
+              id="balloon-counter"
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                marginTop: "15px",
+                minHeight: "45px",
+              }}
+            >
+              {range(balloonCount).map((idx) => {
+                return (
+                  <img
+                    key={idx}
+                    style={{ height: "100px", margin: "-25px" }}
+                    src={
+                      playerBalloonColor == "red"
+                        ? redBalloon
+                        : playerBalloonColor == "blue"
+                        ? blueBalloon
+                        : playerBalloonColor == "pink"
+                        ? pinkBalloon
+                        : playerBalloonColor == "yellow"
+                        ? yellowBalloon
+                        : purpleBalloon
+                    }
+                  />
+                );
+              })}
+            </div>
+            <div className="flex-container">
+              <button
+                className="interface-button"
+                type="button"
+                onClick={onRemoveClick}
+              >
+                -
+              </button>
+              <h2 style={{}}>{`x${balloonCount}`} </h2>
+              <button
+                className="interface-button"
+                type="button"
+                onClick={onAdd}
+              >
+                +
+              </button>
+            </div>
 
-          <div className="plus-minus"></div>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              marginTop: "20px",
-              // marginBottom: "30px",
-            }}
-          >
-            <button className="interface-button" type="button">
-              +1
-            </button>
-            <button className="interface-button" type="button">
-              +2
-            </button>
-            <button type="button" className="interface-button">
-              +3
-            </button>
-            <button className="interface-button" type="button">
-              +5
-            </button>
-            <button className="interface-button" type="button">
-              +10
-            </button>
-            <button className="interface-button" type="button">
-              +MAX
-            </button>
+            <div className="plus-minus"></div>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                marginTop: "20px",
+                // marginBottom: "30px",
+              }}
+            >
+              <button
+                className="interface-button"
+                type="button"
+                onClick={() => {
+                  onAdd();
+                }}
+              >
+                +1
+              </button>
+              <button
+                className="interface-button"
+                type="button"
+                onClick={() => {
+                  for (let i = 0; i < 2; i++) {
+                    onAdd();
+                  }
+                }}
+              >
+                +2
+              </button>
+              <button
+                type="button"
+                className="interface-button"
+                onClick={() => {
+                  for (let i = 0; i < 3; i++) {
+                    onAdd();
+                  }
+                }}
+              >
+                +3
+              </button>
+              <button
+                className="interface-button"
+                type="button"
+                onClick={() => {
+                  for (let i = 0; i < 5; i++) {
+                    onAdd();
+                  }
+                }}
+              >
+                +5
+              </button>
+              <button
+                className="interface-button"
+                type="button"
+                onClick={() => {
+                  for (let i = 0; i < 10; i++) {
+                    onAdd();
+                  }
+                }}
+              >
+                +10
+              </button>
+              <button
+                className="interface-button button-confirm"
+                type="button"
+                onClick={() => {
+                  onConfirm();
+                }}
+              >
+                Confirm
+              </button>
+            </div>
           </div>
-        </div>
+        )}
+        {gameState == "running" && (
+          <>
+            <h2 className="player-balloon-count">Your Balloons:</h2>
+            <div
+              id="balloon-counter"
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                marginTop: "15px",
+                minHeight: "45px",
+              }}
+            >
+              {range(balloonCount).map((idx) => {
+                return (
+                  <img
+                    key={idx}
+                    style={{ height: "100px", margin: "-25px" }}
+                    src={
+                      playerBalloonColor == "red"
+                        ? redBalloon
+                        : playerBalloonColor == "blue"
+                        ? blueBalloon
+                        : playerBalloonColor == "pink"
+                        ? pinkBalloon
+                        : playerBalloonColor == "yellow"
+                        ? yellowBalloon
+                        : purpleBalloon
+                    }
+                  />
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
