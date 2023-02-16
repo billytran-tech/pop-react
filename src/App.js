@@ -34,6 +34,7 @@ function App() {
     bottomLeftCorner: 0,
   });
   const [popRoom, setPopRoom] = useState();
+  const [loggedIn, setLoggedIn] = useState(false);
 
   const getCurrentPlayers = () => {
     return players;
@@ -52,6 +53,17 @@ function App() {
 
   useEffect(() => {
     console.log("Balloons in App", balloons);
+
+    if (!loggedIn) {
+      // If wallet is not connected
+      // Show Wallet Connect Prompt
+      // If Wallet is connected and there is a access token
+      // Set logged in to true
+      // If wallet is connected and there is no access token
+      // Prompt signature for the message 'pop!' and send to the backend
+      // Receive the access token back and put it in local storage
+      // Set the state to logged in
+    }
 
     if (!client) {
       client = gameClient.getPopGameClient(gameStateFunctions);
