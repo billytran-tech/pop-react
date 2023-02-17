@@ -6,7 +6,6 @@ import Interface from "./components/Interface";
 import { useEffect, useMemo, useState } from "react";
 import gameClient from "./getPopGameClient";
 import logger from "loglevel";
-import GameTabs from "./components/GameTabs";
 import {
   WalletProvider,
   ConnectionProvider,
@@ -115,11 +114,26 @@ function App() {
       }
     }
 
+    if (loggedIn) {
+      // Get Balance
+      console.log("Getting Balance");
+
+      const accessToken = localStorage.getItem("pop-access-token");
+      axios
+        .get("http://localhost:2567/credits", {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        })
+        .then((resp) => {
+          console.log("balance", resp);
+          setCredits(resp.data.balance);
+        });
+    }
+
     if (!client) {
       client = gameClient.getPopGameClient(gameStateFunctions);
       console.log("PopRoom", gameClient);
     }
-  }, [walletContext]);
+  }, [walletContext, loggedIn]);
 
   const markPoppedAnimationRun = (balloon) => {
     balloon.poppedAnimationRun = true;
@@ -155,6 +169,7 @@ function App() {
               gameState={gameState}
               player={players[playerSessionId]}
               roomClient={popRoom}
+              credits={credits}
             />
           </div>
         </WalletModalProvider>

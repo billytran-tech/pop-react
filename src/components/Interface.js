@@ -14,7 +14,7 @@ const maxBalloonCount = 10;
 // TODO: Move this common lookup somewhere else
 const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
 
-function Interface({ player, roomClient, gameState }) {
+function Interface({ player, roomClient, gameState, credits }) {
   const [balloonCount, setBalloonCount] = useState(5);
   const [playerBalloonColor, setPlayerBalloonColor] = useState();
 
@@ -38,7 +38,8 @@ function Interface({ player, roomClient, gameState }) {
   const onConfirm = () => {
     console.log("Sending Buy balloons");
 
-    roomClient.send("buy-balloons", { balloonCount: balloonCount });
+    const authToken = localStorage.getItem("pop-access-token");
+    roomClient.send("buy-balloons", { balloonCount, authToken });
   };
 
   useEffect(() => {
@@ -58,7 +59,7 @@ function Interface({ player, roomClient, gameState }) {
         >
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div>Game State: {gameState}</div>
-            <div>Player Credits: {player?.credits}</div>
+            <div>Player Credits: {credits}</div>
           </div>
         </div>
         {gameState == "betting" && (

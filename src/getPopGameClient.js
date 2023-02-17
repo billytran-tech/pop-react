@@ -28,6 +28,7 @@ const getPopGameClient = ({
   setPlayerSessionId,
   setBallistas,
   setPopRoom,
+  setError,
 }) => {
   if (!gameClient) {
     gameClient = new Colyseus.Client("ws://localhost:2567");
@@ -231,6 +232,16 @@ const getPopGameClient = ({
 
       // When somebody leaves the room
       room.state.players.onRemove = function (player, sessionId) {};
+
+      room.onMessage("error", (error) => {
+        console.log("Error", error);
+        // setError(error);
+      });
+
+      room.onMessage("buy-balloon-success", (msg) => {
+        console.log(msg);
+        // Refresh user balance
+      });
     });
   }
 
