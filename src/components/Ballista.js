@@ -13,7 +13,7 @@ function Ballista({ ballistaId, fireTrigger, top, left, rotate }) {
 
     const nextFrame = ballista.firingFrames[frameNumber];
     setCurrentBallistaFrame(nextFrame);
-    console.log("Setting frame", nextFrame);
+    // console.log("Setting frame", nextFrame);
 
     setTimeout(() => {
       runFireBallistaAnimation(frameNumber + 1);

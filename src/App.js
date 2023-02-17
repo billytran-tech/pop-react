@@ -3,23 +3,22 @@ import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import Arena from "./components/Arena";
 import Interface from "./components/Interface";
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useState } from "react";
 import gameClient from "./getPopGameClient";
 import logger from "loglevel";
 import GameTabs from "./components/GameTabs";
 import {
   WalletProvider,
-  useWallet,
   ConnectionProvider,
 } from "@solana/wallet-adapter-react";
 import { WalletAdapterNetwork } from "@solana/wallet-adapter-base";
 import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
 import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
-import {
-  WalletModalProvider,
-  WalletModal,
-  WalletMultiButton,
-} from "@solana/wallet-adapter-react-ui";
+import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
+import axios from "axios";
+import { Buffer } from "buffer";
+import bs58 from "bs58";
+
 // import Debug from "./components/Debug";
 
 let client;
@@ -77,6 +76,7 @@ function App() {
   };
 
   useEffect(() => {
+    // TODO: Move this flow to another file. Cluttering up this file
     // If we're not logged in try to do the login flow
     if (!loggedIn && walletContext) {
       console.log("Wallet Context", walletContext);
@@ -86,12 +86,30 @@ function App() {
         const accessToken = localStorage.getItem("pop-access-token");
 
         if (accessToken) {
-          // Probably need to check if its expired
+          // Probably need to check if the jwt is expired
           setAccessToken(accessToken);
           setLoggedIn(true);
         } else {
-          walletContext.signMessage("test").then((res) => {
-            console.log("Sign Result", res);
+          const message = new TextEncoder().encode(
+            "pop!012345678901234567890123456789"
+          );
+
+          walletContext.signMessage(message).then((signature) => {
+            axios
+              .post("http://localhost:2567/doLogin", {
+                publicKey: walletContext.publicKey.toBase58(),
+                signature: bs58.encode(signature),
+              })
+              .then((loginResp) => {
+                // If successful set jwt in local storage and set logged in
+                if (loginResp.data?.accessToken) {
+                  localStorage.setItem(
+                    "pop-access-token",
+                    loginResp.data.accessToken
+                  );
+                  setLoggedIn(true);
+                }
+              });
           });
         }
       }
