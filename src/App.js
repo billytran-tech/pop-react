@@ -17,8 +17,7 @@ import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
 import axios from "axios";
 import { Buffer } from "buffer";
 import bs58 from "bs58";
-
-// import Debug from "./components/Debug";
+import * as buffer from "buffer";
 
 let client;
 logger.setLevel(logger.levels.DEBUG);
@@ -29,6 +28,8 @@ logger.setLevel(logger.levels.DEBUG);
 // }
 
 // PopGameState.starting == PopGameState[gameState]
+
+window.Buffer = buffer.Buffer;
 
 function App() {
   const [gameState, setGameState] = useState("purgatory"); // starting, betting, ...
@@ -96,7 +97,7 @@ function App() {
 
           walletContext.signMessage(message).then((signature) => {
             axios
-              .post("http://localhost:2567/doLogin", {
+              .post(`${process.env.REACT_APP_BASE_URL}/doLogin`, {
                 publicKey: walletContext.publicKey.toBase58(),
                 signature: bs58.encode(signature),
               })
@@ -119,7 +120,7 @@ function App() {
       // Get Credit Balance
       const accessToken = localStorage.getItem("pop-access-token");
       axios
-        .get("http://localhost:2567/credits", {
+        .get(`${process.env.REACT_APP_BASE_URL}/credits`, {
           headers: { Authorization: `Bearer ${accessToken}` },
         })
         .then((resp) => {

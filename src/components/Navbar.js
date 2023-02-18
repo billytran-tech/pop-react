@@ -5,7 +5,14 @@ import logo from "../assets/img/pop_logo.png";
 import solanaLogo from "../assets/img/solana_image_transparent.png";
 import dropdownArrow from "../assets/img/dropdown_arrow.png";
 import axios from "axios";
-import { LAMPORTS_PER_SOL } from "@solana/web3.js";
+import {
+  LAMPORTS_PER_SOL,
+  PublicKey,
+  Transaction,
+  SystemProgram,
+} from "@solana/web3.js";
+
+const appWallet = new PublicKey("7UZGSup16aafjtstBNJqxGkmT88xsFPji1FAxKUyg2Hp");
 
 function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const [dropDownOpen, setDropDownOpen] = useState(false);
@@ -14,6 +21,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const [walletSolBalance, setWalletSolBalance] = useState();
   const [history, setHistory] = useState();
   const [withdrawAmount, setWithdrawAmount] = useState();
+  const [depositAmount, setDepositAmount] = useState(0);
 
   const menuRefOne = useRef();
   const menuRefTwo = useRef();
@@ -23,7 +31,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     const accessToken = localStorage.getItem("pop-access-token");
 
     const walletBalanceResp = await axios.get(
-      "http://localhost:2567/solanaBalance",
+      `${process.env.REACT_APP_BASE_URL}/solanaBalance`,
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
@@ -34,7 +42,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     const accessToken = localStorage.getItem("pop-access-token");
 
     const historyResp = await axios.get(
-      "http://localhost:2567/credits/history",
+      `${process.env.REACT_APP_BASE_URL}/credits/history`,
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
@@ -48,9 +56,54 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     setWithdrawAmount(event.target.value);
   };
 
+  const setPendingDeposit = (event) => {
+    // console.log(event.target.value);
+    setDepositAmount(event.target.value);
+  };
+
   // Buttons
   const deposit = async () => {
-    console.log("Deposit Clicked");
+    const accessToken = localStorage.getItem("pop-access-token");
+    const rBlockhashResp = await axios.get(
+      `${process.env.REACT_APP_BASE_URL}/recentBlockhash`,
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      }
+    );
+
+    console.log("BlockHash resp", rBlockhashResp);
+
+    console.log("Deposit Amount", depositAmount);
+    console.log(appWallet);
+    console.log(walletContext.publicKey);
+
+    const depositTx = new Transaction();
+    const depositIx = SystemProgram.transfer({
+      fromPubkey: walletContext.publicKey,
+      toPubkey: appWallet,
+      lamports: Number(depositAmount) * LAMPORTS_PER_SOL,
+    });
+    depositTx.add(depositIx);
+    depositTx.feePayer = walletContext.publicKey;
+
+    depositTx.recentBlockhash = rBlockhashResp.data.blockhash;
+
+    console.log(walletContext);
+    const result = await walletContext.signTransaction(depositTx);
+    console.log(result.serialize().toString("base64"));
+
+    const creditsToReceive = depositAmount * 100;
+
+    const depositResult = await axios.post(
+      `${process.env.REACT_APP_BASE_URL}/credits`,
+      {
+        creditDepositAmount: creditsToReceive,
+        tx: result.serialize().toString("base64"),
+      },
+      { headers: { Authorization: `Bearer ${accessToken}` } }
+    );
+
+    setCredits(depositResult.data.balance);
   };
 
   const withdraw = async () => {
@@ -60,7 +113,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     console.log(accessToken);
 
     const withdrawResp = await axios.post(
-      "http://localhost:2567/credits/withdraw",
+      `${process.env.REACT_APP_BASE_URL}/credits/withdraw`,
       { withdrawAmount },
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
@@ -174,9 +227,13 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       {(walletSolBalance / LAMPORTS_PER_SOL).toFixed(2)}
                     </h5>
                     <div className="container">
-                      <input defaultValue="0"></input>
+                      <input
+                        onChange={setPendingDeposit}
+                        defaultValue="0"
+                      ></input>
                       <button onClick={deposit}>Deposit</button>
                     </div>
+                    Credits {depositAmount ? `~${depositAmount * 100}` : 0}
                   </div>
                 ) : accountItem == 2 ? (
                   <div className="withdraw-item">
