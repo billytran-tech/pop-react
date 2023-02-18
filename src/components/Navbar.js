@@ -148,7 +148,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     return () => {
       document.removeEventListener("mousedown", handler);
     };
-  }, [walletSolBalance]);
+  }, [walletSolBalance, credits]);
 
   return (
     <div className="navbar">
