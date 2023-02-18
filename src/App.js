@@ -72,6 +72,7 @@ function App() {
     setPlayerSessionId,
     getCurrentPlayers,
     setBallistas,
+    setCredits,
   };
 
   useEffect(() => {
@@ -115,9 +116,7 @@ function App() {
     }
 
     if (loggedIn) {
-      // Get Balance
-      console.log("Getting Balance");
-
+      // Get Credit Balance
       const accessToken = localStorage.getItem("pop-access-token");
       axios
         .get("http://localhost:2567/credits", {
@@ -151,7 +150,12 @@ function App() {
       <WalletProvider wallets={wallets} autoConnect>
         <WalletModalProvider>
           <div className="App">
-            <Navbar setWalletContext={setWalletContext} />
+            <Navbar
+              credits={credits}
+              setCredits={setCredits}
+              walletContext={walletContext}
+              setWalletContext={setWalletContext}
+            />
             <Sidebar />
             <Arena
               players={players}

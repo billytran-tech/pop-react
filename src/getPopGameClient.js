@@ -28,6 +28,7 @@ const getPopGameClient = ({
   setPlayerSessionId,
   setBallistas,
   setPopRoom,
+  setCredits,
   setError,
 }) => {
   if (!gameClient) {
@@ -140,7 +141,10 @@ const getPopGameClient = ({
           // Hook in stuff for when a "Player Changes"
           setPlayers((currentPlayers) => {
             const changingPlayer = currentPlayers[sessionId];
+
             changingPlayer.credits = player.credits;
+            changingPlayer.startingBalloons = player.startingBalloons;
+            changingPlayer.remainingBalloons = player.remainingBalloons;
 
             return {
               ...currentPlayers,
@@ -239,8 +243,9 @@ const getPopGameClient = ({
       });
 
       room.onMessage("buy-balloon-success", (msg) => {
-        console.log(msg);
+        console.log("Balloon Success", msg);
         // Refresh user balance
+        setCredits(msg.balance);
       });
     });
   }

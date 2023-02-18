@@ -42,11 +42,15 @@ function Interface({ player, roomClient, gameState, credits }) {
     roomClient.send("buy-balloons", { balloonCount, authToken });
   };
 
+  console.log("Player", player);
+
   useEffect(() => {
+    console.log("Player Interface ", player);
+
     if (typeof player?.displayId == "number") {
       setPlayerBalloonColor(balloonColors[player.displayId]);
     }
-  }, [player]);
+  }, [player, player?.remainingBalloons]);
 
   return (
     <div className="interface">
@@ -79,7 +83,9 @@ function Interface({ player, roomClient, gameState, credits }) {
                 minHeight: "45px",
               }}
             >
-              {range(balloonCount).map((idx) => {
+              {range(
+                (player ? player.remainingBalloons : 0) + balloonCount
+              ).map((idx) => {
                 return (
                   <img
                     key={idx}
@@ -203,7 +209,7 @@ function Interface({ player, roomClient, gameState, credits }) {
                 minHeight: "45px",
               }}
             >
-              {range(balloonCount).map((idx) => {
+              {range(player.remainingBalloons).map((idx) => {
                 return (
                   <img
                     key={idx}
