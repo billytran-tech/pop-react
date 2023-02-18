@@ -99,10 +99,13 @@ function App() {
 
           walletContext.signMessage(message).then((signature) => {
             axios
-              .post(`${process.env.REACT_APP_BASE_URL}/doLogin`, {
-                publicKey: walletContext.publicKey.toBase58(),
-                signature: bs58.encode(signature),
-              })
+              .post(
+                `${process.env.REACT_APP_PROTOCAL}://${process.env.REACT_APP_BASE_URL}/doLogin`,
+                {
+                  publicKey: walletContext.publicKey.toBase58(),
+                  signature: bs58.encode(signature),
+                }
+              )
               .then((loginResp) => {
                 // If successful set jwt in local storage and set logged in
                 if (loginResp.data?.accessToken) {
@@ -122,9 +125,12 @@ function App() {
       // Get Credit Balance
       const accessToken = localStorage.getItem("pop-access-token");
       axios
-        .get(`${process.env.REACT_APP_BASE_URL}/credits`, {
-          headers: { Authorization: `Bearer ${accessToken}` },
-        })
+        .get(
+          `${process.env.REACT_APP_PROTOCAL}://${process.env.REACT_APP_BASE_URL}/credits`,
+          {
+            headers: { Authorization: `Bearer ${accessToken}` },
+          }
+        )
         .then((resp) => {
           console.log("balance", resp);
           setCredits(resp.data.balance);
