@@ -14,7 +14,7 @@ const maxBalloonCount = 10;
 // TODO: Move this common lookup somewhere else
 const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
 
-function Interface({ player, roomClient, gameState, credits }) {
+function Interface({ player, roomClient, gameState, credits, winningPlayer }) {
   const [balloonCount, setBalloonCount] = useState(5);
   const [playerBalloonColor, setPlayerBalloonColor] = useState();
 
@@ -43,10 +43,10 @@ function Interface({ player, roomClient, gameState, credits }) {
   };
 
   useEffect(() => {
-    if (typeof player?.displayId == "number") {
-      setPlayerBalloonColor(balloonColors[player.displayId]);
+    if (player?.balloonColor) {
+      setPlayerBalloonColor(player.balloonColor);
     }
-  }, [player, player?.remainingBalloons]);
+  }, [player, player?.remainingBalloons, gameState]);
 
   return (
     <div className="interface">
@@ -60,6 +60,11 @@ function Interface({ player, roomClient, gameState, credits }) {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div>Game State: {gameState}</div>
             <div>Player Credits: {credits}</div>
+            {winningPlayer && (
+              <div>
+                <strong>Winning Player: {winningPlayer}</strong>
+              </div>
+            )}
           </div>
         </div>
         {gameState == "betting" && (

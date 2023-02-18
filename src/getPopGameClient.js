@@ -29,6 +29,7 @@ const getPopGameClient = ({
   setBallistas,
   setPopRoom,
   setCredits,
+  setWinningPlayer,
   setError,
 }) => {
   if (!gameClient) {
@@ -125,7 +126,7 @@ const getPopGameClient = ({
           startingBalloons: player.startingBalloons,
           credits: player.credits,
           remainingBalloons: player.remainingBalloons,
-          displayId: player.displayId,
+          balloonColor: player.balloonColor,
         };
 
         console.log("New Player", newPlayer);
@@ -142,15 +143,31 @@ const getPopGameClient = ({
           setPlayers((currentPlayers) => {
             const changingPlayer = currentPlayers[sessionId];
 
-            changingPlayer.credits = player.credits;
-            changingPlayer.startingBalloons = player.startingBalloons;
-            changingPlayer.remainingBalloons = player.remainingBalloons;
+            changes.map((change) => {
+              changingPlayer[change.field] = change.value;
+            });
 
             return {
               ...currentPlayers,
               [player.sessionId]: changingPlayer,
             };
           });
+
+          // setPlayers((currentPlayers) => {
+          //   const changingPlayer = currentPlayers[sessionId];
+
+          //   console.log("CHANGES FOR PLASYE", changes);
+          //   changingPlayer.credits = player.credits;
+          //   changingPlayer.startingBalloons = player.startingBalloons;
+          //   changingPlayer.remainingBalloons = player.remainingBalloons;
+
+          //   console.log("Changing Player", changingPlayer);
+
+          //   return {
+          //     ...currentPlayers,
+          //     [player.sessionId]: changingPlayer,
+          //   };
+          // });
         };
       };
 
@@ -161,7 +178,7 @@ const getPopGameClient = ({
             ...balloon,
             balloonState: translateBalloonState[balloon.balloonState],
             poppedAnimationRun: false,
-            color: balloonColors[balloon.owner.displayId],
+            color: balloon.owner.balloonColor,
           };
 
           // console.log("New Balloon", newBalloon);
@@ -230,6 +247,7 @@ const getPopGameClient = ({
           }
 
           if (change.field == "winningPlayer") {
+            setWinningPlayer(change.value);
           }
         });
       };

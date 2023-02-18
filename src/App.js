@@ -50,6 +50,7 @@ function App() {
   const [walletContext, setWalletContext] = useState();
   const [showWalletModal, setShowWalletModal] = useState(false);
   const [accessToken, setAccessToken] = useState();
+  const [winningPlayer, setWinningPlayer] = useState();
 
   // TODO: Move this out of here
   const network = WalletAdapterNetwork.Mainnet;
@@ -74,6 +75,7 @@ function App() {
     getCurrentPlayers,
     setBallistas,
     setCredits,
+    setWinningPlayer,
   };
 
   useEffect(() => {
@@ -175,6 +177,7 @@ function App() {
               player={players[playerSessionId]}
               roomClient={popRoom}
               credits={credits}
+              winningPlayer={winningPlayer}
             />
           </div>
         </WalletModalProvider>
