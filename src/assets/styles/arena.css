@@ -16,14 +16,15 @@
 }
 
 #board {
-  background-size: cover;
-  background-color: #1b1b1b;
+  background: url('../img/Wood_only_arena.PNG');
+  background-position: center;
+  background-size: contain;
   width: 830px;
   height: 830px;
   /* margin-right: -10%; */
   border-radius: 10px;
   margin-top: -14%;
-  border: 4px solid black;
+  /* border: 4px solid black; */
   display: flex;
   justify-self: center;
 }

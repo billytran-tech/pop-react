@@ -56,32 +56,32 @@ function Arena({
                 id={"ballista-top-left"}
                 fireTrigger={ballistas.topLeftCorner}
                 // boundingClientRect={board.getBoundingClientRect()}
-                top={board.getBoundingClientRect().top - 18}
-                left={board.getBoundingClientRect().left - 18}
+                top={board.getBoundingClientRect().top + 9}
+                left={board.getBoundingClientRect().left + 9}
                 rotate={135}
               />
               <Ballista
                 id={"ballista-top-right"}
                 fireTrigger={ballistas.topRightCorner}
                 // boundingClientRect={board.getBoundingClientRect()}
-                top={board.getBoundingClientRect().top - 18}
-                left={board.getBoundingClientRect().right - 30}
+                top={board.getBoundingClientRect().top + 9}
+                left={board.getBoundingClientRect().right - 60}
                 rotate={225}
               />
               <Ballista
                 id={"ballista-bottom-left"}
                 fireTrigger={ballistas.bottomLeftCorner}
                 // boundingClientRect={board.getBoundingClientRect()}
-                top={board.getBoundingClientRect().bottom - 30}
-                left={board.getBoundingClientRect().left - 18}
+                top={board.getBoundingClientRect().bottom - 60}
+                left={board.getBoundingClientRect().left + 9}
                 rotate={45}
               />
               <Ballista
                 id={"ballista-bottom-right"}
                 fireTrigger={ballistas.bottomRightCorner}
                 // boundingClientRect={board.getBoundingClientRect()}
-                top={board.getBoundingClientRect().bottom - 30}
-                left={board.getBoundingClientRect().right - 30}
+                top={board.getBoundingClientRect().bottom - 60}
+                left={board.getBoundingClientRect().right - 60}
                 rotate={315}
               />
             </>
