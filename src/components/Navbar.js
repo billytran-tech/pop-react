@@ -31,7 +31,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     const accessToken = localStorage.getItem("pop-access-token");
 
     const walletBalanceResp = await axios.get(
-      `${process.env.REACT_APP_PROTOCAL}://${process.env.REACT_APP_BASE_URL}/solanaBalance`,
+      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/solanaBalance`,
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
@@ -42,7 +42,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     const accessToken = localStorage.getItem("pop-access-token");
 
     const historyResp = await axios.get(
-      `${process.env.REACT_APP_PROTOCAL}://${process.env.REACT_APP_BASE_URL}/credits/history`,
+      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits/history`,
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
@@ -65,7 +65,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const deposit = async () => {
     const accessToken = localStorage.getItem("pop-access-token");
     const rBlockhashResp = await axios.get(
-      `${process.env.REACT_APP_PROTOCAL}://${process.env.REACT_APP_BASE_URL}/recentBlockhash`,
+      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/recentBlockhash`,
       {
         headers: { Authorization: `Bearer ${accessToken}` },
       }
@@ -95,7 +95,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     const creditsToReceive = depositAmount * 100;
 
     const depositResult = await axios.post(
-      `${process.env.REACT_APP_PROTOCAL}://${process.env.REACT_APP_BASE_URL}/credits`,
+      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits`,
       {
         creditDepositAmount: creditsToReceive,
         tx: result.serialize().toString("base64"),
@@ -113,7 +113,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     console.log(accessToken);
 
     const withdrawResp = await axios.post(
-      `${process.env.REACT_APP_PROTOCAL}://${process.env.REACT_APP_BASE_URL}/credits/withdraw`,
+      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits/withdraw`,
       { withdrawAmount },
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );

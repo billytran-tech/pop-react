@@ -100,7 +100,7 @@ function App() {
           walletContext.signMessage(message).then((signature) => {
             axios
               .post(
-                `${process.env.REACT_APP_PROTOCAL}://${process.env.REACT_APP_BASE_URL}/doLogin`,
+                `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/doLogin`,
                 {
                   publicKey: walletContext.publicKey.toBase58(),
                   signature: bs58.encode(signature),
@@ -126,7 +126,7 @@ function App() {
       const accessToken = localStorage.getItem("pop-access-token");
       axios
         .get(
-          `${process.env.REACT_APP_PROTOCAL}://${process.env.REACT_APP_BASE_URL}/credits`,
+          `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits`,
           {
             headers: { Authorization: `Bearer ${accessToken}` },
           }

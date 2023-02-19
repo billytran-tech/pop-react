@@ -34,7 +34,7 @@ const getPopGameClient = ({
 }) => {
   if (!gameClient) {
     console.log("HOST", process.env.REACT_APP_BASE_URL);
-    gameClient = new Colyseus.Client(`ws://${process.env.REACT_APP_BASE_URL}`);
+    gameClient = new Colyseus.Client(`wss://${process.env.REACT_APP_BASE_URL}`);
 
     // Attempt to join the game here
     gameClient.joinOrCreate("state_handler").then((room_instance) => {
