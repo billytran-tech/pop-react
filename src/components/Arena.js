@@ -33,11 +33,11 @@ function Arena({
 
   const getDartVisibility = (dart, coordinates) => {
     const insideLeftAndRight =
-      dart.x + coordinates.left < coordinates.right &&
-      dart.x + coordinates.left > coordinates.left;
+      dart.x + coordinates.left + 50 < coordinates.right &&
+      dart.x + coordinates.left - 50 > coordinates.left;
     const insideTopAndBottom =
-      dart.y + coordinates.top < coordinates.bottom &&
-      dart.y + coordinates.top > coordinates.top;
+      dart.y + coordinates.top + 50 < coordinates.bottom &&
+      dart.y + coordinates.top - 50 > coordinates.top;
 
     if (insideLeftAndRight && insideTopAndBottom) {
       return "block";
@@ -119,8 +119,8 @@ function Arena({
                     position: "absolute",
                     height: "50px",
                     minWidth: "5px",
-                    marginLeft: "-13px",
-                    marginTop: "-35px",
+                    // marginLeft: "-13px",
+                    // marginTop: "-35px",
                     display: `${getDartVisibility(dart, coordinates)}`,
                   }}
                   src={arrow}

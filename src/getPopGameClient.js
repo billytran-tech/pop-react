@@ -96,6 +96,7 @@ const getPopGameClient = ({
             const currentValue = currentDarts[dart.label];
 
             // console.log("CurrentValue", currentValue);
+            console.log("Dart Change", changes);
             currentValue.x = dart.x;
             currentValue.y = dart.y;
             currentValue.velocity.x = dart.velocity.x;
