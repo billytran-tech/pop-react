@@ -33,7 +33,7 @@ const getPopGameClient = ({
   setError,
 }) => {
   if (!gameClient) {
-    gameClient = new Colyseus.Client("ws://pop-backend.herokuapp.com");
+    gameClient = new Colyseus.Client("wss://pop-backend.herokuapp.com");
 
     // Attempt to join the game here
     gameClient.joinOrCreate("state_handler").then((room_instance) => {
