@@ -33,14 +33,15 @@ const getPopGameClient = ({
   setError,
 }) => {
   if (!gameClient) {
-    gameClient = new Colyseus.Client("wss://pop-backend.herokuapp.com");
+    console.log("HOST", process.env.REACT_APP_BASE_URL);
+    gameClient = new Colyseus.Client(`wss://${process.env.REACT_APP_BASE_URL}`);
 
     // Attempt to join the game here
     gameClient.joinOrCreate("state_handler").then((room_instance) => {
       const room = room_instance;
       // console.log(room_instance.state);
 
-      console.log("Room Players", Array.from(room.state.players.keys()));
+      // console.log("Room Players", Array.from(room.state.players.keys()));
 
       popRoom = room;
       setPopRoom(popRoom);
