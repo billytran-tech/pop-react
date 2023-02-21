@@ -51,6 +51,7 @@ function App() {
   const [showWalletModal, setShowWalletModal] = useState(false);
   const [accessToken, setAccessToken] = useState();
   const [winningPlayer, setWinningPlayer] = useState();
+  const [bettingEndsAt, setBettingEndsAt] = useState();
 
   // TODO: Move this out of here
   const network = WalletAdapterNetwork.Mainnet;
@@ -65,6 +66,8 @@ function App() {
     return players;
   };
 
+  // Alot of these can probably be combined into a signgle object
+  // That way we wouldn't have so many darn sets
   const gameStateFunctions = {
     setPopRoom,
     setPlayers,
@@ -76,6 +79,7 @@ function App() {
     setBallistas,
     setCredits,
     setWinningPlayer,
+    setBettingEndsAt,
   };
 
   useEffect(() => {
@@ -184,6 +188,7 @@ function App() {
               roomClient={popRoom}
               credits={credits}
               winningPlayer={winningPlayer}
+              bettingEndsAt={bettingEndsAt}
             />
           </div>
         </WalletModalProvider>

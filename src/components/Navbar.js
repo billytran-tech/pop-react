@@ -97,7 +97,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     const result = await walletContext.signTransaction(depositTx);
     console.log(result.serialize().toString("base64"));
 
-    const creditsToReceive = depositAmount * 100;
+    const creditsToReceive = depositAmount;
 
     const depositResult = await axios.post(
       `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits`,
@@ -169,7 +169,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
             ref={menuRefOne}
           >
             <img src={solanaLogo} />
-            {credits} Credits
+            {(credits / LAMPORTS_PER_SOL).toFixed(2)} Credits
             <ul
               className={`dropdown-menu ${
                 dropDownOpen ? "active" : "inactive"
@@ -238,7 +238,10 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                 ) : accountItem == 2 ? (
                   <div className="withdraw-item">
                     <div style={{ display: "flex", flexDirection: "row" }}>
-                      <h5>Credit Balance: {credits} </h5>
+                      <h5>
+                        Credit Balance:{" "}
+                        {(credits / LAMPORTS_PER_SOL).toFixed(2)}{" "}
+                      </h5>
                       <img
                         style={{ marginLeft: "10px", marginTop: "2px" }}
                         src={solanaLogo}

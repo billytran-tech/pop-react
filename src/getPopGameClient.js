@@ -30,18 +30,15 @@ const getPopGameClient = ({
   setPopRoom,
   setCredits,
   setWinningPlayer,
+  setBettingEndsAt,
   setError,
 }) => {
   if (!gameClient) {
-    console.log("HOST", process.env.REACT_APP_BASE_URL);
-    gameClient = new Colyseus.Client(`wss://${process.env.REACT_APP_BASE_URL}`);
+    gameClient = new Colyseus.Client(`ws://${process.env.REACT_APP_BASE_URL}`);
 
     // Attempt to join the game here
     gameClient.joinOrCreate("state_handler").then((room_instance) => {
       const room = room_instance;
-      // console.log(room_instance.state);
-
-      // console.log("Room Players", Array.from(room.state.players.keys()));
 
       popRoom = room;
       setPopRoom(popRoom);
@@ -53,7 +50,6 @@ const getPopGameClient = ({
       room.state.darts.onAdd = (dart) => {
         // Do stuff for when a "Player" joins
         logger.debug("Dart Added", dart);
-        // console.log(dart);
 
         const newDart = {
           x: dart.x,
@@ -154,22 +150,6 @@ const getPopGameClient = ({
               [player.sessionId]: changingPlayer,
             };
           });
-
-          // setPlayers((currentPlayers) => {
-          //   const changingPlayer = currentPlayers[sessionId];
-
-          //   console.log("CHANGES FOR PLASYE", changes);
-          //   changingPlayer.credits = player.credits;
-          //   changingPlayer.startingBalloons = player.startingBalloons;
-          //   changingPlayer.remainingBalloons = player.remainingBalloons;
-
-          //   console.log("Changing Player", changingPlayer);
-
-          //   return {
-          //     ...currentPlayers,
-          //     [player.sessionId]: changingPlayer,
-          //   };
-          // });
         };
       };
 
@@ -183,8 +163,6 @@ const getPopGameClient = ({
             color: balloon.owner.balloonColor,
           };
 
-          // console.log("New Balloon", newBalloon);
-
           return {
             ...currentBalloons,
             [balloon.label]: newBalloon,
@@ -196,7 +174,6 @@ const getPopGameClient = ({
           setBalloons((currentBalloonValues) => {
             const currentValue = currentBalloonValues[balloon.label];
 
-            // console.log("Update Baloon", new Date());
             currentValue.x = balloon.x;
             currentValue.y = balloon.y;
 
@@ -250,6 +227,10 @@ const getPopGameClient = ({
 
           if (change.field == "winningPlayer") {
             setWinningPlayer(change.value);
+          }
+
+          if (change.field === "bettingEndsAt") {
+            setBettingEndsAt(change.value);
           }
         });
       };

@@ -8,15 +8,36 @@ import yellowBalloon from "../assets/img/balloons/yellow_balloon.png";
 import purpleBalloon from "../assets/img/balloons/purple_balloon.png";
 
 import { range } from "lodash";
+import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 
 const maxBalloonCount = 10;
 
 // TODO: Move this common lookup somewhere else
 const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
 
-function Interface({ player, roomClient, gameState, credits, winningPlayer }) {
+function Interface({
+  player,
+  roomClient,
+  gameState,
+  credits,
+  winningPlayer,
+  bettingEndsAt,
+}) {
   const [balloonCount, setBalloonCount] = useState(5);
   const [playerBalloonColor, setPlayerBalloonColor] = useState();
+  const [timeUntilBettingEnds, setTimeUntilBettingEnds] = useState();
+
+  // Return the number of seconds until betting ends
+  const getSecondsUntilBettingEnds = () => {
+    const now = new Date().getTime();
+    const timeRemainingForBetting = bettingEndsAt - now;
+
+    if (timeRemainingForBetting > 0) {
+      return Math.ceil(timeRemainingForBetting / 1000);
+    } else {
+      return 0;
+    }
+  };
 
   // console.log("interface Players", player);
   const onRemoveClick = () => {
@@ -46,6 +67,16 @@ function Interface({ player, roomClient, gameState, credits, winningPlayer }) {
     if (player?.balloonColor) {
       setPlayerBalloonColor(player.balloonColor);
     }
+
+    const refreshClockTimer = setInterval(() => {
+      console.log("Updating Clock");
+      setTimeUntilBettingEnds(getSecondsUntilBettingEnds());
+    }, 200);
+
+    return () => {
+      console.log("clearing interbal");
+      clearInterval(refreshClockTimer);
+    };
   }, [player, player?.remainingBalloons, gameState]);
 
   return (
@@ -55,11 +86,23 @@ function Interface({ player, roomClient, gameState, credits, winningPlayer }) {
           style={{
             display: "flex",
             flexBasis: "33.33%",
+            width: "100%",
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div>Game State: {gameState}</div>
-            <div>Player Credits: {credits}</div>
+          <div
+            style={{ display: "flex", flexDirection: "column", width: "100%" }}
+          >
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "space-between",
+              }}
+            >
+              <h3>Betting Ends in: {timeUntilBettingEnds}</h3>
+              <h3>Game State: {gameState}</h3>
+            </div>
+            <div>Player Credits: {(credits / LAMPORTS_PER_SOL).toFixed(2)}</div>
             {winningPlayer && (
               <div>
                 <strong>Winning Player: {winningPlayer}</strong>
