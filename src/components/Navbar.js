@@ -18,7 +18,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const [dropDownOpen, setDropDownOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountItem, setAccountItem] = useState(1);
-  const [walletSolBalance, setWalletSolBalance] = useState();
+  const [walletSolBalance, setWalletSolBalance] = useState(0);
   const [history, setHistory] = useState();
   const [withdrawAmount, setWithdrawAmount] = useState();
   const [depositAmount, setDepositAmount] = useState(0);
@@ -33,6 +33,11 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     const walletBalanceResp = await axios.get(
       `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/solanaBalance`,
       { headers: { Authorization: `Bearer ${accessToken}` } }
+    );
+
+    console.log(
+      "walletBalanceResp.data.solanaBalance.walletBalance",
+      walletBalanceResp.data.solanaBalance.walletBalance
     );
 
     setWalletSolBalance(walletBalanceResp.data.solanaBalance.walletBalance); // Awful Naming
@@ -110,8 +115,6 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     console.log("Withdrawing Some Credits");
     const accessToken = localStorage.getItem("pop-access-token");
 
-    console.log(accessToken);
-
     const withdrawResp = await axios.post(
       `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits/withdraw`,
       { withdrawAmount },
@@ -131,10 +134,8 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     document.addEventListener("mousedown", handler);
 
     if (!walletSolBalance) {
-      console.log("Fetching SOl Balance");
-
-      const walletSolBalance = getWalletBalance().then((balance) => {
-        console.log("Balance is", walletSolBalance);
+      getWalletBalance().then((balance) => {
+        console.log("Balance is", balance);
       });
     }
 
@@ -148,7 +149,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     return () => {
       document.removeEventListener("mousedown", handler);
     };
-  }, [walletSolBalance, credits]);
+  }, [walletSolBalance, credits, walletContext]);
 
   return (
     <div className="navbar">
@@ -233,11 +234,16 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       ></input>
                       <button onClick={deposit}>Deposit</button>
                     </div>
-                    Credits {depositAmount ? `~${depositAmount * 100}` : 0}
                   </div>
                 ) : accountItem == 2 ? (
                   <div className="withdraw-item">
-                    <h5>Credit Balance: {credits}</h5>
+                    <div style={{ display: "flex", flexDirection: "row" }}>
+                      <h5>Credit Balance: {credits} </h5>
+                      <img
+                        style={{ marginLeft: "10px", marginTop: "2px" }}
+                        src={solanaLogo}
+                      />
+                    </div>
                     <div className="container">
                       <input
                         onChange={setPendingWithdraw}
@@ -246,8 +252,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       <button onClick={withdraw}>Withdraw</button>
                     </div>
                     <h5>
-                      (Sol: ~<img src={solanaLogo} />
-                      {(Number(withdrawAmount) / 100).toFixed(2)})
+                      {/* {(Number(withdrawAmount) / 100).toFixed(2)}) */}
                     </h5>
                   </div>
                 ) : (
