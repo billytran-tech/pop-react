@@ -16,7 +16,7 @@ function Wallet({ setWalletContext }) {
       connected,
       connecting,
     });
-  }, [connected]);
+  }, [connected, publicKey]);
 
   return <WalletMultiButton />;
 }

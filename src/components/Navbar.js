@@ -134,9 +134,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     document.addEventListener("mousedown", handler);
 
     if (!walletSolBalance) {
-      getWalletBalance().then((balance) => {
-        console.log("Balance is", balance);
-      });
+      getWalletBalance();
     }
 
     if (!history) {
@@ -149,7 +147,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     return () => {
       document.removeEventListener("mousedown", handler);
     };
-  }, [walletSolBalance, credits, walletContext]);
+  }, [walletContext?.connected]);
 
   return (
     <div className="navbar">

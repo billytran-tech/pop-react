@@ -15,7 +15,6 @@ import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
 import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
 import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
 import axios from "axios";
-import { Buffer } from "buffer";
 import bs58 from "bs58";
 import * as buffer from "buffer";
 
@@ -52,6 +51,8 @@ function App() {
   const [accessToken, setAccessToken] = useState();
   const [winningPlayer, setWinningPlayer] = useState();
   const [bettingEndsAt, setBettingEndsAt] = useState();
+  const [pubKey, setPubkey] = useState();
+  const [winningWallet, setWinningWallet] = useState();
 
   // TODO: Move this out of here
   const network = WalletAdapterNetwork.Mainnet;
@@ -65,6 +66,27 @@ function App() {
   const getCurrentPlayers = () => {
     return players;
   };
+
+  // // On the message signaling the winning player,
+  // // check if its this client, then update the balace if it is
+  // const handleWinningPlayerBroadcast = (winningWallet, newCreditBalance) => {
+  //   // function handleWinningPlayerBroadcast(winningWallet, newCreditBalance) {
+  //   console.log("Pubkey", pubKey);
+  //   console.log(
+  //     "Handling winner wallet",
+  //     walletContext.publicKey.toBase58(),
+  //     winningWallet,
+  //     newCreditBalance
+  //   );
+  //   if (!walletContext?.publicKey) {
+  //     return;
+  //   }
+
+  //   if (walletContext.publicKey.toBase58() === winningWallet) {
+  //     console.log("Updating winners wallet balance");
+  //     setCredits(newCreditBalance);
+  //   }
+  // };
 
   // Alot of these can probably be combined into a signgle object
   // That way we wouldn't have so many darn sets
@@ -80,14 +102,17 @@ function App() {
     setCredits,
     setWinningPlayer,
     setBettingEndsAt,
+    setWinningWallet,
   };
 
   useEffect(() => {
+    if (walletContext && walletContext.publicKey) {
+      setPubkey(walletContext.publicKey.toBase58());
+    }
+
     // TODO: Move this flow to another file. Cluttering up this file
     // If we're not logged in try to do the login flow
     if (!loggedIn && walletContext) {
-      console.log("Wallet Context", walletContext);
-
       if (walletContext.connected && walletContext.publicKey) {
         // Check if the access token is in localstorage
         const accessToken = localStorage.getItem("pop-access-token");
@@ -126,6 +151,7 @@ function App() {
     }
 
     if (loggedIn) {
+      // Do we need to fetch this every time?
       // Get Credit Balance
       const accessToken = localStorage.getItem("pop-access-token");
       axios
@@ -145,7 +171,17 @@ function App() {
       client = gameClient.getPopGameClient(gameStateFunctions);
       console.log("PopRoom", gameClient);
     }
-  }, [walletContext, loggedIn]);
+
+    // Handle the winning wallet being set, then clear it
+    if (winningWallet) {
+      if (pubKey === winningWallet.winnerWallet) {
+        console.log("Setting New Credit balance");
+
+        setCredits(winningWallet.newCreditBalance);
+        setWinningWallet();
+      }
+    }
+  }, [walletContext?.connected, loggedIn, winningWallet]);
 
   const markPoppedAnimationRun = (balloon) => {
     balloon.poppedAnimationRun = true;

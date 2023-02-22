@@ -1,12 +1,8 @@
 import * as Colyseus from "colyseus.js";
 import logger from "loglevel";
 
-import balloonAssets from "./assetObjects/balloons";
-
 let gameClient;
 let popRoom;
-
-const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
 
 const poppingAudio = new Audio("./assets/sounds/balloon_popping.mp3");
 const poppingAlt = new Audio("./assets/sounds/balloon_popping_alt.mp3");
@@ -20,6 +16,8 @@ export const translateBalloonState = {
 };
 
 // Place to put colyseus client build up stuff?
+// A lot of this stuff needs to be collapsed into common objects just
+// to make things easier to reason about
 const getPopGameClient = ({
   setPlayers,
   setBalloons,
@@ -31,6 +29,7 @@ const getPopGameClient = ({
   setCredits,
   setWinningPlayer,
   setBettingEndsAt,
+  setWinningWallet,
   setError,
 }) => {
   if (!gameClient) {
@@ -76,8 +75,6 @@ const getPopGameClient = ({
         const labelTokenLength = dart.label.split("_").length;
         const cornerFiring = dart.label.split("_")[labelTokenLength - 1];
 
-        console.log("Corner firing", cornerFiring);
-
         // Increment the dart toggle to trigger the ballista animation
         setBallistas((currentBallistas) => {
           console.log("Setting ballista value");
@@ -93,8 +90,6 @@ const getPopGameClient = ({
           setDarts((currentDarts) => {
             const currentValue = currentDarts[dart.label];
 
-            // console.log("CurrentValue", currentValue);
-            console.log("Dart Change", changes);
             currentValue.x = dart.x;
             currentValue.y = dart.y;
             currentValue.velocity.x = dart.velocity.x;
@@ -249,6 +244,15 @@ const getPopGameClient = ({
         console.log("Balloon Success", msg);
         // Refresh user balance
         setCredits(msg.balance);
+      });
+
+      room.onMessage("game-winner", (msg) => {
+        const winnerWallet = msg.winnerWallet;
+        const newCreditBalance = msg.newBalance;
+
+        console.log("Winner message", msg);
+
+        setWinningWallet({ winnerWallet, newCreditBalance });
       });
     });
   }
