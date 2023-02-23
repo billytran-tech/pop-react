@@ -47,7 +47,7 @@ function Arena({
   };
 
   return (
-    <div className="arena">
+    <div style={{ marginLeft: "auto" }} className="arena">
       <div id="board">
         <>
           {board && (

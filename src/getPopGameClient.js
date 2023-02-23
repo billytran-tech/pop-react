@@ -250,8 +250,6 @@ const getPopGameClient = ({
         const winnerWallet = msg.winnerWallet;
         const newCreditBalance = msg.newBalance;
 
-        console.log("Winner message", msg);
-
         setWinningWallet({ winnerWallet, newCreditBalance });
       });
     });

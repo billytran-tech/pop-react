@@ -17,8 +17,12 @@ import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
 import axios from "axios";
 import bs58 from "bs58";
 import * as buffer from "buffer";
+import PopChat from "./PopChat";
+import ChatBox from "../src/components/ChatBox";
 
 let client;
+let popChat;
+
 logger.setLevel(logger.levels.DEBUG);
 
 // const PopGameState = {
@@ -53,6 +57,9 @@ function App() {
   const [bettingEndsAt, setBettingEndsAt] = useState();
   const [pubKey, setPubkey] = useState();
   const [winningWallet, setWinningWallet] = useState();
+
+  const [chatRoomClient, setChatRoomClient] = useState();
+  const [chatRoomMessages, setChatRoomMessages] = useState();
 
   // TODO: Move this out of here
   const network = WalletAdapterNetwork.Mainnet;
@@ -167,9 +174,17 @@ function App() {
         });
     }
 
+    // Connect to the game room and the chat
     if (!client) {
+      console.log("Getting Room Client"); // How many times do you get called
       client = gameClient.getPopGameClient(gameStateFunctions);
-      console.log("PopRoom", gameClient);
+
+      console.log("Connecting to Chat Room");
+      popChat = new PopChat(client, setChatRoomMessages);
+      popChat.setUpEvents().then((chatRoomClient) => {
+        console.log("SETTING CHAT ROOM");
+        setChatRoomClient(chatRoomClient);
+      });
     }
 
     // Handle the winning wallet being set, then clear it
@@ -206,18 +221,31 @@ function App() {
               setWalletContext={setWalletContext}
             />
             <Sidebar />
-            <Arena
-              players={players}
-              balloons={balloons}
-              ballistas={ballistas}
-              darts={darts}
-              setAnimationRun={markPoppedAnimationRun}
-              gameState={gameState}
-              player={players[playerSessionId]}
-              roomClient={popRoom}
-              // This feels wrong
-            />
-            {/* <Debug players={players} balloons={balloons} /> */}
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+              }}
+            >
+              <div style={{ marginLeft: "auto" }}></div>
+              <Arena
+                players={players}
+                balloons={balloons}
+                ballistas={ballistas}
+                darts={darts}
+                setAnimationRun={markPoppedAnimationRun}
+                gameState={gameState}
+                player={players[playerSessionId]}
+                roomClient={popRoom}
+                // This feels wrong
+              />
+              {/* <Debug players={players} balloons={balloons} /> */}
+              <ChatBox
+                chatRoomClient={chatRoomClient}
+                messages={popChat?.chatHistory}
+              />
+            </div>
+
             <Interface
               gameState={gameState}
               player={players[playerSessionId]}
