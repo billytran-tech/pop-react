@@ -4,7 +4,7 @@ import { useState } from "react";
 class PopChat {
   static defaultGlobal = "pop-global";
 
-  CHAT_HISTORY_MAX_LENGTH = 100;
+  CHAT_HISTORY_MAX_LENGTH = 20;
 
   chatHistory;
   roomName;
@@ -24,8 +24,6 @@ class PopChat {
   }
 
   async setUpEvents() {
-    console.log("Setting up chat events");
-
     const chatRoom = await this.colyseusClient.joinOrCreate(
       this.chatRoom || PopChat.defaultGlobal
     );
@@ -36,15 +34,31 @@ class PopChat {
       this.setChatData(historyData);
     });
 
-    // Receive Broadcast on the frontend
+    // Receive Broadcast on the frontend when someone sends a new message
     chatRoom.onMessage("chat-messages", (messagePayload) => {
-      // Push the message into histor to serve it back later
-      console.log("Chat message");
-      this.addMessageToChatHistory(messagePayload.message);
-      console.log(this.chatHistory);
+      console.log("Rx", messagePayload);
+      this.addMessageToChatHistory(messagePayload.chatMessage);
 
       this.setChatData((currentHistory) => {
-        return [...currentHistory, messagePayload.message];
+        return [...currentHistory, messagePayload.chatMessage];
+      });
+    });
+
+    chatRoom.onMessage("handle-change", (handleChange) => {
+      console.log("Handle Change", handleChange);
+
+      this.setChatData((currentChatData) => {
+        const updatedChatData = currentChatData.map((chatMessage) => {
+          if (chatMessage.publickKey === handleChange.userPubkey) {
+            chatMessage.chatHandle = handleChange.newHandle;
+
+            return chatMessage;
+          } else {
+            return chatMessage;
+          }
+        });
+
+        return updatedChatData;
       });
     });
 

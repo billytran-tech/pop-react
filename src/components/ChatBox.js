@@ -1,6 +1,4 @@
-import axios from "axios";
 import { useEffect } from "react";
-// import {}
 
 function ChatBox({ chatRoomClient, messages }) {
   const testMessages = [
@@ -15,12 +13,13 @@ function ChatBox({ chatRoomClient, messages }) {
     const jwt = localStorage.getItem("pop-access-token");
     const handleInput = document.getElementById("handle");
 
-    console.log("updating handle to", handleInput);
+    console.log("updating handle to", handleInput.value);
 
-    await chatRoomClient.send("handle-update", { handle: handleInput, jwt });
+    await chatRoomClient.send("set-handle", {
+      newHandle: handleInput.value,
+      jwt,
+    });
   };
-
-  console.log("Messages", messages);
 
   const sendMessageToChatRoom = async () => {
     const jwt = localStorage.getItem("pop-access-token");
@@ -29,12 +28,10 @@ function ChatBox({ chatRoomClient, messages }) {
     const message = chatInput.value;
     if (message.trim().length == 0) return;
 
-    // console.log(chatRoomClient);
     await chatRoomClient.send("message", { jwt, message: chatInput.value });
   };
 
-  useEffect(() => {}, [messages]);
-
+  console.log("messages", messages);
   return (
     <div
       style={{
@@ -47,7 +44,11 @@ function ChatBox({ chatRoomClient, messages }) {
       <input id="handle"></input>
       {messages &&
         messages.map((chatMessage, index) => {
-          return <div key={index}>{`${chatMessage}`}</div>;
+          return (
+            <div
+              key={index}
+            >{`[${chatMessage.chatHandle}]:${chatMessage.message}`}</div>
+          );
         })}
       <div style={{ marginTop: "auto" }}>
         <button onClick={sendMessageToChatRoom}>Send Message</button>
