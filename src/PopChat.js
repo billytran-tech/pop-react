@@ -28,6 +28,7 @@ class PopChat {
       this.chatRoom || PopChat.defaultGlobal
     );
 
+    // Receiveing for the history backend
     chatRoom.onMessage("history-data", (historyData) => {
       console.log("Receiving Chat History", historyData);
       this.chatHistory = historyData;
@@ -44,12 +45,15 @@ class PopChat {
       });
     });
 
+    // Receive
     chatRoom.onMessage("handle-change", (handleChange) => {
       console.log("Handle Change", handleChange);
 
       this.setChatData((currentChatData) => {
         const updatedChatData = currentChatData.map((chatMessage) => {
-          if (chatMessage.publickKey === handleChange.userPubkey) {
+          console.log(chatMessage);
+
+          if (chatMessage.publicKey === handleChange.userPubKey) {
             chatMessage.chatHandle = handleChange.newHandle;
 
             return chatMessage;
