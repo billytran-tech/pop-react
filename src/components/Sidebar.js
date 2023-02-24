@@ -3,7 +3,7 @@ import "../assets/styles/sidebar.css";
 import hamburger from "../assets/img/hamburger.png";
 import GameTabs from "./GameTabs";
 
-function Sidebar(menuopen) {
+function Sidebar({ setPopRoomKey, roomClient }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -37,7 +37,7 @@ function Sidebar(menuopen) {
             </ul>
           </aside>
           <aside>
-            <GameTabs />
+            <GameTabs setPopRoomKey={setPopRoomKey} roomClient={roomClient} />
           </aside>
         </div>
       </div>

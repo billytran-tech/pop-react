@@ -1,22 +1,17 @@
 import { useEffect } from "react";
 
 function ChatBox({ chatRoomClient, messages }) {
-  const testMessages = [
-    { userHandle: "Joonbas", message: "Hello" },
-    { userHandle: "Toast", message: "World" },
-    { userHandle: "Chungus", message: " Test" },
-  ];
-
   // TODO: Add endpoint to update handle
   // TODO: Add some validations here
   const setHandle = async () => {
     const jwt = localStorage.getItem("pop-access-token");
     const handleInput = document.getElementById("handle");
 
-    console.log("updating handle to", handleInput.value);
+    const newHandle = handleInput.value;
+    if (newHandle.trim().length == 0) return;
 
     await chatRoomClient.send("set-handle", {
-      newHandle: handleInput.value,
+      newHandle,
       jwt,
     });
   };
@@ -31,7 +26,6 @@ function ChatBox({ chatRoomClient, messages }) {
     await chatRoomClient.send("message", { jwt, message: chatInput.value });
   };
 
-  console.log("messages", messages);
   return (
     <div
       style={{

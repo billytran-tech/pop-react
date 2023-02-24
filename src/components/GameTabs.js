@@ -1,10 +1,7 @@
 import "../assets/styles/gametabs.css";
-import solanaLogo from "../assets/img/solana_image_transparent.png";
 import { useState } from "react";
 
-import Interface from "./Interface";
-
-function GameTabs() {
+function GameTabs({ setPopRoomKey, roomClient }) {
   const [accountItem, setAccountItem] = useState(1);
 
   return (
@@ -14,6 +11,8 @@ function GameTabs() {
           className={accountItem == 1 ? `game-tab-active` : `game-tab`}
           onClick={() => {
             setAccountItem(1);
+            roomClient?.leave();
+            setPopRoomKey("pop_0_1");
           }}
         >
           0.1 SOL
@@ -22,73 +21,41 @@ function GameTabs() {
           className={accountItem == 2 ? `game-tab-active` : `game-tab`}
           onClick={() => {
             setAccountItem(2);
+            roomClient?.leave();
+            setPopRoomKey("pop_0_2");
           }}
         >
           0.2 SOL
         </li>
         <li
-          className={accountItem == 3 ? `game-tab-active` : `game-tab`}
-          onClick={() => {
-            setAccountItem(3);
-          }}
-        >
-          0.3 SOL
-        </li>
-        <li
-          className={accountItem == 4 ? `game-tab-active` : `game-tab`}
-          onClick={() => {
-            setAccountItem(4);
-          }}
-        >
-          0.4 SOL
-        </li>
-        <li
           className={accountItem == 5 ? `game-tab-active` : `game-tab`}
           onClick={() => {
             setAccountItem(5);
+            roomClient?.leave();
+            setPopRoomKey("pop_0_5");
           }}
         >
-          1.0 SOL
+          0.5 SOL
         </li>
         <li
           className={accountItem == 6 ? `game-tab-active` : `game-tab`}
           onClick={() => {
             setAccountItem(6);
+            roomClient?.leave();
+            setPopRoomKey("pop_1_0");
           }}
         >
-          2.0 SOL
+          1.0 SOL
         </li>
         <li
           className={accountItem == 7 ? `game-tab-active` : `game-tab`}
           onClick={() => {
             setAccountItem(7);
+            roomClient?.leave();
+            setPopRoomKey("pop_2_0");
           }}
         >
-          3.0 SOL
-        </li>
-        <li
-          className={accountItem == 8 ? `game-tab-active` : `game-tab`}
-          onClick={() => {
-            setAccountItem(8);
-          }}
-        >
-          5.0 SOL
-        </li>
-        <li
-          className={accountItem == 9 ? `game-tab-active` : `game-tab`}
-          onClick={() => {
-            setAccountItem(9);
-          }}
-        >
-          8.0 SOL
-        </li>
-        <li
-          className={accountItem == 10 ? `game-tab-active` : `game-tab`}
-          onClick={() => {
-            setAccountItem(10);
-          }}
-        >
-          9.0 SOL
+          2.0 SOL
         </li>
       </ul>
     </div>

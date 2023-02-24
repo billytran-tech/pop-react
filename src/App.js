@@ -48,7 +48,9 @@ function App() {
     bottomRightCorner: 0,
     bottomLeftCorner: 0,
   });
-  const [popRoom, setPopRoom] = useState();
+  const [popRoomClient, setPopRoomClient] = useState();
+  const [popRoomKey, setPopRoomKey] = useState("pop_0_1");
+
   const [loggedIn, setLoggedIn] = useState(false);
   const [walletContext, setWalletContext] = useState();
   const [showWalletModal, setShowWalletModal] = useState(false);
@@ -59,7 +61,7 @@ function App() {
   const [winningWallet, setWinningWallet] = useState();
 
   const [chatRoomClient, setChatRoomClient] = useState();
-  const [chatRoomMessages, setChatRoomMessages] = useState();
+  const [chatRoomMessages, setChatRoomMessages] = useState("");
 
   // TODO: Move this out of here
   const network = WalletAdapterNetwork.Mainnet;
@@ -74,31 +76,10 @@ function App() {
     return players;
   };
 
-  // // On the message signaling the winning player,
-  // // check if its this client, then update the balace if it is
-  // const handleWinningPlayerBroadcast = (winningWallet, newCreditBalance) => {
-  //   // function handleWinningPlayerBroadcast(winningWallet, newCreditBalance) {
-  //   console.log("Pubkey", pubKey);
-  //   console.log(
-  //     "Handling winner wallet",
-  //     walletContext.publicKey.toBase58(),
-  //     winningWallet,
-  //     newCreditBalance
-  //   );
-  //   if (!walletContext?.publicKey) {
-  //     return;
-  //   }
-
-  //   if (walletContext.publicKey.toBase58() === winningWallet) {
-  //     console.log("Updating winners wallet balance");
-  //     setCredits(newCreditBalance);
-  //   }
-  // };
-
   // Alot of these can probably be combined into a signgle object
   // That way we wouldn't have so many darn sets
   const gameStateFunctions = {
-    setPopRoom,
+    setPopRoomClient,
     setPlayers,
     setBalloons,
     setGameState,
@@ -175,10 +156,10 @@ function App() {
     }
 
     // Connect to the game room and the chat
-    if (!client) {
-      console.log("Getting Room Client"); // How many times do you get called
-      client = gameClient.getPopGameClient(gameStateFunctions);
+    console.log("Getting Room Client"); // How many times do you get called
+    client = gameClient.getPopGameClient(popRoomKey, gameStateFunctions);
 
+    if (!popChat && client) {
       console.log("Connecting to Chat Room");
       popChat = new PopChat(client, setChatRoomMessages);
       popChat.setUpEvents().then((chatRoomClient) => {
@@ -196,7 +177,7 @@ function App() {
         setWinningWallet();
       }
     }
-  }, [walletContext?.connected, loggedIn, winningWallet]);
+  }, [walletContext?.connected, loggedIn, winningWallet, popRoomKey]);
 
   const markPoppedAnimationRun = (balloon) => {
     balloon.poppedAnimationRun = true;
@@ -220,7 +201,7 @@ function App() {
               walletContext={walletContext}
               setWalletContext={setWalletContext}
             />
-            <Sidebar />
+            <Sidebar setPopRoomKey={setPopRoomKey} roomClient={popRoomClient} />
             <div
               style={{
                 display: "flex",
@@ -236,7 +217,7 @@ function App() {
                 setAnimationRun={markPoppedAnimationRun}
                 gameState={gameState}
                 player={players[playerSessionId]}
-                roomClient={popRoom}
+                roomClient={popRoomClient}
                 // This feels wrong
               />
               {/* <Debug players={players} balloons={balloons} /> */}
@@ -249,7 +230,7 @@ function App() {
             <Interface
               gameState={gameState}
               player={players[playerSessionId]}
-              roomClient={popRoom}
+              roomClient={popRoomClient}
               credits={credits}
               winningPlayer={winningPlayer}
               bettingEndsAt={bettingEndsAt}
