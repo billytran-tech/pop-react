@@ -134,7 +134,7 @@ const getPopGameClient = (
         setPlayers((currentPlayers) => {
           const changingPlayer = currentPlayers[sessionId];
 
-          changes.map((change) => {
+          changes.forEach((change) => {
             changingPlayer[change.field] = change.value;
           });
 
@@ -170,8 +170,8 @@ const getPopGameClient = (
           currentValue.x = balloon.x;
           currentValue.y = balloon.y;
 
-          changes.map((change) => {
-            if (change.field == "balloonState") {
+          changes.forEach((change) => {
+            if (change.field === "balloonState") {
               const newBalloonSate = translateBalloonState[change.value];
               const previousBallonState =
                 translateBalloonState[change.previousValue];
@@ -179,8 +179,8 @@ const getPopGameClient = (
 
               // Catch the popping edge
               if (
-                newBalloonSate == "popped" &&
-                previousBallonState == "unpopped"
+                newBalloonSate === "popped" &&
+                previousBallonState === "unpopped"
               ) {
                 // Play a random popping sound from the popping sounds arrays
                 const randomPopSoundsIndex = Math.floor(
@@ -210,12 +210,12 @@ const getPopGameClient = (
 
     // General Room Infomation
     room.state.onChange = (changes) => {
-      changes.map((change) => {
-        if (change.field == "currentGameState") {
+      changes.forEach((change) => {
+        if (change.field === "currentGameState") {
           setGameState(change.value);
         }
 
-        if (change.field == "winningPlayer") {
+        if (change.field === "winningPlayer") {
           setWinningPlayer(change.value);
         }
 
@@ -249,8 +249,10 @@ const getPopGameClient = (
   return gameClient;
 };
 
-export default {
+const gameClientObject = {
   getPopGameClient,
   gameClient,
   popRoom,
 };
+
+export default gameClientObject;

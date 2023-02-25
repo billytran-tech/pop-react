@@ -63,14 +63,13 @@ function Balloon({ balloon, coordinateOffset, isPopped }) {
       id={`${balloon.label}`}
       className={"balloon"}
       style={{
-        top: `${balloon.y + coordinateOffset.top - 24}px`,
-        left: `${balloon.x + coordinateOffset.left - 24}px`,
         transition: "all 0.05s",
         position: "absolute",
         height: "100px",
         minWidth: "34px",
         marginLeft: "-32px",
         marginTop: "-26px",
+        translate: `${balloon.x}px ${balloon.y}px`,
       }}
       src={getBalloonImage(balloon)}
       // src={balloonAssets.redBalloon.poppingFrames.frame}
