@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 // Handles connection to the chat room and anything else
 class PopChat {
   static defaultGlobal = "pop-global";
@@ -13,14 +11,12 @@ class PopChat {
   lastMessageReceivedAt;
   setChatData; // Use state function
 
-  constructor(colyseusClient, setChatData, roomName) {
+  constructor(colyseusClient, roomName) {
     this.colyseusClient = colyseusClient;
 
     if (roomName) {
       this.roomName = roomName;
     }
-
-    this.setChatData = setChatData;
   }
 
   async setUpEvents() {
@@ -31,36 +27,25 @@ class PopChat {
     // Receiveing for the history backend
     chatRoom.onMessage("history-data", (historyData) => {
       this.chatHistory = historyData;
-      this.setChatData(historyData);
     });
 
     // Receive Broadcast on the frontend when someone sends a new message
     chatRoom.onMessage("chat-messages", (messagePayload) => {
       this.addMessageToChatHistory(messagePayload.chatMessage);
-
-      this.setChatData((currentHistory) => {
-        return [...currentHistory, messagePayload.chatMessage];
-      });
     });
 
     // Receive
     chatRoom.onMessage("handle-change", (handleChange) => {
-      this.setChatData((currentChatData) => {
-        const updatedChatData = currentChatData.map((chatMessage) => {
-          if (chatMessage.publicKey === handleChange.userPubKey) {
-            chatMessage.chatHandle = handleChange.newHandle;
+      this.chatHistory.map((chatMessage) => {
+        if (chatMessage.publicKey === handleChange.userPubKey) {
+          chatMessage.chatHandle = handleChange.newHandle;
 
-            return chatMessage;
-          } else {
-            return chatMessage;
-          }
-        });
-
-        return updatedChatData;
+          return chatMessage;
+        } else {
+          return chatMessage;
+        }
       });
     });
-
-    chatRoom.send("history"); // Tell the backend you want the history
 
     return chatRoom;
   }

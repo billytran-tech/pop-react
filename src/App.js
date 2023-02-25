@@ -30,7 +30,6 @@ window.Buffer = buffer.Buffer;
 function App() {
   const [gameState, setGameState] = useState("purgatory"); // starting, betting, ...
   const [balloons, setBalloons] = useState();
-  const [bet, setBet] = useState(0);
   const [players, setPlayers] = useState({}); // All of the players
   const [credits, setCredits] = useState(0);
   const [playerSessionId, setPlayerSessionId] = useState(); // This player
@@ -46,15 +45,12 @@ function App() {
 
   const [loggedIn, setLoggedIn] = useState(false);
   const [walletContext, setWalletContext] = useState();
-  const [showWalletModal, setShowWalletModal] = useState(false);
-  const [accessToken, setAccessToken] = useState();
   const [winningPlayer, setWinningPlayer] = useState();
   const [bettingEndsAt, setBettingEndsAt] = useState();
   const [pubKey, setPubkey] = useState();
   const [winningWallet, setWinningWallet] = useState();
 
   const [chatRoomClient, setChatRoomClient] = useState();
-  const [chatRoomMessages, setChatRoomMessages] = useState("");
 
   // TODO: Move this out of here
   const network = WalletAdapterNetwork.Mainnet;
@@ -99,8 +95,6 @@ function App() {
         const accessToken = localStorage.getItem("pop-access-token");
 
         if (accessToken) {
-          // Probably need to check if the jwt is expired
-          setAccessToken(accessToken);
           setLoggedIn(true);
         } else {
           const message = new TextEncoder().encode(
@@ -151,7 +145,7 @@ function App() {
     client = gameClient.getPopGameClient(popRoomKey, gameStateFunctions);
 
     if (!popChat && client) {
-      popChat = new PopChat(client, setChatRoomMessages);
+      popChat = new PopChat(client);
       popChat.setUpEvents().then((chatRoomClient) => {
         setChatRoomClient(chatRoomClient);
       });
