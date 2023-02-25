@@ -1,14 +1,14 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import balloonAssets from "../assetObjects/balloons";
 
 const getBalloonImage = (balloon) => {
-  return balloon.color == "red"
+  return balloon.color === "red"
     ? balloonAssets.redBalloon.img
-    : balloon.color == "blue"
+    : balloon.color === "blue"
     ? balloonAssets.blueBalloon.img
-    : balloon.color == "pink"
+    : balloon.color === "pink"
     ? balloonAssets.pinkBalloon.img
-    : balloon.color == "yellow"
+    : balloon.color === "yellow"
     ? balloonAssets.yellowBalloon.img
     : balloonAssets.purpleBalloon.img;
 };
@@ -51,7 +51,7 @@ function Balloon({ balloon, coordinateOffset, isPopped }) {
     }
   };
 
-  if (balloon.balloonState == "popped" && !animationStarted) {
+  if (balloon.balloonState === "popped" && !animationStarted) {
     setAnimationStarted(true);
     requestAnimationFrame(runBalloonPopAnimation);
   }
@@ -62,6 +62,7 @@ function Balloon({ balloon, coordinateOffset, isPopped }) {
       key={`${balloon.label}`}
       id={`${balloon.label}`}
       className={"balloon"}
+      alt=""
       style={{
         transition: "all 0.05s",
         position: "absolute",
