@@ -25,13 +25,6 @@ let popChat;
 
 logger.setLevel(logger.levels.DEBUG);
 
-// const PopGameState = {
-//   starting: 0,
-//   betting
-// }
-
-// PopGameState.starting == PopGameState[gameState]
-
 window.Buffer = buffer.Buffer;
 
 function App() {
@@ -150,20 +143,16 @@ function App() {
           }
         )
         .then((resp) => {
-          console.log("balance", resp);
           setCredits(resp.data.balance);
         });
     }
 
     // Connect to the game room and the chat
-    console.log("Getting Room Client"); // How many times do you get called
     client = gameClient.getPopGameClient(popRoomKey, gameStateFunctions);
 
     if (!popChat && client) {
-      console.log("Connecting to Chat Room");
       popChat = new PopChat(client, setChatRoomMessages);
       popChat.setUpEvents().then((chatRoomClient) => {
-        console.log("SETTING CHAT ROOM");
         setChatRoomClient(chatRoomClient);
       });
     }
@@ -171,8 +160,6 @@ function App() {
     // Handle the winning wallet being set, then clear it
     if (winningWallet) {
       if (pubKey === winningWallet.winnerWallet) {
-        console.log("Setting New Credit balance");
-
         setCredits(winningWallet.newCreditBalance);
         setWinningWallet();
       }

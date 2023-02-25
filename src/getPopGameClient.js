@@ -45,8 +45,6 @@ const getPopGameClient = (
 
     popRoom = room;
     setPopRoomClient(popRoom);
-
-    console.log("Room Instance", room);
     setPlayerSessionId(room.sessionId);
 
     // Set up darts
@@ -79,8 +77,6 @@ const getPopGameClient = (
 
       // Increment the dart toggle to trigger the ballista animation
       setBallistas((currentBallistas) => {
-        console.log("Setting ballista value");
-
         return {
           ...currentBallistas,
           [cornerFiring]: ++currentBallistas[cornerFiring],
@@ -125,8 +121,6 @@ const getPopGameClient = (
         remainingBalloons: player.remainingBalloons,
         balloonColor: player.balloonColor,
       };
-
-      console.log("New Player", newPlayer);
 
       setPlayers((currentPlayers) => {
         return {
@@ -206,8 +200,6 @@ const getPopGameClient = (
       };
 
       balloon.onRemove = () => {
-        // console.log("Balloon Was removed ", balloon);
-
         setBalloons((currentBalloons) => {
           delete currentBalloons[balloon.label];
 
@@ -242,8 +234,7 @@ const getPopGameClient = (
     });
 
     room.onMessage("buy-balloon-success", (msg) => {
-      console.log("Balloon Success", msg);
-      // Refresh user balance
+      // Set the user Balance
       setCredits(msg.balance);
     });
 

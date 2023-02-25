@@ -39,7 +39,6 @@ function Interface({
     }
   };
 
-  // console.log("interface Players", player);
   const onRemoveClick = () => {
     if (!(balloonCount > 0)) return;
 
@@ -57,8 +56,6 @@ function Interface({
   };
 
   const onConfirm = () => {
-    console.log("Sending Buy balloons");
-
     const authToken = localStorage.getItem("pop-access-token");
     roomClient.send("buy-balloons", { balloonCount, authToken });
   };
@@ -69,12 +66,10 @@ function Interface({
     }
 
     const refreshClockTimer = setInterval(() => {
-      console.log("Updating Clock");
       setTimeUntilBettingEnds(getSecondsUntilBettingEnds());
     }, 200);
 
     return () => {
-      console.log("clearing interbal");
       clearInterval(refreshClockTimer);
     };
   }, [player, player?.remainingBalloons, gameState]);
@@ -253,7 +248,7 @@ function Interface({
                 minHeight: "45px",
               }}
             >
-              {range(player.remainingBalloons).map((idx) => {
+              {range(player?.remainingBalloons).map((idx) => {
                 return (
                   <img
                     key={idx}

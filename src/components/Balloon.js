@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import balloonAssets from "../assetObjects/balloons";
 
 const getBalloonImage = (balloon) => {
@@ -14,56 +14,51 @@ const getBalloonImage = (balloon) => {
 };
 
 const getPoppingFrame = (balloonColor, currentPoppingFrame) => {
-  console.log("Key", `${balloonColor}Balloon`);
   if (typeof balloonColor !== "string") return;
 
   const coloredBalloonAssets = balloonAssets[`${balloonColor}Balloon`];
-  console.log("Balloon Assets", coloredBalloonAssets);
   const poppingFrames = coloredBalloonAssets.poppingFrames;
-  console.log("Frames", poppingFrames);
 
   return poppingFrames[`frame${currentPoppingFrame}`];
 };
 
-const msPerFrame = 50;
+const msPerFrame = 20;
 
 function Balloon({ balloon, coordinateOffset, isPopped }) {
-  const [currentPoppingFrame, setCurrentPoppingFrame] = useState();
+  const balloonEle = useRef();
   const [animationStarted, setAnimationStarted] = useState();
 
-  // Is the display set to none?
-  // If the image src is correct then its something else
-  const runPoppingAnimation = (balloon, frame) => {
-    if (frame == 11) return;
+  let lastUpdatedAt;
+  let timeSinceLastUpdate;
+  let poppingFrame = 1;
 
-    const poppingFrame = getPoppingFrame(balloon.color, frame);
-    console.log("Popping Frame", poppingFrame);
-    setCurrentPoppingFrame(poppingFrame);
+  const runBalloonPopAnimation = (requestAt) => {
+    if (!lastUpdatedAt) lastUpdatedAt = requestAt;
 
-    setTimeout(() => {
-      runPoppingAnimation(balloon, frame + 1);
-    }, msPerFrame);
+    timeSinceLastUpdate = requestAt - lastUpdatedAt;
+
+    if (timeSinceLastUpdate > msPerFrame) {
+      const balloonPoppingFrame = getPoppingFrame(balloon.color, poppingFrame);
+      balloonEle.current.src = balloonPoppingFrame;
+
+      poppingFrame = poppingFrame + 1;
+      lastUpdatedAt = requestAt;
+    }
+
+    const moreFrames = poppingFrame < 11;
+    if (moreFrames) {
+      requestAnimationFrame(runBalloonPopAnimation);
+    }
   };
 
   if (balloon.balloonState == "popped" && !animationStarted) {
     setAnimationStarted(true);
-
-    if (!currentPoppingFrame) {
-      runPoppingAnimation(balloon, 1);
-    }
+    requestAnimationFrame(runBalloonPopAnimation);
   }
-
-  useEffect(() => {
-    // console.log("Balloon state", balloon);
-
-    console.log("Current Popping Frame", currentPoppingFrame);
-    if (isPopped) {
-      console.log("This Balloon is popped");
-    }
-  }, [currentPoppingFrame]);
 
   return (
     <img
+      ref={balloonEle}
       key={`${balloon.label}`}
       id={`${balloon.label}`}
       className={"balloon"}
@@ -77,7 +72,7 @@ function Balloon({ balloon, coordinateOffset, isPopped }) {
         marginLeft: "-32px",
         marginTop: "-26px",
       }}
-      src={currentPoppingFrame ? currentPoppingFrame : getBalloonImage(balloon)}
+      src={getBalloonImage(balloon)}
       // src={balloonAssets.redBalloon.poppingFrames.frame}
     ></img>
   );

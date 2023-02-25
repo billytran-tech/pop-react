@@ -35,11 +35,6 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
-    console.log(
-      "walletBalanceResp.data.solanaBalance.walletBalance",
-      walletBalanceResp.data.solanaBalance.walletBalance
-    );
-
     setWalletSolBalance(walletBalanceResp.data.solanaBalance.walletBalance); // Awful Naming
   };
 
@@ -51,13 +46,10 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
-    console.log("History", historyResp);
-
     setHistory([]); // Awful Naming
   };
 
   const setPendingWithdraw = (event) => {
-    console.log(event.target.value);
     setWithdrawAmount(event.target.value);
   };
 
@@ -76,12 +68,6 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       }
     );
 
-    console.log("BlockHash resp", rBlockhashResp);
-
-    console.log("Deposit Amount", depositAmount);
-    console.log(appWallet);
-    console.log(walletContext.publicKey);
-
     const depositTx = new Transaction();
     const depositIx = SystemProgram.transfer({
       fromPubkey: walletContext.publicKey,
@@ -90,12 +76,8 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     });
     depositTx.add(depositIx);
     depositTx.feePayer = walletContext.publicKey;
-
     depositTx.recentBlockhash = rBlockhashResp.data.blockhash;
-
-    console.log(walletContext);
     const result = await walletContext.signTransaction(depositTx);
-    console.log(result.serialize().toString("base64"));
 
     const creditsToReceive = depositAmount;
 
@@ -112,7 +94,6 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   };
 
   const withdraw = async () => {
-    console.log("Withdrawing Some Credits");
     const accessToken = localStorage.getItem("pop-access-token");
 
     const withdrawResp = await axios.post(
@@ -120,8 +101,6 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       { withdrawAmount },
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
-
-    console.log(withdrawResp);
   };
 
   useEffect(() => {
@@ -138,7 +117,6 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     }
 
     if (!history) {
-      console.log("Fetching History");
       getHistory().then((history) => {
         setHistory(history);
       });

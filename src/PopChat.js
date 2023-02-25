@@ -30,14 +30,12 @@ class PopChat {
 
     // Receiveing for the history backend
     chatRoom.onMessage("history-data", (historyData) => {
-      console.log("Receiving Chat History", historyData);
       this.chatHistory = historyData;
       this.setChatData(historyData);
     });
 
     // Receive Broadcast on the frontend when someone sends a new message
     chatRoom.onMessage("chat-messages", (messagePayload) => {
-      console.log("Rx", messagePayload);
       this.addMessageToChatHistory(messagePayload.chatMessage);
 
       this.setChatData((currentHistory) => {
@@ -47,12 +45,8 @@ class PopChat {
 
     // Receive
     chatRoom.onMessage("handle-change", (handleChange) => {
-      console.log("Handle Change", handleChange);
-
       this.setChatData((currentChatData) => {
         const updatedChatData = currentChatData.map((chatMessage) => {
-          console.log(chatMessage);
-
           if (chatMessage.publicKey === handleChange.userPubKey) {
             chatMessage.chatHandle = handleChange.newHandle;
 
