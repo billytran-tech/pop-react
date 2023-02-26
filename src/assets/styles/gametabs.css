@@ -1,4 +1,4 @@
-.game-tabs {
+/* .game-tabs {
   z-index: 100;
   display: flex;
   position: relative;
@@ -51,4 +51,106 @@
 
 .game-tabs .game-tabs-items li:hover {
   background-color: #4e4e4e77;
+} */
+
+
+.game-tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 10px;
+
+  position: absolute;
+  width: 92px;
+  height: 908px;
+  left: 20px;
+  top: 136px;
+}
+
+.game-tabs .game-tab,
+.game-tabs .game-tab-active {
+  box-sizing: border-box;
+
+  width: 92px;
+  height: 92px;
+
+  background: rgba(38, 92, 133, 0.5);
+  box-shadow: inset 0px 3.67347px 13.7755px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6.88775px);
+  /* Note: backdrop-filter has minimal browser support */
+
+  border-radius: 11px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.game-tabs li .image-div {
+  position: absolute;
+  width: 37.65px;
+  height: 49.59px;
+  left: 26.63px;
+  top: 9.18px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.game-tabs li .image-div.yellow {
+  background-image: url("../img/balloons/yellow_static.png");
+} 
+
+.game-tabs li .image-div.blue {
+  background-image: url("../img/balloons/blue_static.png");
+} 
+
+.game-tabs li .image-div.red {
+  background-image: url("../img/balloons/red_static.png");
+}
+
+.game-tabs li .image-div.purple {
+  background-image: url("../img/balloons/purple_static.png");
+}
+
+.game-tabs li .image-div.pink {
+  background-image: url("../img/balloons/pink_static.png");
+}
+
+.game-tabs li .image-div.robot {
+  background-image: url("../img/balloons/robot_static.png");
+} 
+
+.game-tabs li .image-div.gradient {
+  background-image: url("../img/balloons/gradient_static.png");
+} 
+
+.game-tabs li .image-div.solana {
+  background-image: url("../img/balloons/solana_static.png");
+} 
+
+
+
+.game-tabs li p {
+  position: absolute;
+  width: 55px;
+  height: 23px;
+  left: 18.29px;
+  top: 60.61px;
+
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 22px;
+  /* or 147% */
+
+  display: flex;
+  align-items: center;
+  text-align: center;
+
+  color: #FFFFFF;
 }

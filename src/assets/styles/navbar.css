@@ -51,9 +51,15 @@ input:focus {
   max-width: 50px;
 }
 
-.logo-div img {
-  max-width: 8vw;
-  margin-left: 5px;
+.logo-div div {
+  position: absolute;
+  width: 170px;
+  height: 60.25px;
+  left: 142px;
+  top: 20px;
+  background: url("../img/pop_logo.png");
+  background-position: center;
+  background-size: cover;
 }
 
 .navbar-balance {
@@ -346,3 +352,39 @@ th, td {
     left: 44vw;
   }
 }
+
+.menu-toggle {
+  /* filter: invert(34%) sepia(33%) saturate(1501%) hue-rotate(312deg) brightness(115%) contrast(86%); */
+  height: 50px;
+  padding: 10px;
+  filter: invert();
+  
+  transition: 0.2s all;
+  z-index: 10;
+  margin-top: 2px;
+  opacity: 1;
+}
+
+.menu-toggle:hover {
+  cursor: pointer;
+  transform: scale(1.05);
+}
+
+.menu-container {
+  box-sizing: border-box;
+  position: absolute;
+  width: 92px;
+  height: 60px;
+  left: 20px;
+  top: 20px;
+  background: rgba(38, 92, 133, 0.5);
+  box-shadow: inset 0px 3.67347px 13.7755px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6.88775px);
+  /* Note: backdrop-filter has minimal browser support */
+  /* border: 1px solid linear-gradient(#FFFFFF 0%, rgba(255, 255, 255, 0) 100%); */
+  border-radius: 11px;
+  /* border: 0.92px solid;
+  border-image-source: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%); */
+}
+
+

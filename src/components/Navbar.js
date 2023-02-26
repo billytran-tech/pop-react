@@ -4,6 +4,7 @@ import "../assets/styles/navbar.css";
 import logo from "../assets/img/pop_logo.png";
 import solanaLogo from "../assets/img/solana_image_transparent.png";
 import dropdownArrow from "../assets/img/dropdown_arrow.png";
+import hamburger from "../assets/img/hamburger.png";
 import axios from "axios";
 import {
   LAMPORTS_PER_SOL,
@@ -22,6 +23,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const [history, setHistory] = useState();
   const [withdrawAmount, setWithdrawAmount] = useState();
   const [depositAmount, setDepositAmount] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const menuRefOne = useRef();
   const menuRefTwo = useRef();
@@ -130,8 +132,20 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   return (
     <div className="navbar">
       <header className="navbar-header">
+        <div className="wrapper">
+          <div className="menu-container">
+            <img
+              src={hamburger}
+              alt="arrow"
+              className="menu-toggle"
+              onClick={() => {
+                setMenuOpen(!menuOpen);
+              }}
+            />
+          </div>
+        </div>
         <div className="logo-div">
-          <img src={logo} />
+          <div></div>
         </div>
 
         <div className="navbar-balance">
