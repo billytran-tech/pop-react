@@ -76,24 +76,59 @@ function Interface({
 
   return (
     <div className="interface">
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <div
-          style={{
-            display: "flex",
-            flexBasis: "33.33%",
-            width: "100%",
-          }}
-        >
-          <div
-            style={{ display: "flex", flexDirection: "column", width: "100%" }}
-          >
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "space-between",
-              }}
-            >
+      <div className="interface-container">
+        <div className="balloon-container">
+          <div className="inner-balloon-container">
+            <div className="balloon-amount">Balloon Amount</div>
+            <div className="add-balloons">
+              <div className="add-balloons-top">
+                <div className="add-balloons-five">
+                  <p>+5</p>
+                </div>
+                <div className="add-balloons-ten">
+                  <p>+10</p>
+                </div>
+              </div>
+              <div className="add-balloons-bottom">
+                <p>+MAX</p>
+              </div>
+            </div>
+            <div className="balloon-counter">
+              <div className="plus-minus">
+                <div className="plus">
+                  <p>+</p>
+                </div>
+                <div className="minus">
+                  <p>-</p>
+                </div>
+              </div>
+              <div className="balloon-counter-number">
+                <div></div>
+                <p>x20</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="jackpot-container">
+          <div className="jackpot">
+            <div className="jackpot-amount">
+              <p className="total-jackpot">Total Jackpot</p>
+              <div className="current-jackpot">
+                <p>10</p>
+                <div></div>
+              </div>
+            </div>
+            <div className="players">
+              <p className="players-label">Players:</p>
+              <p className="players-amount">10 </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* <div>
+        <div>
+          <div>
+            <div>
               <h3>Betting Ends in: {timeUntilBettingEnds}</h3>
               <h3>Game State: {gameState}</h3>
             </div>
@@ -106,29 +141,14 @@ function Interface({
           </div>
         </div>
         {gameState == "betting" && (
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              flexBasis: "33.33%",
-            }}
-          >
-            <div
-              id="balloon-counter"
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                marginTop: "15px",
-                minHeight: "45px",
-              }}
-            >
+          <div>
+            <div id="balloon-counter">
               {range(
                 (player ? player.remainingBalloons : 0) + balloonCount
               ).map((idx) => {
                 return (
                   <img
                     key={idx}
-                    style={{ height: "100px", margin: "-25px" }}
                     src={
                       playerBalloonColor == "red"
                         ? redBalloon
@@ -152,7 +172,7 @@ function Interface({
               >
                 -
               </button>
-              <h2 style={{}}>{`x${balloonCount}`} </h2>
+              <h2>{`x${balloonCount}`} </h2>
               <button
                 className="interface-button"
                 type="button"
@@ -163,14 +183,7 @@ function Interface({
             </div>
 
             <div className="plus-minus"></div>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                marginTop: "20px",
-                // marginBottom: "30px",
-              }}
-            >
+            <div>
               <button
                 className="interface-button"
                 type="button"
@@ -239,20 +252,11 @@ function Interface({
         {gameState == "running" && (
           <>
             <h2 className="player-balloon-count">Your Balloons:</h2>
-            <div
-              id="balloon-counter"
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                marginTop: "15px",
-                minHeight: "45px",
-              }}
-            >
+            <div id="balloon-counter">
               {range(player?.remainingBalloons).map((idx) => {
                 return (
                   <img
                     key={idx}
-                    style={{ height: "100px", margin: "-25px" }}
                     src={
                       playerBalloonColor == "red"
                         ? redBalloon
@@ -270,7 +274,7 @@ function Interface({
             </div>
           </>
         )}
-      </div>
+      </div> */}
     </div>
   );
 }
