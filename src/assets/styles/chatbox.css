@@ -1,0 +1,172 @@
+.chat-box {
+  position: absolute;
+  width: 300px;
+  height: 980px;
+  left: 1701px;
+  top: 100px;
+
+  background: rgba(38, 92, 133, 0.8);
+  border-radius: 12px 0px 0px 12px;
+}
+
+.send-message {
+  position: absolute;
+  width: 300px;
+  height: 65px;
+  left: 0px;
+  top: 915px;
+
+  background: rgba(20, 53, 79, 0.6);
+}
+
+.input-container {
+  position: absolute;
+  width: 270px;
+  height: 35px;
+  left: 15px;
+  bottom: 15px;
+
+  background: rgba(22, 51, 73, 0.6);
+  border-radius: 10px;
+}
+
+#chat-message {
+  position: absolute;
+  width: 93px;
+  height: 35px;
+  left: 10px;
+  top: -2px;
+
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  display: flex;
+  align-items: center;
+  background: rgba(22, 51, 73, 0);
+  color: rgba(255, 255, 255, 0.5);
+  border: none;
+  outline: none;
+}
+
+.messages {
+  position: absolute;
+  width: 300px;
+  height: 915px;
+  left: 0px;
+  top: 0px;
+}
+
+.message-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+
+  position: absolute;
+  width: 300px;
+  height: 952px;
+  left: 0px;
+  top: 0px;
+}
+
+.message-body {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 10px;
+  gap: 9px;
+
+  width: 300px;
+  height: 59px;
+
+  background: rgba(38, 92, 133, 0.6);
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.avatar-image {
+  width: 25px;
+  height: 25px;
+
+  background: url("../img/solana_image_transparent.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  }
+
+  .message-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 5px;
+
+    width: 246px;
+    height: 39px;
+
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+  }
+
+  .player-name {
+    width: 61px;
+    height: 15px;
+
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 22px;
+    display: flex;
+    align-items: center;
+
+    color: #F8F8FF;
+
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+  }
+
+  .player-message {
+    width: 246px;
+    height: 19px;
+
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+    /* identical to box height */
+
+    display: flex;
+    align-items: center;
+
+    color: #FFFFFF;
+
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+  }

@@ -50,6 +50,165 @@ function Arena({
     <div style={{ marginLeft: "auto" }} className="arena">
       <div id="board">
         <>
+          <div className="round-transition-container">
+            <div className="active-balloons">
+              <div className="active-balloons-right">
+                <div className="active-balloons-robot">
+                  <div className="robot-balloon"></div>
+                  <div className="player-information">
+                    <div className="player-name">Player Name</div>
+                    <div className="round-balloon-amount">
+                      <div className="amount-container">
+                        <p>10</p>
+                      </div>
+                      <p className="one">x</p>
+                      <p className="two">0.1 SOL</p>
+                      <p className="three">=</p>
+                      <p className="four">1 SOL</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="active-balloons-gradient">
+                  <div className="gradient-balloon"></div>
+                  <div className="player-information">
+                    <div className="player-name">Player Name</div>
+                    <div className="round-balloon-amount">
+                      <div className="amount-container">
+                        <p>10</p>
+                      </div>
+                      <p className="one">x</p>
+                      <p className="two">0.1 SOL</p>
+                      <p className="three">=</p>
+                      <p className="four">1 SOL</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="active-balloons-solana">
+                  <div className="solana-balloon"></div>
+                  <div className="player-information">
+                    <div className="player-name">Player Name</div>
+                    <div className="round-balloon-amount">
+                      <div className="amount-container">
+                        <p>10</p>
+                      </div>
+                      <p className="one">x</p>
+                      <p className="two">0.1 SOL</p>
+                      <p className="three">=</p>
+                      <p className="four">1 SOL</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="active-balloons-yellow">
+                  <div className="yellow-balloon"></div>
+                  <div className="player-information">
+                    <div className="player-name">Player Name</div>
+                    <div className="round-balloon-amount">
+                      <div className="amount-container">
+                        <p>10</p>
+                      </div>
+                      <p className="one">x</p>
+                      <p className="two">0.1 SOL</p>
+                      <p className="three">=</p>
+                      <p className="four">1 SOL</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="active-balloons-blue">
+                  <div className="blue-balloon"></div>
+                  <div className="player-information">
+                    <div className="player-name">Player Name</div>
+                    <div className="round-balloon-amount">
+                      <div className="amount-container">
+                        <p>10</p>
+                      </div>
+                      <p className="one">x</p>
+                      <p className="two">0.1 SOL</p>
+                      <p className="three">=</p>
+                      <p className="four">1 SOL</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="active-balloons-left">
+                <div className="active-balloons-yellow">
+                  <div className="yellow-balloon"></div>
+                  <div className="player-information">
+                    <div className="player-name">Player Name</div>
+                    <div className="round-balloon-amount">
+                      <div className="amount-container">
+                        <p>10</p>
+                      </div>
+                      <p className="one">x</p>
+                      <p className="two">0.1 SOL</p>
+                      <p className="three">=</p>
+                      <p className="four">1 SOL</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="active-balloons-blue">
+                  <div className="blue-balloon"></div>
+                  <div className="player-information">
+                    <div className="player-name">Player Name</div>
+                    <div className="round-balloon-amount">
+                      <div className="amount-container">
+                        <p>10</p>
+                      </div>
+                      <p className="one">x</p>
+                      <p className="two">0.1 SOL</p>
+                      <p className="three">=</p>
+                      <p className="four">1 SOL</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="active-balloons-pink">
+                  <div className="pink-balloon"></div>
+                  <div className="player-information">
+                    <div className="player-name">Player Name</div>
+                    <div className="round-balloon-amount">
+                      <div className="amount-container">
+                        <p>10</p>
+                      </div>
+                      <p className="one">x</p>
+                      <p className="two">0.1 SOL</p>
+                      <p className="three">=</p>
+                      <p className="four">1 SOL</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="active-balloons-purple">
+                  <div className="purple-balloon"></div>
+                  <div className="player-information">
+                    <div className="player-name">Player Name</div>
+                    <div className="round-balloon-amount">
+                      <div className="amount-container">
+                        <p>10</p>
+                      </div>
+                      <p className="one">x</p>
+                      <p className="two">0.1 SOL</p>
+                      <p className="three">=</p>
+                      <p className="four">1 SOL</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="active-balloons-red">
+                  <div className="red-balloon"></div>
+                  <div className="player-information">
+                    <div className="player-name">Player Name</div>
+                    <div className="round-balloon-amount">
+                      <div className="amount-container">
+                        <p>10</p>
+                      </div>
+                      <p className="one">x</p>
+                      <p className="two">0.1 SOL</p>
+                      <p className="three">=</p>
+                      <p className="four">1 SOL</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="round-information"></div>
+          </div>
           {board && (
             <>
               <Ballista

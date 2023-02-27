@@ -148,7 +148,20 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
           <div></div>
         </div>
 
-        <div className="navbar-balance">
+        <div className="account">
+          <div className="wallet-container">
+            <p>Wallet</p>
+          </div>
+          <div className="balance-container">
+            <div className="expand-arrow"></div>
+            <div className="balance">
+              <div className="solana-image"></div>
+              <p>0.00</p>
+            </div>
+          </div>
+        </div>
+
+        {/* <div className="navbar-balance">
           <button
             className={`balance-div menu-trigger ${
               dropDownOpen ? "opened" : "unopened"
@@ -244,9 +257,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       ></input>
                       <button onClick={withdraw}>Withdraw</button>
                     </div>
-                    <h5>
-                      {/* {(Number(withdrawAmount) / 100).toFixed(2)}) */}
-                    </h5>
+                    <h5></h5>
                   </div>
                 ) : (
                   <table>
@@ -278,7 +289,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
         </div>
         <div id="wallet">
           <Wallet setWalletContext={setWalletContext} />
-        </div>
+        </div> */}
       </header>
     </div>
   );

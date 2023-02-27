@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import "../assets/styles/chatbox.css";
 
 function ChatBox({ chatRoomClient, messages }) {
   // TODO: Add endpoint to update handle
@@ -27,26 +28,30 @@ function ChatBox({ chatRoomClient, messages }) {
   };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-      }}
-    >
+    <div className="chat-box">
       <button onClick={setHandle}>Set Handle</button>
       <input id="handle"></input>
-      {messages &&
-        messages.map((chatMessage, index) => {
-          return (
-            <div
-              key={index}
-            >{`[${chatMessage.chatHandle}]:${chatMessage.message}`}</div>
-          );
-        })}
-      <div style={{ marginTop: "auto" }}>
-        <button onClick={sendMessageToChatRoom}>Send Message</button>
-        <input id="chat-message"></input>
+      <div className="send-message">
+        {/* <button onClick={sendMessageToChatRoom}>Send Message</button> */}
+        <div className="input-container">
+          <input id="chat-message" defaultValue="type here"></input>
+        </div>
+      </div>
+      <div className="messages">
+        <div className="message-container">
+          {messages &&
+            messages.map((chatMessage, index) => {
+              return (
+                <div key={index} className="message-body">
+                  <div className="avatar-image"></div>
+                  <div className="message-text">
+                    <p className="player-name">${chatMessage.chatHandle}</p>
+                    <p className="player-message">${chatMessage.message}</p>
+                  </div>
+                </div>
+              );
+            })}
+        </div>
       </div>
     </div>
   );

@@ -312,7 +312,28 @@ th, td {
 }
 
 .wallet-adapter-button-trigger {
-    background-color: #dd525b;
+  box-sizing: border-box;
+
+  /* Auto layout */
+  
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 13px 36px;
+  gap: 10px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  width: 223px;
+  height: 60px;
+  left: 1757px;
+  top: 20px;
+  
+  background: linear-gradient(180deg, #534AB2 0%, #342C85 100%);
+  box-shadow: inset 0px -4px 0px #28216C;
+  border-radius: 12px;
   
 }
 
@@ -377,6 +398,7 @@ th, td {
   height: 60px;
   left: 20px;
   top: 20px;
+
   background: rgba(38, 92, 133, 0.5);
   box-shadow: inset 0px 3.67347px 13.7755px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(6.88775px);
@@ -387,4 +409,151 @@ th, td {
   border-image-source: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%); */
 }
 
+.account {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px;
+
+  position: absolute;
+  width: 336px;
+  height: 60px;
+  left: 832px;
+  top: 20px;
+}
+
+.wallet-container {
+  box-sizing: border-box;
+
+  /* Auto layout */
+
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 13px 24px;
+  gap: 10px;
+
+  width: 106px;
+  height: 60px;
+
+  background: linear-gradient(180deg, #DD525B 0%, #C03C3C 100%);
+  box-shadow: inset 0px -4px 0px #8C3232;
+  border-radius: 12px 0px 0px 12px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.wallet-container p {
+  width: 58px;
+  height: 34px;
+
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  /* or 133% */
+
+  display: flex;
+  align-items: center;
+
+  color: #F8F8FF;
+
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.balance-container {
+  box-sizing: border-box;
+
+  width: 230px;
+  height: 60px;
+
+  background: rgba(38, 92, 133, 0.5);
+  box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(7.5px);
+  /* Note: backdrop-filter has minimal browser support */
+
+  border-radius: 0px 12px 12px 0px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+.expand-arrow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  right: 15px;
+  top: calc(35% - 7px/2 - 0.5px);
+  background: url("../img/dropdown_arrow.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: invert();
+
+}
+
+.balance {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: 10px;
+
+  position: absolute;
+  width: 79px;
+  height: 32px;
+  left: 15px;
+  top: calc(50% - 32px/2);
+}
+
+.solana-image {
+  width: 32px;
+  height: 32px;
+  background: url("../img/solana_image_transparent.png");
+  /* Inside auto layout */
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.balance p {
+  width: 37px;
+  height: 24px;
+
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+  /* identical to box height, or 133% */
+
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+
+  color: #F8F8FF;
+
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
 
