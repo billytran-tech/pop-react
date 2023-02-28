@@ -51,12 +51,12 @@
   align-items: flex-start;
   padding: 0px;
   gap: 20px;
-  position: absolute;
+  /* position: absolute; */
   width: 630px;
   height: 176px;
-  left: 33%;
-  top: 1037px;
-
+  /* left: 33%;
+  top: 1037px; */
+  margin: auto;
 }
 
 .balloon-container {

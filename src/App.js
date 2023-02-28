@@ -188,7 +188,7 @@ function App() {
               <div className="m-auto"> Arena </div>
               <div className=""> Chat Box </div> */}
               <Sidebar setPopRoomKey={setPopRoomKey} roomClient={popRoomClient} />
-              <div className="m-auto">
+              <div className="m-auto d-flex flex-column">
                 <Arena
                   players={players}
                   balloons={balloons}

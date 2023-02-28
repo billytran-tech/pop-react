@@ -50,7 +50,7 @@ function Arena({
     <div style={{ marginLeft: "auto" }} className="arena">
       <div id="board">
         <>
-          <div className="round-transition-container">
+          <div className="round-transition-container m-auto p-3">
             <div className="active-balloons">
               <div className="active-balloons-right">
                 <div className="active-balloons-robot">
@@ -289,12 +289,11 @@ function Arena({
               const coordinates = board.getBoundingClientRect();
 
               return (
+                // eslint-disable-next-line jsx-a11y/alt-text
                 <img
                   key={`${dart.label}`}
                   className={"dart"}
                   style={{
-                    // top: `${dart.y + coordinates.top}px`,
-                    // left: `${dart.x + coordinates.left}px`,
                     transition: "all 0.05s",
                     transformOrigin: "top left",
                     transform: `translate(${dart.x}px, ${dart.y}px) rotate(${
@@ -303,8 +302,6 @@ function Arena({
                     position: "absolute",
                     height: "50px",
                     minWidth: "5px",
-                    // marginLeft: "-13px",
-                    // marginTop: "-35px",
                     display: `${getDartVisibility(dart, coordinates)}`,
                   }}
                   src={arrow}
