@@ -90,7 +90,7 @@
 
 .game-tabs .game-tab:hover, .game-tabs .game-tab-active:hover {
   cursor: pointer !important;
-  background-color:rgba(38, 92, 133, 0.627) !important;
+  background-color:rgba(38, 92, 133, 0.627);
 }
 
 .game-tab-active {

@@ -155,7 +155,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
             <p>Wallet</p>
           </button>
           <div className="balance-container">
-            <div className="expand-arrow"></div>
+            {/* <div className="expand-arrow"></div> */}
             <div className="balance">
               <div className="solana-image"></div>
               <p>0.00</p>
