@@ -19,8 +19,8 @@
   background: url('../img/Wood_only_arena.PNG');
   background-position: center;
   background-size: contain;
-  /* width: 830px;
-  height: 830px; */
+  min-width: 830px;
+  min-height: 830px; 
   /* margin-right: -10%; */
   border-radius: 10px;
   margin-top: -14%;
