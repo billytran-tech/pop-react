@@ -165,11 +165,10 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
 
         <div
           className="account"
-          onClick={() => {
-            setAccountOpen(!accountOpen);
-          }}
         >
-          <button className="wallet-container">
+          <button className="wallet-container"    onClick={() => {
+            setAccountOpen(!accountOpen);
+          }}>
             <p>Wallet</p>
           </button>
           <div className="balance-container">
