@@ -212,7 +212,7 @@ input:focus {
 
 .account-interface-content {
   box-sizing: border-box;
-
+  z-index: 100;
   position: absolute;
   width: 500px;
   height: 234px;
@@ -255,6 +255,7 @@ input:focus {
   flex: none;
   order: 0;
   flex-grow: 0;
+  transition: none;
 }
 
 .account-item-tabs li.one p {
@@ -280,6 +281,7 @@ input:focus {
   flex: none;
   order: 0;
   flex-grow: 0;
+  
 }
 
 .account-item-tabs li.two {
@@ -304,6 +306,7 @@ input:focus {
   flex: none;
   order: 1;
   flex-grow: 0;
+  transition: none;
 }
 
 .account-item-tabs li.two p {
@@ -352,6 +355,7 @@ input:focus {
   flex: none;
   order: 2;
   flex-grow: 0;
+  transition: none;
 }
 
 .account-item-tabs li.three p {
@@ -394,7 +398,8 @@ input:focus {
   cursor: pointer;
 }
 
-.deposit-item {
+.deposit-item,
+.withdraw-item {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -408,7 +413,8 @@ input:focus {
   top: 120px;
 }
 
-.deposit-item .current-balance { 
+.deposit-item .current-balance,
+.withdraw-item .current-balance { 
   display: flex;
   flex-direction: row;
   align-items: flex-start;
@@ -426,7 +432,8 @@ input:focus {
   flex-grow: 0;
 }
 
-.deposit-item .current-balance p {
+.deposit-item .current-balance p,
+.withdraw-item .current-balance p {
   width: 111px;
   height: 24px;
 
@@ -445,13 +452,14 @@ input:focus {
 
 
   /* Inside auto layout */
-
   flex: none;
   order: 0;
   flex-grow: 0;
 }
 
-.deposit-item .current-balance div {
+
+.deposit-item .current-balance div,
+.withdraw-item .current-balance div {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -464,7 +472,8 @@ input:focus {
   flex-grow: 0;
 }
 
-.deposit-item .current-balance div div.solana-image {
+.deposit-item .current-balance div div.solana-image,
+.withdraw-item .current-balance div div.solana-image {
   width: 24px;
   height: 24px;
 
@@ -473,7 +482,8 @@ input:focus {
   flex-grow: 0;
 }
 
-.deposit-item .current-balance div p {
+.deposit-item .current-balance div p,
+.withdraw-item .current-balance div p {
   width: 32px;
   height: 24px;
   font-family: 'Open Sans';
@@ -490,33 +500,73 @@ input:focus {
   flex-grow: 0;
 }
 
-/* .account-item .deposit-item,
-.account-item .withdraw-item {
+.deposit-item .input-container,
+.withdraw-item .input-container {
   display: flex;
-  justify-content: center;
+  flex-direction: row;
   align-items: flex-start;
-  flex-direction: column;
+  padding: 0px;
+  position: absolute;
+  left: 0;
+  top: 35px;
+  width: 401px;
+  height: 50px;
+  
+  /* Inside auto layout */
+
+  flex: none;
+  order: 1;
+  flex-grow: 0;
 }
 
-.account-item .deposit-item h5,
-.account-item .withdraw-item h5 {
+.deposit-item .input-container input,
+.withdraw-item .input-container input {
+  width: 286px;
+  height: 50px;
+  
+  background: #0F2536;
+  border-radius: 10px 0px 0px 10px;
+  padding-left: 5px;
+  /* Inside auto layout */
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
   display: flex;
   align-items: center;
-  margin-bottom: 4px;
+  color: rgba(255, 255, 255, 0.76);
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  border: none;
 }
 
-.deposit-item input,
-.withdraw-item input {
-  height: 30px;
-  padding: 4px;
-  border-radius: 2px;
+.deposit-item .input-container button,
+.withdraw-item .input-container button {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  gap: 10px;
+  width: 115px;
+  height: 50px;
+  background: linear-gradient(180deg, #DD525B 0%, #C03C3C 100%);
+  box-shadow: inset 0px -4px 0px #8C3232;
+  border-radius: 0px 10px 10px 0px;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  color: white;
   border: none;
-} */
-
-/* .account-item div img {
-  max-height: 15px;
-  margin-right: 2px;
-} */
+}
 
 .container button {
   background-color: #dd525b;

@@ -25,8 +25,6 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const [depositAmount, setDepositAmount] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const menuRefOne = useRef();
-  const menuRefTwo = useRef();
   const accountRef = useRef();
 
   const getWalletBalance = async () => {
@@ -206,7 +204,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       <p>{(walletSolBalance / LAMPORTS_PER_SOL).toFixed(2)}</p>
                     </div>
                   </div>
-                  <div className="container">
+                  <div className="input-container">
                     <input
                       onChange={setPendingDeposit}
                       defaultValue="0"
@@ -216,23 +214,20 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                 </div>
               ) : accountItem == 2 ? (
                 <div className="withdraw-item">
-                  <div style={{ display: "flex", flexDirection: "row" }}>
-                    <h5>
-                      Credit Balance: {(credits / LAMPORTS_PER_SOL).toFixed(2)}{" "}
-                    </h5>
-                    <img
-                      style={{ marginLeft: "10px", marginTop: "2px" }}
-                      src={solanaLogo}
-                    />
+                  <div className="current-balance">
+                    <p>Credits:</p>
+                    <div>
+                      <div className="solana-image"></div>
+                      <p>{(credits / LAMPORTS_PER_SOL).toFixed(2)} </p>
+                    </div>
                   </div>
-                  <div className="container">
+                  <div className="input-container">
                     <input
                       onChange={setPendingWithdraw}
                       defaultValue="0"
                     ></input>
                     <button onClick={withdraw}>Withdraw</button>
                   </div>
-                  <h5></h5>
                 </div>
               ) : (
                 <table>
