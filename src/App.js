@@ -1,4 +1,5 @@
 import "./App.css";
+import "bootstrap/dist/css/bootstrap.min.css";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import Arena from "./components/Arena";
@@ -182,40 +183,36 @@ function App() {
               walletContext={walletContext}
               setWalletContext={setWalletContext}
             />
-            <Sidebar setPopRoomKey={setPopRoomKey} roomClient={popRoomClient} />
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "row",
-              }}
-            >
-              <div style={{ marginLeft: "auto" }}></div>
-              <Arena
-                players={players}
-                balloons={balloons}
-                ballistas={ballistas}
-                darts={darts}
-                setAnimationRun={markPoppedAnimationRun}
-                gameState={gameState}
-                player={players[playerSessionId]}
-                roomClient={popRoomClient}
-                // This feels wrong
-              />
-              {/* <Debug players={players} balloons={balloons} /> */}
+            <div className="w-100 d-flex flex-row">
+              {/* <div className=""> Side bar </div>
+              <div className="m-auto"> Arena </div>
+              <div className=""> Chat Box </div> */}
+              <Sidebar setPopRoomKey={setPopRoomKey} roomClient={popRoomClient} />
+              <div className="m-auto">
+                <Arena
+                  players={players}
+                  balloons={balloons}
+                  ballistas={ballistas}
+                  darts={darts}
+                  setAnimationRun={markPoppedAnimationRun}
+                  gameState={gameState}
+                  player={players[playerSessionId]}
+                  roomClient={popRoomClient}
+                />
+                <Interface
+                  gameState={gameState}
+                  player={players[playerSessionId]}
+                  roomClient={popRoomClient}
+                  credits={credits}
+                  winningPlayer={winningPlayer}
+                  bettingEndsAt={bettingEndsAt}
+                />
+              </div>
               <ChatBox
                 chatRoomClient={chatRoomClient}
                 messages={popChat?.chatHistory}
               />
             </div>
-
-            <Interface
-              gameState={gameState}
-              player={players[playerSessionId]}
-              roomClient={popRoomClient}
-              credits={credits}
-              winningPlayer={winningPlayer}
-              bettingEndsAt={bettingEndsAt}
-            />
           </div>
         </WalletModalProvider>
       </WalletProvider>

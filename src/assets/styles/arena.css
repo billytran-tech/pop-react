@@ -62,11 +62,11 @@
   padding: 0px;
   gap: 20px;
 
-  position: absolute;
+  /* position: absolute; */
   width: 695px;
   height: 776px;
-  left: 653px;
-  top: 296px;
+  /* left: 653px;
+  top: 296px; */
 }
 
 .active-balloons {

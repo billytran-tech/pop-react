@@ -1,9 +1,9 @@
 .chat-box {
-  position: absolute;
+  position: sticky;
   width: 300px;
   height: 980px;
-  left: 1701px;
-  top: 100px;
+  /* left: 1701px;
+  top: 100px; */
 
   background: rgba(38, 92, 133, 0.8);
   border-radius: 12px 0px 0px 12px;

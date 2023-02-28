@@ -28,7 +28,7 @@ li {
 
 
 .sidebar {
-  position: fixed;
+  /* position: fixed; */
   height: 92.55vh;
   top: 7.5vh;
   /* background-color: #37b0f2; */
@@ -40,8 +40,8 @@ li {
 }
 
 .sidebar-collapsed {
-  position: fixed;
-  height: 92.55vh;
+  /* position: fixed; */
+  /* height: 92.55vh; */
   top: 7.5vh;
   /* background-color: #37b0f2; */
   width: 5vw;
