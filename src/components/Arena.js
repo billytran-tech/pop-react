@@ -207,7 +207,32 @@ function Arena({
                 </div>
               </div>
             </div>
-            <div className="round-information"></div>
+            <div className="round-information">
+              <div className="total-jackpot">
+                <div className="total-jackpot-container">
+                  <p className="one">Total Jackpot</p>
+                  <div className="sol-amount">
+                    <p>10</p>
+                    <div className="solana-image"></div>
+                  </div>
+                  <p className="two">House fee - 0.5 sol</p>
+                </div>
+              </div>
+              <div className="round-transition-information">
+                <div className="round-starts">
+                  <div className="round-starts-container">
+                    <p className="one">Round Starts:</p>
+                    <p className="two">15 seconds</p>
+                  </div>
+                </div>
+                <div className="odds-to-win">
+                  <div className="odds-to-win-container">
+                    <p className="one">Your odds to win:</p>
+                    <p className="two">10%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
           {board && (
             <>

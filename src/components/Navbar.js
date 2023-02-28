@@ -286,10 +286,10 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
               </div>
             </div>
           </div>
-        </div>
+                </div> */}
         <div id="wallet">
           <Wallet setWalletContext={setWalletContext} />
-        </div> */}
+        </div>
       </header>
     </div>
   );
