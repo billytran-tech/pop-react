@@ -1,7 +1,10 @@
-import { useEffect } from "react";
+import { useRef, useEffect } from "react";
 import "../assets/styles/chatbox.css";
+import logger from "loglevel";
 
 function ChatBox({ chatRoomClient, messages }) {
+  const chatInput = useRef();
+
   // TODO: Add endpoint to update handle
   // TODO: Add some validations here
   const setHandle = async () => {
@@ -17,14 +20,28 @@ function ChatBox({ chatRoomClient, messages }) {
     });
   };
 
-  const sendMessageToChatRoom = async () => {
+  const sendMessageToChatRoom = async (client, chatInput) => {
     const jwt = localStorage.getItem("pop-access-token");
-    const chatInput = document.getElementById("chat-message");
 
-    const message = chatInput.value;
+    console.log(chatInput);
+
+    const message = chatInput.current.value;
     if (message.trim().length == 0) return;
 
-    await chatRoomClient.send("message", { jwt, message: chatInput.value });
+    console.log("Sending message with", client);
+
+    await client.send("message", {
+      jwt,
+      message: chatInput.value,
+    });
+    console.log("Sent");
+    chatInput.current.value = "";
+  };
+
+  const handleChatEnterKeypress = (event) => {
+    if (event.key === "Enter") {
+      sendMessageToChatRoom(chatRoomClient, chatInput);
+    }
   };
 
   // // Get the input field
@@ -38,20 +55,32 @@ function ChatBox({ chatRoomClient, messages }) {
   //   }
   // });
 
+  useEffect(() => {
+    logger.debug(`Chatroom Client`, chatRoomClient);
+
+    // Watch for enter
+    chatInput.current.addEventListener("keypress", handleChatEnterKeypress);
+
+    // Remove the bit that was watching for the keypress
+    return () => {
+      chatInput.current?.removeEventListener(
+        "keypress",
+        handleChatEnterKeypress
+      );
+    };
+  }, [chatRoomClient]);
+
   return (
     <div className="chat-box">
       {/* <button onClick={setHandle}>Set Handle</button>
       <input id="handle"></input> */}
       <div className="send-message">
-        <button
-          id="submitButton"
-          onClick={sendMessageToChatRoom}
-          style={{ visibility: "hidden" }}
-        >
-          Send Message
-        </button>
         <div className="input-container">
-          <input id="chat-message" placeholder="type here"></input>
+          <input
+            ref={chatInput}
+            id="chat-message"
+            placeholder="type here"
+          ></input>
         </div>
       </div>
       <div className="messages">

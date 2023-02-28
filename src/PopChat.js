@@ -1,3 +1,6 @@
+import logger from "loglevel";
+import gameClientObject from "./getPopGameClient";
+
 // Handles connection to the chat room and anything else
 class PopChat {
   static defaultGlobal = "pop-global";
@@ -11,18 +14,20 @@ class PopChat {
   lastMessageReceivedAt;
   setChatData; // Use state function
 
-  constructor(colyseusClient, roomName) {
-    this.colyseusClient = colyseusClient;
-
+  constructor(roomName) {
     if (roomName) {
       this.roomName = roomName;
     }
   }
 
   async setUpEvents() {
-    const chatRoom = await this.colyseusClient.joinOrCreate(
+    const gameClient = gameClientObject.getGameClient();
+
+    const chatRoom = await gameClient.joinOrCreate(
       this.chatRoom || PopChat.defaultGlobal
     );
+
+    logger.debug(`Join chat room ${chatRoom.name}`);
 
     // Receiveing for the history backend
     chatRoom.onMessage("history-data", (historyData) => {
@@ -31,11 +36,14 @@ class PopChat {
 
     // Receive Broadcast on the frontend when someone sends a new message
     chatRoom.onMessage("chat-messages", (messagePayload) => {
+      logger.debug(`Received new chat messages`, messagePayload);
+
       this.addMessageToChatHistory(messagePayload.chatMessage);
     });
 
     // Receive
     chatRoom.onMessage("handle-change", (handleChange) => {
+      logger.debug(`Receiceved new `);
       this.chatHistory.map((chatMessage) => {
         if (chatMessage.publicKey === handleChange.userPubKey) {
           chatMessage.chatHandle = handleChange.newHandle;

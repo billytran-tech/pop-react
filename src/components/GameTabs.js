@@ -1,6 +1,5 @@
 import "../assets/styles/gametabs.css";
 import { useState } from "react";
-import yellowBalloon from "../assets/img/balloons/yellow_balloon.png";
 
 function GameTabs({ setPopRoomKey, roomClient }) {
   const [accountItem, setAccountItem] = useState(1);

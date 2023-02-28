@@ -17,9 +17,11 @@ function Arena({
   player,
   roomClient,
   gameState,
+  bettingEndsAt,
 }) {
   const [board, setBoard] = useState();
   const [windowSize, setWindowSize] = useState();
+  const [timeUntilGameStarts, setTimeUntilGameStarts] = useState();
 
   useEffect(() => {
     if (!board) {
@@ -29,7 +31,16 @@ function Arena({
     window.onresize = () => {
       setWindowSize(`${window.innerWidth}x${window.innerHeight}`);
     };
-  }, [windowSize]);
+
+    // Update timer
+    const gameTimer = setInterval(() => {
+      getSecondsUntilGameStarts();
+    }, 250);
+
+    return () => {
+      clearInterval(gameTimer);
+    };
+  }, [windowSize, timeUntilGameStarts]);
 
   const getDartVisibility = (dart, coordinates) => {
     const insideLeftAndRight =
@@ -44,6 +55,17 @@ function Arena({
     } else {
       return "none";
     }
+  };
+
+  const getSecondsUntilGameStarts = () => {
+    console.log("calculating until game starts");
+
+    const now = new Date().getTime();
+    const timeUntilGameStarts = bettingEndsAt - now;
+
+    setTimeUntilGameStarts(
+      timeUntilGameStarts > 0 ? timeUntilGameStarts / 1000 : 0
+    );
   };
 
   return (
@@ -222,7 +244,7 @@ function Arena({
                 <div className="round-starts">
                   <div className="round-starts-container">
                     <p className="one">Round Starts:</p>
-                    <p className="two">15 seconds</p>
+                    <p className="two">{timeUntilGameStarts?.toFixed(1)}</p>
                   </div>
                 </div>
                 <div className="odds-to-win">

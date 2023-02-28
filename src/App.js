@@ -21,7 +21,6 @@ import * as buffer from "buffer";
 import PopChat from "./PopChat";
 import ChatBox from "../src/components/ChatBox";
 
-let client;
 let popChat;
 
 logger.setLevel(logger.levels.DEBUG);
@@ -143,23 +142,25 @@ function App() {
     }
 
     // Connect to the game room and the chat
-    client = gameClient.getPopGameClient(popRoomKey, gameStateFunctions);
+    gameClient.getPopGameClient(popRoomKey, gameStateFunctions);
 
-    if (!popChat && client) {
-      popChat = new PopChat(client);
+    if (!popChat) {
+      popChat = new PopChat();
       popChat.setUpEvents().then((chatRoomClient) => {
+        logger.debug(`Setting Chat room client`, chatRoomClient);
         setChatRoomClient(chatRoomClient);
       });
     }
 
     // Handle the winning wallet being set, then clear it
+    // TODO: Revisit this
     if (winningWallet) {
       if (pubKey === winningWallet.winnerWallet) {
         setCredits(winningWallet.newCreditBalance);
         setWinningWallet();
       }
     }
-  }, [walletContext?.connected, loggedIn, winningWallet, popRoomKey]);
+  }, [walletContext?.publicKey]);
 
   const markPoppedAnimationRun = (balloon) => {
     balloon.poppedAnimationRun = true;
@@ -201,6 +202,8 @@ function App() {
                   gameState={gameState}
                   player={players[playerSessionId]}
                   roomClient={popRoomClient}
+                  bettingEndsAt={bettingEndsAt}
+                  game
                 />
                 <Interface
                   gameState={gameState}
@@ -212,7 +215,7 @@ function App() {
                 />
               </div>
               <ChatBox
-                chatRoomClient={chatRoomClient}
+                chatRoomClient={chatRoomClient?.connection}
                 messages={popChat?.chatHistory}
               />
             </div>

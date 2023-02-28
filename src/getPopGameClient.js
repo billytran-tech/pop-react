@@ -1,7 +1,8 @@
 import * as Colyseus from "colyseus.js";
 import logger from "loglevel";
 
-let gameClient;
+let popGameClient;
+let joiningGame = false;
 let popRoom;
 
 const poppingAudio = new Audio("./assets/sounds/balloon_popping.mp3");
@@ -35,223 +36,248 @@ const getPopGameClient = (
     setError,
   }
 ) => {
-  gameClient = new Colyseus.Client(
-    `${process.env.REACT_APP_WS_PROTOCOL}://${process.env.REACT_APP_BASE_URL}`
-  );
+  const gameClient = getGameClient();
+  // Check what room we're already connected to
+  if (joiningGame || popRoom?.name === popRoomKey) {
+    console.log("Already joining a game or connected to", popRoomKey);
+
+    return;
+  }
+
+  joiningGame = true;
 
   // Attempt to join the game here
-  gameClient.joinOrCreate(popRoomKey).then((room_instance) => {
-    const room = room_instance;
+  gameClient
+    .joinOrCreate(popRoomKey)
+    .then((room_instance) => {
+      const room = room_instance;
 
-    popRoom = room;
-    setPopRoomClient(popRoom);
-    setPlayerSessionId(room.sessionId);
+      logger.debug(`Joining New Room ${popRoomKey}`);
 
-    // Set up darts
-    room.state.darts.onAdd = (dart) => {
-      // Do stuff for when a "Player" joins
-      logger.debug("Dart Added", dart);
+      popRoom = room;
+      setPopRoomClient(popRoom);
+      setPlayerSessionId(room.sessionId);
 
-      const newDart = {
-        x: dart.x,
-        y: dart.y,
-        velocity: {
-          x: dart.velocity.x,
-          y: dart.velocity.y,
-        },
-        angle: dart.angle,
-        label: dart.label,
-      };
+      // Set up darts
+      room.state.darts.onAdd = (dart) => {
+        // Do stuff for when a "Player" joins
+        logger.debug("Dart Added", dart);
 
-      // Add the dart to the arena
-      setDarts((currentDarts) => {
-        return {
-          ...currentDarts,
-          [dart.label]: newDart,
+        const newDart = {
+          x: dart.x,
+          y: dart.y,
+          velocity: {
+            x: dart.velocity.x,
+            y: dart.velocity.y,
+          },
+          angle: dart.angle,
+          label: dart.label,
         };
-      });
 
-      // We're setting the
-      const labelTokenLength = dart.label.split("_").length;
-      const cornerFiring = dart.label.split("_")[labelTokenLength - 1];
-
-      // Increment the dart toggle to trigger the ballista animation
-      setBallistas((currentBallistas) => {
-        return {
-          ...currentBallistas,
-          [cornerFiring]: ++currentBallistas[cornerFiring],
-        };
-      });
-
-      dart.onChange = function (changes) {
-        // Hook in stuff for when a "Player Changes"
+        // Add the dart to the arena
         setDarts((currentDarts) => {
-          const currentValue = currentDarts[dart.label];
-
-          currentValue.x = dart.x;
-          currentValue.y = dart.y;
-          currentValue.velocity.x = dart.velocity.x;
-          currentValue.velocity.y = dart.velocity.y;
-          currentValue.angle = dart.angle;
-
           return {
             ...currentDarts,
-            [dart.label]: currentValue,
+            [dart.label]: newDart,
           };
         });
-      };
 
-      dart.onRemove = () => {
-        setDarts((currentDarts) => {
-          delete currentDarts[dart.label];
+        // We're setting the
+        const labelTokenLength = dart.label.split("_").length;
+        const cornerFiring = dart.label.split("_")[labelTokenLength - 1];
 
-          return { ...currentDarts };
+        // Increment the dart toggle to trigger the ballista animation
+        setBallistas((currentBallistas) => {
+          return {
+            ...currentBallistas,
+            [cornerFiring]: ++currentBallistas[cornerFiring],
+          };
         });
-      };
-    };
 
-    // Set up player Stuff
-    room.state.players.onAdd = function (player, sessionId) {
-      // Do stuff for when a "Player" joins
-      logger.debug("Player Added", player);
+        dart.onChange = function (changes) {
+          // Hook in stuff for when a "Player Changes"
+          setDarts((currentDarts) => {
+            const currentValue = currentDarts[dart.label];
 
-      const newPlayer = {
-        startingBalloons: player.startingBalloons,
-        credits: player.credits,
-        remainingBalloons: player.remainingBalloons,
-        balloonColor: player.balloonColor,
-      };
+            currentValue.x = dart.x;
+            currentValue.y = dart.y;
+            currentValue.velocity.x = dart.velocity.x;
+            currentValue.velocity.y = dart.velocity.y;
+            currentValue.angle = dart.angle;
 
-      setPlayers((currentPlayers) => {
-        return {
-          ...currentPlayers,
-          [sessionId]: newPlayer,
-        };
-      });
-
-      player.onChange = function (changes) {
-        // Hook in stuff for when a "Player Changes"
-        setPlayers((currentPlayers) => {
-          const changingPlayer = currentPlayers[sessionId];
-
-          changes.forEach((change) => {
-            changingPlayer[change.field] = change.value;
+            return {
+              ...currentDarts,
+              [dart.label]: currentValue,
+            };
           });
+        };
 
+        dart.onRemove = () => {
+          setDarts((currentDarts) => {
+            delete currentDarts[dart.label];
+
+            return { ...currentDarts };
+          });
+        };
+      };
+
+      // Set up player Stuff
+      room.state.players.onAdd = function (player, sessionId) {
+        // Do stuff for when a "Player" joins
+        logger.debug("Player Added", player);
+
+        const newPlayer = {
+          startingBalloons: player.startingBalloons,
+          credits: player.credits,
+          remainingBalloons: player.remainingBalloons,
+          balloonColor: player.balloonColor,
+        };
+
+        setPlayers((currentPlayers) => {
           return {
             ...currentPlayers,
-            [player.sessionId]: changingPlayer,
+            [sessionId]: newPlayer,
           };
         });
-      };
-    };
 
-    // Set up Balloon Stuff
-    room.state.balloons.onAdd = (balloon, sessionId) => {
-      setBalloons((currentBalloons) => {
-        const newBalloon = {
-          ...balloon,
-          balloonState: translateBalloonState[balloon.balloonState],
-          poppedAnimationRun: false,
-          color: balloon.owner.balloonColor,
-        };
+        player.onChange = function (changes) {
+          // Hook in stuff for when a "Player Changes"
+          setPlayers((currentPlayers) => {
+            const changingPlayer = currentPlayers[sessionId];
 
-        return {
-          ...currentBalloons,
-          [balloon.label]: newBalloon,
-        };
-      });
+            changes.forEach((change) => {
+              changingPlayer[change.field] = change.value;
+            });
 
-      // Register the on changes
-      balloon.onChange = (changes) => {
-        setBalloons((currentBalloonValues) => {
-          const currentValue = currentBalloonValues[balloon.label];
-
-          currentValue.x = balloon.x;
-          currentValue.y = balloon.y;
-
-          changes.forEach((change) => {
-            if (change.field === "balloonState") {
-              const newBalloonSate = translateBalloonState[change.value];
-              const previousBallonState =
-                translateBalloonState[change.previousValue];
-              currentValue.balloonState = newBalloonSate;
-
-              // Catch the popping edge
-              if (
-                newBalloonSate === "popped" &&
-                previousBallonState === "unpopped"
-              ) {
-                // Play a random popping sound from the popping sounds arrays
-                const randomPopSoundsIndex = Math.floor(
-                  Math.random() * poppingSounds.length
-                );
-                const randomPoppingSound = poppingSounds[randomPopSoundsIndex];
-                randomPoppingSound.cloneNode(true).play();
-              }
-            }
+            return {
+              ...currentPlayers,
+              [player.sessionId]: changingPlayer,
+            };
           });
+        };
+      };
+
+      // Set up Balloon Stuff
+      room.state.balloons.onAdd = (balloon, sessionId) => {
+        setBalloons((currentBalloons) => {
+          const newBalloon = {
+            ...balloon,
+            balloonState: translateBalloonState[balloon.balloonState],
+            poppedAnimationRun: false,
+            color: balloon.owner.balloonColor,
+          };
 
           return {
-            ...currentBalloonValues,
-            [balloon.label]: currentValue,
+            ...currentBalloons,
+            [balloon.label]: newBalloon,
           };
         });
+
+        // Register the on changes
+        balloon.onChange = (changes) => {
+          setBalloons((currentBalloonValues) => {
+            const currentValue = currentBalloonValues[balloon.label];
+
+            currentValue.x = balloon.x;
+            currentValue.y = balloon.y;
+
+            changes.forEach((change) => {
+              if (change.field === "balloonState") {
+                const newBalloonSate = translateBalloonState[change.value];
+                const previousBallonState =
+                  translateBalloonState[change.previousValue];
+                currentValue.balloonState = newBalloonSate;
+
+                // Catch the popping edge
+                if (
+                  newBalloonSate === "popped" &&
+                  previousBallonState === "unpopped"
+                ) {
+                  // Play a random popping sound from the popping sounds arrays
+                  const randomPopSoundsIndex = Math.floor(
+                    Math.random() * poppingSounds.length
+                  );
+                  const randomPoppingSound =
+                    poppingSounds[randomPopSoundsIndex];
+                  randomPoppingSound.cloneNode(true).play();
+                }
+              }
+            });
+
+            return {
+              ...currentBalloonValues,
+              [balloon.label]: currentValue,
+            };
+          });
+        };
+
+        balloon.onRemove = () => {
+          setBalloons((currentBalloons) => {
+            delete currentBalloons[balloon.label];
+
+            return { ...currentBalloons };
+          });
+        };
       };
 
-      balloon.onRemove = () => {
-        setBalloons((currentBalloons) => {
-          delete currentBalloons[balloon.label];
+      // General Room Infomation
+      room.state.onChange = (changes) => {
+        changes.forEach((change) => {
+          if (change.field === "currentGameState") {
+            setGameState(change.value);
+          }
 
-          return { ...currentBalloons };
+          if (change.field === "winningPlayer") {
+            setWinningPlayer(change.value);
+          }
+
+          if (change.field === "bettingEndsAt") {
+            setBettingEndsAt(change.value);
+          }
         });
       };
-    };
 
-    // General Room Infomation
-    room.state.onChange = (changes) => {
-      changes.forEach((change) => {
-        if (change.field === "currentGameState") {
-          setGameState(change.value);
-        }
+      // When somebody leaves the room
+      room.state.players.onRemove = function (player, sessionId) {};
 
-        if (change.field === "winningPlayer") {
-          setWinningPlayer(change.value);
-        }
-
-        if (change.field === "bettingEndsAt") {
-          setBettingEndsAt(change.value);
-        }
+      room.onMessage("error", (error) => {
+        console.log("Error", error);
+        // setError(error);
       });
-    };
 
-    // When somebody leaves the room
-    room.state.players.onRemove = function (player, sessionId) {};
+      room.onMessage("buy-balloon-success", (msg) => {
+        // Set the user Balance
+        setCredits(msg.balance);
+      });
 
-    room.onMessage("error", (error) => {
-      console.log("Error", error);
-      // setError(error);
+      room.onMessage("game-winner", (msg) => {
+        const winnerWallet = msg.winnerWallet;
+        const newCreditBalance = msg.newBalance;
+
+        setWinningWallet({ winnerWallet, newCreditBalance });
+      });
+    })
+    .finally(() => {
+      logger.debug(`Set joining room to false`);
+      joiningGame = false;
     });
-
-    room.onMessage("buy-balloon-success", (msg) => {
-      // Set the user Balance
-      setCredits(msg.balance);
-    });
-
-    room.onMessage("game-winner", (msg) => {
-      const winnerWallet = msg.winnerWallet;
-      const newCreditBalance = msg.newBalance;
-
-      setWinningWallet({ winnerWallet, newCreditBalance });
-    });
-  });
 
   return gameClient;
 };
 
+const getGameClient = () => {
+  if (!popGameClient) {
+    popGameClient = new Colyseus.Client(
+      `${process.env.REACT_APP_WS_PROTOCOL}://${process.env.REACT_APP_BASE_URL}`
+    );
+  }
+
+  return popGameClient;
+};
+
 const gameClientObject = {
   getPopGameClient,
-  gameClient,
+  getGameClient,
   popRoom,
 };
 
