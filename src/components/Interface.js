@@ -1,16 +1,16 @@
 import "../assets/styles/interface.css";
 import { useEffect, useState } from "react";
 
-import redBalloon from "../assets/img/balloons/red_balloon.png";
-import blueBalloon from "../assets/img/balloons/blue_balloon.png";
-import pinkBalloon from "../assets/img/balloons/pink_balloon.png";
-import yellowBalloon from "../assets/img/balloons/yellow_balloon.png";
-import purpleBalloon from "../assets/img/balloons/purple_balloon.png";
+import redBalloon from "../assets/img/balloons/red_static.png";
+import blueBalloon from "../assets/img/balloons/blue_static.png";
+import pinkBalloon from "../assets/img/balloons/pink_static.png";
+import yellowBalloon from "../assets/img/balloons/yellow_static.png";
+import purpleBalloon from "../assets/img/balloons/purple_static.png";
 
 import { range } from "lodash";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 
-const maxBalloonCount = 10;
+const maxBalloonCount = 20;
 
 // TODO: Move this common lookup somewhere else
 const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
@@ -82,29 +82,84 @@ function Interface({
             <div className="balloon-amount">Balloon Amount</div>
             <div className="add-balloons">
               <div className="add-balloons-top">
-                <div className="add-balloons-five">
+                <div
+                  className="add-balloons-five"
+                  onClick={() => {
+                    for (let i = 0; i < 5; i++) {
+                      if (balloonCount + 5 >= maxBalloonCount) {
+                        for (
+                          let i = 0;
+                          i < maxBalloonCount - balloonCount;
+                          i++
+                        ) {
+                          onAdd();
+                        }
+                        return;
+                      }
+                      onAdd();
+                    }
+                  }}
+                >
                   <p>+5</p>
                 </div>
-                <div className="add-balloons-ten">
+                <div
+                  className="add-balloons-ten"
+                  onClick={() => {
+                    for (let i = 0; i < 10; i++) {
+                      if (balloonCount + 10 >= maxBalloonCount) {
+                        for (
+                          let i = 0;
+                          i < maxBalloonCount - balloonCount;
+                          i++
+                        ) {
+                          onAdd();
+                        }
+                        return;
+                      }
+                      onAdd();
+                    }
+                  }}
+                >
                   <p>+10</p>
                 </div>
               </div>
-              <div className="add-balloons-bottom">
+              <div
+                className="add-balloons-bottom"
+                onClick={() => {
+                  for (let i = 0; i < maxBalloonCount - balloonCount; i++) {
+                    onAdd();
+                  }
+                }}
+              >
                 <p>+MAX</p>
               </div>
             </div>
             <div className="balloon-counter">
               <div className="plus-minus">
-                <div className="plus">
+                <div className="plus" onClick={onAdd}>
                   <p>+</p>
                 </div>
-                <div className="minus">
+                <div className="minus" onClick={onRemoveClick}>
                   <p>-</p>
                 </div>
               </div>
               <div className="balloon-counter-number">
-                <div></div>
-                <p>x20</p>
+                <div
+                  style={{
+                    backgroundImage: `url('${
+                      playerBalloonColor == "red"
+                        ? redBalloon
+                        : playerBalloonColor == "blue"
+                        ? blueBalloon
+                        : playerBalloonColor == "pink"
+                        ? pinkBalloon
+                        : playerBalloonColor == "yellow"
+                        ? yellowBalloon
+                        : purpleBalloon
+                    }')`,
+                  }}
+                ></div>
+                <p>x{balloonCount}</p>
               </div>
             </div>
           </div>
