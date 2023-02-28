@@ -12,15 +12,28 @@ import {
   Transaction,
   SystemProgram,
 } from "@solana/web3.js";
+import logger from "loglevel";
+import { capitalize } from "lodash";
 
 const appWallet = new PublicKey("7UZGSup16aafjtstBNJqxGkmT88xsFPji1FAxKUyg2Hp");
+
+let history;
+
+const getFormattedDate = (parsedDate) => {
+  console.log("Parse date", parsedDate);
+  const date = new Date(parsedDate);
+
+  return `${(date.getMonth() + 1).toString().padStart(2, "0")}/${date
+    .getFullYear()
+    .toString()}`;
+};
 
 function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const [dropDownOpen, setDropDownOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountItem, setAccountItem] = useState(1);
   const [walletSolBalance, setWalletSolBalance] = useState(0);
-  const [history, setHistory] = useState();
+  // const [history, setHistory] = useState();
   const [withdrawAmount, setWithdrawAmount] = useState();
   const [depositAmount, setDepositAmount] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -38,15 +51,20 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     setWalletSolBalance(walletBalanceResp.data.solanaBalance.walletBalance); // Awful Naming
   };
 
-  const getHistory = async () => {
-    const accessToken = localStorage.getItem("pop-access-token");
+  const getHistory = () => {
+    logger.debug(`Fetching history from backend`);
 
-    const historyResp = await axios.get(
+    if (!history) {
+      history = [];
+    }
+    const accessToken = localStorage.getItem("pop-access-token"); // Move this out
+
+    const historyResp = axios.get(
       `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits/history`,
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
-    setHistory([]); // Awful Naming
+    return historyResp;
   };
 
   const setPendingWithdraw = (event) => {
@@ -54,7 +72,6 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   };
 
   const setPendingDeposit = (event) => {
-    // console.log(event.target.value);
     setDepositAmount(event.target.value);
   };
 
@@ -117,8 +134,8 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     }
 
     if (!history) {
-      getHistory().then((history) => {
-        setHistory(history);
+      getHistory().then((historyResp) => {
+        history = historyResp.data.history.slice(0, 4);
       });
     }
 
@@ -236,21 +253,16 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                     <th>Amount</th>
                     <th>Time</th>
                   </tr>
-                  <tr>
-                    <td>Withdraw</td>
-                    <td>0.2 SOL</td>
-                    <td> 11/11/11</td>
-                  </tr>
-                  <tr>
-                    <td>Deposit</td>
-                    <td>0.2 SOL</td>
-                    <td> 11/11/11</td>
-                  </tr>
-                  <tr>
-                    <td>Deposit</td>
-                    <td>0.2 SOL</td>
-                    <td> 11/11/11</td>
-                  </tr>
+                  {history?.length &&
+                    history.map((h) => {
+                      return (
+                        <tr>
+                          <td>{capitalize(h.type)}</td>
+                          <td>{h.amount}</td>
+                          <td>{getFormattedDate(Date.parse(h.createdAt))}</td>
+                        </tr>
+                      );
+                    })}
                 </table>
               )}
             </div>
