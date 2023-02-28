@@ -464,7 +464,6 @@ input:focus {
 .withdraw-item .current-balance div {
   display: flex;
   flex-direction: row;
-  align-items: center;
   padding: 0px;
   gap: 10px;
   width: 66px;

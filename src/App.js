@@ -183,11 +183,14 @@ function App() {
               walletContext={walletContext}
               setWalletContext={setWalletContext}
             />
-            <div className="w-100 d-flex flex-row">
+            <div className="w-100 d-flex flex-row custom-margin">
               {/* <div className=""> Side bar </div>
               <div className="m-auto"> Arena </div>
               <div className=""> Chat Box </div> */}
-              <Sidebar setPopRoomKey={setPopRoomKey} roomClient={popRoomClient} />
+              <Sidebar
+                setPopRoomKey={setPopRoomKey}
+                roomClient={popRoomClient}
+              />
               <div className="m-auto d-flex flex-column">
                 <Arena
                   players={players}
