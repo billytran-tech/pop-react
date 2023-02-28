@@ -583,12 +583,15 @@ input:focus {
   opacity: 0.8;
 }
 
-table {
-  margin-top: 15px;
+.account-item table {
+  position: absolute;
+  top: 40%;
+  left: 18%;
 }
 
 th, td {
-  padding: 6px 14px;
+  padding: 3px 12px;
+  font-size: 15px;
 }
 
 .wallet-adapter-button-trigger {
