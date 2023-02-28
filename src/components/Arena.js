@@ -50,8 +50,8 @@ function Arena({
     <div style={{ marginLeft: "auto" }} className="arena">
       <div id="board">
         <>
-          <div className="round-transition-container m-auto p-3">
-            <div className="active-balloons">
+          <div className="m-auto p-5">
+            <div className="active-balloons m-5">
               <div className="active-balloons-right">
                 <div className="active-balloons-robot">
                   <div className="robot-balloon"></div>
@@ -207,7 +207,7 @@ function Arena({
                 </div>
               </div>
             </div>
-            <div className="round-information">
+            <div className="round-information mx-5 mb-5">
               <div className="total-jackpot">
                 <div className="total-jackpot-container">
                   <p className="one">Total Jackpot</p>
