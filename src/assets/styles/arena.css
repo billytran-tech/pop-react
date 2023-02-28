@@ -18,7 +18,8 @@
 #board {
   background: url('../img/Wood_only_arena.PNG');
   background-position: center;
-  background-size: contain;
+  background-repeat: no-repeat;
+  background-size: cover;
   min-width: 830px;
   min-height: 830px; 
   /* margin-right: -10%; */
@@ -27,7 +28,6 @@
   /* border: 4px solid black; */
   display: flex;
   justify-self: center;
-  min-width: 1000px;
 }
 
 #test {

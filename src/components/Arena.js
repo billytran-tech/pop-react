@@ -71,7 +71,7 @@ function Arena({
   return (
     <div style={{ marginLeft: "auto" }} className="arena">
       <div id="board">
-        <>
+        {/* <>
           <div className="m-auto p-5">
             <div className="active-balloons m-5">
               <div className="active-balloons-right">
@@ -330,7 +330,7 @@ function Arena({
                 ></img>
               );
             })}
-        </>
+        </> */}
       </div>
     </div>
   );
