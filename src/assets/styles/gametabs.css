@@ -155,3 +155,7 @@
 
   color: #FFFFFF;
 }
+
+.game-tabs-items {
+  padding-left: 0 !important;
+}
