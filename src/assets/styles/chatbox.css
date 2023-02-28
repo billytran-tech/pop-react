@@ -208,7 +208,6 @@
   .your-name-container {
     display: flex;
     flex-direction: row;
-    align-items: center;
     padding: 0px;
     gap: 5px;
     width: 246px;
@@ -227,7 +226,6 @@
     font-size: 16px;
     line-height: 22px;
     display: flex;
-    align-items: center;
     color: #F8F8FF;
     flex: none;
     order: 0;
