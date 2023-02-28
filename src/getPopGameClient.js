@@ -33,6 +33,7 @@ const getPopGameClient = (
     setWinningPlayer,
     setBettingEndsAt,
     setWinningWallet,
+    setBalloonPrice,
     setError,
   }
 ) => {
@@ -57,7 +58,10 @@ const getPopGameClient = (
       popRoom = room;
       setPopRoomClient(popRoom);
       setPlayerSessionId(room.sessionId);
+      setBalloonPrice(room.state.balloonPrice);
 
+      console.log("Room Staet", room.state);
+      console.log("Ballooon PRice", room.state.balloonPrice);
       // Set up darts
       room.state.darts.onAdd = (dart) => {
         // Do stuff for when a "Player" joins

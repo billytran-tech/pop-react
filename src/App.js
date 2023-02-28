@@ -30,6 +30,7 @@ window.Buffer = buffer.Buffer;
 function App() {
   const [gameState, setGameState] = useState("purgatory"); // starting, betting, ...
   const [balloons, setBalloons] = useState();
+  const [balloonPrice, setBalloonPrice] = useState();
   const [players, setPlayers] = useState({}); // All of the players
   const [credits, setCredits] = useState(0);
   const [playerSessionId, setPlayerSessionId] = useState(); // This player
@@ -41,7 +42,7 @@ function App() {
     bottomLeftCorner: 0,
   });
   const [popRoomClient, setPopRoomClient] = useState();
-  const [popRoomKey, setPopRoomKey] = useState("pop_0_1");
+  const [popRoomKey, setPopRoomKey] = useState("pop_0_1a");
 
   const [loggedIn, setLoggedIn] = useState(false);
   const [walletContext, setWalletContext] = useState();
@@ -80,6 +81,7 @@ function App() {
     setWinningPlayer,
     setBettingEndsAt,
     setWinningWallet,
+    setBalloonPrice,
   };
 
   useEffect(() => {
@@ -160,7 +162,7 @@ function App() {
         setWinningWallet();
       }
     }
-  }, [walletContext?.publicKey]);
+  }, [walletContext?.publicKey, popRoomKey]);
 
   const markPoppedAnimationRun = (balloon) => {
     balloon.poppedAnimationRun = true;

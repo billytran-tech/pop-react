@@ -163,19 +163,23 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
           <div></div>
         </div>
 
-        <div
-          className="account"
-        >
-          <button className="wallet-container"    onClick={() => {
-            setAccountOpen(!accountOpen);
-          }}>
+        <div className="account">
+          <button
+            className="wallet-container"
+            onClick={() => {
+              if (!accountOpen) {
+                getWalletBalance();
+              }
+              setAccountOpen(!accountOpen);
+            }}
+          >
             <p>Wallet</p>
           </button>
           <div className="balance-container">
             {/* <div className="expand-arrow"></div> */}
             <div className="balance">
               <div className="solana-image"></div>
-              <p>0.00</p>
+              <p>{(credits / LAMPORTS_PER_SOL).toFixed(2)}</p>
             </div>
           </div>
         </div>
