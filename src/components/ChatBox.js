@@ -27,18 +27,42 @@ function ChatBox({ chatRoomClient, messages }) {
     await chatRoomClient.send("message", { jwt, message: chatInput.value });
   };
 
+  // // Get the input field
+  // var input = document.getElementById("chat-message");
+
+  // // send message on Enter keydown
+  // input.addEventListener("keypress", function (event) {
+  //   if (event.key === "Enter") {
+  //     event.preventDefault();
+  //     document.getElementById("submitButton").click();
+  //   }
+  // });
+
   return (
     <div className="chat-box">
-      <button onClick={setHandle}>Set Handle</button>
-      <input id="handle"></input>
+      {/* <button onClick={setHandle}>Set Handle</button>
+      <input id="handle"></input> */}
       <div className="send-message">
-        {/* <button onClick={sendMessageToChatRoom}>Send Message</button> */}
+        <button
+          id="submitButton"
+          onClick={sendMessageToChatRoom}
+          style={{ visibility: "hidden" }}
+        >
+          Send Message
+        </button>
         <div className="input-container">
-          <input id="chat-message" defaultValue="type here"></input>
+          <input id="chat-message" placeholder="type here"></input>
         </div>
       </div>
       <div className="messages">
         <div className="message-container">
+          <div className="set-handle-container">
+            <div className="set-avatar-image"></div>
+            <div className="your-name-container">
+              <p>YOUR NAME</p>
+              <div className="edit-image"></div>
+            </div>
+          </div>
           {messages &&
             messages.map((chatMessage, index) => {
               return (
