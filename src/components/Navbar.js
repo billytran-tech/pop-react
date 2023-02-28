@@ -148,10 +148,15 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
           <div></div>
         </div>
 
-        <div className="account">
-          <div className="wallet-container">
+        <div
+          className="account"
+          onClick={() => {
+            setAccountOpen(!accountOpen);
+          }}
+        >
+          <button className="wallet-container">
             <p>Wallet</p>
-          </div>
+          </button>
           <div className="balance-container">
             <div className="expand-arrow"></div>
             <div className="balance">
@@ -160,133 +165,102 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
             </div>
           </div>
         </div>
-
-        {/* <div className="navbar-balance">
-          <button
-            className={`balance-div menu-trigger ${
-              dropDownOpen ? "opened" : "unopened"
-            }`}
-            onClick={() => {
-              setDropDownOpen(!dropDownOpen);
-            }}
-            ref={menuRefOne}
-          >
-            <img src={solanaLogo} />
-            {(credits / LAMPORTS_PER_SOL).toFixed(2)} Credits
-            <ul
-              className={`dropdown-menu ${
-                dropDownOpen ? "active" : "inactive"
-              }`}
-            >
-              <DropdownItem img={solanaLogo} text={"Solana"} />
+        <div
+          className={`account-interface ${accountOpen ? "active" : "inactive"}`}
+        >
+          <div className="overlay"></div>
+          <div className="account-interface-content" ref={accountRef}>
+            <ul className="account-item-tabs">
+              <li
+                className={accountItem == 1 ? `tab-active one` : `tab one`}
+                onClick={() => {
+                  setAccountItem(1);
+                }}
+              >
+                <p>Deposit</p>
+              </li>
+              <li
+                className={accountItem == 2 ? `tab-active two` : `tab two`}
+                onClick={() => {
+                  setAccountItem(2);
+                }}
+              >
+                <p>Withdraw</p>
+              </li>
+              <li
+                className={accountItem == 3 ? `tab-active three` : `tab three`}
+                onClick={() => {
+                  setAccountItem(3);
+                }}
+              >
+                <p>History</p>
+              </li>
             </ul>
-            <img className="dropdown-arrow" src={dropdownArrow} />
-          </button>
-          <button
-            className="game-wallet"
-            onClick={() => {
-              setAccountOpen(!accountOpen);
-            }}
-          >
-            Wallet
-          </button>
-          <div
-            className={`account-interface ${
-              accountOpen ? "active" : "inactive"
-            }`}
-          >
-            <div className="overlay"></div>
-            <div className="account-interface-content" ref={accountRef}>
-              <ul className="account-item-tabs">
-                <li
-                  className={accountItem == 1 ? `tab-active` : `tab`}
-                  onClick={() => {
-                    setAccountItem(1);
-                  }}
-                >
-                  Deposit
-                </li>
-                <li
-                  className={accountItem == 2 ? `tab-active` : `tab`}
-                  onClick={() => {
-                    setAccountItem(2);
-                  }}
-                >
-                  Withdraw
-                </li>
-                <li
-                  className={accountItem == 3 ? `tab-active` : `tab`}
-                  onClick={() => {
-                    setAccountItem(3);
-                  }}
-                >
-                  History
-                </li>
-              </ul>
-              <div className="account-item">
-                {accountItem == 1 ? (
-                  <div className="deposit-item">
+            <div className="account-item">
+              {accountItem == 1 ? (
+                <div className="deposit-item">
+                  <div className="current-balance">
+                    <p>Sol Balance:</p>
+                    <div>
+                      <div className="solana-image"></div>
+                      <p>{(walletSolBalance / LAMPORTS_PER_SOL).toFixed(2)}</p>
+                    </div>
+                  </div>
+                  <div className="container">
+                    <input
+                      onChange={setPendingDeposit}
+                      defaultValue="0"
+                    ></input>
+                    <button onClick={deposit}>Deposit</button>
+                  </div>
+                </div>
+              ) : accountItem == 2 ? (
+                <div className="withdraw-item">
+                  <div style={{ display: "flex", flexDirection: "row" }}>
                     <h5>
-                      (Sol Balance: <img src={solanaLogo} />
-                      {(walletSolBalance / LAMPORTS_PER_SOL).toFixed(2)}
+                      Credit Balance: {(credits / LAMPORTS_PER_SOL).toFixed(2)}{" "}
                     </h5>
-                    <div className="container">
-                      <input
-                        onChange={setPendingDeposit}
-                        defaultValue="0"
-                      ></input>
-                      <button onClick={deposit}>Deposit</button>
-                    </div>
+                    <img
+                      style={{ marginLeft: "10px", marginTop: "2px" }}
+                      src={solanaLogo}
+                    />
                   </div>
-                ) : accountItem == 2 ? (
-                  <div className="withdraw-item">
-                    <div style={{ display: "flex", flexDirection: "row" }}>
-                      <h5>
-                        Credit Balance:{" "}
-                        {(credits / LAMPORTS_PER_SOL).toFixed(2)}{" "}
-                      </h5>
-                      <img
-                        style={{ marginLeft: "10px", marginTop: "2px" }}
-                        src={solanaLogo}
-                      />
-                    </div>
-                    <div className="container">
-                      <input
-                        onChange={setPendingWithdraw}
-                        defaultValue="0"
-                      ></input>
-                      <button onClick={withdraw}>Withdraw</button>
-                    </div>
-                    <h5></h5>
+                  <div className="container">
+                    <input
+                      onChange={setPendingWithdraw}
+                      defaultValue="0"
+                    ></input>
+                    <button onClick={withdraw}>Withdraw</button>
                   </div>
-                ) : (
-                  <table>
-                    <tr>
-                      <th>Type</th>
-                      <th>Amount</th>
-                      <th>Time</th>
-                    </tr>
-                    <tr>
-                      <td>Withdraw</td>
-                      <td>0.2 SOL</td>
-                      <td> 11/11/11</td>
-                    </tr>
-                    <tr>
-                      <td>Deposit</td>
-                      <td>0.2 SOL</td>
-                      <td> 11/11/11</td>
-                    </tr>
-                    <tr>
-                      <td>Deposit</td>
-                      <td>0.2 SOL</td>
-                      <td> 11/11/11</td>
-                    </tr>
-                  </table>
-                )}
-              </div>
+                  <h5></h5>
+                </div>
+              ) : (
+                <table>
+                  <tr>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Time</th>
+                  </tr>
+                  <tr>
+                    <td>Withdraw</td>
+                    <td>0.2 SOL</td>
+                    <td> 11/11/11</td>
+                  </tr>
+                  <tr>
+                    <td>Deposit</td>
+                    <td>0.2 SOL</td>
+                    <td> 11/11/11</td>
+                  </tr>
+                  <tr>
+                    <td>Deposit</td>
+                    <td>0.2 SOL</td>
+                    <td> 11/11/11</td>
+                  </tr>
+                </table>
+              )}
             </div>
           </div>
-                </div> */}
+        </div>
         <div id="wallet">
           <Wallet setWalletContext={setWalletContext} />
         </div>

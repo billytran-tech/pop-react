@@ -211,44 +211,178 @@ input:focus {
 }
 
 .account-interface-content {
-  position: fixed;
-  top: 33vh;
-  left: 25vw;
-  width: 450px;
-  height: 285px;
-  background-color: #15181d;
-  z-index: 2;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  border: 4px solid black;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  box-sizing: border-box;
+
+  position: absolute;
+  width: 500px;
+  height: 234px;
+  left: -200px;
+  top: 414px;
+  
+  background: #1A3C57;
+  border: 1px solid #FFFFFF;
+  box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(15px);
+  /* Note: backdrop-filter has minimal browser support */
+  
+  border-radius: 12px;
 }
 
 .account-item-tabs {
-  position: absolute;
-  top: 20px;
   display: flex;
-  background-color: #455159;
-  border-radius: 5px;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px;
+  position: absolute;
+  width: 401px;
+  height: 50px;
+  left: calc(50% - 401px/2 + 0.5px);
+  top: 30px;
+  
 }
 
-.account-item-tabs li {
-  border-radius: 5px;
-  height: 40px;
+.account-item-tabs li.one {
+  box-sizing: border-box;
+  /* Auto layout */
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 13px 24px;
+  gap: 10px;
+  width: 124px;
+  height: 50px;
+  /* Inside auto layout */
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.account-item-tabs li.one p {
+  width: 76px;
+  height: 24px;
+
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+  /* identical to box height, or 133% */
+
   display: flex;
   align-items: center;
-  margin: 2px;
-  padding: 20px;
+  text-transform: uppercase;
+
+  color: #F8F8FF;
+
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.account-item-tabs li.two {
+  
+  box-sizing: border-box;
+
+  /* Auto layout */
+
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 13px 24px;
+  gap: 10px;
+
+  width: 151px;
+  height: 50px;
+
+  border-radius: 12px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+.account-item-tabs li.two p {
+  width: 103px;
+  height: 24px;
+
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+  /* identical to box height, or 133% */
+
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+
+  color: #F8F8FF;
+
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.account-item-tabs li.three {
+  box-sizing: border-box;
+
+  /* Auto layout */
+
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 13px 24px;
+  gap: 10px;
+
+  width: 126px;
+  height: 50px;
+
+  border-radius: 12px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+}
+
+.account-item-tabs li.three p {
+  width: 78px;
+  height: 24px;
+
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+  /* identical to box height, or 133% */
+
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+
+  color: #F8F8FF;
+
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
 }
 
 .tab-active {
-  background-color: #57656e;
-  color: white;
-  opacity: 1;
+  background: linear-gradient(180deg, #DD525B 0%, #C03C3C 100%);
+  box-shadow: inset 0px -4px 0px #8C3232;
+  border-radius: 12px;
 }
 
 .account-item {
@@ -260,7 +394,103 @@ input:focus {
   cursor: pointer;
 }
 
-.account-item .deposit-item,
+.deposit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 10px;
+
+  position: absolute;
+  width: 401px;
+  height: 84px;
+  left: calc(50% - 401px/2 + 0.5px);
+  top: 120px;
+}
+
+.deposit-item .current-balance { 
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 10px;
+
+  width: 187px;
+  height: 24px;
+
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.deposit-item .current-balance p {
+  width: 111px;
+  height: 24px;
+
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  /* identical to box height, or 150% */
+
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+
+  color: #FFFFFF;
+
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.deposit-item .current-balance div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: 10px;
+  width: 66px;
+  height: 24px;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+.deposit-item .current-balance div div.solana-image {
+  width: 24px;
+  height: 24px;
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.deposit-item .current-balance div p {
+  width: 32px;
+  height: 24px;
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+/* .account-item .deposit-item,
 .account-item .withdraw-item {
   display: flex;
   justify-content: center;
@@ -281,12 +511,12 @@ input:focus {
   padding: 4px;
   border-radius: 2px;
   border: none;
-}
+} */
 
-.account-item div img {
+/* .account-item div img {
   max-height: 15px;
   margin-right: 2px;
-}
+} */
 
 .container button {
   background-color: #dd525b;
@@ -338,7 +568,7 @@ th, td {
 }
 
 
-@media(min-width: 800px) {
+/* @media(min-width: 800px) {
   .account-interface-content {
     left: 35vw;
   }
@@ -372,7 +602,7 @@ th, td {
   .account-interface-content {
     left: 44vw;
   }
-}
+} */
 
 .menu-toggle {
   /* filter: invert(34%) sepia(33%) saturate(1501%) hue-rotate(312deg) brightness(115%) contrast(86%); */
@@ -439,12 +669,16 @@ th, td {
   background: linear-gradient(180deg, #DD525B 0%, #C03C3C 100%);
   box-shadow: inset 0px -4px 0px #8C3232;
   border-radius: 12px 0px 0px 12px;
-
+  border: none;
   /* Inside auto layout */
 
   flex: none;
   order: 0;
   flex-grow: 0;
+}
+
+.wallet-container:hover {
+  cursor: pointer;
 }
 
 .wallet-container p {
