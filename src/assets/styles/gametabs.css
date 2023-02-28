@@ -32,9 +32,7 @@
   padding: 12px 22px;
 }
 
-.game-tab-active {
-  background-color: #4e4e4e77;
-}
+
 
 .arena-container {
   background-color: #1b1b1b;
@@ -90,6 +88,15 @@
   flex-grow: 0;
 }
 
+.game-tabs .game-tab:hover, .game-tabs .game-tab-active:hover {
+  cursor: pointer !important;
+  background-color:rgba(38, 92, 133, 0.627);
+}
+
+.game-tab-active {
+  background-color:rgba(38, 92, 133, 0.836) !important;
+}
+
 .game-tabs li .image-div {
   position: absolute;
   width: 37.65px;
@@ -137,7 +144,7 @@
 
 .game-tabs li p {
   position: absolute;
-  width: 55px;
+  width: 65px;
   height: 23px;
   left: 18.29px;
   top: 60.61px;
