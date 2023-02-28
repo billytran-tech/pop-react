@@ -8,6 +8,50 @@
   user-select: none; /* Standard syntax */
 }
 
+.rectangle {
+  position: absolute;
+  width: 1px;
+  height: 66px;
+  left: 430px;
+  top: 72px;
+
+  background: #FFFFFF;
+  border-radius: 999px;
+}
+
+.confirm {
+  box-sizing: border-box;
+  text-transform: uppercase;
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 24px;
+  color: #F8F8FF;
+  border: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 26px;
+  gap: 10px;
+
+  position: absolute;
+  width: 168px;
+  height: 69px;
+  left: 456px;
+  top: 69px;
+
+  background: linear-gradient(180deg, #DD525B 0%, #C03C3C 100%);
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25), 0px 4px 0px #8C3232;
+  border-radius: 10px;
+}
+
+.confirm:active, .plus:active, .minus:active, .add-balloons-five:active, .add-balloons-ten:active, .add-balloons-bottom:active {
+  background: linear-gradient(180deg, #C03C3C 0%, #DD525B 100%);
+  box-shadow: 0px 4px 0px rgba(0, 0, 0, 0.25), 0px 4px 6px #8C3232;
+}
+
 .interface-container {
   display: flex;
   flex-direction: row;
@@ -24,7 +68,7 @@
 
 .balloon-container {
   box-sizing: border-box;
-  width: 445px;
+  width: 645px;
   height: 176px;
   background: rgba(38, 92, 133, 0.5);
   box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
@@ -38,10 +82,11 @@
 }
 
 .inner-balloon-container {
+  position: absolute;
   width: 384.83px;
   height: 116px;
   left: 30px;
-  top: 30px;
+  top: 0px;
 }
 
 .balloon-amount {

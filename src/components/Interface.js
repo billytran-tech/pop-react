@@ -163,6 +163,11 @@ function Interface({
               </div>
             </div>
           </div>
+          <div className="rectangle"></div>
+          <button className="confirm"
+            onClick={() => {
+                  onConfirm();
+                }}>Confirm</button>
         </div>
         <div className="jackpot-container">
           <div className="jackpot">
