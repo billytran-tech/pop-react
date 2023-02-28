@@ -29,8 +29,8 @@ function ChatBox({ chatRoomClient, messages }) {
 
   return (
     <div className="chat-box">
-      <button onClick={setHandle}>Set Handle</button>
-      <input id="handle"></input>
+      {/* <button onClick={setHandle}>Set Handle</button>
+      <input id="handle"></input> */}
       <div className="send-message">
         {/* <button onClick={sendMessageToChatRoom}>Send Message</button> */}
         <div className="input-container">
@@ -39,6 +39,13 @@ function ChatBox({ chatRoomClient, messages }) {
       </div>
       <div className="messages">
         <div className="message-container">
+          <div className="set-handle-container">
+            <div className="set-avatar-image"></div>
+            <div className="your-name-container">
+              <p>YOUR NAME</p>
+              <div className="edit-image"></div>
+            </div>
+          </div>
           {messages &&
             messages.map((chatMessage, index) => {
               return (

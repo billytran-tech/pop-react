@@ -15,7 +15,7 @@
   height: 65px;
   left: 0px;
   top: 915px;
-
+  border-bottom-left-radius: 12px;
   background: rgba(20, 53, 79, 0.6);
 }
 
@@ -169,4 +169,84 @@
     flex: none;
     order: 1;
     flex-grow: 0;
+  }
+
+  .set-handle-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 20px 10px;
+    gap: 9px;
+    border-top-left-radius: 12px;
+    width: 300px;
+    height: 65px;
+
+    background: rgba(20, 53, 79, 0.6);
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+  }
+
+  .set-handle-container .set-avatar-image {
+    width: 25px;
+    height: 25px;
+    background: url('../img/solana_image_transparent.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 4px;
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+  }
+
+  .your-name-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0px;
+    gap: 5px;
+    width: 246px;
+    height: 21.61px;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+  }
+
+  .your-name-container p {
+    width: 219px;
+    height: 15px;
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 22px;
+    display: flex;
+    align-items: center;
+    color: #F8F8FF;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+  }
+
+  .edit-image {
+    background: url('../img/edit-2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 22px;
+    height: 21.6px;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+  }
+
+  .edit-image:hover {
+    cursor: pointer;
   }
