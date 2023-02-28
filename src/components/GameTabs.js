@@ -28,62 +28,62 @@ function GameTabs({ setPopRoomKey, roomClient }) {
           }}
         >
           <div className="image-div blue"></div>
-          <p>0.2 SOL</p>
+          <p>0.1 SOL</p>
         </li>
         <li
           className={accountItem == 3 ? `game-tab-active` : `game-tab`}
           onClick={() => {
             setAccountItem(5);
             roomClient?.leave();
-            setPopRoomKey("pop_0_3");
+            setPopRoomKey("pop_0_2_5");
           }}
         >
           <div className="image-div pink"></div>
-          <p>0.3 SOL</p>
+          <p>0.25 SOL</p>
         </li>
         <li
           className={accountItem == 4 ? `game-tab-active` : `game-tab`}
           onClick={() => {
             setAccountItem(6);
             roomClient?.leave();
-            setPopRoomKey("pop_0_4");
+            setPopRoomKey("pop_0_2_5");
           }}
         >
           <div className="image-div purple"></div>
-          <p>0.4 SOL</p>
+          <p>0.25 SOL</p>
         </li>
         <li
           className={accountItem == 5 ? `game-tab-active` : `game-tab`}
           onClick={() => {
             setAccountItem(7);
             roomClient?.leave();
-            setPopRoomKey("pop_1_0");
+            setPopRoomKey("pop_0_5");
           }}
         >
           <div className="image-div red"></div>
-          <p>1.0 SOL</p>
+          <p>0.5 SOL</p>
         </li>
         <li
           className={accountItem == 6 ? `game-tab-active` : `game-tab`}
           onClick={() => {
             setAccountItem(7);
             roomClient?.leave();
-            setPopRoomKey("pop_2_0");
+            setPopRoomKey("pop_1_0");
           }}
         >
           <div className="image-div robot"></div>
-          <p>2.0 SOL</p>
+          <p>1.0 SOL</p>
         </li>
         <li
           className={accountItem == 7 ? `game-tab-active` : `game-tab`}
           onClick={() => {
             setAccountItem(7);
             roomClient?.leave();
-            setPopRoomKey("pop_3_0");
+            setPopRoomKey("pop_2_0");
           }}
         >
           <div className="image-div gradient"></div>
-          <p>3.0 SOL</p>
+          <p>2.0 SOL</p>
         </li>
         <li
           className={accountItem == 8 ? `game-tab-active` : `game-tab`}
@@ -101,11 +101,11 @@ function GameTabs({ setPopRoomKey, roomClient }) {
           onClick={() => {
             setAccountItem(7);
             roomClient?.leave();
-            setPopRoomKey("pop_8_0");
+            setPopRoomKey("pop_10_0");
           }}
         >
           <div className="image-div yellow"></div>
-          <p>8.0 SOL</p>
+          <p>10.0 SOL</p>
         </li>
       </ul>
     </div>

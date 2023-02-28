@@ -59,11 +59,12 @@
   padding: 0px;
   gap: 20px;
   /* position: absolute; */
-  width: 630px;
+  width: 930px;
   height: 176px;
   /* left: 33%;
   top: 1037px; */
   margin: auto;
+  justify-content: center;
 }
 
 .balloon-container {
