@@ -128,7 +128,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   }, [walletContext?.connected]);
 
   return (
-    <div className="navbar">
+    <div className="navbar d-flex flex-column">
       <header className="navbar-header">
         <div className="wrapper">
           <div className="menu-container">

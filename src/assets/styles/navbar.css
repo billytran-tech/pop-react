@@ -41,10 +41,12 @@ input:focus {
   justify-content: center;
   align-items: center;
   z-index: 2;
+  width: -webkit-fill-available;
 }
 
 #wallet {
-  margin-right: 10px;
+  position: absolute;
+  right: 30px;
 }
 
 .logo-div {
@@ -462,7 +464,6 @@ input:focus {
 .withdraw-item .current-balance div {
   display: flex;
   flex-direction: row;
-  align-items: center;
   padding: 0px;
   gap: 10px;
   width: 66px;
@@ -599,7 +600,7 @@ th, td {
 
   /* Auto layout */
   
-  display: flex;
+  /* display: flex;
   flex-direction: row;
   align-items: flex-start;
   padding: 13px 36px;
@@ -607,16 +608,12 @@ th, td {
   text-align: center;
   display: flex;
   justify-content: center;
-  align-items: center;
-  position: absolute;
-  width: 223px;
-  height: 60px;
-  left: 1757px;
-  top: 20px;
-  
+  align-items: center; */
+    
   background: linear-gradient(180deg, #534AB2 0%, #342C85 100%);
   box-shadow: inset 0px -4px 0px #28216C;
   border-radius: 12px;
+  justify-content: end;
   
 }
 
@@ -698,11 +695,11 @@ th, td {
   align-items: flex-start;
   padding: 0px;
 
-  position: absolute;
+  /* position: absolute; */
   width: 336px;
   height: 60px;
-  left: 832px;
-  top: 20px;
+  /* left: 832px;
+  top: 20px; */
 }
 
 .wallet-container {
@@ -795,7 +792,6 @@ th, td {
 .balance {
   display: flex;
   flex-direction: row;
-  align-items: center;
   padding: 0px;
   gap: 10px;
 
@@ -822,7 +818,7 @@ th, td {
 .balance p {
   width: 37px;
   height: 24px;
-
+  padding-top: 5px;
   font-family: 'Open Sans';
   font-style: normal;
   font-weight: 700;

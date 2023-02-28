@@ -19,14 +19,15 @@
   background: url('../img/Wood_only_arena.PNG');
   background-position: center;
   background-size: contain;
-  width: 830px;
-  height: 830px;
+  /* width: 830px;
+  height: 830px; */
   /* margin-right: -10%; */
   border-radius: 10px;
   margin-top: -14%;
   /* border: 4px solid black; */
   display: flex;
   justify-self: center;
+  min-width: 1000px;
 }
 
 #test {
@@ -62,11 +63,11 @@
   padding: 0px;
   gap: 20px;
 
-  position: absolute;
-  width: 695px;
-  height: 776px;
-  left: 653px;
-  top: 296px;
+  /* position: absolute; */
+  /* width: 695px;
+  height: 776px; */
+  /* left: 653px;
+  top: 296px; */
 }
 
 .active-balloons {
@@ -2408,7 +2409,7 @@
   width: 164px;
   height: 108px;
   left: 265px;
-  top: 20px;
+  top: 16px;
 }
 
 .total-jackpot-container p.one {
@@ -2440,8 +2441,8 @@
   .sol-amount {
     display: flex;
     flex-direction: row;
-    align-items: center;
     padding: 0px;
+    margin-top: -10px;
     gap: 10px;
     width: 80px;
     height: 30px;
@@ -2480,7 +2481,7 @@
   }
 
   .total-jackpot-container p.two {
-    width: 132px;
+    width: 155px;
     height: 24px;
 
     font-family: 'Open Sans';
@@ -2535,14 +2536,13 @@
     border-radius: 12px;
 
     /* Inside auto layout */
-
+    
     flex: none;
     order: 0;
     flex-grow: 0;
   }
 
   .round-starts-container {
-    display: flex;
     flex-direction: column;
     align-items: center;
     padding: 0px;
@@ -2593,6 +2593,8 @@
 
     display: flex;
     align-items: center;
+    justify-content: center;
+    margin-left: 2px;
 
     color: #FFFFFF;
 
@@ -2626,9 +2628,6 @@
   }
 
   .odds-to-win-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     padding: 0px;
     gap: 20px;
 
@@ -2666,9 +2665,7 @@
   }
 
   .odds-to-win-container p.two {
-    width: 60px;
     height: 24px;
-
     font-family: 'Open Sans';
     font-style: normal;
     font-weight: 800;
@@ -2678,7 +2675,8 @@
 
     display: flex;
     align-items: center;
-
+    justify-content: center;
+    text-align: center;
     color: #FFFFFF;
 
     text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);

@@ -14,12 +14,12 @@
   align-items: flex-start;
   padding: 0px;
   gap: 20px;
-  position: absolute;
+  /* position: absolute; */
   width: 630px;
   height: 176px;
-  left: 33%;
-  top: 1037px;
-
+  /* left: 33%;
+  top: 1037px; */
+  margin: auto;
 }
 
 .balloon-container {
@@ -96,7 +96,6 @@
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
   padding: 6px 16px;
   gap: 10px;
   width: 57px;
@@ -134,7 +133,6 @@
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
   padding: 6px 16px;
   gap: 10px;
   width: 71px;
@@ -172,7 +170,6 @@
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
   padding: 6px 26px;
   gap: 10px;
   width: 138px;
@@ -233,7 +230,6 @@
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
   padding: 6px 10px;
   gap: 10px;
 
@@ -286,8 +282,7 @@
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
-  padding: 6px 10px;
+  padding: 4px 10px;
   gap: 10px;
 
   width: 75px;
