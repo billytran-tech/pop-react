@@ -198,6 +198,8 @@ function App() {
               <Sidebar
                 setPopRoomKey={setPopRoomKey}
                 roomClient={popRoomClient}
+                setPlayers={setPlayers}
+                sessionId={playerSessionId}
               />
               <div className="m-auto d-flex flex-column">
                 <Arena

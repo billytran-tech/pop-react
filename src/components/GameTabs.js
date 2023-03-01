@@ -1,7 +1,7 @@
 import "../assets/styles/gametabs.css";
 import { useState } from "react";
 
-function GameTabs({ setPopRoomKey, roomClient }) {
+function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId }) {
   const [accountItem, setAccountItem] = useState(1);
 
   return (
@@ -10,9 +10,14 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 1 ? `game-tab-active` : `game-tab`}
           onClick={() => {
+            if (accountItem == 1) return;
             setAccountItem(1);
             roomClient?.leave();
             setPopRoomKey("pop_0_1a");
+            setPlayers((players) => {
+              delete players[sessionId];
+              return { ...players };
+            });
           }}
         >
           <div className="image-div yellow"></div>
@@ -21,9 +26,14 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 2 ? `game-tab-active` : `game-tab`}
           onClick={() => {
+            if (accountItem == 2) return;
             setAccountItem(2);
             roomClient?.leave();
             setPopRoomKey("pop_0_1b");
+            setPlayers((players) => {
+              delete players[sessionId];
+              return { ...players };
+            });
           }}
         >
           <div className="image-div blue"></div>
@@ -32,9 +42,14 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 3 ? `game-tab-active` : `game-tab`}
           onClick={() => {
+            if (accountItem == 3) return;
             setAccountItem(3);
             roomClient?.leave();
             setPopRoomKey("pop_0_25a");
+            setPlayers((players) => {
+              delete players[sessionId];
+              return { ...players };
+            });
           }}
         >
           <div className="image-div pink"></div>
@@ -43,9 +58,14 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 4 ? `game-tab-active` : `game-tab`}
           onClick={() => {
+            if (accountItem == 4) return;
             setAccountItem(4);
             roomClient?.leave();
             setPopRoomKey("pop_0_25b");
+            setPlayers((players) => {
+              delete players[sessionId];
+              return { ...players };
+            });
           }}
         >
           <div className="image-div purple"></div>
@@ -54,9 +74,14 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 5 ? `game-tab-active` : `game-tab`}
           onClick={() => {
+            if (accountItem == 5) return;
             setAccountItem(5);
             roomClient?.leave();
             setPopRoomKey("pop_0_5");
+            setPlayers((players) => {
+              delete players[sessionId];
+              return { ...players };
+            });
           }}
         >
           <div className="image-div red"></div>
@@ -65,9 +90,14 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 6 ? `game-tab-active` : `game-tab`}
           onClick={() => {
+            if (accountItem == 6) return;
             setAccountItem(6);
             roomClient?.leave();
             setPopRoomKey("pop_1_0");
+            setPlayers((players) => {
+              delete players[sessionId];
+              return { ...players };
+            });
           }}
         >
           <div className="image-div robot"></div>
@@ -76,9 +106,14 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 7 ? `game-tab-active` : `game-tab`}
           onClick={() => {
+            if (accountItem == 7) return;
             setAccountItem(7);
             roomClient?.leave();
             setPopRoomKey("pop_2_0");
+            setPlayers((players) => {
+              delete players[sessionId];
+              return { ...players };
+            });
           }}
         >
           <div className="image-div gradient"></div>
@@ -87,9 +122,14 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 8 ? `game-tab-active` : `game-tab`}
           onClick={() => {
+            if (accountItem == 8) return;
             setAccountItem(8);
             roomClient?.leave();
             setPopRoomKey("pop_5_0");
+            setPlayers((players) => {
+              delete players[sessionId];
+              return { ...players };
+            });
           }}
         >
           <div className="image-div solana"></div>
@@ -98,9 +138,14 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 9 ? `game-tab-active` : `game-tab`}
           onClick={() => {
+            if (accountItem == 9) return;
             setAccountItem(9);
             roomClient?.leave();
             setPopRoomKey("pop_10_0");
+            setPlayers((players) => {
+              delete players[sessionId];
+              return { ...players };
+            });
           }}
         >
           <div className="image-div yellow"></div>

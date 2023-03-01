@@ -247,7 +247,16 @@ const getPopGameClient = (
       };
 
       // When somebody leaves the room
-      room.state.players.onRemove = function (player, sessionId) {};
+      room.state.players.onRemove = function (player, sessionId) {
+        // Do stuff for when a "Player" leaves
+        console.log("Player Removed", player);
+
+        setPlayers((currentPlayers) => {
+          delete currentPlayers[sessionId];
+
+          return { ...currentPlayers };
+        });
+      };
 
       room.onMessage("error", (error) => {
         console.log("Error", error);
