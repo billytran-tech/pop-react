@@ -97,6 +97,22 @@ function Arena({
     return player.startingBalloons / totalBallons;
   };
 
+  // Applies some logic around displaying the chat handle based on the length
+  const getHandleDisplay = (chatHandle) => {
+    let formattedHandle;
+
+    if (chatHandle.length > 8) {
+      formattedHandle = `${chatHandle.slice(0, 4)}...${chatHandle.slice(
+        chatHandle.length - 4,
+        chatHandle.length
+      )}`;
+    } else {
+      formattedHandle = chatHandle;
+    }
+
+    return formattedHandle;
+  };
+
   const playersAry = Object.keys(players).map((k) => players[k]);
   console.log("Player ary: ", playersAry);
   const playersGroup1 = playersAry.filter((_, index) => index % 2 === 0);
@@ -115,7 +131,9 @@ function Arena({
                     <div className={`active-balloons-${player?.balloonColor}`}>
                       <div className={`${player?.balloonColor}-balloon`}></div>
                       <div className="player-information">
-                        <div className="player-name">{player?.sessionId}</div>
+                        <div className="player-name">
+                          {getHandleDisplay(player.chatHandle)}
+                        </div>
                         <div className="round-balloon-amount">
                           <div className="amount-container">
                             <p>10</p>
