@@ -32,7 +32,7 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 3 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            setAccountItem(5);
+            setAccountItem(3);
             roomClient?.leave();
             setPopRoomKey("pop_0_25a");
           }}
@@ -43,7 +43,7 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 4 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            setAccountItem(6);
+            setAccountItem(4);
             roomClient?.leave();
             setPopRoomKey("pop_0_25b");
           }}
@@ -54,7 +54,7 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 5 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            setAccountItem(7);
+            setAccountItem(5);
             roomClient?.leave();
             setPopRoomKey("pop_0_5");
           }}
@@ -65,7 +65,7 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 6 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            setAccountItem(7);
+            setAccountItem(6);
             roomClient?.leave();
             setPopRoomKey("pop_1_0");
           }}
@@ -87,7 +87,7 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 8 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            setAccountItem(7);
+            setAccountItem(8);
             roomClient?.leave();
             setPopRoomKey("pop_5_0");
           }}
@@ -98,7 +98,7 @@ function GameTabs({ setPopRoomKey, roomClient }) {
         <li
           className={accountItem == 9 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            setAccountItem(7);
+            setAccountItem(9);
             roomClient?.leave();
             setPopRoomKey("pop_10_0");
           }}

@@ -17,8 +17,10 @@ const balloonColors = ["red", "blue", "pink", "yellow", "purple"];
 
 function Interface({
   player,
+  players,
   roomClient,
   gameState,
+  balloonPrice,
   credits,
   winningPlayer,
   bettingEndsAt,
@@ -53,6 +55,17 @@ function Interface({
     setBalloonCount((currentBalloonCount) => {
       return ++currentBalloonCount;
     });
+  };
+
+  const getTotalJackpot = () => {
+    let sum = 0;
+
+    Object.values(players).forEach((player) => {
+      sum = sum + player.startingBalloons * balloonPrice;
+      console.log("Sum", sum);
+    });
+
+    return sum;
   };
 
   const onConfirm = () => {
@@ -164,23 +177,27 @@ function Interface({
             </div>
           </div>
           <div className="rectangle"></div>
-          <button className="confirm"
+          <button
+            className="confirm"
             onClick={() => {
-                  onConfirm();
-                }}>Confirm</button>
+              onConfirm();
+            }}
+          >
+            Confirm
+          </button>
         </div>
         <div className="jackpot-container">
           <div className="jackpot">
             <div className="jackpot-amount">
               <p className="total-jackpot">Total Jackpot</p>
               <div className="current-jackpot">
-                <p>10</p>
+                <p>{getTotalJackpot().toFixed(2)}</p>
                 <div></div>
               </div>
             </div>
             <div className="players">
               <p className="players-label">Players:</p>
-              <p className="players-amount">10 </p>
+              <p className="players-amount">{Object?.values(players).length}</p>
             </div>
           </div>
         </div>

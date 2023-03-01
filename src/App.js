@@ -216,7 +216,9 @@ function App() {
                 <Interface
                   gameState={gameState}
                   player={players[playerSessionId]}
+                  players={players}
                   roomClient={popRoomClient}
+                  balloonPrice={balloonPrice}
                   credits={credits}
                   winningPlayer={winningPlayer}
                   bettingEndsAt={bettingEndsAt}
