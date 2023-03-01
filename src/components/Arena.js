@@ -90,6 +90,10 @@ function Arena({
       totalBallons = totalBallons + player.startingBalloons;
     });
 
+    if (totalBallons === 0) return 1;
+    if (player.startingBalloons === 0) return 0;
+
+    console.log("Here", player.startingBalloons, totalBallons);
     return player.startingBalloons / totalBallons;
   };
 
@@ -166,7 +170,9 @@ function Arena({
                   <div className="odds-to-win">
                     <div className="odds-to-win-container">
                       <p className="one">Your odds to win:</p>
-                      <p className="two">{getOddsToWin()} </p>
+                      <p className="two">
+                        {`${(getOddsToWin() * 100).toFixed(2)}%`}{" "}
+                      </p>
                     </div>
                   </div>
                 </div>
