@@ -88,7 +88,7 @@ function Interface({
   }, [player, player?.remainingBalloons, gameState]);
 
   return (
-    <div className="interface mt-3">
+    <div className="interface my-3">
       <div className="interface-container">
         <div className="balloon-container">
           <div className="inner-balloon-container">

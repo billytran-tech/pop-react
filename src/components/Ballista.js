@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import ballista from "../assetObjects/ballista";
 
-function Ballista({ ballistaId, fireTrigger, top, left, rotate }) {
+function Ballista({ ballistaId, fireTrigger, top, left, rotate, className }) {
   const [animationRunning, setAnimationRunning] = useState(false);
   const [currentBallistaFrame, setCurrentBallistaFrame] = useState();
 
@@ -34,11 +34,12 @@ function Ballista({ ballistaId, fireTrigger, top, left, rotate }) {
       style={{
         maxWidth: "50px",
         scale: "1.5",
-        position: "absolute",
-        top: `${top}px`,
-        left: `${left}px`,
+        // position: "absolute",
+        // top: `${top}px`,
+        // left: `${left}px`,
         transform: `rotate(${rotate}deg)`,
       }}
+      className={className}
     />
   );
 }
