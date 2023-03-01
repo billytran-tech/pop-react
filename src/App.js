@@ -198,6 +198,8 @@ function App() {
               <Sidebar
                 setPopRoomKey={setPopRoomKey}
                 roomClient={popRoomClient}
+                setPlayers={setPlayers}
+                sessionId={playerSessionId}
               />
               <div className="m-auto d-flex flex-column">
                 <Arena
@@ -216,7 +218,9 @@ function App() {
                 <Interface
                   gameState={gameState}
                   player={players[playerSessionId]}
+                  players={players}
                   roomClient={popRoomClient}
+                  balloonPrice={balloonPrice}
                   credits={credits}
                   winningPlayer={winningPlayer}
                   bettingEndsAt={bettingEndsAt}
