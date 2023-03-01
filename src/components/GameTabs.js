@@ -12,7 +12,7 @@ function GameTabs({ setPopRoomKey, roomClient }) {
           onClick={() => {
             setAccountItem(1);
             roomClient?.leave();
-            setPopRoomKey("pop_0_1");
+            setPopRoomKey("pop_0_1a");
           }}
         >
           <div className="image-div yellow"></div>
@@ -23,7 +23,7 @@ function GameTabs({ setPopRoomKey, roomClient }) {
           onClick={() => {
             setAccountItem(2);
             roomClient?.leave();
-            setPopRoomKey("pop_0_2");
+            setPopRoomKey("pop_0_1b");
           }}
         >
           <div className="image-div blue"></div>
@@ -34,7 +34,7 @@ function GameTabs({ setPopRoomKey, roomClient }) {
           onClick={() => {
             setAccountItem(5);
             roomClient?.leave();
-            setPopRoomKey("pop_0_2_5");
+            setPopRoomKey("pop_0_25a");
           }}
         >
           <div className="image-div pink"></div>
@@ -45,7 +45,7 @@ function GameTabs({ setPopRoomKey, roomClient }) {
           onClick={() => {
             setAccountItem(6);
             roomClient?.leave();
-            setPopRoomKey("pop_0_2_5");
+            setPopRoomKey("pop_0_25b");
           }}
         >
           <div className="image-div purple"></div>
