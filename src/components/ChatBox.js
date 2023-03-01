@@ -17,9 +17,11 @@ function ChatBox({ chatRoomClient, messages, player }) {
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
-    console.log(popUserResp);
-
-    setUserHandle("Handle");
+    popUserResp ? 
+      popUserResp.data.user.chatHandle ? 
+        setUserHandle(popUserResp.data.user.chatHandle) 
+      : setUserHandle(popUserResp.data.user.wallet)
+    : setUserHandle("Handle")  
   };
 
   // TODO: Add endpoint to update handle
