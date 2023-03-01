@@ -132,7 +132,11 @@ function Arena({
                       <div className={`${player?.balloonColor}-balloon`}></div>
                       <div className="player-information">
                         <div className="player-name">
-                          {getHandleDisplay(player.chatHandle)}
+                          {getHandleDisplay(
+                            player.chatHandle
+                              ? player.chatHandle
+                              : player.sessionId
+                          )}
                         </div>
                         <div className="round-balloon-amount">
                           <div className="amount-container">
@@ -154,7 +158,13 @@ function Arena({
                     <div className={`active-balloons-${player?.balloonColor}`}>
                       <div className={`${player?.balloonColor}-balloon`}></div>
                       <div className="player-information">
-                        <div className="player-name">{player?.sessionId}</div>
+                        <div className="player-name">
+                          {getHandleDisplay(
+                            player.chatHandle
+                              ? player.chatHandle
+                              : player.sessionId
+                          )}
+                        </div>
                         <div className="round-balloon-amount">
                           <div className="amount-container">
                             <p>{player?.startingBalloons}</p>
