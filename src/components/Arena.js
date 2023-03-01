@@ -104,8 +104,8 @@ function Arena({
   const playersGroup2 = playersAry.filter((_, index) => index % 2 === 1);
 
   return (
-    <div style={{ marginLeft: "auto" }} className="arena">
-      <div id="board">
+    <div className="arena">
+      <div id="board" className="position-relative">
         <>
           {gameState === "betting" && (
             <div className="m-auto p-5">
@@ -181,40 +181,45 @@ function Arena({
           )}
 
           {board && (
-            <>
+            <div className="">
               <Ballista
                 id={"ballista-top-left"}
                 fireTrigger={ballistas.topLeftCorner}
                 // boundingClientRect={board.getBoundingClientRect()}
-                top={board.getBoundingClientRect().top + 9}
-                left={board.getBoundingClientRect().left + 9}
+                // top={board.getBoundingClientRect().top + 60}
+                // left={board.getBoundingClientRect().left + 9}
                 rotate={135}
+                className={"position-absolute top-0 start-0"}
               />
               <Ballista
                 id={"ballista-top-right"}
                 fireTrigger={ballistas.topRightCorner}
                 // boundingClientRect={board.getBoundingClientRect()}
-                top={board.getBoundingClientRect().top + 9}
-                left={board.getBoundingClientRect().right - 60}
+                // top={board.getBoundingClientRect().top + 60}
+                // left={board.getBoundingClientRect().right - 60}
                 rotate={225}
+                className={"position-absolute top-0 end-0"}
               />
+
               <Ballista
                 id={"ballista-bottom-left"}
                 fireTrigger={ballistas.bottomLeftCorner}
                 // boundingClientRect={board.getBoundingClientRect()}
-                top={board.getBoundingClientRect().bottom - 60}
+                top={board.getBoundingClientRect().bottom - 120}
                 left={board.getBoundingClientRect().left + 9}
                 rotate={45}
+                className={"position-absolute bottom-0 start-0"}
               />
               <Ballista
                 id={"ballista-bottom-right"}
                 fireTrigger={ballistas.bottomRightCorner}
                 // boundingClientRect={board.getBoundingClientRect()}
-                top={board.getBoundingClientRect().bottom - 60}
+                top={board.getBoundingClientRect().bottom - 120}
                 left={board.getBoundingClientRect().right - 60}
                 rotate={315}
+                className={"position-absolute bottom-0 end-0"}
               />
-            </>
+            </div>
           )}
 
           {balloons &&

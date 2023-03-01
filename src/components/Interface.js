@@ -75,7 +75,7 @@ function Interface({
   }, [player, player?.remainingBalloons, gameState]);
 
   return (
-    <div className="interface mt-3">
+    <div className="interface my-3">
       <div className="interface-container">
         <div className="balloon-container">
           <div className="inner-balloon-container">
@@ -164,10 +164,14 @@ function Interface({
             </div>
           </div>
           <div className="rectangle"></div>
-          <button className="confirm"
+          <button
+            className="confirm"
             onClick={() => {
-                  onConfirm();
-                }}>Confirm</button>
+              onConfirm();
+            }}
+          >
+            Confirm
+          </button>
         </div>
         <div className="jackpot-container">
           <div className="jackpot">
