@@ -135,6 +135,7 @@ const getPopGameClient = (
           credits: player.credits,
           remainingBalloons: player.remainingBalloons,
           balloonColor: player.balloonColor,
+          chatHandle: player.chatHandle,
         };
 
         setPlayers((currentPlayers) => {
