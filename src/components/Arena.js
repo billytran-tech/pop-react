@@ -108,7 +108,7 @@ function Arena({
       <div id="board" className="position-relative">
         <>
           {gameState === "betting" && (
-            <div className="m-auto p-5">
+            <div className="m-auto">
               <div className="active-balloons m-5">
                 <div className="active-balloons-left">
                   {playersGroup1.map((player) => (
