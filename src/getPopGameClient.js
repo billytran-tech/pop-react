@@ -5,10 +5,9 @@ let popGameClient;
 let joiningGame = false;
 let popRoom;
 
-const poppingAudio = new Audio("./assets/sounds/balloon_popping.mp3");
-const poppingAlt = new Audio("./assets/sounds/balloon_popping_alt.mp3");
+const poppingAudio = new Audio("./assets/sounds/balloon_popping_alt.mp3");
 
-const poppingSounds = [poppingAudio, poppingAlt];
+const poppingSounds = [poppingAudio];
 
 export const translateBalloonState = {
   1: "unpopped",

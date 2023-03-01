@@ -41,7 +41,7 @@ function Arena({
     // Update timer
     const gameTimer = setInterval(() => {
       getSecondsUntilGameStarts();
-    }, 250);
+    }, 100);
 
     return () => {
       clearInterval(gameTimer);
@@ -101,7 +101,7 @@ function Arena({
   const getHandleDisplay = (chatHandle) => {
     let formattedHandle;
 
-    if (chatHandle.length > 8) {
+    if (chatHandle?.length > 8) {
       formattedHandle = `${chatHandle.slice(0, 4)}...${chatHandle.slice(
         chatHandle.length - 4,
         chatHandle.length
@@ -136,12 +136,14 @@ function Arena({
                         </div>
                         <div className="round-balloon-amount">
                           <div className="amount-container">
-                            <p>10</p>
+                            <p>{player?.startingBalloons}</p>
                           </div>
                           <p className="one">x</p>
-                          <p className="two">0.1 SOL</p>
+                          <p className="two">{balloonPrice} SOL</p>
                           <p className="three">=</p>
-                          <p className="four">1 SOL</p>
+                          <p className="four">
+                            {player?.startingBalloons * balloonPrice} SOL
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -155,12 +157,14 @@ function Arena({
                         <div className="player-name">{player?.sessionId}</div>
                         <div className="round-balloon-amount">
                           <div className="amount-container">
-                            <p>10</p>
+                            <p>{player?.startingBalloons}</p>
                           </div>
                           <p className="one">x</p>
-                          <p className="two">0.1 SOL</p>
+                          <p className="two">{balloonPrice} SOL</p>
                           <p className="three">=</p>
-                          <p className="four">1 SOL</p>
+                          <p className="four">
+                            {player?.startingBalloons * balloonPrice} SOL
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -189,7 +193,9 @@ function Arena({
                     <div className="odds-to-win-container">
                       <p className="one">Your odds to win:</p>
                       <p className="two">
-                        {`${(getOddsToWin() * 100).toFixed(2)}%`}{" "}
+                        {player?.startingBalloons
+                          ? `${(getOddsToWin() * 100).toFixed(2)}%`
+                          : `0%`}{" "}
                       </p>
                     </div>
                   </div>
