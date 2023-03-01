@@ -9,6 +9,8 @@ import ballista from "../assets/img/ballista.png";
 import GameTabs from "./GameTabs";
 import Interface from "./Interface";
 
+const houseCut = 0.05;
+
 function Arena({
   balloons,
   balloonPrice,
@@ -70,6 +72,27 @@ function Arena({
     );
   };
 
+  const getTotalJackpot = () => {
+    let sum = 0;
+
+    Object.values(players).forEach((player) => {
+      sum = sum + player.startingBalloons * balloonPrice;
+      console.log("Sum", sum);
+    });
+
+    return sum;
+  };
+
+  const getOddsToWin = () => {
+    let totalBallons = 0;
+
+    Object.values(players).forEach((player) => {
+      totalBallons = totalBallons + player.startingBalloons;
+    });
+
+    return player.startingBalloons / totalBallons;
+  };
+
   const playersAry = Object.keys(players).map((k) => players[k]);
   console.log("Player ary: ", playersAry);
   const playersGroup1 = playersAry.filter((_, index) => index % 2 === 0);
@@ -80,228 +103,77 @@ function Arena({
     <div style={{ marginLeft: "auto" }} className="arena">
       <div id="board">
         <>
-          <div className="m-auto p-5">
-            <div className="active-balloons m-5">
-              <div className="active-balloons-left">
-                {playersGroup1.map((player) => (
-                  <div className={`active-balloons-${player?.balloonColor}`}>
-                    <div className={`${player?.balloonColor}-balloon`}></div>
-                    <div className="player-information">
-                      <div className="player-name">{player?.sessionId}</div>
-                      <div className="round-balloon-amount">
-                        <div className="amount-container">
-                          <p>10</p>
+          {gameState === "betting" && (
+            <div className="m-auto p-5">
+              <div className="active-balloons m-5">
+                <div className="active-balloons-left">
+                  {playersGroup1.map((player) => (
+                    <div className={`active-balloons-${player?.balloonColor}`}>
+                      <div className={`${player?.balloonColor}-balloon`}></div>
+                      <div className="player-information">
+                        <div className="player-name">{player?.sessionId}</div>
+                        <div className="round-balloon-amount">
+                          <div className="amount-container">
+                            <p>10</p>
+                          </div>
+                          <p className="one">x</p>
+                          <p className="two">0.1 SOL</p>
+                          <p className="three">=</p>
+                          <p className="four">1 SOL</p>
                         </div>
-                        <p className="one">x</p>
-                        <p className="two">0.1 SOL</p>
-                        <p className="three">=</p>
-                        <p className="four">1 SOL</p>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-              <div className="active-balloons-right">
-                {playersGroup2.map((player) => (
-                  <div className={`active-balloons-${player?.balloonColor}`}>
-                    <div className={`${player?.balloonColor}-balloon`}></div>
-                    <div className="player-information">
-                      <div className="player-name">{player?.sessionId}</div>
-                      <div className="round-balloon-amount">
-                        <div className="amount-container">
-                          <p>10</p>
+                  ))}
+                </div>
+                <div className="active-balloons-right">
+                  {playersGroup2.map((player) => (
+                    <div className={`active-balloons-${player?.balloonColor}`}>
+                      <div className={`${player?.balloonColor}-balloon`}></div>
+                      <div className="player-information">
+                        <div className="player-name">{player?.sessionId}</div>
+                        <div className="round-balloon-amount">
+                          <div className="amount-container">
+                            <p>10</p>
+                          </div>
+                          <p className="one">x</p>
+                          <p className="two">0.1 SOL</p>
+                          <p className="three">=</p>
+                          <p className="four">1 SOL</p>
                         </div>
-                        <p className="one">x</p>
-                        <p className="two">0.1 SOL</p>
-                        <p className="three">=</p>
-                        <p className="four">1 SOL</p>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-              {/* <div className="active-balloons-left">
-                <div className="active-balloons-yellow">
-                  <div className="yellow-balloon"></div>
-                  <div className="player-information">
-                    <div className="player-name">Player Name</div>
-                    <div className="round-balloon-amount">
-                      <div className="amount-container">
-                        <p>10</p>
-                      </div>
-                      <p className="one">x</p>
-                      <p className="two">0.1 SOL</p>
-                      <p className="three">=</p>
-                      <p className="four">1 SOL</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="active-balloons-blue">
-                  <div className="blue-balloon"></div>
-                  <div className="player-information">
-                    <div className="player-name">Player Name</div>
-                    <div className="round-balloon-amount">
-                      <div className="amount-container">
-                        <p>10</p>
-                      </div>
-                      <p className="one">x</p>
-                      <p className="two">0.1 SOL</p>
-                      <p className="three">=</p>
-                      <p className="four">1 SOL</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="active-balloons-pink">
-                  <div className="pink-balloon"></div>
-                  <div className="player-information">
-                    <div className="player-name">Player Name</div>
-                    <div className="round-balloon-amount">
-                      <div className="amount-container">
-                        <p>10</p>
-                      </div>
-                      <p className="one">x</p>
-                      <p className="two">0.1 SOL</p>
-                      <p className="three">=</p>
-                      <p className="four">1 SOL</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="active-balloons-purple">
-                  <div className="purple-balloon"></div>
-                  <div className="player-information">
-                    <div className="player-name">Player Name</div>
-                    <div className="round-balloon-amount">
-                      <div className="amount-container">
-                        <p>10</p>
-                      </div>
-                      <p className="one">x</p>
-                      <p className="two">0.1 SOL</p>
-                      <p className="three">=</p>
-                      <p className="four">1 SOL</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="active-balloons-red">
-                  <div className="red-balloon"></div>
-                  <div className="player-information">
-                    <div className="player-name">Player Name</div>
-                    <div className="round-balloon-amount">
-                      <div className="amount-container">
-                        <p>10</p>
-                      </div>
-                      <p className="one">x</p>
-                      <p className="two">0.1 SOL</p>
-                      <p className="three">=</p>
-                      <p className="four">1 SOL</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
-              <div className="active-balloons-right">
-                <div className="active-balloons-robot">
-                  <div className="robot-balloon"></div>
-                  <div className="player-information">
-                    <div className="player-name">Player Name</div>
-                    <div className="round-balloon-amount">
-                      <div className="amount-container">
-                        <p>10</p>
-                      </div>
-                      <p className="one">x</p>
-                      <p className="two">0.1 SOL</p>
-                      <p className="three">=</p>
-                      <p className="four">1 SOL</p>
+              <div className="round-information mx-5 mb-5">
+                <div className="total-jackpot">
+                  <div className="total-jackpot-container">
+                    <p className="one">Total Jackpot</p>
+                    <div className="sol-amount">
+                      <p>{getTotalJackpot().toFixed(2)}</p>
+                      <div className="solana-image"></div>
+                    </div>
+                    <p className="two">House fee - 0.5 sol</p>
+                  </div>
+                </div>
+                <div className="round-transition-information">
+                  <div className="round-starts">
+                    <div className="round-starts-container">
+                      <p className="one">Round Starts:</p>
+                      <p className="two">{timeUntilGameStarts?.toFixed(1)}</p>
                     </div>
                   </div>
-                </div>
-                <div className="active-balloons-gradient">
-                  <div className="gradient-balloon"></div>
-                  <div className="player-information">
-                    <div className="player-name">Player Name</div>
-                    <div className="round-balloon-amount">
-                      <div className="amount-container">
-                        <p>10</p>
-                      </div>
-                      <p className="one">x</p>
-                      <p className="two">0.1 SOL</p>
-                      <p className="three">=</p>
-                      <p className="four">1 SOL</p>
+                  <div className="odds-to-win">
+                    <div className="odds-to-win-container">
+                      <p className="one">Your odds to win:</p>
+                      <p className="two">{getOddsToWin()} </p>
                     </div>
-                  </div>
-                </div>
-                <div className="active-balloons-solana">
-                  <div className="solana-balloon"></div>
-                  <div className="player-information">
-                    <div className="player-name">Player Name</div>
-                    <div className="round-balloon-amount">
-                      <div className="amount-container">
-                        <p>10</p>
-                      </div>
-                      <p className="one">x</p>
-                      <p className="two">0.1 SOL</p>
-                      <p className="three">=</p>
-                      <p className="four">1 SOL</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="active-balloons-yellow">
-                  <div className="yellow-balloon"></div>
-                  <div className="player-information">
-                    <div className="player-name">Player Name</div>
-                    <div className="round-balloon-amount">
-                      <div className="amount-container">
-                        <p>10</p>
-                      </div>
-                      <p className="one">x</p>
-                      <p className="two">0.1 SOL</p>
-                      <p className="three">=</p>
-                      <p className="four">1 SOL</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="active-balloons-blue">
-                  <div className="blue-balloon"></div>
-                  <div className="player-information">
-                    <div className="player-name">Player Name</div>
-                    <div className="round-balloon-amount">
-                      <div className="amount-container">
-                        <p>10</p>
-                      </div>
-                      <p className="one">x</p>
-                      <p className="two">0.1 SOL</p>
-                      <p className="three">=</p>
-                      <p className="four">1 SOL</p>
-                    </div>
-                  </div>
-                </div>
-              </div> */}
-            </div>
-            <div className="round-information mx-5 mb-5">
-              <div className="total-jackpot">
-                <div className="total-jackpot-container">
-                  <p className="one">Total Jackpot</p>
-                  <div className="sol-amount">
-                    <p>10</p>
-                    <div className="solana-image"></div>
-                  </div>
-                  <p className="two">House fee - 0.5 sol</p>
-                </div>
-              </div>
-              <div className="round-transition-information">
-                <div className="round-starts">
-                  <div className="round-starts-container">
-                    <p className="one">Round Starts:</p>
-                    <p className="two">{timeUntilGameStarts?.toFixed(1)}</p>
-                  </div>
-                </div>
-                <div className="odds-to-win">
-                  <div className="odds-to-win-container">
-                    <p className="one">Your odds to win:</p>
-                    <p className="two">10%</p>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          )}
+
           {board && (
             <>
               <Ballista
