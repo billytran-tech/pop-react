@@ -46,10 +46,11 @@ const getPopGameClient = (
   }
 
   joiningGame = true;
+  const accessToken = localStorage.getItem("pop-access-token"); // I'm not sure if this will be available yet
 
   // Attempt to join the game here
   gameClient
-    .joinOrCreate(popRoomKey)
+    .joinOrCreate(popRoomKey, { accessToken })
     .then((room_instance) => {
       const room = room_instance;
 
@@ -58,10 +59,9 @@ const getPopGameClient = (
       popRoom = room;
       setPopRoomClient(popRoom);
       setPlayerSessionId(room.sessionId);
-      setBalloonPrice(room.state.balloonPrice);
+      console.log("Room State", room.state);
+      console.log("Balloon Price", room.state.balloonPrice);
 
-      console.log("Room Staet", room.state);
-      console.log("Ballooon PRice", room.state.balloonPrice);
       // Set up darts
       room.state.darts.onAdd = (dart) => {
         // Do stuff for when a "Player" joins
@@ -237,6 +237,11 @@ const getPopGameClient = (
 
           if (change.field === "bettingEndsAt") {
             setBettingEndsAt(change.value);
+          }
+
+          if (change.field === "balloonPrice") {
+            console.log("Setting balloon Price");
+            setBalloonPrice(change.value);
           }
         });
       };

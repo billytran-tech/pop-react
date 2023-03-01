@@ -66,6 +66,24 @@ function App() {
     return players;
   };
 
+  const getCreditBalance = () => {
+    console.log(" I am logged in");
+    // Do we need to fetch this every time?
+    // Get Credit Balance
+    const accessToken = localStorage.getItem("pop-access-token");
+
+    axios
+      .get(
+        `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits`,
+        {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        }
+      )
+      .then((resp) => {
+        setCredits(resp.data.balance);
+      });
+  };
+
   // Alot of these can probably be combined into a signgle object
   // That way we wouldn't have so many darn sets
   const gameStateFunctions = {
@@ -98,6 +116,7 @@ function App() {
 
         if (accessToken) {
           setLoggedIn(true);
+          getCreditBalance();
         } else {
           const message = new TextEncoder().encode(
             "pop!012345678901234567890123456789"
@@ -120,6 +139,7 @@ function App() {
                     loginResp.data.accessToken
                   );
                   setLoggedIn(true);
+                  getCreditBalance();
                 }
               });
           });
@@ -127,25 +147,10 @@ function App() {
       }
     }
 
-    if (loggedIn) {
-      // Do we need to fetch this every time?
-      // Get Credit Balance
-      const accessToken = localStorage.getItem("pop-access-token");
-      axios
-        .get(
-          `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits`,
-          {
-            headers: { Authorization: `Bearer ${accessToken}` },
-          }
-        )
-        .then((resp) => {
-          setCredits(resp.data.balance);
-        });
-    }
-
     // Connect to the game room and the chat
     gameClient.getPopGameClient(popRoomKey, gameStateFunctions);
 
+    // This could probably be idempotent too
     if (!popChat) {
       popChat = new PopChat();
       popChat.setUpEvents().then((chatRoomClient) => {
@@ -205,6 +210,7 @@ function App() {
                   player={players[playerSessionId]}
                   roomClient={popRoomClient}
                   bettingEndsAt={bettingEndsAt}
+                  balloonPrice={balloonPrice}
                   game
                 />
                 <Interface

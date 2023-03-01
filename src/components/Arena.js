@@ -11,6 +11,7 @@ import Interface from "./Interface";
 
 function Arena({
   balloons,
+  balloonPrice,
   darts,
   players,
   ballistas,
