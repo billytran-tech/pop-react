@@ -1,9 +1,26 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import "../assets/styles/chatbox.css";
 import logger from "loglevel";
+import axios from "axios";
 
-function ChatBox({ chatRoomClient, messages }) {
+function ChatBox({ chatRoomClient, messages, player }) {
   const chatInput = useRef();
+  const [userHandle, setUserHandle] = useState();
+
+  const getUserHandle = async () => {
+    console.log("Getting USer handle");
+
+    const accessToken = localStorage.getItem("pop-access-token");
+
+    const popUserResp = await axios.get(
+      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/me`,
+      { headers: { Authorization: `Bearer ${accessToken}` } }
+    );
+
+    console.log(popUserResp);
+
+    setUserHandle("Handle");
+  };
 
   // TODO: Add endpoint to update handle
   // TODO: Add some validations here
@@ -23,7 +40,7 @@ function ChatBox({ chatRoomClient, messages }) {
   const sendMessageToChatRoom = async (client, chatInput) => {
     const jwt = localStorage.getItem("pop-access-token");
 
-    console.log(chatInput);
+    console.log(chatInput.current.value);
 
     const message = chatInput.current.value;
     if (message.trim().length == 0) return;
@@ -32,9 +49,10 @@ function ChatBox({ chatRoomClient, messages }) {
 
     await client.send("message", {
       jwt,
-      message: chatInput.value,
+      message: message,
     });
-    console.log("Sent");
+
+    // Clear the chatbox
     chatInput.current.value = "";
   };
 
@@ -44,19 +62,9 @@ function ChatBox({ chatRoomClient, messages }) {
     }
   };
 
-  // // Get the input field
-  // var input = document.getElementById("chat-message");
-
-  // // send message on Enter keydown
-  // input.addEventListener("keypress", function (event) {
-  //   if (event.key === "Enter") {
-  //     event.preventDefault();
-  //     document.getElementById("submitButton").click();
-  //   }
-  // });
-
   useEffect(() => {
-    logger.debug(`Chatroom Client`, chatRoomClient);
+    // Load Chat info about this user
+    if (!userHandle) getUserHandle();
 
     // Watch for enter
     chatInput.current.addEventListener("keypress", handleChatEnterKeypress);
@@ -88,7 +96,7 @@ function ChatBox({ chatRoomClient, messages }) {
           <div className="set-handle-container">
             <div className="set-avatar-image"></div>
             <div className="your-name-container">
-              <p>YOUR NAME</p>
+              <p>{userHandle}</p>
               <div className="edit-image"></div>
             </div>
           </div>

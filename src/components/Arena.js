@@ -24,6 +24,9 @@ function Arena({
   const [windowSize, setWindowSize] = useState();
   const [timeUntilGameStarts, setTimeUntilGameStarts] = useState();
 
+  console.log("Players", players);
+  console.log("Player", player);
+
   useEffect(() => {
     if (!board) {
       let temp = document.getElementById("board");
@@ -59,8 +62,6 @@ function Arena({
   };
 
   const getSecondsUntilGameStarts = () => {
-    console.log("calculating until game starts");
-
     const now = new Date().getTime();
     const timeUntilGameStarts = bettingEndsAt - now;
 

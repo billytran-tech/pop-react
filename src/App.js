@@ -223,7 +223,7 @@ function App() {
                 />
               </div>
               <ChatBox
-                chatRoomClient={chatRoomClient?.connection}
+                chatRoomClient={chatRoomClient}
                 messages={popChat?.chatHistory}
               />
             </div>
