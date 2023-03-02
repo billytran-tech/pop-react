@@ -184,14 +184,20 @@ function Arena({
                       <p>{getTotalJackpot().toFixed(2)}</p>
                       <div className="solana-image"></div>
                     </div>
-                    <p className="two">House fee - 0.5 sol</p>
+                    <p className="two">
+                      House fee - {(getTotalJackpot() * 0.05).toFixed(3)} SOL
+                    </p>
                   </div>
                 </div>
                 <div className="round-transition-information">
                   <div className="round-starts">
                     <div className="round-starts-container">
                       <p className="one">Round Starts:</p>
-                      <p className="two">{timeUntilGameStarts?.toFixed(1)}</p>
+                      <p className="two">
+                        {timeUntilGameStarts?.toFixed(1) == 0.0
+                          ? "Waiting for Players.."
+                          : timeUntilGameStarts?.toFixed(1)}
+                      </p>
                     </div>
                   </div>
                   <div className="odds-to-win">

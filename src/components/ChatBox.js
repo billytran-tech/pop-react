@@ -64,6 +64,21 @@ function ChatBox({ chatRoomClient, messages, player }) {
     }
   };
 
+  const getHandleDisplay = (chatHandle) => {
+    let formattedHandle;
+
+    if (chatHandle?.length > 8) {
+      formattedHandle = `${chatHandle.slice(0, 4)}...${chatHandle.slice(
+        chatHandle.length - 4,
+        chatHandle.length
+      )}`;
+    } else {
+      formattedHandle = chatHandle;
+    }
+
+    return formattedHandle;
+  };
+
   useEffect(() => {
     // Load Chat info about this user
     if (!userHandle) getUserHandle();
@@ -98,7 +113,7 @@ function ChatBox({ chatRoomClient, messages, player }) {
           <div className="set-handle-container">
             <div className="set-avatar-image"></div>
             <div className="your-name-container">
-              <p>{userHandle}</p>
+              <p>{getHandleDisplay(userHandle)}</p>
               <div className="edit-image"></div>
             </div>
           </div>
@@ -108,8 +123,8 @@ function ChatBox({ chatRoomClient, messages, player }) {
                 <div key={index} className="message-body">
                   <div className="avatar-image"></div>
                   <div className="message-text">
-                    <p className="player-name">${chatMessage.chatHandle}</p>
-                    <p className="player-message">${chatMessage.message}</p>
+                    <p className="player-name">{chatMessage.chatHandle}..</p>
+                    <p className="player-message">{chatMessage.message}</p>
                   </div>
                 </div>
               );
