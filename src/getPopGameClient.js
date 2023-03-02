@@ -1,9 +1,12 @@
 import * as Colyseus from "colyseus.js";
 import logger from "loglevel";
+import { ItemPositionFeed } from "./ItemPositionFeed.js";
 
 let popGameClient;
 let joiningGame = false;
 let popRoom;
+
+const itemPosFeed = ItemPositionFeed.getItemPositionFeed();
 
 const poppingAudio = new Audio("./assets/sounds/balloon_popping_alt.mp3");
 
@@ -58,8 +61,6 @@ const getPopGameClient = (
       popRoom = room;
       setPopRoomClient(popRoom);
       setPlayerSessionId(room.sessionId);
-      console.log("Room State", room.state);
-      console.log("Balloon Price", room.state.balloonPrice);
 
       // Set up darts
       room.state.darts.onAdd = (dart) => {
@@ -182,8 +183,18 @@ const getPopGameClient = (
           setBalloons((currentBalloonValues) => {
             const currentValue = currentBalloonValues[balloon.label];
 
-            currentValue.x = balloon.x;
-            currentValue.y = balloon.y;
+            // Check for a position change
+            if (currentValue.x !== balloon.x || currentValue.y !== balloon.y) {
+              const positionFeed = ItemPositionFeed.getItemPositionFeed();
+
+              currentValue.x = balloon.x;
+              currentValue.y = balloon.y;
+              positionFeed.addPositionDelta(
+                balloon.label,
+                balloon.x,
+                balloon.y
+              );
+            }
 
             changes.forEach((change) => {
               if (change.field === "balloonState") {

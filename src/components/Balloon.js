@@ -1,5 +1,8 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import balloonAssets from "../assetObjects/balloons";
+import logger from "loglevel";
+import { ItemPositionFeed } from "../ItemPositionFeed";
+import Phaser from "phaser";
 
 const getBalloonImage = (balloon) => {
   return balloon.color === "red"
@@ -24,10 +27,16 @@ const getPoppingFrame = (balloonColor, currentPoppingFrame) => {
 
 const msPerFrame = 20;
 
-function Balloon({ balloon, coordinateOffset, isPopped }) {
+function Balloon({ balloon }) {
   const balloonEle = useRef();
   const [animationStarted, setAnimationStarted] = useState();
+  const [motionStarted, setMotionStarted] = useState();
+  const [x, setX] = useState();
+  const [y, setY] = useState();
 
+  const itemPosFeed = ItemPositionFeed.getItemPositionFeed();
+
+  // Popping
   let lastUpdatedAt;
   let timeSinceLastUpdate;
   let poppingFrame = 1;
@@ -56,6 +65,63 @@ function Balloon({ balloon, coordinateOffset, isPopped }) {
     requestAnimationFrame(runBalloonPopAnimation);
   }
 
+  useEffect(() => {}, [x, y]);
+
+  // Motion
+  let lastMotionUpdateAt;
+  const patchUpdate = 50; // 50 ms????
+
+  const animateBalloonMotion = (requestAt) => {
+    if (!lastMotionUpdateAt) lastMotionUpdateAt = requestAt;
+
+    const timeSinceLastUpdate = requestAt - lastMotionUpdateAt;
+    console.log("Since last update", timeSinceLastUpdate);
+
+    if (timeSinceLastUpdate > patchUpdate) {
+      const positionUpdate = itemPosFeed.consumePositionDelta(balloon.label);
+
+      // setX(positionUpdate.x);
+      // setY(positionUpdate.y);
+
+      // lastMotionUpdateAt = new Date().getTime();
+      lastMotionUpdateAt = requestAt;
+    } else {
+      // Should interpolate
+      console.log("Interpolating");
+      const positionPair = itemPosFeed.getLastPositionPair(balloon.label);
+
+      const t = (requestAt - lastMotionUpdateAt) / patchUpdate;
+      console.log("Interpolate", t);
+
+      console.log("Position pair", positionPair);
+      console.log(positionPair[0].x, positionPair[1].x);
+
+      console.log(Phaser.Math.Interpolation.Linear);
+      const lerpX = Phaser.Math.Interpolation.Linear(
+        [positionPair[0].x, positionPair[1].x],
+        t
+      );
+      const lerpY = Phaser.Math.Interpolation.Linear(
+        [positionPair[0].y, positionPair[1].y],
+        t
+      );
+
+      console.log(lerpX);
+      console.log(lerpY);
+      setX(lerpX);
+      setY(lerpY);
+    }
+
+    // If there's more frames keep going
+    requestAnimationFrame(animateBalloonMotion);
+  };
+
+  if (itemPosFeed.getBufferDepth(balloon.label) > 2 && !motionStarted) {
+    setMotionStarted(true);
+    requestAnimationFrame(animateBalloonMotion);
+    console.log("Starting balloon motion");
+  }
+
   return (
     <img
       ref={balloonEle}
@@ -64,13 +130,15 @@ function Balloon({ balloon, coordinateOffset, isPopped }) {
       className={"balloon"}
       alt=""
       style={{
-        transition: "all 0.05s",
+        // transition: "all 0.07s",
         position: "absolute",
         height: "100px",
         minWidth: "34px",
         marginLeft: "-32px",
         marginTop: "-26px",
-        translate: `${balloon.x}px ${balloon.y}px`,
+        // translate: `${x}px ${y}px`,
+        top: `${y}px`,
+        left: `${x}px`,
       }}
       src={getBalloonImage(balloon)}
       // src={balloonAssets.redBalloon.poppingFrames.frame}

@@ -26,9 +26,6 @@ function Arena({
   const [windowSize, setWindowSize] = useState();
   const [timeUntilGameStarts, setTimeUntilGameStarts] = useState();
 
-  console.log("Players", players);
-  console.log("Player", player);
-
   useEffect(() => {
     if (!board) {
       let temp = document.getElementById("board");
@@ -114,9 +111,7 @@ function Arena({
   };
 
   const playersAry = Object.keys(players).map((k) => players[k]);
-  console.log("Player ary: ", playersAry);
   const playersGroup1 = playersAry.filter((_, index) => index % 2 === 0);
-  console.log(playersGroup1);
   const playersGroup2 = playersAry.filter((_, index) => index % 2 === 1);
 
   return (
