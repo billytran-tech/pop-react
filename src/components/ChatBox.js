@@ -140,7 +140,7 @@ function ChatBox({ chatRoomClient, messages, player }) {
                 <div key={index} className="message-body">
                   <div className="avatar-image"></div>
                   <div className="message-text">
-                    <p className="player-name">{chatMessage.chatHandle}..</p>
+                    <p className="player-name">{chatMessage.chatHandle}</p>
                     <p className="player-message">{chatMessage.message}</p>
                   </div>
                 </div>

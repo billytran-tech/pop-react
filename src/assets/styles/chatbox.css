@@ -115,7 +115,7 @@
 
     width: 246px;
     height: 39px;
-
+    margin-bottom: 0px;
 
     /* Inside auto layout */
 
@@ -127,6 +127,7 @@
   .player-name {
     width: 61px;
     height: 15px;
+    margin-bottom: 0px;
 
     font-family: 'Open Sans';
     font-style: normal;
