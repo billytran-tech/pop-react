@@ -244,6 +244,31 @@
     flex-grow: 0;
   }
 
+  .check-image {
+    background: url('../img/check.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 22px;
+    height: 21.6px;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+    cursor: pointer;
+  }
+
   .edit-image:hover {
     cursor: pointer;
+  }
+
+  #handle {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    background: rgb(35 92 126);
+    color: white;
+    border-radius: 5px;
   }

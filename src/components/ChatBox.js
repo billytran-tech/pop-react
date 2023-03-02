@@ -6,6 +6,7 @@ import axios from "axios";
 function ChatBox({ chatRoomClient, messages, player }) {
   const chatInput = useRef();
   const [userHandle, setUserHandle] = useState();
+  const [showEdit, setShowEdit] = useState(false);
 
   const getUserHandle = async () => {
     console.log("Getting USer handle");
@@ -31,12 +32,15 @@ function ChatBox({ chatRoomClient, messages, player }) {
     const handleInput = document.getElementById("handle");
 
     const newHandle = handleInput.value;
+    console.log("newHandle", newHandle);
     if (newHandle.trim().length == 0) return;
 
     await chatRoomClient.send("set-handle", {
       newHandle,
       jwt,
     });
+
+    setShowEdit(false);
   };
 
   const sendMessageToChatRoom = async (client, chatInput) => {
@@ -82,8 +86,8 @@ function ChatBox({ chatRoomClient, messages, player }) {
 
   return (
     <div className="chat-box">
-      {/* <button onClick={setHandle}>Set Handle</button>
-      <input id="handle"></input> */}
+      {/* <button onClick={setHandle}>Set Handle</button> */}
+      {/* <input id="handle"></input> */}
       <div className="send-message">
         <div className="input-container">
           <input
@@ -98,8 +102,18 @@ function ChatBox({ chatRoomClient, messages, player }) {
           <div className="set-handle-container">
             <div className="set-avatar-image"></div>
             <div className="your-name-container">
-              <p>{userHandle}</p>
-              <div className="edit-image"></div>
+              {!showEdit && 
+                <>
+                  <p>{userHandle}</p>
+                  <div className="edit-image" onClick={() => setShowEdit(true)}></div>
+                </>
+              }
+              {showEdit && 
+                <>
+                  <input type='text' id='handle' defaultValue={userHandle} />
+                  <div className="check-image" onClick={setHandle}></div>
+                </>
+              }
             </div>
           </div>
           {messages &&
