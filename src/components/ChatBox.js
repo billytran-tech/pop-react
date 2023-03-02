@@ -32,7 +32,6 @@ function ChatBox({ chatRoomClient, messages, player }) {
     const handleInput = document.getElementById("handle");
 
     const newHandle = handleInput.value;
-    console.log("newHandle", newHandle);
     if (newHandle.trim().length == 0) return;
 
     await chatRoomClient.send("set-handle", {
@@ -40,6 +39,7 @@ function ChatBox({ chatRoomClient, messages, player }) {
       jwt,
     });
 
+    setUserHandle(newHandle);
     setShowEdit(false);
   };
 
@@ -102,18 +102,21 @@ function ChatBox({ chatRoomClient, messages, player }) {
           <div className="set-handle-container">
             <div className="set-avatar-image"></div>
             <div className="your-name-container">
-              {!showEdit && 
+              {!showEdit && (
                 <>
                   <p>{userHandle}</p>
-                  <div className="edit-image" onClick={() => setShowEdit(true)}></div>
+                  <div
+                    className="edit-image"
+                    onClick={() => setShowEdit(true)}
+                  ></div>
                 </>
-              }
-              {showEdit && 
+              )}
+              {showEdit && (
                 <>
-                  <input type='text' id='handle' defaultValue={userHandle} />
+                  <input type="text" id="handle" defaultValue={userHandle} />
                   <div className="check-image" onClick={setHandle}></div>
                 </>
-              }
+              )}
             </div>
           </div>
           {messages &&
