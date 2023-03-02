@@ -3,11 +3,12 @@ import "../assets/styles/arena.css";
 import Balloon from "./Balloon";
 import Ballista from "./Ballista";
 
-import arrow from "../assets/img/arrow.png";
 import ballista from "../assets/img/ballista.png";
 
 import GameTabs from "./GameTabs";
 import Interface from "./Interface";
+
+import Dart from "./Dart";
 
 const houseCut = 0.05;
 
@@ -45,21 +46,6 @@ function Arena({
     };
   }, [windowSize, timeUntilGameStarts]);
 
-  const getDartVisibility = (dart, coordinates) => {
-    const insideLeftAndRight =
-      dart.x + coordinates.left + 50 < coordinates.right &&
-      dart.x + coordinates.left - 50 > coordinates.left;
-    const insideTopAndBottom =
-      dart.y + coordinates.top + 50 < coordinates.bottom &&
-      dart.y + coordinates.top - 50 > coordinates.top;
-
-    if (insideLeftAndRight && insideTopAndBottom) {
-      return "block";
-    } else {
-      return "none";
-    }
-  };
-
   const getSecondsUntilGameStarts = () => {
     const now = new Date().getTime();
     const timeUntilGameStarts = bettingEndsAt - now;
@@ -74,7 +60,6 @@ function Arena({
 
     Object.values(players).forEach((player) => {
       sum = sum + player.startingBalloons * balloonPrice;
-      console.log("Sum", sum);
     });
 
     return sum;
@@ -90,7 +75,6 @@ function Arena({
     if (totalBallons === 0) return 1;
     if (player.startingBalloons === 0) return 0;
 
-    console.log("Here", player.startingBalloons, totalBallons);
     return player.startingBalloons / totalBallons;
   };
 
@@ -276,22 +260,23 @@ function Arena({
 
               return (
                 // eslint-disable-next-line jsx-a11y/alt-text
-                <img
-                  key={`${dart.label}`}
-                  className={"dart"}
-                  style={{
-                    transition: "all 0.05s",
-                    transformOrigin: "top left",
-                    transform: `translate(${dart.x}px, ${dart.y}px) rotate(${
-                      dart.angle * (Math.PI / 180)
-                    }rad)`,
-                    position: "absolute",
-                    height: "50px",
-                    minWidth: "5px",
-                    display: `${getDartVisibility(dart, coordinates)}`,
-                  }}
-                  src={arrow}
-                ></img>
+                // <img
+                //   key={`${dart.label}`}
+                //   className={"dart"}
+                //   style={{
+                //     transition: "all 0.05s",
+                //     transformOrigin: "top left",
+                //     transform: `translate(${dart.x}px, ${dart.y}px) rotate(${
+                //       dart.angle * (Math.PI / 180)
+                //     }rad)`,
+                //     position: "absolute",
+                //     height: "50px",
+                //     minWidth: "5px",
+                //     display: `${getDartVisibility(dart, coordinates)}`,
+                //   }}
+                //   src={arrow}
+                // ></img>
+                <Dart dart={dart} coordinates={coordinates} />
               );
             })}
         </>

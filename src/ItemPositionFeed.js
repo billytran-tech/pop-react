@@ -9,6 +9,10 @@ export class ItemPositionFeed {
 
   constructor() {
     this.items = {};
+
+    document.addEventListener("visibilitychange", () => {
+      this.clearPositions();
+    });
   }
 
   static getItemPositionFeed() {
@@ -29,6 +33,8 @@ export class ItemPositionFeed {
 
   // Pushes a state update from colyseus into a buffer of updates
   addPositionDelta(label, x, y) {
+    // console.log("Adding Position");
+
     // Lazily initialize the array for the label
     if (!this.items[label]) this.items[label] = [];
 
@@ -45,5 +51,9 @@ export class ItemPositionFeed {
   // Return the last two position to interpolate between
   getLastPositionPair(label) {
     return [this.items[label][0], this.items[label][1]];
+  }
+
+  clearPositions() {
+    this.items = {};
   }
 }

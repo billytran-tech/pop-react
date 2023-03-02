@@ -100,8 +100,18 @@ const getPopGameClient = (
 
         dart.onChange = function (changes) {
           // Hook in stuff for when a "Player Changes"
+
           setDarts((currentDarts) => {
             const currentValue = currentDarts[dart.label];
+
+            // Check for a position change
+            // TODO: Maybe we should actually be looking at the on state chage hook rather than indiviudual hooks
+            // if (currentValue.x !== dart.x || currentValue.y !== dart.y) {
+            //   console.log("Updating dart position", dart.label);
+            //   const positionFeed = ItemPositionFeed.getItemPositionFeed();
+
+            //   positionFeed.addPositionDelta(dart.label, dart.x, dart.y);
+            // }
 
             currentValue.x = dart.x;
             currentValue.y = dart.y;
@@ -183,18 +193,19 @@ const getPopGameClient = (
           setBalloons((currentBalloonValues) => {
             const currentValue = currentBalloonValues[balloon.label];
 
-            // Check for a position change
-            if (currentValue.x !== balloon.x || currentValue.y !== balloon.y) {
-              const positionFeed = ItemPositionFeed.getItemPositionFeed();
+            // // Check for a position change
+            // if (currentValue.x !== balloon.x || currentValue.y !== balloon.y) {
+            //   const positionFeed = ItemPositionFeed.getItemPositionFeed();
 
-              currentValue.x = balloon.x;
-              currentValue.y = balloon.y;
-              positionFeed.addPositionDelta(
-                balloon.label,
-                balloon.x,
-                balloon.y
-              );
-            }
+            //   positionFeed.addPositionDelta(
+            //     balloon.label,
+            //     balloon.x,
+            //     balloon.y
+            //   );
+            // }
+
+            currentValue.x = balloon.x;
+            currentValue.y = balloon.y;
 
             changes.forEach((change) => {
               if (change.field === "balloonState") {
@@ -240,6 +251,13 @@ const getPopGameClient = (
         changes.forEach((change) => {
           if (change.field === "currentGameState") {
             setGameState(change.value);
+
+            if (
+              change.value === "game-over" &&
+              change.previousValue === "running"
+            ) {
+              console.log("Game over edge");
+            }
           }
 
           if (change.field === "winningPlayer") {
