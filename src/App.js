@@ -21,8 +21,6 @@ import * as buffer from "buffer";
 import PopChat from "./PopChat";
 import ChatBox from "../src/components/ChatBox";
 
-let popChat;
-
 logger.setLevel(logger.levels.DEBUG);
 
 window.Buffer = buffer.Buffer;
@@ -52,6 +50,16 @@ function App() {
   const [winningWallet, setWinningWallet] = useState();
 
   const [chatRoomClient, setChatRoomClient] = useState();
+  let [popChat, setPopChat] = useState();
+  const [messages, setMessages] = useState([]);
+
+  setInterval(() => {
+    setMessages(popChat?.chatHistory);
+  }, 1000);
+  // setTimeout(() => {
+  //   console.log(popChat);
+  //   setMessages(popChat?.chatHistory);
+  // }, 1000);
 
   // TODO: Move this out of here
   const network = WalletAdapterNetwork.Mainnet;
@@ -156,6 +164,7 @@ function App() {
       popChat.setUpEvents().then((chatRoomClient) => {
         logger.debug(`Setting Chat room client`, chatRoomClient);
         setChatRoomClient(chatRoomClient);
+        setPopChat(popChat);
       });
     }
 
@@ -226,10 +235,7 @@ function App() {
                   bettingEndsAt={bettingEndsAt}
                 />
               </div>
-              <ChatBox
-                chatRoomClient={chatRoomClient}
-                messages={popChat?.chatHistory}
-              />
+              <ChatBox chatRoomClient={chatRoomClient} messages={messages} />
             </div>
           </div>
         </WalletModalProvider>
