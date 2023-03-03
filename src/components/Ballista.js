@@ -33,7 +33,7 @@ function Ballista({ ballistaId, fireTrigger, top, left, rotate, className }) {
       src={animationRunning ? currentBallistaFrame : ballista.img}
       style={{
         maxWidth: "50px",
-        scale: "2.0",
+        scale: "2.5",
         // position: "absolute",
         // top: `${top}px`,
         // left: `${left}px`,
