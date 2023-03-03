@@ -62,6 +62,10 @@ const getPopGameClient = (
       setPopRoomClient(popRoom);
       setPlayerSessionId(room.sessionId);
 
+      room.onStateChange.once((state) => {
+        setBettingEndsAt({ value: state.bettingEndsAt });
+      });
+
       // Set up darts
       room.state.darts.onAdd = (dart) => {
         // Do stuff for when a "Player" joins
@@ -265,7 +269,8 @@ const getPopGameClient = (
           }
 
           if (change.field === "bettingEndsAt") {
-            setBettingEndsAt(change.value);
+            console.log("Betting change value", change.value);
+            setBettingEndsAt({ value: change.value });
           }
 
           if (change.field === "balloonPrice") {

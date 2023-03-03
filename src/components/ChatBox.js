@@ -119,7 +119,7 @@ function ChatBox({ chatRoomClient, messages, player }) {
             <div className="your-name-container">
               {!showEdit && (
                 <>
-                  <p>{userHandle}</p>
+                  <p>{getHandleDisplay(userHandle)}</p>
                   <div
                     className="edit-image"
                     onClick={() => setShowEdit(true)}
