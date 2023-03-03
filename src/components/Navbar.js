@@ -250,7 +250,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                   </div>
                 </div>
               ) : (
-                <table>
+                <table className="mb-1">
                   <tr>
                     <th>Type</th>
                     <th>Amount</th>
@@ -261,7 +261,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       return (
                         <tr>
                           <td>{capitalize(h.type)}</td>
-                          <td>{h.amount}</td>
+                          <td>{(h.amount / LAMPORTS_PER_SOL).toFixed(2)}</td>
                           <td>{getFormattedDate(Date.parse(h.createdAt))}</td>
                         </tr>
                       );
