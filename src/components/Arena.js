@@ -48,11 +48,9 @@ function Arena({
 
   const getSecondsUntilGameStarts = () => {
     const now = new Date().getTime();
-    const timeUntilGameStarts = bettingEndsAt - now;
+    const timeUntilGameStarts = (bettingEndsAt.value - now) / 1000;
 
-    setTimeUntilGameStarts(
-      timeUntilGameStarts > 0 ? timeUntilGameStarts / 1000 : 0
-    );
+    setTimeUntilGameStarts(timeUntilGameStarts);
   };
 
   const getTotalJackpot = () => {
@@ -178,7 +176,7 @@ function Arena({
                     <div className="round-starts-container">
                       <p className="one">Round Starts:</p>
                       <p className="two">
-                        {timeUntilGameStarts?.toFixed(1) == 0.0
+                        {timeUntilGameStarts < 0
                           ? "Waiting for Players.."
                           : timeUntilGameStarts?.toFixed(1)}
                       </p>
