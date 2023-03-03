@@ -46,9 +46,10 @@ function Arena({
     };
   }, [windowSize, timeUntilGameStarts]);
 
+  // Fix undefined?
   const getSecondsUntilGameStarts = () => {
     const now = new Date().getTime();
-    const timeUntilGameStarts = (bettingEndsAt.value - now) / 1000;
+    const timeUntilGameStarts = (bettingEndsAt?.value - now) / 1000;
 
     setTimeUntilGameStarts(timeUntilGameStarts);
   };
