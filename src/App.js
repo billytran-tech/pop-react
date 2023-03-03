@@ -56,10 +56,6 @@ function App() {
   setInterval(() => {
     setMessages(popChat?.chatHistory);
   }, 1000);
-  // setTimeout(() => {
-  //   console.log(popChat);
-  //   setMessages(popChat?.chatHistory);
-  // }, 1000);
 
   // TODO: Move this out of here
   const network = WalletAdapterNetwork.Mainnet;

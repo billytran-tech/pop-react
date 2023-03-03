@@ -104,7 +104,7 @@ function Arena({
             <div className="m-auto">
               <div className="active-balloons m-5">
                 <div className="active-balloons-left">
-                  {playersGroup1.map((player) => (
+                  {playersGroup1.slice(0, 5).map((player) => (
                     <div className={`active-balloons-${player?.balloonColor}`}>
                       <div className={`${player?.balloonColor}-balloon`}></div>
                       <div className="player-information">
@@ -131,7 +131,7 @@ function Arena({
                   ))}
                 </div>
                 <div className="active-balloons-right">
-                  {playersGroup2.map((player) => (
+                  {playersGroup2.slice(0, 5).map((player) => (
                     <div className={`active-balloons-${player?.balloonColor}`}>
                       <div className={`${player?.balloonColor}-balloon`}></div>
                       <div className="player-information">
