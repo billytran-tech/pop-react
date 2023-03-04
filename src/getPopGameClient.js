@@ -308,6 +308,10 @@ const getPopGameClient = (
 
         setWinningWallet({ winnerWallet, newCreditBalance });
       });
+
+      room.onLeave(() => {
+        setGameState("purgatory");
+      });
     })
     .finally(() => {
       logger.debug(`Set joining room to false`);

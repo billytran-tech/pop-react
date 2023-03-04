@@ -114,17 +114,19 @@ function App() {
       setLoggedIn(false);
       localStorage.removeItem("pop-access-token");
     }
-    if (localStorage.getItem("pop-access-token") && !walletContext?.connected) {
+    if (
+      localStorage.getItem("pop-access-token") &&
+      walletContext?.disconnecting
+    ) {
+      console.log("Clearing access token");
+      setLoggedIn(false);
+      popRoomClient.leave();
       localStorage.removeItem("pop-access-token");
     }
     /////
 
     if (walletContext && walletContext.publicKey) {
       setPubkey(walletContext.publicKey.toBase58());
-    }
-
-    if (walletContext && walletContext.disconnecting) {
-      console.log("wallet is disconnecting");
     }
 
     // TODO: Move this flow to another file. Cluttering up this file
