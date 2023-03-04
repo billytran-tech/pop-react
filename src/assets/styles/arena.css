@@ -2687,3 +2687,14 @@
     order: 1;
     flex-grow: 0;
   }
+
+  .success-screen {
+    box-sizing: border-box;
+    z-index: 100;
+    border: 1px solid #FFFFFF;
+    box-shadow: inset 0px 4px 15px rgb(0 0 0 / 35%);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border-radius: 12px;
+    padding: 30px;
+  }

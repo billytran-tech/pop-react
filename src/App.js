@@ -215,7 +215,7 @@ function App() {
                   roomClient={popRoomClient}
                   bettingEndsAt={bettingEndsAt}
                   balloonPrice={balloonPrice}
-                  game
+                  winningPlayer={winningPlayer}
                 />
                 <Interface
                   gameState={gameState}

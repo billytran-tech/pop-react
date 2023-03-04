@@ -22,6 +22,7 @@ function Arena({
   roomClient,
   gameState,
   bettingEndsAt,
+  winningPlayer,
 }) {
   const [board, setBoard] = useState();
   const [windowSize, setWindowSize] = useState();
@@ -237,6 +238,16 @@ function Arena({
                 rotate={315}
                 className={"position-absolute bottom-0 end-0"}
               />
+            </div>
+          )}
+
+          {!winningPlayer && (
+            <div className="m-auto">
+              <div className="success-screen">
+                <h1>Winner</h1>
+                <h5>AHHywCEJ19LdKw9h96gVFdd3Q2NfP4YwbCeYwqzb83QP</h5>
+                {winningPlayer}
+              </div>
             </div>
           )}
 
