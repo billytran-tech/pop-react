@@ -32,6 +32,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const [dropDownOpen, setDropDownOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountItem, setAccountItem] = useState(1);
+  const [loading, setLoading] = useState(false);
   const [walletSolBalance, setWalletSolBalance] = useState(0);
   // const [history, setHistory] = useState();
   const [withdrawAmount, setWithdrawAmount] = useState();
@@ -77,6 +78,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
 
   // Buttons
   const deposit = async () => {
+    setLoading(true);
     const accessToken = localStorage.getItem("pop-access-token");
     const rBlockhashResp = await axios.get(
       `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/recentBlockhash`,
@@ -106,8 +108,9 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       },
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
-
+    
     setCredits(depositResult.data.balance);
+    setLoading(false);
   };
 
   const withdraw = async () => {
@@ -229,7 +232,8 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       onChange={setPendingDeposit}
                       defaultValue="0"
                     ></input>
-                    <button onClick={deposit}>Deposit</button>
+                    {loading ? (<div>Loading...</div>) : (<button onClick={deposit}>Deposit</button>) }
+                    
                   </div>
                 </div>
               ) : accountItem == 2 ? (
