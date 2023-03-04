@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../assets/styles/arena.css";
 import Balloon from "./Balloon";
 import Ballista from "./Ballista";
@@ -27,7 +27,8 @@ function Arena({
 }) {
   const [board, setBoard] = useState();
   const [windowSize, setWindowSize] = useState();
-  const [timeUntilGameStarts, setTimeUntilGameStarts] = useState();
+  const [roundStartsIn, setRoundStartsIn] = useState();
+  const gameStartsAtInterval = useRef();
 
   useEffect(() => {
     if (!board) {
@@ -38,22 +39,30 @@ function Arena({
       setWindowSize(`${window.innerWidth}x${window.innerHeight}`);
     };
 
-    // Update timer
-    const gameTimer = setInterval(() => {
-      getSecondsUntilGameStarts();
-    }, 100);
+    // Set a timer for the game starts clock
+    if (bettingEndsAt) {
+      gameStartsAtInterval.current = setInterval(() => {
+        const timeUntilGameStarts = getSecondsUntilGameStarts(bettingEndsAt);
+        setRoundStartsIn(timeUntilGameStarts);
+
+        // Stop using this as trigger
+        if (timeUntilGameStarts < 0) clearInterval(gameStartsAtInterval);
+      }, 150);
+    }
 
     return () => {
-      clearInterval(gameTimer);
+      if (gameStartsAtInterval.current) {
+        clearInterval(gameStartsAtInterval.current);
+      }
     };
-  }, [windowSize, timeUntilGameStarts]);
+  }, [windowSize, bettingEndsAt]);
 
   // Fix undefined?
-  const getSecondsUntilGameStarts = () => {
+  const getSecondsUntilGameStarts = (bettingEndsAt) => {
     const now = new Date().getTime();
     const timeUntilGameStarts = (bettingEndsAt?.value - now) / 1000;
 
-    setTimeUntilGameStarts(timeUntilGameStarts);
+    return timeUntilGameStarts;
   };
 
   const getTotalJackpot = () => {
@@ -178,10 +187,10 @@ function Arena({
                   <div className="round-starts">
                     <div className="round-starts-container">
                       <p className="one">Round Starts:</p>
-                      <p className="two">
-                        {timeUntilGameStarts < 0
+                      <p className="two pt-3">
+                        {roundStartsIn < 0
                           ? "Waiting for Players.."
-                          : timeUntilGameStarts?.toFixed(1)}
+                          : roundStartsIn?.toFixed(1)}
                       </p>
                     </div>
                   </div>
