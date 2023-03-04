@@ -241,12 +241,11 @@ function Arena({
             </div>
           )}
 
-          {!winningPlayer && (
+          {winningPlayer && (
             <div className="m-auto">
               <div className="success-screen">
                 <h1>Winner</h1>
-                <h5>AHHywCEJ19LdKw9h96gVFdd3Q2NfP4YwbCeYwqzb83QP</h5>
-                {winningPlayer}
+                <h5>{winningPlayer}</h5>
               </div>
             </div>
           )}
