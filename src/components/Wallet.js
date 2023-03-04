@@ -5,8 +5,14 @@ import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 require("@solana/wallet-adapter-react-ui/styles.css");
 
 function Wallet({ setWalletContext }) {
-  const { publicKey, signMessage, signTransaction, connected, connecting } =
-    useWallet();
+  const {
+    publicKey,
+    signMessage,
+    signTransaction,
+    connected,
+    connecting,
+    disconnecting,
+  } = useWallet();
 
   useEffect(() => {
     setWalletContext({
@@ -15,8 +21,9 @@ function Wallet({ setWalletContext }) {
       signTransaction,
       connected,
       connecting,
+      disconnecting,
     });
-  }, [connected, publicKey]);
+  }, [connected, publicKey, disconnecting]);
 
   return <WalletMultiButton />;
 }
