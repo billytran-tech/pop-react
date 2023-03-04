@@ -113,41 +113,45 @@ function App() {
 
     // TODO: Move this flow to another file. Cluttering up this file
     // If we're not logged in try to do the login flow
-    if (!loggedIn && walletContext) {
-      if (walletContext.connected && walletContext.publicKey) {
-        // Check if the access token is in localstorage
-        const accessToken = localStorage.getItem("pop-access-token");
 
-        if (accessToken) {
-          setLoggedIn(true);
-          getCreditBalance();
-        } else {
-          const message = new TextEncoder().encode(
-            "pop!012345678901234567890123456789"
-          );
+    console.log("Logged in", loggedIn, walletContext);
+    // console.log("WalletContext", walletContext);
 
-          walletContext.signMessage(message).then((signature) => {
-            axios
-              .post(
-                `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/doLogin`,
-                {
-                  publicKey: walletContext.publicKey.toBase58(),
-                  signature: bs58.encode(signature),
-                }
-              )
-              .then((loginResp) => {
-                // If successful set jwt in local storage and set logged in
-                if (loginResp.data?.accessToken) {
-                  localStorage.setItem(
-                    "pop-access-token",
-                    loginResp.data.accessToken
-                  );
-                  setLoggedIn(true);
-                  getCreditBalance();
-                }
-              });
-          });
-        }
+    if (!loggedIn && walletContext?.publicKey) {
+      // Check if the access token is in localstorage
+      console.log("before that bit");
+      const accessToken = localStorage.getItem("pop-access-token");
+      console.log("HErERER", accessToken);
+
+      if (accessToken) {
+        setLoggedIn(true);
+        getCreditBalance();
+      } else {
+        const message = new TextEncoder().encode(
+          "pop!012345678901234567890123456789"
+        );
+
+        walletContext.signMessage(message).then((signature) => {
+          axios
+            .post(
+              `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/doLogin`,
+              {
+                publicKey: walletContext.publicKey.toBase58(),
+                signature: bs58.encode(signature),
+              }
+            )
+            .then((loginResp) => {
+              // If successful set jwt in local storage and set logged in
+              if (loginResp.data?.accessToken) {
+                localStorage.setItem(
+                  "pop-access-token",
+                  loginResp.data.accessToken
+                );
+                setLoggedIn(true);
+                getCreditBalance();
+              }
+            });
+        });
       }
     }
 
