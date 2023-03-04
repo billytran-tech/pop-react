@@ -35,7 +35,8 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountItem, setAccountItem] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [confirmed, setConfirmed] = useState(false);
+  const [depositConfirmed, setDepositConfirmed] = useState(false);
+  const [withdrawConfirmed, setWithdrawConfirmed] = useState(false);
   const [walletSolBalance, setWalletSolBalance] = useState(0);
   // const [history, setHistory] = useState();
   const [withdrawAmount, setWithdrawAmount] = useState();
@@ -114,14 +115,15 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
 
     setCredits(depositResult.data.balance);
     setLoading(false);
-    setConfirmed(true).then(() => {
+    setDepositConfirmed(true).then(() => {
       setTimeout(() => {
-        setConfirmed(false);
+        setDepositConfirmed(false);
       }, 2000);
     });
   };
 
   const withdraw = async () => {
+    setLoading(true);
     const accessToken = localStorage.getItem("pop-access-token");
 
     const withdrawResp = await axios.post(
@@ -129,6 +131,12 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       { withdrawAmount },
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
+    setLoading(false);
+    setWithdrawConfirmed(true).then(() => {
+      setTimeout(() => {
+        setWithdrawConfirmed(false);
+      }, 2000);
+    });
   };
 
   useEffect(() => {
@@ -244,7 +252,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       <button>
                         <img src={loadingImage}></img>
                       </button>
-                    ) : confirmed ? (
+                    ) : depositConfirmed ? (
                       <button>
                         <img id="confirmed-image" src={confirmedImage}></img>
                       </button>
@@ -271,7 +279,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       <button>
                         <img src={loadingImage}></img>
                       </button>
-                    ) : confirmed ? (
+                    ) : withdrawConfirmed ? (
                       <button>
                         <img id="confirmed-image" src={confirmedImage}></img>
                       </button>
