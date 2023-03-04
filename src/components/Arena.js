@@ -261,7 +261,8 @@ function Arena({
             </div>
           )}
 
-          {balloons &&
+          {!winningPlayer &&
+            balloons &&
             Object.values(balloons).map((balloon) => {
               const coordinates = board.getBoundingClientRect();
 
@@ -274,30 +275,12 @@ function Arena({
               );
             })}
 
-          {darts &&
+          {!winningPlayer &&
+            darts &&
             Object.values(darts).map((dart) => {
               const coordinates = board.getBoundingClientRect();
 
-              return (
-                // eslint-disable-next-line jsx-a11y/alt-text
-                // <img
-                //   key={`${dart.label}`}
-                //   className={"dart"}
-                //   style={{
-                //     transition: "all 0.05s",
-                //     transformOrigin: "top left",
-                //     transform: `translate(${dart.x}px, ${dart.y}px) rotate(${
-                //       dart.angle * (Math.PI / 180)
-                //     }rad)`,
-                //     position: "absolute",
-                //     height: "50px",
-                //     minWidth: "5px",
-                //     display: `${getDartVisibility(dart, coordinates)}`,
-                //   }}
-                //   src={arrow}
-                // ></img>
-                <Dart dart={dart} coordinates={coordinates} />
-              );
+              return <Dart dart={dart} coordinates={coordinates} />;
             })}
         </>
       </div>
