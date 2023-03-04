@@ -71,7 +71,6 @@ function App() {
   };
 
   const getCreditBalance = () => {
-    console.log(" I am logged in");
     // Do we need to fetch this every time?
     // Get Credit Balance
     const accessToken = localStorage.getItem("pop-access-token");
@@ -107,13 +106,29 @@ function App() {
   };
 
   useEffect(() => {
+    console.log("use effect");
+
+    // Check to see if we need to clear being logged in
+    // This logic can be cleaned up
+    if (loggedIn && !walletContext?.connected) {
+      setLoggedIn(false);
+      localStorage.removeItem("pop-access-token");
+    }
+    if (localStorage.getItem("pop-access-token") && !walletContext?.connected) {
+      localStorage.removeItem("pop-access-token");
+    }
+    /////
+
     if (walletContext && walletContext.publicKey) {
       setPubkey(walletContext.publicKey.toBase58());
     }
 
+    if (walletContext && walletContext.disconnecting) {
+      console.log("wallet is disconnecting");
+    }
+
     // TODO: Move this flow to another file. Cluttering up this file
     // If we're not logged in try to do the login flow
-
     console.log("Logged in", loggedIn, walletContext);
     // console.log("WalletContext", walletContext);
 
@@ -156,10 +171,13 @@ function App() {
     }
 
     // Connect to the game room and the chat
-    gameClient.getPopGameClient(popRoomKey, gameStateFunctions);
+    // Only if you're logged in (and by logged in all you have to do is select a wallet)
+    if (loggedIn) {
+      gameClient.getPopGameClient(popRoomKey, gameStateFunctions);
+    }
 
     // This could probably be idempotent too
-    if (!popChat) {
+    if (!popChat && loggedIn) {
       popChat = new PopChat();
       popChat.setUpEvents().then((chatRoomClient) => {
         logger.debug(`Setting Chat room client`, chatRoomClient);
@@ -176,7 +194,12 @@ function App() {
         setWinningWallet();
       }
     }
-  }, [walletContext?.publicKey, popRoomKey]);
+  }, [
+    walletContext?.publicKey,
+    popRoomKey,
+    loggedIn,
+    walletContext?.disconnecting,
+  ]);
 
   const markPoppedAnimationRun = (balloon) => {
     balloon.poppedAnimationRun = true;
