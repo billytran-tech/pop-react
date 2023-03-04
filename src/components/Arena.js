@@ -4,6 +4,7 @@ import Balloon from "./Balloon";
 import Ballista from "./Ballista";
 
 import ballista from "../assets/img/ballista.png";
+import winnerImg from "../assets/img/winner.png";
 
 import GameTabs from "./GameTabs";
 import Interface from "./Interface";
@@ -244,7 +245,8 @@ function Arena({
           {winningPlayer && (
             <div className="m-auto">
               <div className="success-screen">
-                <h1>Winner</h1>
+                {/* <h1>Winner</h1> */}
+                <img src={winnerImg}></img>
                 <h5>{winningPlayer}</h5>
               </div>
             </div>
