@@ -4,6 +4,8 @@ import "../assets/styles/navbar.css";
 import logo from "../assets/img/pop_logo.png";
 import solanaLogo from "../assets/img/solana_image_transparent.png";
 import dropdownArrow from "../assets/img/dropdown_arrow.png";
+import loadingImage from "../assets/img/loading_wheel.gif";
+import confirmedImage from "../assets/img/black_check.png";
 import hamburger from "../assets/img/hamburger.png";
 import axios from "axios";
 import {
@@ -33,6 +35,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountItem, setAccountItem] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
   const [walletSolBalance, setWalletSolBalance] = useState(0);
   // const [history, setHistory] = useState();
   const [withdrawAmount, setWithdrawAmount] = useState();
@@ -108,9 +111,14 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       },
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
-    
+
     setCredits(depositResult.data.balance);
     setLoading(false);
+    setConfirmed(true).then(() => {
+      setTimeout(() => {
+        setConfirmed(false);
+      }, 2000);
+    });
   };
 
   const withdraw = async () => {
@@ -232,8 +240,17 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       onChange={setPendingDeposit}
                       defaultValue="0"
                     ></input>
-                    {loading ? (<div>Loading...</div>) : (<button onClick={deposit}>Deposit</button>) }
-                    
+                    {loading ? (
+                      <button>
+                        <img src={loadingImage}></img>
+                      </button>
+                    ) : confirmed ? (
+                      <button>
+                        <img id="confirmed-image" src={confirmedImage}></img>
+                      </button>
+                    ) : (
+                      <button onClick={deposit}>Deposit</button>
+                    )}
                   </div>
                 </div>
               ) : accountItem == 2 ? (
@@ -250,7 +267,17 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       onChange={setPendingWithdraw}
                       defaultValue="0"
                     ></input>
-                    <button onClick={withdraw}>Withdraw</button>
+                    {loading ? (
+                      <button>
+                        <img src={loadingImage}></img>
+                      </button>
+                    ) : confirmed ? (
+                      <button>
+                        <img id="confirmed-image" src={confirmedImage}></img>
+                      </button>
+                    ) : (
+                      <button onClick={withdraw}>Withdraw</button>
+                    )}
                   </div>
                 </div>
               ) : (

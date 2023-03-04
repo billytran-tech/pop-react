@@ -24,6 +24,16 @@ input:focus {
   border-top-left-radius: 10px;
 }
 
+.input-container button img {
+  height: 100%;
+  /* width: 100%; */
+}
+
+
+.input-container button img#confirmed-image {
+  filter: invert();
+}
+
 
 .overlay {
   position: fixed;
