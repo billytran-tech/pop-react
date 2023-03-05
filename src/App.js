@@ -87,8 +87,18 @@ function App() {
       });
   };
 
+  const refreshWinnerBalance = (winnerPubkey) => {
+    if (winnerPubkey !== walletContext?.publicKey) {
+      console.log("YOU ARE NOT A WINER");
+    }
+
+    console.log("You are a winner. Fetching");
+    getCreditBalance();
+  };
+
   // Alot of these can probably be combined into a signgle object
   // That way we wouldn't have so many darn sets
+  // This thing is becoming horrifying
   const gameStateFunctions = {
     setPopRoomClient,
     setPlayers,
@@ -103,6 +113,7 @@ function App() {
     setBettingEndsAt,
     setWinningWallet,
     setBalloonPrice,
+    refreshWinnerBalance,
   };
 
   useEffect(() => {
@@ -118,7 +129,6 @@ function App() {
       localStorage.getItem("pop-access-token") &&
       walletContext?.disconnecting
     ) {
-      console.log("Clearing access token");
       setLoggedIn(false);
       popRoomClient.leave();
       localStorage.removeItem("pop-access-token");
@@ -131,14 +141,9 @@ function App() {
 
     // TODO: Move this flow to another file. Cluttering up this file
     // If we're not logged in try to do the login flow
-    console.log("Logged in", loggedIn, walletContext);
-    // console.log("WalletContext", walletContext);
-
     if (!loggedIn && walletContext?.publicKey) {
       // Check if the access token is in localstorage
-      console.log("before that bit");
       const accessToken = localStorage.getItem("pop-access-token");
-      console.log("HErERER", accessToken);
 
       if (accessToken) {
         setLoggedIn(true);

@@ -36,6 +36,7 @@ const getPopGameClient = (
     setBettingEndsAt,
     setWinningWallet,
     setBalloonPrice,
+    refreshWinnerBalance,
     setError,
   }
 ) => {
@@ -307,6 +308,8 @@ const getPopGameClient = (
         const winnerWallet = msg.winnerWallet;
         const newCreditBalance = msg.newBalance;
 
+        console.log("Received winning message");
+        refreshWinnerBalance(winnerWallet);
         setWinningWallet({ winnerWallet, newCreditBalance });
       });
 
