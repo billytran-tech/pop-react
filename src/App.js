@@ -201,6 +201,7 @@ function App() {
     popRoomKey,
     loggedIn,
     walletContext?.disconnecting,
+    gameState,
   ]);
 
   const markPoppedAnimationRun = (balloon) => {

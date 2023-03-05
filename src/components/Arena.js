@@ -39,6 +39,8 @@ function Arena({
       setWindowSize(`${window.innerWidth}x${window.innerHeight}`);
     };
 
+    console.log("GaME state", gameState);
+
     // Set a timer for the game starts clock
     if (bettingEndsAt) {
       gameStartsAtInterval.current = setInterval(() => {

@@ -64,6 +64,7 @@ const getPopGameClient = (
 
       room.onStateChange.once((state) => {
         setBettingEndsAt({ value: state.bettingEndsAt });
+        setGameState(state.currentGameState);
       });
 
       // Set up darts
