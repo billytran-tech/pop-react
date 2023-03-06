@@ -62,7 +62,7 @@ function Interface({
 
     Object.values(players).forEach((player) => {
       sum = sum + player.startingBalloons * balloonPrice;
-      console.log("Sum", sum);
+      // console.log("Sum", sum);
     });
 
     return sum;

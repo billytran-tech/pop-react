@@ -3,6 +3,48 @@ import balloonAssets from "../assetObjects/balloons";
 import { ItemPositionFeed } from "../ItemPositionFeed";
 import Phaser from "phaser";
 
+var imageUrls = [
+  balloonAssets.redBalloon.poppingFrames.frame1,
+  balloonAssets.redBalloon.poppingFrames.frame2,
+  balloonAssets.redBalloon.poppingFrames.frame3,
+  balloonAssets.redBalloon.poppingFrames.frame4,
+  balloonAssets.redBalloon.poppingFrames.frame5,
+  balloonAssets.redBalloon.poppingFrames.frame6,
+  balloonAssets.redBalloon.poppingFrames.frame7,
+  balloonAssets.redBalloon.poppingFrames.frame8,
+  balloonAssets.redBalloon.poppingFrames.frame9,
+  balloonAssets.redBalloon.poppingFrames.frame10,
+];
+
+const loadedImages = [];
+
+preloadImages(imageUrls, function (images) {
+  // do something with the loaded images
+  for (let i = 0; i < images.length; i++) {
+    loadedImages[i] = images[i];
+  }
+});
+
+function preloadImages(imageUrls, callback) {
+  var loaded = 0;
+  var images = [];
+
+  function imageLoaded() {
+    loaded++;
+    if (loaded == imageUrls.length) {
+      callback(images);
+    }
+  }
+
+  for (var i = 0; i < imageUrls.length; i++) {
+    var img = new Image();
+    img.onload = imageLoaded;
+    img.onerror = imageLoaded;
+    img.src = imageUrls[i];
+    images.push(img);
+  }
+}
+
 const getBalloonImage = (balloon) => {
   return balloon.color === "red"
     ? balloonAssets.redBalloon.img
@@ -21,7 +63,8 @@ const getPoppingFrame = (balloonColor, currentPoppingFrame) => {
   const coloredBalloonAssets = balloonAssets[`${balloonColor}Balloon`];
   const poppingFrames = coloredBalloonAssets.poppingFrames;
 
-  return poppingFrames[`frame${currentPoppingFrame}`];
+  // return poppingFrames[`frame${currentPoppingFrame}`];
+  return loadedImages[currentPoppingFrame - 1].src;
 };
 
 const msPerFrame = 20;
@@ -114,7 +157,7 @@ function Balloon({ balloon }) {
     console.log("Starting balloon motion");
   }
 
-  console.log(balloon);
+  // console.log(balloon);
 
   return (
     <div>
@@ -140,11 +183,7 @@ function Balloon({ balloon }) {
           transition: "all 0.07s",
           position: "absolute",
           height: "102px",
-          // // minWidth: "34px",
           translate: `${balloon.x - 50}px ${balloon.y - 43}px`,
-
-          // top: `${y}px`,
-          // left: `${x}px`,
         }}
         // src={getBalloonImage(balloon)}
         src={getPoppingFrame(balloon.color, 1)}

@@ -2,7 +2,7 @@ import redBalloonImage from "../assets/img/balloons/red_balloon.png";
 import blueBalloonImage from "../assets/img/balloons/blue_balloon.png";
 import pinkBalloonImage from "../assets/img/balloons/pink_balloon.png";
 import yellowBalloonImage from "../assets/img/balloons/yellow_balloon.png";
-import purpleBalloonImage from "../assets/img/balloons/purple_balloon.png"
+import purpleBalloonImage from "../assets/img/balloons/purple_balloon.png";
 
 import redPoppingBalloon from "../assets/img/balloons/popping/red_balloon_popping_fast.gif";
 import bluePoppingBalloon from "../assets/img/balloons/popping/blue_balloon_popping_fast.gif";
@@ -65,11 +65,8 @@ import purplePoppingBalloonFrame8 from "../assets/img/balloons/popping/purple/pu
 import purplePoppingBalloonFrame9 from "../assets/img/balloons/popping/purple/purple_balloon_popping_9.png";
 import purplePoppingBalloonFrame10 from "../assets/img/balloons/popping/purple/purple_balloon_popping_10.png";
 
-
-
 const redBalloon = {
   img: redBalloonImage,
-  popping: redPoppingBalloon,
   poppingFrames: {
     frame1: redPoppingBalloonFrame1,
     frame2: redPoppingBalloonFrame2,
@@ -81,13 +78,12 @@ const redBalloon = {
     frame8: redPoppingBalloonFrame8,
     frame9: redPoppingBalloonFrame9,
     frame10: redPoppingBalloonFrame10,
-  }
+  },
 };
 
 const blueBalloon = {
   img: blueBalloonImage,
-  popping: bluePoppingBalloon,
-  poppingFrames: { 
+  poppingFrames: {
     frame1: bluePoppingBalloonFrame1,
     frame2: bluePoppingBalloonFrame2,
     frame3: bluePoppingBalloonFrame3,
@@ -98,12 +94,11 @@ const blueBalloon = {
     frame8: bluePoppingBalloonFrame8,
     frame9: bluePoppingBalloonFrame9,
     frame10: bluePoppingBalloonFrame10,
-  }
+  },
 };
 
 const pinkBalloon = {
   img: pinkBalloonImage,
-  popping: pinkPoppingBalloon,
   poppingFrames: {
     frame1: pinkPoppingBalloonFrame1,
     frame2: pinkPoppingBalloonFrame2,
@@ -115,12 +110,11 @@ const pinkBalloon = {
     frame8: pinkPoppingBalloonFrame8,
     frame9: pinkPoppingBalloonFrame9,
     frame10: pinkPoppingBalloonFrame10,
-   }
+  },
 };
 
 const yellowBalloon = {
   img: yellowBalloonImage,
-  popping: yellowPoppingBalloon,
   poppingFrames: {
     frame1: yellowPoppingBalloonFrame1,
     frame2: yellowPoppingBalloonFrame2,
@@ -132,12 +126,11 @@ const yellowBalloon = {
     frame8: yellowPoppingBalloonFrame8,
     frame9: yellowPoppingBalloonFrame9,
     frame10: yellowPoppingBalloonFrame10,
-   }
+  },
 };
 
 const purpleBalloon = {
   img: purpleBalloonImage,
-  popping: purplePoppingBalloon,
   poppingFrames: {
     frame1: purplePoppingBalloonFrame1,
     frame2: purplePoppingBalloonFrame2,
@@ -149,7 +142,7 @@ const purpleBalloon = {
     frame8: purplePoppingBalloonFrame8,
     frame9: purplePoppingBalloonFrame9,
     frame10: purplePoppingBalloonFrame10,
-   }
+  },
 };
 
 export default {
@@ -157,5 +150,5 @@ export default {
   blueBalloon,
   pinkBalloon,
   yellowBalloon,
-  purpleBalloon
+  purpleBalloon,
 };

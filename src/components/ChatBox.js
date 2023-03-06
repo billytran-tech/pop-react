@@ -9,7 +9,7 @@ function ChatBox({ chatRoomClient, messages, player }) {
   const [showEdit, setShowEdit] = useState(false);
 
   const getUserHandle = async () => {
-    console.log("Getting USer handle");
+    console.log("Getting User handle");
 
     const accessToken = localStorage.getItem("pop-access-token");
 
