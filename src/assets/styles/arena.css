@@ -2698,3 +2698,11 @@
     border-radius: 12px;
     padding: 30px;
   }
+
+
+  .success-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
