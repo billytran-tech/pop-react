@@ -146,7 +146,8 @@ function Balloon({ balloon }) {
           // top: `${y}px`,
           // left: `${x}px`,
         }}
-        src={getBalloonImage(balloon)}
+        // src={getBalloonImage(balloon)}
+        src={getPoppingFrame(balloon.color, 1)}
       ></img>
     </div>
   );
