@@ -3,8 +3,6 @@ import balloonAssets from "../assetObjects/balloons";
 import { ItemPositionFeed } from "../ItemPositionFeed";
 import Phaser from "phaser";
 
-const loadedImages = [];
-
 const msPerFrame = 20;
 
 function Balloon({ balloon }) {
@@ -13,6 +11,8 @@ function Balloon({ balloon }) {
   const [motionStarted, setMotionStarted] = useState();
   const [x, setX] = useState();
   const [y, setY] = useState();
+
+  const loadedImages = [];
 
   let imageUrls = [
     balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame1,
@@ -186,7 +186,11 @@ function Balloon({ balloon }) {
           translate: `${balloon.x - 50}px ${balloon.y - 43}px`,
         }}
         // src={getBalloonImage(balloon)}
-        src={getPoppingFrame(balloon.color, 1)}
+        src={
+          balloon.isPopped
+            ? getPoppingFrame(balloon.color, 1)
+            : getBalloonImage(balloon)
+        }
       ></img>
     </div>
   );
