@@ -3,17 +3,17 @@ import balloonAssets from "../assetObjects/balloons";
 import { ItemPositionFeed } from "../ItemPositionFeed";
 import Phaser from "phaser";
 
-var imageUrls = [
-  balloonAssets.redBalloon.poppingFrames.frame1,
-  balloonAssets.redBalloon.poppingFrames.frame2,
-  balloonAssets.redBalloon.poppingFrames.frame3,
-  balloonAssets.redBalloon.poppingFrames.frame4,
-  balloonAssets.redBalloon.poppingFrames.frame5,
-  balloonAssets.redBalloon.poppingFrames.frame6,
-  balloonAssets.redBalloon.poppingFrames.frame7,
-  balloonAssets.redBalloon.poppingFrames.frame8,
-  balloonAssets.redBalloon.poppingFrames.frame9,
-  balloonAssets.redBalloon.poppingFrames.frame10,
+let imageUrls = [
+  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame1,
+  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame2,
+  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame3,
+  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame4,
+  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame5,
+  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame6,
+  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame7,
+  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame8,
+  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame9,
+  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame10,
 ];
 
 const loadedImages = [];
