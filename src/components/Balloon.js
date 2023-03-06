@@ -3,69 +3,7 @@ import balloonAssets from "../assetObjects/balloons";
 import { ItemPositionFeed } from "../ItemPositionFeed";
 import Phaser from "phaser";
 
-let imageUrls = [
-  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame1,
-  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame2,
-  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame3,
-  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame4,
-  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame5,
-  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame6,
-  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame7,
-  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame8,
-  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame9,
-  balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame10,
-];
-
 const loadedImages = [];
-
-preloadImages(imageUrls, function (images) {
-  // do something with the loaded images
-  for (let i = 0; i < images.length; i++) {
-    loadedImages[i] = images[i];
-  }
-});
-
-function preloadImages(imageUrls, callback) {
-  var loaded = 0;
-  var images = [];
-
-  function imageLoaded() {
-    loaded++;
-    if (loaded == imageUrls.length) {
-      callback(images);
-    }
-  }
-
-  for (var i = 0; i < imageUrls.length; i++) {
-    var img = new Image();
-    img.onload = imageLoaded;
-    img.onerror = imageLoaded;
-    img.src = imageUrls[i];
-    images.push(img);
-  }
-}
-
-const getBalloonImage = (balloon) => {
-  return balloon.color === "red"
-    ? balloonAssets.redBalloon.img
-    : balloon.color === "blue"
-    ? balloonAssets.blueBalloon.img
-    : balloon.color === "pink"
-    ? balloonAssets.pinkBalloon.img
-    : balloon.color === "yellow"
-    ? balloonAssets.yellowBalloon.img
-    : balloonAssets.purpleBalloon.img;
-};
-
-const getPoppingFrame = (balloonColor, currentPoppingFrame) => {
-  if (typeof balloonColor !== "string") return;
-
-  const coloredBalloonAssets = balloonAssets[`${balloonColor}Balloon`];
-  const poppingFrames = coloredBalloonAssets.poppingFrames;
-
-  // return poppingFrames[`frame${currentPoppingFrame}`];
-  return loadedImages[currentPoppingFrame - 1].src;
-};
 
 const msPerFrame = 20;
 
@@ -75,6 +13,68 @@ function Balloon({ balloon }) {
   const [motionStarted, setMotionStarted] = useState();
   const [x, setX] = useState();
   const [y, setY] = useState();
+
+  let imageUrls = [
+    balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame1,
+    balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame2,
+    balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame3,
+    balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame4,
+    balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame5,
+    balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame6,
+    balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame7,
+    balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame8,
+    balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame9,
+    balloonAssets[`${balloon.color}Balloon`].poppingFrames.frame10,
+  ];
+
+  preloadImages(imageUrls, function (images) {
+    // do something with the loaded images
+    for (let i = 0; i < images.length; i++) {
+      loadedImages[i] = images[i];
+    }
+  });
+
+  function preloadImages(imageUrls, callback) {
+    var loaded = 0;
+    var images = [];
+
+    function imageLoaded() {
+      loaded++;
+      if (loaded == imageUrls.length) {
+        callback(images);
+      }
+    }
+
+    for (var i = 0; i < imageUrls.length; i++) {
+      var img = new Image();
+      img.onload = imageLoaded;
+      img.onerror = imageLoaded;
+      img.src = imageUrls[i];
+      images.push(img);
+    }
+  }
+
+  const getBalloonImage = (balloon) => {
+    return balloon.color === "red"
+      ? balloonAssets.redBalloon.img
+      : balloon.color === "blue"
+      ? balloonAssets.blueBalloon.img
+      : balloon.color === "pink"
+      ? balloonAssets.pinkBalloon.img
+      : balloon.color === "yellow"
+      ? balloonAssets.yellowBalloon.img
+      : balloonAssets.purpleBalloon.img;
+  };
+
+  const getPoppingFrame = (balloonColor, currentPoppingFrame) => {
+    if (typeof balloonColor !== "string") return;
+
+    const coloredBalloonAssets = balloonAssets[`${balloonColor}Balloon`];
+    const poppingFrames = coloredBalloonAssets.poppingFrames;
+
+    // return poppingFrames[`frame${currentPoppingFrame}`];
+    return loadedImages[currentPoppingFrame - 1].src;
+  };
 
   const itemPosFeed = ItemPositionFeed.getItemPositionFeed();
 
