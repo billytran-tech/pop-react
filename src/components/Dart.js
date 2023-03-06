@@ -74,7 +74,7 @@ function Dart({ dart, coordinates }) {
     <div>
       <div
         style={{
-          backgroundColor: "yellowgreen",
+          // backgroundColor: "yellowgreen",
           height: "50px",
           width: "5px",
           transition: "all 0.07s",

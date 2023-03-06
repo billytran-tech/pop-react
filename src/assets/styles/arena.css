@@ -260,7 +260,7 @@
 }
 
 .active-balloons-robot .player-information .round-balloon-amount p.two { 
-  width: 100px;
+  /* width: 100px; */
   height: 24px;
 
   font-family: 'Open Sans';
@@ -309,7 +309,7 @@
 
 
 .active-balloons-robot .player-information .round-balloon-amount p.four { 
-  width: 85px;
+  width: 95px;
   height: 24px;
   
   font-family: 'Open Sans';
@@ -484,7 +484,7 @@
 }
 
 .active-balloons-gradient .player-information .round-balloon-amount p.two { 
-  width: 100px;
+  /* width: 100px; */
   height: 24px;
 
   font-family: 'Open Sans';
@@ -533,7 +533,7 @@
 
 
 .active-balloons-gradient .player-information .round-balloon-amount p.four { 
-  width: 85px;
+  width: 95px;
   height: 24px;
   
   font-family: 'Open Sans';
@@ -708,7 +708,7 @@
 }
 
 .active-balloons-solana .player-information .round-balloon-amount p.two { 
-  width: 100px;
+  /* width: 100px; */
   height: 24px;
 
   font-family: 'Open Sans';
@@ -757,7 +757,7 @@
 
 
 .active-balloons-solana .player-information .round-balloon-amount p.four { 
-  width: 85px;
+  width: 95px;
   height: 24px;
   
   font-family: 'Open Sans';
@@ -933,7 +933,7 @@
 }
 
 .active-balloons-yellow .player-information .round-balloon-amount p.two { 
-  width: 100px;
+  /* width: 100px; */
   height: 24px;
 
   font-family: 'Open Sans';
@@ -982,7 +982,7 @@
 
 
 .active-balloons-yellow .player-information .round-balloon-amount p.four { 
-  width: 85px;
+  width: 95px;
   height: 24px;
   
   font-family: 'Open Sans';
@@ -1157,7 +1157,7 @@
 }
 
 .active-balloons-blue .player-information .round-balloon-amount p.two { 
-  width: 100px;
+  /* width: 100px; */
   height: 24px;
 
   font-family: 'Open Sans';
@@ -1206,7 +1206,7 @@
 
 
 .active-balloons-blue .player-information .round-balloon-amount p.four { 
-  width: 85px;
+  width: 95px;
   height: 24px;
   
   font-family: 'Open Sans';
@@ -1395,7 +1395,7 @@
 }
 
 .active-balloons-yellow .player-information .round-balloon-amount p.two { 
-  width: 100px;
+  /* width: 100px; */
   height: 24px;
 
   font-family: 'Open Sans';
@@ -1444,7 +1444,7 @@
 
 
 .active-balloons-yellow .player-information .round-balloon-amount p.four { 
-  width: 85px;
+  width: 95px;
   height: 24px;
   
   font-family: 'Open Sans';
@@ -1619,7 +1619,7 @@
 }
 
 .active-balloons-blue .player-information .round-balloon-amount p.two { 
-  width: 100px;
+  /* width: 100px; */
   height: 24px;
 
   font-family: 'Open Sans';
@@ -1668,7 +1668,7 @@
 
 
 .active-balloons-blue .player-information .round-balloon-amount p.four { 
-  width: 85px;
+  width: 95px;
   height: 24px;
   
   font-family: 'Open Sans';
@@ -1843,7 +1843,7 @@
 }
 
 .active-balloons-pink .player-information .round-balloon-amount p.two { 
-  width: 100px;
+  /* width: 100px; */
   height: 24px;
 
   font-family: 'Open Sans';
@@ -1892,7 +1892,7 @@
 
 
 .active-balloons-pink .player-information .round-balloon-amount p.four { 
-  width: 85px;
+  width: 95px;
   height: 24px;
   
   font-family: 'Open Sans';
@@ -2067,7 +2067,7 @@
 }
 
 .active-balloons-purple .player-information .round-balloon-amount p.two { 
-  width: 100px;
+  /* width: 100px; */
   height: 24px;
 
   font-family: 'Open Sans';
@@ -2116,7 +2116,7 @@
 
 
 .active-balloons-purple .player-information .round-balloon-amount p.four { 
-  width: 85px;
+  width: 95px;
   height: 24px;
   
   font-family: 'Open Sans';
@@ -2291,7 +2291,7 @@
 }
 
 .active-balloons-red .player-information .round-balloon-amount p.two { 
-  width: 100px;
+  /* width: 100px; */
   height: 24px;
 
   font-family: 'Open Sans';
@@ -2340,7 +2340,7 @@
 
 
 .active-balloons-red .player-information .round-balloon-amount p.four { 
-  width: 58px;
+  width: 95px;
   height: 24px;
   
   font-family: 'Open Sans';

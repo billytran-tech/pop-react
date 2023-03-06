@@ -135,7 +135,10 @@ function Arena({
                           <p className="two">{balloonPrice} SOL</p>
                           <p className="three">=</p>
                           <p className="four">
-                            {player?.startingBalloons * balloonPrice} SOL
+                            {(player?.startingBalloons * balloonPrice).toFixed(
+                              2
+                            )}{" "}
+                            SOL
                           </p>
                         </div>
                       </div>
@@ -162,7 +165,10 @@ function Arena({
                           <p className="two">{balloonPrice} SOL</p>
                           <p className="three">=</p>
                           <p className="four">
-                            {player?.startingBalloons * balloonPrice} SOL
+                            {(player?.startingBalloons * balloonPrice).toFixed(
+                              2
+                            )}{" "}
+                            SOL
                           </p>
                         </div>
                       </div>

@@ -123,7 +123,7 @@ function Balloon({ balloon }) {
           height: "34px",
           width: "34px",
           borderRadius: "17px",
-          backgroundColor: "green",
+          // backgroundColor: "green",
           translate: `${balloon.x - 17}px ${balloon.y - 17}px`,
           transition: "all 0.07s",
           zIndex: 1000000,
