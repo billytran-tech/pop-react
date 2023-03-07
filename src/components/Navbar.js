@@ -37,6 +37,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const [loading, setLoading] = useState(false);
   const [depositConfirmed, setDepositConfirmed] = useState(false);
   const [withdrawConfirmed, setWithdrawConfirmed] = useState(false);
+  const [transactionError, setTransactionError] = useState(false);
   const [walletSolBalance, setWalletSolBalance] = useState(0);
   // const [history, setHistory] = useState();
   const [withdrawAmount, setWithdrawAmount] = useState();
@@ -84,12 +85,16 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const deposit = async () => {
     setLoading(true);
     const accessToken = localStorage.getItem("pop-access-token");
+    setTransactionError(true);
+
     const rBlockhashResp = await axios.get(
       `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/recentBlockhash`,
       {
         headers: { Authorization: `Bearer ${accessToken}` },
       }
     );
+
+    if (!rBlockhashResp) setTransactionError(true);
 
     const depositTx = new Transaction();
     const depositIx = SystemProgram.transfer({
@@ -102,6 +107,8 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     depositTx.recentBlockhash = rBlockhashResp.data.blockhash;
     const result = await walletContext.signTransaction(depositTx);
 
+    if (!result) setTransactionError(true);
+
     const creditsToReceive = depositAmount;
 
     const depositResult = await axios.post(
@@ -113,11 +120,14 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
+    if (!depositResult) setTransactionError(true);
+
     setCredits(depositResult.data.balance);
     setLoading(false);
     setDepositConfirmed(true).then(() => {
       setTimeout(() => {
         setDepositConfirmed(false);
+        setTransactionError(false);
       }, 2000);
     });
   };
@@ -131,10 +141,12 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       { withdrawAmount },
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
+    if (!withdrawResp) setTransactionError(true);
     setLoading(false);
     setWithdrawConfirmed(true).then(() => {
       setTimeout(() => {
         setWithdrawConfirmed(false);
+        setTransactionError(false);
       }, 2000);
     });
   };
@@ -248,14 +260,18 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
                       onChange={setPendingDeposit}
                       defaultValue="0"
                     ></input>
-                    {loading ? (
-                      <button>
-                        <img src={loadingImage}></img>
-                      </button>
-                    ) : depositConfirmed ? (
-                      <button>
-                        <img id="confirmed-image" src={confirmedImage}></img>
-                      </button>
+                    {!transactionError ? (
+                      loading ? (
+                        <button>
+                          <img src={loadingImage}></img>
+                        </button>
+                      ) : depositConfirmed ? (
+                        <button>
+                          <img id="confirmed-image" src={confirmedImage}></img>
+                        </button>
+                      ) : (
+                        <button onClick={deposit}>Deposit</button>
+                      )
                     ) : (
                       <button onClick={deposit}>Deposit</button>
                     )}
