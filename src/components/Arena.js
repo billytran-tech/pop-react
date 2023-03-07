@@ -60,6 +60,9 @@ function Arena({
 
   // Fix undefined?
   const getSecondsUntilGameStarts = (bettingEndsAt) => {
+    console.log(bettingEndsAt);
+    if (!bettingEndsAt?.value) return -1;
+
     const now = new Date().getTime();
     const timeUntilGameStarts = (bettingEndsAt?.value - now) / 1000;
 
