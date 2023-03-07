@@ -71,9 +71,9 @@ function ChatBox({ chatRoomClient, messages, player }) {
   const getHandleDisplay = (chatHandle) => {
     let formattedHandle;
 
-    if (chatHandle?.length > 8) {
-      formattedHandle = `${chatHandle.slice(0, 4)}...${chatHandle.slice(
-        chatHandle.length - 4,
+    if (chatHandle?.length > 12) {
+      formattedHandle = `${chatHandle.slice(0, 6)}...${chatHandle.slice(
+        chatHandle.length - 6,
         chatHandle.length
       )}`;
     } else {

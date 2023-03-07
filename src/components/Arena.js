@@ -93,9 +93,9 @@ function Arena({
   const getHandleDisplay = (chatHandle) => {
     let formattedHandle;
 
-    if (chatHandle?.length > 8) {
-      formattedHandle = `${chatHandle.slice(0, 4)}...${chatHandle.slice(
-        chatHandle.length - 4,
+    if (chatHandle?.length > 12) {
+      formattedHandle = `${chatHandle.slice(0, 6)}...${chatHandle.slice(
+        chatHandle.length - 6,
         chatHandle.length
       )}`;
     } else {
@@ -103,6 +103,15 @@ function Arena({
     }
 
     return formattedHandle;
+  };
+
+  const getWinningColor = () => {
+    for (player in players) {
+      console.log(players[player]);
+      if (players[player].wallet === winningPlayer) {
+        return players[player].balloonColor;
+      }
+    }
   };
 
   const playersAry = Object.keys(players).map((k) => players[k]);
@@ -267,13 +276,13 @@ function Arena({
                 <div
                   style={{
                     backgroundImage: `url('${
-                      player.balloonColor == "red"
+                      getWinningColor() == "red"
                         ? redBalloon
-                        : player.balloonColor == "blue"
+                        : getWinningColor() == "blue"
                         ? blueBalloon
-                        : player.balloonColor == "pink"
+                        : getWinningColor() == "pink"
                         ? pinkBalloon
-                        : player.balloonColor == "yellow"
+                        : getWinningColor() == "yellow"
                         ? yellowBalloon
                         : purpleBalloon
                     }')`,

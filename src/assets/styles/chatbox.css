@@ -83,7 +83,7 @@
   background: rgba(38, 92, 133, 0.6);
 
   /* Inside auto layout */
-
+  overflow-wrap: anywhere;
   flex: none;
   order: 0;
   flex-grow: 0;
