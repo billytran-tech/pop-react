@@ -55,7 +55,9 @@ function App() {
 
   setInterval(() => {
     setMessages(popChat?.chatHistory);
-  }, 1000);
+    var messageDiv = document.getElementById("messages");
+    messageDiv.scrollTop = messageDiv.scrollHeight;
+  }, 2000);
 
   // TODO: Move this out of here
   const network = WalletAdapterNetwork.Mainnet;

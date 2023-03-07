@@ -101,8 +101,26 @@ function ChatBox({ chatRoomClient, messages, player }) {
 
   return (
     <div className="chat-box">
-      {/* <button onClick={setHandle}>Set Handle</button> */}
-      {/* <input id="handle"></input> */}
+      <div className="set-handle-container">
+        <div className="set-avatar-image"></div>
+        <div className="your-name-container">
+          {!showEdit && (
+            <>
+              <p>{getHandleDisplay(userHandle)}</p>
+              <div
+                className="edit-image"
+                onClick={() => setShowEdit(true)}
+              ></div>
+            </>
+          )}
+          {showEdit && (
+            <>
+              <input type="text" id="handle" defaultValue={userHandle} />
+              <div className="check-image" onClick={setHandle}></div>
+            </>
+          )}
+        </div>
+      </div>
       <div className="send-message">
         <div className="input-container">
           <input
@@ -112,28 +130,8 @@ function ChatBox({ chatRoomClient, messages, player }) {
           ></input>
         </div>
       </div>
-      <div className="messages">
+      <div className="messages" id="messages">
         <div className="message-container">
-          <div className="set-handle-container">
-            <div className="set-avatar-image"></div>
-            <div className="your-name-container">
-              {!showEdit && (
-                <>
-                  <p>{getHandleDisplay(userHandle)}</p>
-                  <div
-                    className="edit-image"
-                    onClick={() => setShowEdit(true)}
-                  ></div>
-                </>
-              )}
-              {showEdit && (
-                <>
-                  <input type="text" id="handle" defaultValue={userHandle} />
-                  <div className="check-image" onClick={setHandle}></div>
-                </>
-              )}
-            </div>
-          </div>
           {messages &&
             messages.map((chatMessage, index) => {
               return (
