@@ -94,7 +94,11 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       }
     );
 
-    if (!rBlockhashResp) setTransactionError(true);
+    if (!rBlockhashResp) {
+      setTransactionError(true);
+    } else {
+      setTransactionError(false);
+    }
 
     const depositTx = new Transaction();
     const depositIx = SystemProgram.transfer({
@@ -107,7 +111,11 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     depositTx.recentBlockhash = rBlockhashResp.data.blockhash;
     const result = await walletContext.signTransaction(depositTx);
 
-    if (!result) setTransactionError(true);
+    if (!result) {
+      setTransactionError(true);
+    } else {
+      setTransactionError(false);
+    }
 
     const creditsToReceive = depositAmount;
 
@@ -120,7 +128,11 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
-    if (!depositResult) setTransactionError(true);
+    if (!depositResult) {
+      setTransactionError(true);
+    } else {
+      setTransactionError(false);
+    }
 
     setCredits(depositResult.data.balance);
     setLoading(false);
@@ -135,13 +147,17 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const withdraw = async () => {
     setLoading(true);
     const accessToken = localStorage.getItem("pop-access-token");
-
+    setTransactionError(true);
     const withdrawResp = await axios.post(
       `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits/withdraw`,
       { withdrawAmount },
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
-    if (!withdrawResp) setTransactionError(true);
+    if (!withdrawResp) {
+      setTransactionError(true);
+    } else {
+      setTransactionError(false);
+    }
     setLoading(false);
     setWithdrawConfirmed(true).then(() => {
       setTimeout(() => {
