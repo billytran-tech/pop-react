@@ -1,9 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Wallet from "./Wallet";
 import "../assets/styles/navbar.css";
-import logo from "../assets/img/pop_logo.png";
-import solanaLogo from "../assets/img/solana_image_transparent.png";
-import dropdownArrow from "../assets/img/dropdown_arrow.png";
 import loadingImage from "../assets/img/loading_wheel.gif";
 import confirmedImage from "../assets/img/black_check.png";
 import hamburger from "../assets/img/hamburger.png";
@@ -136,35 +133,38 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
 
     setCredits(depositResult.data.balance);
     setLoading(false);
-    setDepositConfirmed(true).then(() => {
-      setTimeout(() => {
-        setDepositConfirmed(false);
-        setTransactionError(false);
-      }, 2000);
-    });
+    setDepositConfirmed(true);
+
+    setTimeout(() => {
+      setDepositConfirmed(false);
+      setTransactionError(false);
+    }, 2000);
   };
 
   const withdraw = async () => {
     setLoading(true);
     const accessToken = localStorage.getItem("pop-access-token");
     setTransactionError(true);
+
     const withdrawResp = await axios.post(
       `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits/withdraw`,
-      { withdrawAmount },
+      { withdrawAmount: withdrawAmount },
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
-    if (!withdrawResp) {
+
+    if (!withdrawResp || withdrawResp.data.err) {
       setTransactionError(true);
     } else {
       setTransactionError(false);
+      setCredits(withdrawResp.data.remainingBalance);
     }
+
     setLoading(false);
-    setWithdrawConfirmed(true).then(() => {
-      setTimeout(() => {
-        setWithdrawConfirmed(false);
-        setTransactionError(false);
-      }, 2000);
-    });
+    setWithdrawConfirmed(true);
+    setTimeout(() => {
+      setWithdrawConfirmed(false);
+      setTransactionError(false);
+    }, 2000);
   };
 
   useEffect(() => {
