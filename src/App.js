@@ -91,11 +91,15 @@ function App() {
 
   const refreshWinnerBalance = (winnerPubkey) => {
     if (winnerPubkey !== walletContext?.publicKey) {
-      console.log("YOU ARE NOT A WINER");
+      return;
     }
 
-    console.log("You are a winner. Fetching");
     getCreditBalance();
+  };
+
+  // Called when the user is forced from the room
+  const onRemovedFromRoom = (removedPlayerWallet) => {
+    console.log("Player Removed");
   };
 
   // Alot of these can probably be combined into a signgle object
@@ -116,6 +120,7 @@ function App() {
     setWinningWallet,
     setBalloonPrice,
     refreshWinnerBalance,
+    onRemovedFromRoom,
   };
 
   useEffect(() => {

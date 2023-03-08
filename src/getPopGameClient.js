@@ -288,6 +288,11 @@ const getPopGameClient = (
         // Do stuff for when a "Player" leaves
         console.log("Player Removed", player);
 
+        // Check the pubkey or something here to know if we should show
+        const accessToken = localStorage.getItem("pop-access-token");
+        if (accessToken) {
+        }
+
         setPlayers((currentPlayers) => {
           delete currentPlayers[sessionId];
 
@@ -314,7 +319,9 @@ const getPopGameClient = (
         setWinningWallet({ winnerWallet, newCreditBalance });
       });
 
-      room.onLeave(() => {
+      room.onLeave((client, consented) => {
+        console.log("Leavintg Room");
+
         setGameState("purgatory");
       });
     })
