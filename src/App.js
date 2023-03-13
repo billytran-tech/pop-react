@@ -79,7 +79,7 @@ function App() {
 
     axios
       .get(
-        `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits`,
+        `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/credits`,
         {
           headers: { Authorization: `Bearer ${accessToken}` },
         }
@@ -163,7 +163,7 @@ function App() {
         walletContext.signMessage(message).then((signature) => {
           axios
             .post(
-              `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/doLogin`,
+              `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/doLogin`,
               {
                 publicKey: walletContext.publicKey.toBase58(),
                 signature: bs58.encode(signature),
