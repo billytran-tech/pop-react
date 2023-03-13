@@ -47,7 +47,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     const accessToken = localStorage.getItem("pop-access-token");
 
     const walletBalanceResp = await axios.get(
-      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/solanaBalance`,
+      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/solanaBalance`,
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
@@ -63,7 +63,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     const accessToken = localStorage.getItem("pop-access-token"); // Move this out
 
     const historyResp = axios.get(
-      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits/history`,
+      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/credits/history`,
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
@@ -85,7 +85,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     setTransactionError(true);
 
     const rBlockhashResp = await axios.get(
-      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/recentBlockhash`,
+      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/recentBlockhash`,
       {
         headers: { Authorization: `Bearer ${accessToken}` },
       }
@@ -117,7 +117,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     const creditsToReceive = depositAmount;
 
     const depositResult = await axios.post(
-      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits`,
+      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/credits`,
       {
         creditDepositAmount: creditsToReceive,
         tx: result.serialize().toString("base64"),

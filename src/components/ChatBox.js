@@ -14,7 +14,7 @@ function ChatBox({ chatRoomClient, messages, player }) {
     const accessToken = localStorage.getItem("pop-access-token");
 
     const popUserResp = await axios.get(
-      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/me`,
+      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/me`,
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
 
