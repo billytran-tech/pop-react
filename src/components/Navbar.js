@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback, useContext } from "react";
 import Wallet from "./Wallet";
 import "../assets/styles/navbar.css";
 import loadingImage from "../assets/img/loading_wheel.gif";
@@ -13,6 +13,7 @@ import {
 } from "@solana/web3.js";
 import logger from "loglevel";
 import { capitalize } from "lodash";
+import { GlobalContext } from "../context/globalContext";
 
 const appWallet = new PublicKey("7UZGSup16aafjtstBNJqxGkmT88xsFPji1FAxKUyg2Hp");
 
@@ -39,7 +40,13 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   // const [history, setHistory] = useState();
   const [withdrawAmount, setWithdrawAmount] = useState();
   const [depositAmount, setDepositAmount] = useState(0);
-  const [menuOpen, setMenuOpen] = useState(false);
+
+  const { state, dispatch } = useContext(GlobalContext);
+  const handleMenuOpen = useCallback(() => {
+    dispatch({
+      type: 'TOGGLE',
+    });
+  }, [dispatch]);
 
   const accountRef = useRef();
 
@@ -200,9 +207,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
               src={hamburger}
               alt="arrow"
               className="menu-toggle"
-              onClick={() => {
-                setMenuOpen(!menuOpen);
-              }}
+              onClick={() => { handleMenuOpen() }}
             />
           </div>
         </div>
