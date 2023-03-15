@@ -268,7 +268,7 @@ const getPopGameClient = (
           }
 
           if (change.field === "winningPlayer") {
-            setWinningPlayer(change.value);
+            setTimeout(() => setWinningPlayer(change.value), 2000);
           }
 
           if (change.field === "bettingEndsAt") {

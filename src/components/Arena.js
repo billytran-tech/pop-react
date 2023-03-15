@@ -270,7 +270,7 @@ function Arena({
             </div>
           )}
 
-          {winningPlayer && (
+          {winningPlayer && gameState !== "betting" && (
             <div className="m-auto">
               <div className="success-screen">
                 {/* <h1>Winner</h1> */}
