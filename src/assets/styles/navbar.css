@@ -850,3 +850,43 @@ th, td {
   flex-grow: 0;
 }
 
+.modals.inactive{
+  opacity: 0;
+  visibility: none;
+
+}
+
+.modal-content{
+  border: none;
+  background: transparent;
+}
+
+.menu-list{
+  background: #1a3c57;
+  border: 1px solid #ffffff;
+  box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  padding:30px 50px;
+  gap:20px;
+  width: 281px;
+  height: 320px;
+}
+
+.closeBtn{
+  top: -50px;
+  right: 168px;
+  cursor:pointer;
+}
+
+.common-red-bg{
+  background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
+  box-shadow: inset 0px -4px 0px #8c3232;
+  border-radius: 12px;
+  padding:13px 24px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+  color: #f8f8ff;
+}
