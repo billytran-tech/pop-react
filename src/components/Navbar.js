@@ -14,6 +14,7 @@ import {
 import logger from "loglevel";
 import { capitalize } from "lodash";
 import { GlobalContext } from "../context/globalContext";
+import depositSound from "../assets/sounds/deposit_sound.mp3";
 
 const appWallet = new PublicKey("7UZGSup16aafjtstBNJqxGkmT88xsFPji1FAxKUyg2Hp");
 
@@ -29,6 +30,8 @@ const getFormattedDate = (parsedDate) => {
 };
 
 function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
+  const depositAudio = new Audio(depositSound);
+
   const [dropDownOpen, setDropDownOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountItem, setAccountItem] = useState(1);
@@ -87,6 +90,8 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
 
   // Buttons
   const deposit = async () => {
+    depositAudio.play();
+
     setLoading(true);
     const accessToken = localStorage.getItem("pop-access-token");
     setTransactionError(true);
