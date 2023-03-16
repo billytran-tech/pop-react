@@ -1,6 +1,8 @@
 import * as Colyseus from "colyseus.js";
 import logger from "loglevel";
 import { ItemPositionFeed } from "./ItemPositionFeed.js";
+import firingSound from "./assets/sounds/arrow_firing.mp3";
+import winningSound from "./assets/sounds/win-sound.wav";
 
 let popGameClient;
 let joiningGame = false;
@@ -40,6 +42,9 @@ const getPopGameClient = (
     setError,
   }
 ) => {
+  const firingAudio = new Audio(firingSound);
+  const winningAudio = new Audio(winningSound);
+
   const gameClient = getGameClient();
   // Check what room we're already connected to
   if (joiningGame || popRoom?.name === popRoomKey) {
@@ -72,6 +77,8 @@ const getPopGameClient = (
       room.state.darts.onAdd = (dart) => {
         // Do stuff for when a "Player" joins
         logger.debug("Dart Added", dart);
+
+        firingAudio.play();
 
         const newDart = {
           x: dart.x,
@@ -269,6 +276,7 @@ const getPopGameClient = (
 
           if (change.field === "winningPlayer") {
             setWinningPlayer(change.value);
+            winningAudio.play();
           }
 
           if (change.field === "bettingEndsAt") {

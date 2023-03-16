@@ -1,5 +1,6 @@
 import logger from "loglevel";
 import gameClientObject from "./getPopGameClient";
+import chatInSound from "./assets/sounds/chat-in.mp3";
 
 // Handles connection to the chat room and anything else
 class PopChat {
@@ -8,15 +9,17 @@ class PopChat {
   CHAT_HISTORY_MAX_LENGTH = 20;
 
   chatHistory;
-  roomName;
+  publicKey;
   colyseusClient;
   chatRoom;
   lastMessageReceivedAt;
   setChatData; // Use state function
 
-  constructor(roomName) {
-    if (roomName) {
-      this.roomName = roomName;
+  chatInAudio = new Audio(chatInSound);
+
+  constructor(publicKey) {
+    if (publicKey) {
+      this.publicKey = publicKey;
     }
   }
 
@@ -37,6 +40,8 @@ class PopChat {
     // Receive Broadcast on the frontend when someone sends a new message
     chatRoom.onMessage("chat-messages", (messagePayload) => {
       logger.debug(`Received new chat messages`, messagePayload);
+
+      this.chatInAudio.play();
 
       this.addMessageToChatHistory(messagePayload.chatMessage);
     });

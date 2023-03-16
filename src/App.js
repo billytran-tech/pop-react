@@ -192,7 +192,7 @@ function App() {
 
     // This could probably be idempotent too
     if (!popChat && loggedIn) {
-      popChat = new PopChat();
+      popChat = new PopChat(walletContext?.publicKey);
       popChat.setUpEvents().then((chatRoomClient) => {
         logger.debug(`Setting Chat room client`, chatRoomClient);
         setChatRoomClient(chatRoomClient);
