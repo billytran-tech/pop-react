@@ -124,8 +124,6 @@ function App() {
   };
 
   useEffect(() => {
-    console.log("use effect");
-
     // Check to see if we need to clear being logged in
     // This logic can be cleaned up
     if (loggedIn && !walletContext?.connected) {

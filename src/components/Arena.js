@@ -110,7 +110,6 @@ function Arena({
 
   const getWinningColor = () => {
     for (player in players) {
-      console.log(players[player]);
       if (players[player].wallet === winningPlayer) {
         return players[player].balloonColor;
       }
