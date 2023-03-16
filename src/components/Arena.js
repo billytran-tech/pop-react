@@ -1,16 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useContext, useCallback } from "react";
 import "../assets/styles/arena.css";
 import Balloon from "./Balloon";
 import Ballista from "./Ballista";
 import winnerImg from "../assets/img/winner.png";
-
 import redBalloon from "../assets/img/balloons/red_static.png";
 import blueBalloon from "../assets/img/balloons/blue_static.png";
 import pinkBalloon from "../assets/img/balloons/pink_static.png";
 import yellowBalloon from "../assets/img/balloons/yellow_static.png";
 import purpleBalloon from "../assets/img/balloons/purple_static.png";
-
 import Dart from "./Dart";
+import Menulist from "../modal/Menulist";
+import { GlobalContext } from "../context/globalContext";
 
 const houseCut = 0.05;
 
@@ -30,6 +30,13 @@ function Arena({
   const [windowSize, setWindowSize] = useState();
   const [roundStartsIn, setRoundStartsIn] = useState();
   const gameStartsAtInterval = useRef();
+
+  const { state, dispatch } = useContext(GlobalContext)
+  const handleMenuOpen = useCallback(() => {
+    dispatch({
+      type: 'TOGGLE',
+    });
+  }, [dispatch]);
 
   useEffect(() => {
     if (!board) {
@@ -321,6 +328,8 @@ function Arena({
               return <Dart dart={dart} coordinates={coordinates} />;
             })}
         </>
+
+        <Menulist onHide={handleMenuOpen} show={state?.isOpen} />
       </div>
     </div>
   );
