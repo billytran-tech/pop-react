@@ -1,7 +1,8 @@
 import * as Colyseus from "colyseus.js";
 import logger from "loglevel";
 import { ItemPositionFeed } from "./ItemPositionFeed.js";
-import arrowFiring from "./assets/sounds/arrow_firing.mp3";
+import firingSound from "./assets/sounds/arrow_firing.mp3";
+import winningSound from "./assets/sounds/win-sound.wav";
 
 let popGameClient;
 let joiningGame = false;
@@ -41,7 +42,8 @@ const getPopGameClient = (
     setError,
   }
 ) => {
-  const firingAudio = new Audio(arrowFiring);
+  const firingAudio = new Audio(firingSound);
+  const winningAudio = new Audio(winningSound);
 
   const gameClient = getGameClient();
   // Check what room we're already connected to
@@ -274,6 +276,7 @@ const getPopGameClient = (
 
           if (change.field === "winningPlayer") {
             setWinningPlayer(change.value);
+            winningAudio.play();
           }
 
           if (change.field === "bettingEndsAt") {

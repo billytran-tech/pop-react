@@ -2,8 +2,11 @@ import { useRef, useEffect, useState } from "react";
 import "../assets/styles/chatbox.css";
 import logger from "loglevel";
 import axios from "axios";
+import chatOutSound from "../assets/sounds/chat-out.mp3";
 
 function ChatBox({ chatRoomClient, messages, player }) {
+  const chatOutAudio = new Audio(chatOutSound);
+
   const chatInput = useRef();
   const [userHandle, setUserHandle] = useState();
   const [showEdit, setShowEdit] = useState(false);
@@ -57,6 +60,8 @@ function ChatBox({ chatRoomClient, messages, player }) {
       jwt,
       message: message,
     });
+
+    chatOutAudio.play();
 
     // Clear the chatbox
     chatInput.current.value = "";
