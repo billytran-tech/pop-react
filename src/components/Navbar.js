@@ -15,6 +15,7 @@ import logger from "loglevel";
 import { capitalize } from "lodash";
 import { GlobalContext } from "../context/globalContext";
 import depositSound from "../assets/sounds/deposit_sound.mp3";
+import profileImage from "../assets/img/profile.svg";
 
 const appWallet = new PublicKey("7UZGSup16aafjtstBNJqxGkmT88xsFPji1FAxKUyg2Hp");
 
@@ -203,6 +204,12 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     };
   }, [walletContext?.connected]);
 
+  const handleSignUp = useCallback(() => {
+    dispatch({
+      type: 'SignUp',
+    });
+  }, [dispatch]);
+
   return (
     <div className="navbar d-flex flex-column">
       <header className="navbar-header">
@@ -352,8 +359,18 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
             </div>
           </div>
         </div>
-        <div id="wallet">
-          <Wallet setWalletContext={setWalletContext} />
+
+        <div className="d-flex align-items-center gap-2">
+          <div id="wallet">
+            <div className="d-flex align-items-center gap-2">
+              <button
+                className="wallet-adapter-button-trigger text-white py-2 px-2 h-12"
+                onClick={handleSignUp}
+              ><img alt="signup" src={profileImage} width={28} /></button>
+
+              <Wallet setWalletContext={setWalletContext} />
+            </div>
+          </div>
         </div>
       </header>
     </div>
