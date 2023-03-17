@@ -13,9 +13,12 @@ export default function SignUp(props) {
     return (
         <Modal {...props} aria-labelledby="contained-modal-title-vcenter" centered>
             <div className="layout"></div>
+
             <div className="signup-container d-flex flex-column">
                 <div className="d-flex align-items-center gap-2">
-                    <label for="username" className="fw-bold text-white">Username<span className="text-danger">*</span></label>
+                    <label for="username" className="fw-bold text-white">
+                        Username<span className="text-danger">*</span>
+                    </label>
                     <input
                         type="text"
                         id="username"
@@ -25,17 +28,20 @@ export default function SignUp(props) {
                         className="border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6"
                     />
                 </div>
+
                 <div className="d-flex flex-column gap-1 w-100">
                     <div className="d-flex align-items-center gap-4 py-2">
                         <button type="button" className="btn d-flex align-items-center gap-2 w-50 connect-btn text-white">
                             <img alt="discord" src={twitterIcon} width={20} />
                             <span>Connect Twitter</span>
                         </button>
+
                         <button type="button" className="btn d-flex align-items-center gap-2 w-50 connect-btn text-white">
                             <img alt="discord" src={discordIcon} width={20} />
                             <span>Connect Discord</span>
                         </button>
                     </div>
+
                     <div className="w-100 d-flex flex-column align-items-start gap-2">
                         <div className="form-check">
                             <input className="form-check-input" type="checkbox" value={checkbox} onChange={() => setCheckBox(!checkbox)} id="flexCheckChecked" />
@@ -43,12 +49,14 @@ export default function SignUp(props) {
                                 I confirm that I am at least 18 (eighteen) years old.
                             </label>
                         </div>
+
                         <div className="form-check">
                             <input className="form-check-input" type="checkbox" value={legal} onChange={() => setLegal(!checkbox)} id="CheckChecked" />
                             <label className="form-check-label text-white fw-semibold" for="CheckChecked">
                                 The gambling is legal
                             </label>
                         </div>
+
                         <input
                             type="text"
                             value={code}
@@ -58,6 +66,10 @@ export default function SignUp(props) {
                         />
                     </div>
                 </div>
+
+                <button type="button" className="btn w-20 connect-btn text-white text-center mx-auto">
+                    Save
+                </button>
             </div>
 
             <span className="position-absolute end-0 p-2" onClick={props.onHide}>
