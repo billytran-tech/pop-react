@@ -879,7 +879,7 @@ th, td {
   box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(15px);
   border-radius: 12px;
-  padding: 30px 50px;
+  padding: 42px 50px 30px;
   gap: 15px;
 }
 
