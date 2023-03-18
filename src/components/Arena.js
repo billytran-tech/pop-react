@@ -9,8 +9,9 @@ import pinkBalloon from "../assets/img/balloons/pink_static.png";
 import yellowBalloon from "../assets/img/balloons/yellow_static.png";
 import purpleBalloon from "../assets/img/balloons/purple_static.png";
 import Dart from "./Dart";
-import Menulist from "../modal/Menulist";
+import Menulist from "../components/Menulist";
 import { GlobalContext } from "../context/globalContext";
+import Profile from "./Profile";
 
 const houseCut = 0.05;
 
@@ -35,6 +36,12 @@ function Arena({
   const handleMenuOpen = useCallback(() => {
     dispatch({
       type: 'TOGGLE',
+    });
+  }, [dispatch]);
+
+  const handleSignUpClose = useCallback(() => {
+    dispatch({
+      type: 'SignUp',
     });
   }, [dispatch]);
 
@@ -331,6 +338,8 @@ function Arena({
         </>
 
         <Menulist onHide={handleMenuOpen} show={state?.isOpen} />
+
+        <Profile show={state?.open} onHide={handleSignUpClose} />
       </div>
     </div>
   );
