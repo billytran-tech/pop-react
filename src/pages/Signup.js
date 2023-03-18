@@ -94,12 +94,12 @@ export default function Profile(props) {
             )}
             {!saving && !canSave() && (
                 <button type="button" className="btn connect-btn text-white text-center mx-auto" disabled>
-                    Save
+                    Register
                 </button>
             )}
             {!saving && canSave() && (
                 <button type="button" className="btn connect-btn text-white text-center mx-auto" onClick={saveUserProfile}>
-                    Save
+                    Register
                 </button>
             )}
         </div>
