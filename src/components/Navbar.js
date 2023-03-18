@@ -4,7 +4,6 @@ import "../assets/styles/navbar.css";
 import loadingImage from "../assets/img/loading_wheel.gif";
 import confirmedImage from "../assets/img/black_check.png";
 import hamburger from "../assets/img/hamburger.png";
-import axios from "axios";
 import {
   LAMPORTS_PER_SOL,
   PublicKey,
@@ -16,6 +15,9 @@ import { capitalize } from "lodash";
 import { GlobalContext } from "../context/globalContext";
 import depositSound from "../assets/sounds/deposit_sound.mp3";
 import profileImage from "../assets/img/profile.svg";
+import balanceService from "../services/balance.service";
+import creditService from "../services/credit.service";
+import solanaService from "../services/solana.service";
 
 const appWallet = new PublicKey("7UZGSup16aafjtstBNJqxGkmT88xsFPji1FAxKUyg2Hp");
 
@@ -55,12 +57,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
   const accountRef = useRef();
 
   const getWalletBalance = async () => {
-    const accessToken = localStorage.getItem("pop-access-token");
-
-    const walletBalanceResp = await axios.get(
-      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/solanaBalance`,
-      { headers: { Authorization: `Bearer ${accessToken}` } }
-    );
+    const walletBalanceResp = await balanceService.getWalletBalance();
 
     setWalletSolBalance(walletBalanceResp.data.solanaBalance.walletBalance); // Awful Naming
   };
@@ -71,12 +68,8 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     if (!history) {
       history = [];
     }
-    const accessToken = localStorage.getItem("pop-access-token"); // Move this out
 
-    const historyResp = axios.get(
-      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/credits/history`,
-      { headers: { Authorization: `Bearer ${accessToken}` } }
-    );
+    const historyResp = creditService.getCreditsHistory();
 
     return historyResp;
   };
@@ -94,15 +87,9 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
     depositAudio.play();
 
     setLoading(true);
-    const accessToken = localStorage.getItem("pop-access-token");
     setTransactionError(true);
 
-    const rBlockhashResp = await axios.get(
-      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/recentBlockhash`,
-      {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      }
-    );
+    const rBlockhashResp = await solanaService.getRecentBlockhash();
 
     if (!rBlockhashResp) {
       setTransactionError(true);
@@ -127,16 +114,7 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
       setTransactionError(false);
     }
 
-    const creditsToReceive = depositAmount;
-
-    const depositResult = await axios.post(
-      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/credits`,
-      {
-        creditDepositAmount: creditsToReceive,
-        tx: result.serialize().toString("base64"),
-      },
-      { headers: { Authorization: `Bearer ${accessToken}` } }
-    );
+    const depositResult = await creditService.deposit(depositAmount, result.serialize().toString("base64"));
 
     if (!depositResult) {
       setTransactionError(true);
@@ -156,14 +134,9 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
 
   const withdraw = async () => {
     setLoading(true);
-    const accessToken = localStorage.getItem("pop-access-token");
     setTransactionError(true);
 
-    const withdrawResp = await axios.post(
-      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/credits/withdraw`,
-      { withdrawAmount: withdrawAmount },
-      { headers: { Authorization: `Bearer ${accessToken}` } }
-    );
+    const withdrawResp = await creditService.withdraw(withdrawAmount);
 
     if (!withdrawResp || withdrawResp.data.err) {
       setTransactionError(true);

@@ -7,3 +7,13 @@
     background-color: #dd525b;
     border-color: #dd525b;
 }
+
+.form-check-input.is-valid:checked,
+.was-validated .form-check-input:valid:checked {
+    background-color: #dd525b;
+}
+
+.form-check-input.is-valid,
+.was-validated .form-check-input:valid {
+    border-color: #dd525b;
+}

@@ -10,17 +10,22 @@ import logger from "loglevel";
 import { WalletAdapterNetwork } from "@solana/wallet-adapter-base";
 import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
 import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
-import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import bs58 from "bs58";
 import * as buffer from "buffer";
 import PopChat from "../PopChat";
 import ChatBox from "../components/ChatBox";
+import creditService from "../services/credit.service";
+import authService from "../services/auth.service";
+import userService from "../services/user.service";
 
 logger.setLevel(logger.levels.DEBUG);
 
 window.Buffer = buffer.Buffer;
 
 function Home() {
+    const navigate = useNavigate();
+
     const [gameState, setGameState] = useState("purgatory"); // starting, betting, ...
     const [balloons, setBalloons] = useState();
     const [balloonPrice, setBalloonPrice] = useState();
@@ -66,15 +71,9 @@ function Home() {
     const getCreditBalance = () => {
         // Do we need to fetch this every time?
         // Get Credit Balance
-        const accessToken = localStorage.getItem("pop-access-token");
-
-        axios
-            .get(`${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/credits`, {
-                headers: { Authorization: `Bearer ${accessToken}` },
-            })
-            .then(resp => {
-                setCredits(resp.data.balance);
-            });
+        creditService.getCreditBalance().then(resp => {
+            setCredits(resp.data.balance);
+        });
     };
 
     const refreshWinnerBalance = winnerPubkey => {
@@ -141,19 +140,16 @@ function Home() {
                 const message = new TextEncoder().encode("pop!012345678901234567890123456789");
 
                 walletContext.signMessage(message).then(signature => {
-                    axios
-                        .post(`${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/doLogin`, {
-                            publicKey: walletContext.publicKey.toBase58(),
-                            signature: bs58.encode(signature),
-                        })
-                        .then(loginResp => {
-                            // If successful set jwt in local storage and set logged in
-                            if (loginResp.data?.accessToken) {
-                                localStorage.setItem("pop-access-token", loginResp.data.accessToken);
-                                setLoggedIn(true);
-                                getCreditBalance();
-                            }
-                        });
+                    authService.login(walletContext.publicKey.toBase58(), bs58.encode(signature)).then(loginResp => {
+                        // If successful set jwt in local storage and set logged in
+                        if (loginResp.data?.accessToken) {
+                            localStorage.setItem("pop-access-token", loginResp.data.accessToken);
+                            setLoggedIn(true);
+                            getCreditBalance();
+
+                            navigate("/signup", { replace: true });
+                        }
+                    });
                 });
             }
         }
