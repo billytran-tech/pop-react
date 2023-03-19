@@ -13,8 +13,8 @@ class UserService {
         return createHttp().get(`/profileByPersonalCode?userId=${userId}`);
     }
 
-    createProfile(username, affiliateCode) {
-        return createHttp().post("/signUp", {username, affiliateCode, personalCode: Math.random().toString(), discord: "", twitter: ""});
+    createProfile(username, affiliateCode, discordToken) {
+        return createHttp().post("/signUp", {username, affiliateCode, personalCode: Math.random().toString(), discord: discordToken, twitter: ""});
     }
 }
 

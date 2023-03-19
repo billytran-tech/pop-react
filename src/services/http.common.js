@@ -1,10 +1,12 @@
 import axios from "axios";
 
+export const baseUrl = `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api`;
+
 export const createHttp = () => {
     const accessToken = localStorage.getItem("pop-access-token");
 
     const instance = axios.create({
-        baseURL: `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api`,
+        baseURL: baseUrl,
         responseType: "json",
         headers: {
             "Content-type": "application/json",

@@ -1,9 +1,12 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import CircularProgress from "@mui/material/CircularProgress";
 import "../assets/styles/signup.css";
 import discordIcon from "../assets/img/logo-discord.svg";
 import twitterIcon from "../assets/img/logo-twitter.svg";
 import userService from "../services/user.service";
+import authService from "../services/auth.service";
+import { baseUrl } from "../services/http.common";
 
 export default function Profile(props) {
     const [usrname, setUserName] = useState("");
@@ -12,23 +15,42 @@ export default function Profile(props) {
     const [legal, setLegal] = useState(false);
     const [saving, setSaving] = useState(false);
 
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    useEffect(() => {
+        const discordToken = searchParams.get('discord_token');
+        if (discordToken) {
+            localStorage.setItem('discord_token', discordToken);
+            
+            alert('Succesfully connected to discord account');
+            window.opener = null;
+            window.open('', '_self');
+            window.close();
+        }
+    }, [searchParams])
+
     const canSave = useCallback(() => {
         return usrname && adult && legal;
     }, [usrname, adult, legal]);
 
     const saveUserProfile = () => {
         if (!canSave()) return;
-
+        const discordToken = localStorage.getItem("discord_token");
+        console.log(discordToken)
         setSaving(true);
 
         userService
-            .createProfile(usrname, code)
+            .createProfile(usrname, code, discordToken)
             .then(res => {
                 window.location.href = "/";
             })
             .catch(err => {})
             .finally(() => setSaving(false));
     };
+
+    const handleConnectDiscord = () => {
+        window.open(`${baseUrl}/discord/login`, "_blank");
+    }
 
     return (
         <div className="signup-container d-flex flex-column">
@@ -55,7 +77,7 @@ export default function Profile(props) {
                             <span>Connect Twitter</span>
                         </button>
 
-                        <button type="button" className="btn gap-2 w-50 connect-btn text-white text-center">
+                        <button type="button" className="btn gap-2 w-50 connect-btn text-white text-center" onClick={handleConnectDiscord}>
                             <img alt="discord" src={discordIcon} width={20} className="me-1" />
                             <span>Connect Discord</span>
                         </button>
