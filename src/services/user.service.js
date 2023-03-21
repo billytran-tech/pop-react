@@ -16,6 +16,10 @@ class UserService {
     createProfile(name, affiliateCode, discord) {
         return createHttp().post("/signUp", { name, affiliateCode, discord, twitter: "" });
     }
+
+    updateProfile(name) {
+        return createHttp().put("/myProfile", { name });
+    }
 }
 
 export default new UserService();

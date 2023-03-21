@@ -88,7 +88,7 @@ export default function Profile(props) {
                 <form className="was-validated">
                     <div>
                         <div className="d-flex align-items-center gap-2 mb-2">
-                            <label for="username" className="fw-bold text-white">
+                            <label htmlFor="username" className="fw-bold text-white">
                                 Username<span className="text-danger">*</span>
                             </label>
                             <input
@@ -105,7 +105,7 @@ export default function Profile(props) {
                                 required
                             />
                         </div>
-                        { unameConflinct && <div class="invalid-feedback">The username already taken.</div>}
+                        { unameConflinct && <div className="invalid-feedback">The username already taken.</div>}
                     </div>
 
                     <div className="d-flex flex-column gap-1 w-100">
@@ -124,14 +124,14 @@ export default function Profile(props) {
                         <div className="w-100 d-flex flex-column align-items-start gap-2">
                             <div className="form-check">
                                 <input className="form-check-input" type="checkbox" value={adult} onChange={() => setAdult(!adult)} id="adultCheck" required />
-                                <label className="form-check-label text-white fw-semibold" for="adultCheck">
+                                <label className="form-check-label text-white fw-semibold" htmlFor="adultCheck">
                                     I confirm that I am at least 18 (eighteen) years old<span className="text-danger">*</span>
                                 </label>
                             </div>
 
                             <div className="form-check">
                                 <input className="form-check-input" type="checkbox" value={legal} onChange={() => setLegal(!legal)} id="legalCheck" required />
-                                <label className="form-check-label text-white fw-semibold" for="legalCheck">
+                                <label className="form-check-label text-white fw-semibold" htmlFor="legalCheck">
                                     The gambling is legal<span className="text-danger">*</span>
                                 </label>
                             </div>
