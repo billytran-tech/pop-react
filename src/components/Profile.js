@@ -3,7 +3,6 @@ import Modal from "react-bootstrap/Modal";
 import CircularProgress from "@mui/material/CircularProgress";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import userService from "../services/user.service";
-import { baseUrl } from "../services/http.common";
 import "../assets/styles/signup.css";
 
 export default function Profile(props) {
@@ -20,9 +19,11 @@ export default function Profile(props) {
     useEffect(() => {
         userService.getProfileByWallet().then(res => {
             const profile = res.data.user.userProfile;
+            if (!profile) return;
+
             setThisName(profile.name);
             setUserName(profile.name);
-            setAffiliateLink(`${baseUrl}/${profile.name}`);
+            setAffiliateLink(`${window.location.origin}/${profile.name}`);
             setBalloonsBought(profile.balloonsBought);
             setGamesWon(profile.gamesWon);
         });

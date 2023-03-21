@@ -7,9 +7,9 @@ import "../assets/styles/signup.css";
 import discordIcon from "../assets/img/logo-discord.svg";
 import twitterIcon from "../assets/img/logo-twitter.svg";
 import userService from "../services/user.service";
-import { baseUrl, apiUrl } from "../services/http.common";
+import { apiUrl } from "../services/http.common";
 
-export default function Profile(props) {
+export default function SignUp(props) {
     const [username, setUserName] = useState("");
     const [code, setCode] = useState("");
     const [adult, setAdult] = useState(false);
@@ -60,7 +60,7 @@ export default function Profile(props) {
     };
 
     const goToHome = () => {
-        window.open(`${baseUrl}`);
+        window.open("/", "_self");
     };
 
     const handleConnectDiscord = () => {
@@ -105,7 +105,7 @@ export default function Profile(props) {
                                 required
                             />
                         </div>
-                        { unameConflinct && <div className="invalid-feedback">The username already taken.</div>}
+                        {unameConflinct && <div className="invalid-feedback">The username already taken.</div>}
                     </div>
 
                     <div className="d-flex flex-column gap-1 w-100">

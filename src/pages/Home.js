@@ -59,6 +59,7 @@ function Home() {
     setInterval(() => {
         setMessages(popChat?.chatHistory);
         var messageDiv = document.getElementById("messages");
+        if (!messageDiv) return;
         messageDiv.scrollTop = messageDiv.scrollHeight;
     }, 2000);
 
