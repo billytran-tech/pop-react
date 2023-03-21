@@ -33,8 +33,6 @@ export class ItemPositionFeed {
 
   // Pushes a state update from colyseus into a buffer of updates
   addPositionDelta(label, x, y) {
-    // console.log("Adding Position");
-
     // Lazily initialize the array for the label
     if (!this.items[label]) this.items[label] = [];
 

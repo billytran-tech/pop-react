@@ -30,6 +30,7 @@ function App() {
                             <Routes>
                                 <Route path="/" element={<Home />} />
                                 <Route path="/signup" element={<SignUp />} />
+                                <Route path="/*" element={<Home />} />
                             </Routes>
                         </BrowserRouter>
                     </div>
