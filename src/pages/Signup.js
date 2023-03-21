@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Modal } from "react-bootstrap";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -17,14 +17,26 @@ export default function SignUp(props) {
     const [saving, setSaving] = useState(false);
     const [promptShow, setPromptShow] = useState(false);
     const [uname, setUname] = useState(false);
-    const [unameConflinct, setUnameConflint] = useState(false);
+    const [unameConflinct, setUnameConflict] = useState(false);
+    const [discordConnected, setDiscordConnected] = useState(false);
 
     const [searchParams, setSearchParams] = useSearchParams();
 
+    const channel = useMemo(() => new BroadcastChannel("couldBeAnything"), []);
+
     useEffect(() => {
+        channel.addEventListener("message", e => {
+            setDiscordConnected(e.data.discordConnected);
+        });
+
         const affiliateCode = localStorage.getItem("AffiliateCode");
         if (affiliateCode) {
             setCode(affiliateCode);
+        }
+
+        const discordToken = localStorage.getItem("discord_token");
+        if (discordToken) {
+            setDiscordConnected(true);
         }
     }, []);
 
@@ -33,7 +45,10 @@ export default function SignUp(props) {
         if (discordToken) {
             localStorage.setItem("discord_token", discordToken);
 
-            alert("Succesfully connected to discord account");
+            channel.postMessage({
+                discordConnected: true,
+            });
+
             window.opener = null;
             window.open("", "_self");
             window.close();
@@ -67,13 +82,18 @@ export default function SignUp(props) {
         window.open(`${apiUrl}/discord/login`, "_blank");
     };
 
+    const handleDisconnectDiscord = () => {
+        setDiscordConnected(false);
+        localStorage.removeItem("discord_token");
+    };
+
     useEffect(() => {
         const timeOutId = setTimeout(() => {
             if (!username) return;
             userService
                 .getProfileByUserName(username)
                 .then(res => {
-                    setUnameConflint(true);
+                    setUnameConflict(true);
                 })
                 .catch(err => {
                     setUname(username);
@@ -98,7 +118,7 @@ export default function SignUp(props) {
                                 onChange={e => {
                                     setUserName(e.target.value);
                                     setUname("");
-                                    setUnameConflint(false);
+                                    setUnameConflict(false);
                                 }}
                                 placeholder="username"
                                 className={`form-control border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6 ${unameConflinct ? "invalid" : ""}`}
@@ -115,10 +135,17 @@ export default function SignUp(props) {
                                 <span>Connect Twitter</span>
                             </button>
 
-                            <button type="button" className="btn gap-2 w-50 connect-btn text-white text-center" onClick={handleConnectDiscord}>
-                                <img alt="discord" src={discordIcon} width={20} className="me-1" />
-                                <span>Connect Discord</span>
-                            </button>
+                            {!discordConnected && (
+                                <button type="button" className="btn gap-2 w-50 connect-btn text-white text-center" onClick={handleConnectDiscord}>
+                                    <img alt="discord" src={discordIcon} width={20} className="me-1" />
+                                    <span>Connect Discord</span>
+                                </button>
+                            )}
+                            {discordConnected && (
+                                <button type="button" className="btn gap-2 w-50 disconnect-btn text-center" onClick={handleDisconnectDiscord}>
+                                    Disconnect Discord
+                                </button>
+                            )}
                         </div>
 
                         <div className="w-100 d-flex flex-column align-items-start gap-2">
