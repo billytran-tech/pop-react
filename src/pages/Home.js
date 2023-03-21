@@ -81,7 +81,7 @@ function Home() {
     };
 
     const refreshWinnerBalance = winnerPubkey => {
-        if (winnerPubkey !== walletContext?.publicKey) {
+        if (winnerPubkey !== walletContext?.publicKey?.toBase58()) {
             return;
         }
 
