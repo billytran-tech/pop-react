@@ -13,7 +13,7 @@ export default function Profile(props) {
     const [gamesWon, setGamesWon] = useState(0);
     const [saving, setSaving] = useState(false);
     const [uname, setUname] = useState(false);
-    const [unameConflinct, setUnameConflint] = useState(false);
+    const [unameConflinct, setUnameConflict] = useState(false);
     const [copied, setCopied] = useState(false);
 
     useEffect(() => {
@@ -35,7 +35,7 @@ export default function Profile(props) {
             userService
                 .getProfileByUserName(username)
                 .then(res => {
-                    setUnameConflint(true);
+                    setUnameConflict(true);
                 })
                 .catch(err => {
                     setUname(username);
@@ -79,7 +79,7 @@ export default function Profile(props) {
                                 onChange={e => {
                                     setUserName(e.target.value);
                                     setUname("");
-                                    setUnameConflint(false);
+                                    setUnameConflict(false);
                                 }}
                                 placeholder="username"
                                 className={`form-control border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6 ${unameConflinct && !isThisName() ? "invalid" : ""}`}
