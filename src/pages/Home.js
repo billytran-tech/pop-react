@@ -115,21 +115,24 @@ function Home() {
     };
 
     const reviewIfProfileExist = () => {
-        userService.getProfileByWallet().then((res) => {
-            if (res.data.user.userProfile) {
-                setLoggedIn(true);
-                getCreditBalance();
-            } else {
+        userService
+            .getProfileByWallet()
+            .then(res => {
+                if (res.data.user.userProfile) {
+                    setLoggedIn(true);
+                    getCreditBalance();
+                } else {
+                    setPromptShow(true);
+                }
+            })
+            .catch(err => {
                 setPromptShow(true);
-            }
-        }).catch((err) => {
-            setPromptShow(true);
-        });
-    }
+            });
+    };
 
     const goToSignup = () => {
         navigate("/signup", { replace: true });
-    }
+    };
 
     useEffect(() => {
         // Check to see if we need to clear being logged in
@@ -151,24 +154,17 @@ function Home() {
         // TODO: Move this flow to another file. Cluttering up this file
         // If we're not logged in try to do the login flow
         if (!loggedIn && walletContext?.publicKey) {
-            // Check if the access token is in localstorage
-            const accessToken = localStorage.getItem("pop-access-token");
+            const message = new TextEncoder().encode("pop!012345678901234567890123456789");
 
-            if (accessToken) {
-                reviewIfProfileExist();
-            } else {
-                const message = new TextEncoder().encode("pop!012345678901234567890123456789");
-
-                walletContext.signMessage(message).then(signature => {
-                    authService.login(walletContext.publicKey.toBase58(), bs58.encode(signature)).then(loginResp => {
-                        // If successful set jwt in local storage and set logged in
-                        if (loginResp.data?.accessToken) {
-                            localStorage.setItem("pop-access-token", loginResp.data.accessToken);
-                            reviewIfProfileExist();
-                        }
-                    });
+            walletContext.signMessage(message).then(signature => {
+                authService.login(walletContext.publicKey.toBase58(), bs58.encode(signature)).then(loginResp => {
+                    // If successful set jwt in local storage and set logged in
+                    if (loginResp.data?.accessToken) {
+                        localStorage.setItem("pop-access-token", loginResp.data.accessToken);
+                        reviewIfProfileExist();
+                    }
                 });
-            }
+            });
         }
 
         // Connect to the game room and the chat
@@ -213,6 +209,13 @@ function Home() {
         if (affiliateCode) {
             localStorage.setItem("AffiliateCode", affiliateCode);
         }
+
+        userService
+            .getUser()
+            .then(res => {})
+            .catch(err => {
+                walletContext.disconnect();
+            });
     }, []);
 
     return (
@@ -251,7 +254,9 @@ function Home() {
             <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
                 <div className="prompt-container d-flex flex-column align-items-center">
                     <span className="fw-bold text-white">You have to make an account!</span>
-                    <button type="button" className="btn w-50 connect-btn text-white text-center" onClick={goToSignup}>OK</button>
+                    <button type="button" className="btn w-50 connect-btn text-white text-center" onClick={goToSignup}>
+                        OK
+                    </button>
                 </div>
             </Modal>
         </>
