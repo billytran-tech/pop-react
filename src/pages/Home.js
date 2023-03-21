@@ -13,6 +13,7 @@ import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
 import { useNavigate } from "react-router-dom";
 import bs58 from "bs58";
 import * as buffer from "buffer";
+import { Modal } from "react-bootstrap";
 import PopChat from "../PopChat";
 import ChatBox from "../components/ChatBox";
 import creditService from "../services/credit.service";
@@ -52,6 +53,8 @@ function Home() {
     const [chatRoomClient, setChatRoomClient] = useState();
     let [popChat, setPopChat] = useState();
     const [messages, setMessages] = useState([]);
+
+    const [promptShow, setPromptShow] = useState(false);
 
     setInterval(() => {
         setMessages(popChat?.chatHistory);
@@ -110,6 +113,23 @@ function Home() {
         onRemovedFromRoom,
     };
 
+    const reviewIfProfileExist = () => {
+        userService.getProfileByWallet().then((res) => {
+            if (res.data.user.userProfile) {
+                setLoggedIn(true);
+                getCreditBalance();
+            } else {
+                setPromptShow(true);
+            }
+        }).catch((err) => {
+            setPromptShow(true);
+        });
+    }
+
+    const goToSignup = () => {
+        navigate("/signup", { replace: true });
+    }
+
     useEffect(() => {
         // Check to see if we need to clear being logged in
         // This logic can be cleaned up
@@ -134,8 +154,7 @@ function Home() {
             const accessToken = localStorage.getItem("pop-access-token");
 
             if (accessToken) {
-                setLoggedIn(true);
-                getCreditBalance();
+                reviewIfProfileExist();
             } else {
                 const message = new TextEncoder().encode("pop!012345678901234567890123456789");
 
@@ -144,10 +163,7 @@ function Home() {
                         // If successful set jwt in local storage and set logged in
                         if (loginResp.data?.accessToken) {
                             localStorage.setItem("pop-access-token", loginResp.data.accessToken);
-                            setLoggedIn(true);
-                            getCreditBalance();
-
-                            navigate("/signup", { replace: true });
+                            reviewIfProfileExist();
                         }
                     });
                 });
@@ -191,6 +207,13 @@ function Home() {
         });
     };
 
+    useEffect(() => {
+        const affiliateCode = window.location.pathname.substring(1);
+        if (affiliateCode) {
+            localStorage.setItem("AffiliateCode", affiliateCode);
+        }
+    }, []);
+
     return (
         <>
             <Navbar credits={credits} setCredits={setCredits} walletContext={walletContext} setWalletContext={setWalletContext} />
@@ -223,6 +246,13 @@ function Home() {
                 </div>
                 <ChatBox chatRoomClient={chatRoomClient} messages={messages} />
             </div>
+
+            <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
+                <div className="prompt-container d-flex flex-column align-items-center">
+                    <span className="fw-bold text-white">You have to make an account!</span>
+                    <button type="button" className="btn w-50 connect-btn text-white text-center" onClick={goToSignup}>OK</button>
+                </div>
+            </Modal>
         </>
     );
 }

@@ -5,16 +5,16 @@ class UserService {
         return createHttp().get("/me");
     }
 
-    getProfileById(userId) {
-        return createHttp().get(`/profileById?userId=${userId}`);
+    getProfileByWallet() {
+        return createHttp().get("/myProfile");
     }
 
-    getProfileByPersonalCode(userId) {
-        return createHttp().get(`/profileByPersonalCode?userId=${userId}`);
+    getProfileByUserName(name) {
+        return createHttp().get(`/profileByUserName?name=${name}`);
     }
 
-    createProfile(username, affiliateCode, discordToken) {
-        return createHttp().post("/signUp", {username, affiliateCode, personalCode: Math.random().toString(), discord: discordToken, twitter: ""});
+    createProfile(name, affiliateCode, discord) {
+        return createHttp().post("/signUp", { name, affiliateCode, discord, twitter: "" });
     }
 }
 
