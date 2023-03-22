@@ -13,6 +13,7 @@ import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
 import { useNavigate } from "react-router-dom";
 import bs58 from "bs58";
 import * as buffer from "buffer";
+import { Modal } from "react-bootstrap";
 import PopChat from "../PopChat";
 import ChatBox from "../components/ChatBox";
 import creditService from "../services/credit.service";
@@ -53,9 +54,12 @@ function Home() {
     let [popChat, setPopChat] = useState();
     const [messages, setMessages] = useState([]);
 
+    const [promptShow, setPromptShow] = useState(false);
+
     setInterval(() => {
         setMessages(popChat?.chatHistory);
         var messageDiv = document.getElementById("messages");
+        if (!messageDiv) return;
         messageDiv.scrollTop = messageDiv.scrollHeight;
     }, 2000);
 
@@ -77,7 +81,7 @@ function Home() {
     };
 
     const refreshWinnerBalance = winnerPubkey => {
-        if (winnerPubkey !== walletContext?.publicKey) {
+        if (winnerPubkey !== walletContext?.publicKey?.toBase58()) {
             return;
         }
 
@@ -110,6 +114,26 @@ function Home() {
         onRemovedFromRoom,
     };
 
+    const reviewIfProfileExist = () => {
+        userService
+            .getProfileByWallet()
+            .then(res => {
+                if (res.data.user.userProfile) {
+                    setLoggedIn(true);
+                    getCreditBalance();
+                } else {
+                    setPromptShow(true);
+                }
+            })
+            .catch(err => {
+                setPromptShow(true);
+            });
+    };
+
+    const goToSignup = () => {
+        navigate("/signup", { replace: true });
+    };
+
     useEffect(() => {
         // Check to see if we need to clear being logged in
         // This logic can be cleaned up
@@ -130,28 +154,17 @@ function Home() {
         // TODO: Move this flow to another file. Cluttering up this file
         // If we're not logged in try to do the login flow
         if (!loggedIn && walletContext?.publicKey) {
-            // Check if the access token is in localstorage
-            const accessToken = localStorage.getItem("pop-access-token");
+            const message = new TextEncoder().encode("pop!012345678901234567890123456789");
 
-            if (accessToken) {
-                setLoggedIn(true);
-                getCreditBalance();
-            } else {
-                const message = new TextEncoder().encode("pop!012345678901234567890123456789");
-
-                walletContext.signMessage(message).then(signature => {
-                    authService.login(walletContext.publicKey.toBase58(), bs58.encode(signature)).then(loginResp => {
-                        // If successful set jwt in local storage and set logged in
-                        if (loginResp.data?.accessToken) {
-                            localStorage.setItem("pop-access-token", loginResp.data.accessToken);
-                            setLoggedIn(true);
-                            getCreditBalance();
-
-                            navigate("/signup", { replace: true });
-                        }
-                    });
+            walletContext.signMessage(message).then(signature => {
+                authService.login(walletContext.publicKey.toBase58(), bs58.encode(signature)).then(loginResp => {
+                    // If successful set jwt in local storage and set logged in
+                    if (loginResp.data?.accessToken) {
+                        localStorage.setItem("pop-access-token", loginResp.data.accessToken);
+                        reviewIfProfileExist();
+                    }
                 });
-            }
+            });
         }
 
         // Connect to the game room and the chat
@@ -191,6 +204,20 @@ function Home() {
         });
     };
 
+    useEffect(() => {
+        const affiliateCode = window.location.pathname.substring(1);
+        if (affiliateCode) {
+            localStorage.setItem("AffiliateCode", affiliateCode);
+        }
+
+        userService
+            .getUser()
+            .then(res => {})
+            .catch(err => {
+                walletContext.disconnect();
+            });
+    }, []);
+
     return (
         <>
             <Navbar credits={credits} setCredits={setCredits} walletContext={walletContext} setWalletContext={setWalletContext} />
@@ -223,6 +250,15 @@ function Home() {
                 </div>
                 <ChatBox chatRoomClient={chatRoomClient} messages={messages} />
             </div>
+
+            <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
+                <div className="prompt-container d-flex flex-column align-items-center">
+                    <span className="fw-bold text-white">You have to make an account!</span>
+                    <button type="button" className="btn w-50 connect-btn text-white text-center" onClick={goToSignup}>
+                        OK
+                    </button>
+                </div>
+            </Modal>
         </>
     );
 }

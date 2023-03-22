@@ -56,3 +56,13 @@
   margin-left: 1vw;
 }
 
+.prompt-container {
+  background: #1a3c57;
+  border: 1px solid #ffffff;
+  box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  padding: 42px 50px 30px;
+  gap: 15px;
+}

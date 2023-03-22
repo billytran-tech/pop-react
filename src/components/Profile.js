@@ -1,30 +1,62 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import Modal from "react-bootstrap/Modal";
 import CircularProgress from "@mui/material/CircularProgress";
-import "../assets/styles/signup.css";
-import discordIcon from "../assets/img/logo-discord.svg";
-import twitterIcon from "../assets/img/logo-twitter.svg";
+import { CopyToClipboard } from "react-copy-to-clipboard";
 import userService from "../services/user.service";
+import "../assets/styles/signup.css";
 
 export default function Profile(props) {
-    const [usrname, setUserName] = useState("");
-    const [code, setCode] = useState("");
-    const [adult, setAdult] = useState(false);
-    const [legal, setLegal] = useState(false);
+    const [thisName, setThisName] = useState("");
+    const [username, setUserName] = useState("");
+    const [affiliateLink, setAffiliateLink] = useState("");
+    const [balloonsBought, setBalloonsBought] = useState(0);
+    const [gamesWon, setGamesWon] = useState(0);
     const [saving, setSaving] = useState(false);
+    const [uname, setUname] = useState(false);
+    const [unameConflinct, setUnameConflict] = useState(false);
+    const [copied, setCopied] = useState(false);
 
-    const canSave = useCallback(() => {
-        return usrname && adult && legal;
-    }, [usrname, adult, legal]);
+    useEffect(() => {
+        userService.getProfileByWallet().then(res => {
+            const profile = res.data.user.userProfile;
+            if (!profile) return;
+
+            setThisName(profile.name);
+            setUserName(profile.name);
+            setAffiliateLink(`${window.location.origin}/${profile.name}`);
+            setBalloonsBought(profile.balloonsBought);
+            setGamesWon(profile.gamesWon);
+        });
+    }, []);
+
+    useEffect(() => {
+        const timeOutId = setTimeout(() => {
+            if (!username) return;
+            userService
+                .getProfileByUserName(username)
+                .then(res => {
+                    setUnameConflict(true);
+                })
+                .catch(err => {
+                    setUname(username);
+                });
+        }, 500);
+        return () => clearTimeout(timeOutId);
+    }, [username]);
+
+    const isThisName = useCallback(() => {
+        return username === thisName;
+    }, [username]);
 
     const saveUserProfile = () => {
-        if (!canSave()) return;
-
+        if (!uname) return;
         setSaving(true);
 
         userService
-            .createProfile(usrname, code)
-            .then(res => {})
+            .updateProfile(uname)
+            .then(res => {
+                props.onHide();
+            })
             .catch(err => {})
             .finally(() => setSaving(false));
     };
@@ -35,56 +67,63 @@ export default function Profile(props) {
 
             <div className="signup-container d-flex flex-column">
                 <form className="was-validated">
-                    <div className="d-flex align-items-center gap-2 mb-2">
-                        <label for="username" className="fw-bold text-white">
-                            Username<span className="text-danger">*</span>
-                        </label>
-                        <input
-                            type="text"
-                            id="username"
-                            value={usrname}
-                            onChange={val => setUserName(val.target.value)}
-                            placeholder="username"
-                            className="form-control border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6"
-                            required
-                        />
-                    </div>
-
-                    <div className="d-flex flex-column gap-1 w-100">
-                        <div className="d-flex align-items-center gap-4 py-2">
-                            <button type="button" className="btn w-50 connect-btn text-white text-center">
-                                <img alt="discord" src={twitterIcon} width={20} className="me-1" />
-                                <span>Connect Twitter</span>
-                            </button>
-
-                            <button type="button" className="btn gap-2 w-50 connect-btn text-white text-center">
-                                <img alt="discord" src={discordIcon} width={20} className="me-1" />
-                                <span>Connect Discord</span>
-                            </button>
-                        </div>
-
-                        <div className="w-100 d-flex flex-column align-items-start gap-2">
-                            <div className="form-check">
-                                <input className="form-check-input" type="checkbox" value={adult} onChange={() => setAdult(!adult)} id="adultCheck" required />
-                                <label className="form-check-label text-white fw-semibold" for="adultCheck">
-                                    I confirm that I am at least 18 (eighteen) years old<span className="text-danger">*</span>
-                                </label>
-                            </div>
-
-                            <div className="form-check">
-                                <input className="form-check-input" type="checkbox" value={legal} onChange={() => setLegal(!legal)} id="legalCheck" required />
-                                <label className="form-check-label text-white fw-semibold" for="legalCheck">
-                                    I confirm that online gambling is legal in my region.<span className="text-danger">*</span>
-                                </label>
-                            </div>
-
+                    <div className="mb-2">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                            <label htmlFor="username" className="fw-bold text-white">
+                                Username<span className="text-danger">*</span>
+                            </label>
                             <input
                                 type="text"
-                                value={code}
-                                onChange={val => setCode(val.target.value)}
-                                placeholder="affiliate code"
-                                className="border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6"
+                                id="username"
+                                value={username}
+                                onChange={e => {
+                                    setUserName(e.target.value);
+                                    setUname("");
+                                    setUnameConflict(false);
+                                }}
+                                placeholder="username"
+                                className={`form-control border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6 ${unameConflinct && !isThisName() ? "invalid" : ""}`}
+                                required
                             />
+                        </div>
+                        {unameConflinct && !isThisName() && <div className="invalid-feedback text-center">The username already taken.</div>}
+                    </div>
+
+                    <div className="d-flex justify-content-between gap-2 mb-3">
+                        <label className="fw-bold text-white">Balloons Purchased:</label>
+                        <span className="fw-bold text-white">{balloonsBought}</span>
+                    </div>
+
+                    <div className="d-flex justify-content-between gap-2 mb-3">
+                        <label className="fw-bold text-white">Games Won:</label>
+                        <span className="fw-bold text-white">{gamesWon}</span>
+                    </div>
+
+                    <div>
+                        <label htmlFor="affiliateCode" className="fw-bold text-white">
+                            Affiliate Code:
+                        </label>
+                        <div className="d-flex justify-content-between gap-2 mb-2">
+                            <input
+                                type="text"
+                                id="affiliateCode"
+                                value={affiliateLink}
+                                className="form-control border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6"
+                                disabled
+                            />
+                            <CopyToClipboard
+                                text={affiliateLink}
+                                onCopy={() => {
+                                    setCopied(true);
+                                    setTimeout(() => {
+                                        setCopied(false);
+                                    }, 5000);
+                                }}
+                            >
+                                <button type="button" className="btn connect-btn text-white text-center" style={{ width: 100 }}>
+                                    {copied ? "Copied" : "Copy"}
+                                </button>
+                            </CopyToClipboard>
                         </div>
                     </div>
                 </form>
@@ -94,12 +133,12 @@ export default function Profile(props) {
                         <CircularProgress style={{ color: "white" }} />
                     </button>
                 )}
-                {!saving && !canSave() && (
+                {!saving && !uname && (
                     <button type="button" className="btn connect-btn text-white text-center mx-auto" disabled>
                         Save
                     </button>
                 )}
-                {!saving && canSave() && (
+                {!saving && uname && (
                     <button type="button" className="btn connect-btn text-white text-center mx-auto" onClick={saveUserProfile}>
                         Save
                     </button>

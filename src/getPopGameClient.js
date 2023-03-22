@@ -222,7 +222,7 @@ const getPopGameClient = (
                         currentValue.y = balloon.y;
 
                         changes.forEach(change => {
-                            if (change.field === "balloonState") {
+                            if (change.field === "balloonState" && change.previousValue) {
                                 const newBalloonSate = translateBalloonState[change.value];
                                 const previousBallonState = translateBalloonState[change.previousValue];
                                 currentValue.balloonState = newBalloonSate;
@@ -265,8 +265,10 @@ const getPopGameClient = (
                     }
 
                     if (change.field === "winningPlayer") {
-                        setWinningPlayer(change.value);
-                        winningAudio.play();
+                        setTimeout(() => {
+                            setWinningPlayer(change.value);
+                            winningAudio.play();
+                        }, 2000);
                     }
 
                     if (change.field === "bettingEndsAt") {
@@ -317,6 +319,13 @@ const getPopGameClient = (
                 setWinningWallet({ winnerWallet, newCreditBalance });
             });
 
+            room.onMessage("winner-affiliate", msg => {
+                const wallet = msg.wallet;
+
+                console.log("Received affiliate updated message", wallet);
+                refreshWinnerBalance(wallet);
+            });
+
             room.onLeave((client, consented) => {
                 console.log("Leavintg Room");
 
@@ -333,7 +342,7 @@ const getPopGameClient = (
 
 const getGameClient = () => {
     if (!popGameClient) {
-        popGameClient = new Colyseus.Client(`${process.env.REACT_APP_WS_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api`);
+        popGameClient = new Colyseus.Client(`${process.env.REACT_APP_WS_PROTOCOL}://${process.env.REACT_APP_BASE_URL}`);
     }
 
     return popGameClient;
