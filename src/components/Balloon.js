@@ -84,6 +84,8 @@ function Balloon({ balloon }) {
   let poppingFrame = 1;
 
   const runBalloonPopAnimation = (requestAt) => {
+    if (!balloonEle.current || poppingFrame > imageUrls.length) return;
+
     if (!lastUpdatedAt) lastUpdatedAt = requestAt;
 
     timeSinceLastUpdate = requestAt - lastUpdatedAt;
@@ -92,17 +94,17 @@ function Balloon({ balloon }) {
       const balloonPoppingFrame = getPoppingFrame(balloon.color, poppingFrame);
       balloonEle.current.src = balloonPoppingFrame;
 
-      poppingFrame = poppingFrame + 1;
+      poppingFrame += 1;
       lastUpdatedAt = requestAt;
     }
 
-    const moreFrames = poppingFrame < 11;
-    if (moreFrames) {
+    if (poppingFrame <= imageUrls.length) {
       requestAnimationFrame(runBalloonPopAnimation);
     }
   };
 
   if (balloon.balloonState === "popped" && !animationStarted) {
+    console.log("popped:", balloon.label);
     setAnimationStarted(true);
     requestAnimationFrame(runBalloonPopAnimation);
   }

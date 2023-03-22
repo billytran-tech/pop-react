@@ -222,7 +222,7 @@ const getPopGameClient = (
                         currentValue.y = balloon.y;
 
                         changes.forEach(change => {
-                            if (change.field === "balloonState") {
+                            if (change.field === "balloonState" && change.previousValue) {
                                 const newBalloonSate = translateBalloonState[change.value];
                                 const previousBallonState = translateBalloonState[change.previousValue];
                                 currentValue.balloonState = newBalloonSate;
@@ -265,8 +265,10 @@ const getPopGameClient = (
                     }
 
                     if (change.field === "winningPlayer") {
-                        setWinningPlayer(change.value);
-                        winningAudio.play();
+                        setTimeout(() => {
+                            setWinningPlayer(change.value);
+                            winningAudio.play();
+                        }, 2000);
                     }
 
                     if (change.field === "bettingEndsAt") {
