@@ -159,8 +159,6 @@ function Balloon({ balloon }) {
     console.log("Starting balloon motion");
   }
 
-  // console.log(balloon);
-
   return (
     <div>
       <div

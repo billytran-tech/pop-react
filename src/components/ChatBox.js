@@ -1,8 +1,7 @@
 import { useRef, useEffect, useState } from "react";
 import "../assets/styles/chatbox.css";
-import logger from "loglevel";
-import axios from "axios";
 import chatOutSound from "../assets/sounds/chat-out.mp3";
+import userService from "../services/user.service";
 
 function ChatBox({ chatRoomClient, messages, player }) {
   const chatOutAudio = new Audio(chatOutSound);
@@ -14,12 +13,7 @@ function ChatBox({ chatRoomClient, messages, player }) {
   const getUserHandle = async () => {
     console.log("Getting User handle");
 
-    const accessToken = localStorage.getItem("pop-access-token");
-
-    const popUserResp = await axios.get(
-      `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api/me`,
-      { headers: { Authorization: `Bearer ${accessToken}` } }
-    );
+    const popUserResp = await userService.getUser();
 
     popUserResp
       ? popUserResp.data.user.chatHandle
