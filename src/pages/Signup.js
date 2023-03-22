@@ -72,7 +72,7 @@ export default function Profile(props) {
                         <div className="form-check">
                             <input className="form-check-input" type="checkbox" value={legal} onChange={() => setLegal(!legal)} id="legalCheck" required />
                             <label className="form-check-label text-white fw-semibold" for="legalCheck">
-                                The gambling is legal<span className="text-danger">*</span>
+                                I confirm that online gambling is legal in my region<span className="text-danger">*</span>
                             </label>
                         </div>
 
