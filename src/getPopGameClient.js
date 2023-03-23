@@ -3,6 +3,7 @@ import logger from "loglevel";
 import { ItemPositionFeed } from "./ItemPositionFeed.js";
 import firingSound from "./assets/sounds/arrow_firing.mp3";
 import winningSound from "./assets/sounds/win-sound.wav";
+import { wsUrl } from "./services/http.common.js";
 
 let popGameClient;
 let joiningGame = false;
@@ -342,7 +343,7 @@ const getPopGameClient = (
 
 const getGameClient = () => {
     if (!popGameClient) {
-        popGameClient = new Colyseus.Client(`${process.env.REACT_APP_WS_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api`);
+        popGameClient = new Colyseus.Client(`${wsUrl}`);
     }
 
     return popGameClient;
