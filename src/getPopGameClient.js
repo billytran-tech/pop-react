@@ -342,7 +342,7 @@ const getPopGameClient = (
 
 const getGameClient = () => {
     if (!popGameClient) {
-        popGameClient = new Colyseus.Client(`${process.env.REACT_APP_WS_PROTOCOL}://${process.env.REACT_APP_BASE_URL}`);
+        popGameClient = new Colyseus.Client(`${process.env.REACT_APP_WS_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api`);
     }
 
     return popGameClient;
