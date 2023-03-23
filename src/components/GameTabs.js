@@ -1,7 +1,7 @@
 import "../assets/styles/gametabs.css";
 import { useState } from "react";
 
-function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId }) {
+function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId, gameStarted }) {
   const [accountItem, setAccountItem] = useState(1);
 
   return (
@@ -10,7 +10,7 @@ function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId }) {
         <li
           className={accountItem == 1 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            if (accountItem == 1) return;
+            if (accountItem == 1 || gameStarted) return;
             setAccountItem(1);
             roomClient?.leave();
             setPopRoomKey("pop_0_1a");
@@ -26,7 +26,7 @@ function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId }) {
         <li
           className={accountItem == 2 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            if (accountItem == 2) return;
+            if (accountItem == 2 || gameStarted) return;
             setAccountItem(2);
             roomClient?.leave();
             setPopRoomKey("pop_0_1b");
@@ -42,7 +42,7 @@ function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId }) {
         <li
           className={accountItem == 3 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            if (accountItem == 3) return;
+            if (accountItem == 3 || gameStarted) return;
             setAccountItem(3);
             roomClient?.leave();
             setPopRoomKey("pop_0_25a");
@@ -58,7 +58,7 @@ function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId }) {
         <li
           className={accountItem == 4 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            if (accountItem == 4) return;
+            if (accountItem == 4 || gameStarted) return;
             setAccountItem(4);
             roomClient?.leave();
             setPopRoomKey("pop_0_25b");
@@ -74,7 +74,7 @@ function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId }) {
         <li
           className={accountItem == 5 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            if (accountItem == 5) return;
+            if (accountItem == 5 || gameStarted) return;
             setAccountItem(5);
             roomClient?.leave();
             setPopRoomKey("pop_0_5");
@@ -90,7 +90,7 @@ function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId }) {
         <li
           className={accountItem == 6 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            if (accountItem == 6) return;
+            if (accountItem == 6 || gameStarted) return;
             setAccountItem(6);
             roomClient?.leave();
             setPopRoomKey("pop_1_0");
@@ -106,7 +106,7 @@ function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId }) {
         <li
           className={accountItem == 7 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            if (accountItem == 7) return;
+            if (accountItem == 7 || gameStarted) return;
             setAccountItem(7);
             roomClient?.leave();
             setPopRoomKey("pop_2_0");
@@ -122,7 +122,7 @@ function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId }) {
         <li
           className={accountItem == 8 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            if (accountItem == 8) return;
+            if (accountItem == 8 || gameStarted) return;
             setAccountItem(8);
             roomClient?.leave();
             setPopRoomKey("pop_5_0");
@@ -138,7 +138,7 @@ function GameTabs({ setPopRoomKey, roomClient, setPlayers, sessionId }) {
         <li
           className={accountItem == 9 ? `game-tab-active` : `game-tab`}
           onClick={() => {
-            if (accountItem == 9) return;
+            if (accountItem == 9 || gameStarted) return;
             setAccountItem(9);
             roomClient?.leave();
             setPopRoomKey("pop_10_0");

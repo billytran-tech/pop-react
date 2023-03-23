@@ -55,6 +55,7 @@ function Home() {
     const [messages, setMessages] = useState([]);
 
     const [promptShow, setPromptShow] = useState(false);
+    const [gameStarted, setGameStarted] = useState(false);
 
     setInterval(() => {
         setMessages(popChat?.chatHistory);
@@ -134,6 +135,17 @@ function Home() {
         navigate("/signup", { replace: true });
     };
 
+    const markPoppedAnimationRun = balloon => {
+        balloon.poppedAnimationRun = true;
+
+        setBalloons(currentBalloons => {
+            return {
+                ...currentBalloons,
+                [balloon.label]: balloon,
+            };
+        });
+    };
+
     useEffect(() => {
         // Check to see if we need to clear being logged in
         // This logic can be cleaned up
@@ -143,7 +155,9 @@ function Home() {
         }
         if (localStorage.getItem("pop-access-token") && walletContext?.disconnecting) {
             setLoggedIn(false);
-            popRoomClient.leave();
+            if (!gameStarted) {
+                popRoomClient.leave();
+            }
             localStorage.removeItem("pop-access-token");
         }
 
@@ -193,17 +207,6 @@ function Home() {
         }
     }, [walletContext?.publicKey, popRoomKey, loggedIn, walletContext?.disconnecting, gameState]);
 
-    const markPoppedAnimationRun = balloon => {
-        balloon.poppedAnimationRun = true;
-
-        setBalloons(currentBalloons => {
-            return {
-                ...currentBalloons,
-                [balloon.label]: balloon,
-            };
-        });
-    };
-
     useEffect(() => {
         const affiliateCode = window.location.pathname.substring(1);
         if (affiliateCode) {
@@ -218,11 +221,30 @@ function Home() {
             });
     }, []);
 
+    useEffect(() => {
+        if (gameState === "betting") {
+            if (!bettingEndsAt?.value) {
+                setGameStarted(false);
+                return;
+            }
+
+            const now = new Date().getTime();
+            const timeUntilGameStarts = bettingEndsAt?.value - now;
+            if (timeUntilGameStarts > 0) {
+                setGameStarted(true);
+            } else {
+                setGameStarted(false);
+            }
+        } else {
+            setGameStarted(true);
+        }
+    }, [gameState, bettingEndsAt]);
+
     return (
         <>
             <Navbar credits={credits} setCredits={setCredits} walletContext={walletContext} setWalletContext={setWalletContext} />
             <div className="w-100 d-flex flex-row custom-margin">
-                <Sidebar setPopRoomKey={setPopRoomKey} roomClient={popRoomClient} setPlayers={setPlayers} sessionId={playerSessionId} />
+                <Sidebar setPopRoomKey={setPopRoomKey} roomClient={popRoomClient} setPlayers={setPlayers} sessionId={playerSessionId} gameStarted={gameStarted} />
                 <div className="m-auto d-flex flex-column">
                     <Arena
                         players={players}
