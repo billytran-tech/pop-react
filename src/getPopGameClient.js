@@ -68,6 +68,8 @@ const getPopGameClient = (
             popRoom = room;
             setPopRoomClient(popRoom);
             setPlayerSessionId(room.sessionId);
+            setPlayers(room.state.players.values()); // reset players when join another room
+            setGameState(room.state.currentGameState);
 
             room.onStateChange.once(state => {
                 setBettingEndsAt({ value: state.bettingEndsAt });
@@ -79,7 +81,10 @@ const getPopGameClient = (
                 // Do stuff for when a "Player" joins
                 logger.debug("Dart Added", dart);
 
-                firingAudio.play();
+                const firingAudioPromise = firingAudio.play();
+                if (firingAudioPromise) {
+                    firingAudioPromise.catch(e => {}).then(() => {});
+                }
 
                 const newDart = {
                     x: dart.x,
@@ -154,16 +159,24 @@ const getPopGameClient = (
                 // Do stuff for when a "Player" joins
                 logger.debug("Player Added", player);
 
-                const newPlayer = {
-                    startingBalloons: player.startingBalloons,
-                    credits: player.credits,
-                    remainingBalloons: player.remainingBalloons,
-                    balloonColor: player.balloonColor,
-                    chatHandle: player.chatHandle,
-                    wallet: player.wallet,
-                };
-
                 setPlayers(currentPlayers => {
+                    if (Object.keys(currentPlayers).length > 0 && currentPlayers.constructor === Object) {
+                        Object.keys(currentPlayers).map(key => {
+                            if (currentPlayers[key].wallet === player.wallet) {
+                                delete currentPlayers[key];
+                            }
+                        });
+                    }
+
+                    const newPlayer = {
+                        startingBalloons: player.startingBalloons,
+                        credits: player.credits,
+                        remainingBalloons: player.remainingBalloons,
+                        balloonColor: player.balloonColor,
+                        chatHandle: player.chatHandle,
+                        wallet: player.wallet,
+                    };
+
                     return {
                         ...currentPlayers,
                         [sessionId]: newPlayer,
@@ -174,6 +187,7 @@ const getPopGameClient = (
                     // Hook in stuff for when a "Player Changes"
                     setPlayers(currentPlayers => {
                         const changingPlayer = currentPlayers[sessionId];
+                        if (!changingPlayer) return { ...currentPlayers };
 
                         changes.forEach(change => {
                             changingPlayer[change.field] = change.value;
@@ -229,11 +243,14 @@ const getPopGameClient = (
                                 currentValue.balloonState = newBalloonSate;
 
                                 // Catch the popping edge
-                                if (newBalloonSate === "popped" && previousBallonState === "unpopped") {
+                                if (newBalloonSate === "popping" && previousBallonState === "unpopped") {
                                     // Play a random popping sound from the popping sounds arrays
                                     const randomPopSoundsIndex = Math.floor(Math.random() * poppingSounds.length);
                                     const randomPoppingSound = poppingSounds[randomPopSoundsIndex];
-                                    randomPoppingSound.cloneNode(true).play();
+                                    const randomPoppingSoundPromise = randomPoppingSound.cloneNode(true).play();
+                                    if (randomPoppingSoundPromise) {
+                                        randomPoppingSoundPromise.catch(e => {}).then(() => {});
+                                    }
                                 }
                             }
                         });
@@ -268,7 +285,10 @@ const getPopGameClient = (
                     if (change.field === "winningPlayer") {
                         setTimeout(() => {
                             setWinningPlayer(change.value);
-                            winningAudio.play();
+                            const winningAudioPromise = winningAudio.play();
+                            if (winningAudioPromise) {
+                                winningAudioPromise.catch(e => {}).then(() => {});
+                            }
                         }, 2000);
                     }
 
@@ -320,17 +340,17 @@ const getPopGameClient = (
                 setWinningWallet({ winnerWallet, newCreditBalance });
             });
 
-            room.onMessage("winner-affiliate", msg => {
+            room.onMessage("update-balance", msg => {
                 const wallet = msg.wallet;
 
-                console.log("Received affiliate updated message", wallet);
+                console.log("Received balance updated message", wallet);
                 refreshWinnerBalance(wallet);
             });
 
             room.onLeave((client, consented) => {
                 console.log("Leavintg Room");
 
-                setGameState("purgatory");
+                // setGameState("purgatory");
             });
         })
         .finally(() => {

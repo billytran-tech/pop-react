@@ -68,6 +68,7 @@ function Balloon({ balloon }) {
 
   const getPoppingFrame = (balloonColor, currentPoppingFrame) => {
     if (typeof balloonColor !== "string") return;
+    if (loadedImages.length === 0) return;
 
     const coloredBalloonAssets = balloonAssets[`${balloonColor}Balloon`];
     const poppingFrames = coloredBalloonAssets.poppingFrames;
@@ -103,8 +104,8 @@ function Balloon({ balloon }) {
     }
   };
 
-  if (balloon.balloonState === "popped" && !animationStarted) {
-    console.log("popped:", balloon.label);
+  if (balloon.balloonState === "popping" && !animationStarted) {
+    console.log("popping:", balloon.label);
     setAnimationStarted(true);
     requestAnimationFrame(runBalloonPopAnimation);
   }
@@ -187,7 +188,7 @@ function Balloon({ balloon }) {
         }}
         // src={getBalloonImage(balloon)}
         src={
-          balloon.isPopped
+          balloon.balloonState === "popping"
             ? getPoppingFrame(balloon.color, 1)
             : getBalloonImage(balloon)
         }

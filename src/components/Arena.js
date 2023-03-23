@@ -272,7 +272,11 @@ function Arena({ balloons, balloonPrice, darts, players, ballistas, player, room
                         Object.values(balloons).map(balloon => {
                             const coordinates = board.getBoundingClientRect();
 
-                            return <Balloon balloon={balloon} coordinateOffset={coordinates} isPopped={balloon.balloonState == "popped"} />;
+                            return balloon.balloonState === "popped" ? (
+                                <></>
+                            ) : (
+                                <Balloon balloon={balloon} />
+                            );
                         })}
 
                     {!winningPlayer &&
