@@ -55,7 +55,7 @@ function ChatBox({ chatRoomClient, messages, player }) {
       message: message,
     });
 
-    chatOutAudio.play();
+    // chatOutAudio.play();
 
     // Clear the chatbox
     chatInput.current.value = "";
@@ -68,9 +68,12 @@ function ChatBox({ chatRoomClient, messages, player }) {
   };
 
   const getHandleDisplay = (chatHandle) => {
+    if (!chatHandle) return "";
+
+    chatHandle = chatHandle.trim();
     let formattedHandle;
 
-    if (chatHandle?.length > 12) {
+    if (chatHandle?.length > 22) {
       formattedHandle = `${chatHandle.slice(0, 6)}...${chatHandle.slice(
         chatHandle.length - 6,
         chatHandle.length
@@ -137,7 +140,7 @@ function ChatBox({ chatRoomClient, messages, player }) {
                 <div key={index} className="message-body">
                   <div className="avatar-image"></div>
                   <div className="message-text">
-                    <p className="player-name">{chatMessage.chatHandle}</p>
+                    <p className="player-name">{getHandleDisplay(chatMessage.chatHandle)}</p>
                     <p className="player-message">{chatMessage.message}</p>
                   </div>
                 </div>
