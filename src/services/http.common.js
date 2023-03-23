@@ -2,6 +2,7 @@ import axios from "axios";
 
 export const baseUrl = `${process.env.REACT_APP_PROTOCOL}://${process.env.REACT_APP_BASE_URL}`;
 export const apiUrl = `${baseUrl}/api`;
+export const wsUrl = `${process.env.REACT_APP_WS_PROTOCOL}://${process.env.REACT_APP_BASE_URL}/api`;
 
 export const createHttp = () => {
     const accessToken = localStorage.getItem("pop-access-token");

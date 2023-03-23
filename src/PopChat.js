@@ -41,7 +41,7 @@ class PopChat {
     chatRoom.onMessage("chat-messages", (messagePayload) => {
       logger.debug(`Received new chat messages`, messagePayload);
 
-      this.chatInAudio.play();
+      // this.chatInAudio.play();
 
       this.addMessageToChatHistory(messagePayload.chatMessage);
     });
