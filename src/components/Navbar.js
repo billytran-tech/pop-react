@@ -84,7 +84,10 @@ function Navbar({ walletContext, setWalletContext, credits, setCredits }) {
 
   // Buttons
   const deposit = async () => {
-    depositAudio.play();
+    const depositAudioPromise = depositAudio.play();
+    if (depositAudioPromise) {
+      depositAudioPromise.catch(e => {}).then(() => {});
+    }
 
     setLoading(true);
     setTransactionError(true);
