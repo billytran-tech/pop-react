@@ -68,6 +68,10 @@ const getPopGameClient = (
             popRoom = room;
             setPopRoomClient(popRoom);
             setPlayerSessionId(room.sessionId);
+            // reset players when join another room
+            setPlayers({});
+            setGameState(room.state.currentGameState);
+            // setGameState("betting");
 
             room.onStateChange.once(state => {
                 setBettingEndsAt({ value: state.bettingEndsAt });
@@ -320,17 +324,17 @@ const getPopGameClient = (
                 setWinningWallet({ winnerWallet, newCreditBalance });
             });
 
-            room.onMessage("winner-affiliate", msg => {
+            room.onMessage("update-balance", msg => {
                 const wallet = msg.wallet;
 
-                console.log("Received affiliate updated message", wallet);
+                console.log("Received balance updated message", wallet);
                 refreshWinnerBalance(wallet);
             });
 
             room.onLeave((client, consented) => {
                 console.log("Leavintg Room");
 
-                setGameState("purgatory");
+                // setGameState("purgatory");
             });
         })
         .finally(() => {
