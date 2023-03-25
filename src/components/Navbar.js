@@ -30,9 +30,10 @@ const getFormattedDate = parsedDate => {
 
 export default function Navbar() {
     const dispatch = useDispatch();
+    const menu = useSelector(state => state.app.menu);
     const wallet = useSelector(state => state.account.wallet);
     const credits = useSelector(state => state.account.credits);
-    const menu = useSelector(state => state.app.menu);
+    const loggedIn = useSelector(state => state.account.loggedIn);
 
     const [accountOpen, setAccountOpen] = useState(false);
     const [accountItem, setAccountItem] = useState(1);
@@ -47,12 +48,17 @@ export default function Navbar() {
     const accountRef = useRef();
 
     const getWalletBalance = async () => {
-        const walletBalanceResp = await balanceService.getWalletBalance();
+        if (!loggedIn) return;
 
-        setWalletSolBalance(walletBalanceResp.data.solanaBalance.walletBalance); // Awful Naming
+        balanceService
+            .getWalletBalance(walletBalanceResp => {
+                setWalletSolBalance(walletBalanceResp.data.solanaBalance.walletBalance); // Awful Naming
+            })
+            .catch(err => {});
     };
 
     const getHistory = () => {
+        if (!loggedIn) return;
         logger.debug(`Fetching history from backend`);
 
         if (!history) {
@@ -160,9 +166,17 @@ export default function Navbar() {
         }
 
         if (!history) {
-            getHistory().then(historyResp => {
-                history = historyResp.data.history.slice(0, 4);
-            });
+            logger.debug(`Fetching history from backend`);
+
+            if (!history) {
+                history = [];
+            }
+
+            if (loggedIn) {
+                creditService.getCreditsHistory().then(historyResp => {
+                    history = historyResp.data.history.slice(0, 4);
+                });
+            }
         }
 
         return () => {

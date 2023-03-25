@@ -1,18 +1,28 @@
 import { useRef, useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import "../assets/styles/chatbox.css";
 import userService from "../services/user.service";
 
 function ChatBox({ chatRoomClient, messages, player }) {
     const chatInput = useRef();
+    const loggedIn = useSelector(state => state.account.loggedIn);
     const [userHandle, setUserHandle] = useState();
     const [showEdit, setShowEdit] = useState(false);
 
     const getUserHandle = async () => {
+        if (!loggedIn) return;
         console.log("Getting User handle");
 
-        const popUserResp = await userService.getUser();
-
-        popUserResp ? (popUserResp.data.user.chatHandle ? setUserHandle(popUserResp.data.user.chatHandle) : setUserHandle(popUserResp.data.user.wallet)) : setUserHandle("Handle");
+        userService
+            .getUser()
+            .then(popUserResp => {
+                popUserResp
+                    ? popUserResp.data.user.chatHandle
+                        ? setUserHandle(popUserResp.data.user.chatHandle)
+                        : setUserHandle(popUserResp.data.user.wallet)
+                    : setUserHandle("Handle");
+            })
+            .catch(err => {});
     };
 
     // TODO: Add endpoint to update handle

@@ -4,23 +4,25 @@ import { useSelector, useDispatch } from "react-redux";
 import { Modal } from "react-bootstrap";
 import bs58 from "bs58";
 import logger from "loglevel";
-import Sidebar from "../components/Sidebar";
-import Arena from "../components/Arena";
-import Interface from "../components/Interface";
-import gameClient from "../utils/getPopGameClient";
-import PopChat from "../utils/PopChat";
-import ChatBox from "../components/ChatBox";
-import MainLayout from "../layouts/MainLayout";
+import { setGameStarted } from "../store/slices/appSlice";
+import { setLoggedIn, setCredits } from "../store/slices/accountSlice";
 import authService from "../services/auth.service";
 import creditService from "../services/credit.service";
 import userService from "../services/user.service";
+import gameClient from "../utils/getPopGameClient";
+import PopChat from "../utils/PopChat";
+import MainLayout from "../layouts/MainLayout";
+import Sidebar from "../components/Sidebar";
+import Arena from "../components/Arena";
+import Interface from "../components/Interface";
+import ChatBox from "../components/ChatBox";
+import { gamblingAudio } from "../data/audios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../App.css";
-import { setGameStarted } from "../store/slices/appSlice";
-import { setLoggedIn, setCredits } from "../store/slices/accountSlice";
 
 export default function Home() {
     const navigate = useNavigate();
+
     const dispatch = useDispatch();
     const wallet = useSelector(state => state.account.wallet);
     const loggedIn = useSelector(state => state.account.loggedIn);
@@ -42,6 +44,21 @@ export default function Home() {
         if (!messageDiv) return;
         messageDiv.scrollTop = messageDiv.scrollHeight;
     }, 2000);
+
+    useEffect(() => {
+        gamblingAudio.addEventListener(
+            "ended",
+            () => {
+                gamblingAudio.play();
+            },
+            false,
+        );
+        gamblingAudio.loop = true;
+        const gamblingAudioPromise = gamblingAudio.play();
+        if (gamblingAudioPromise) {
+            gamblingAudioPromise.catch(e => {}).then(() => {});
+        }
+    }, []);
 
     useEffect(() => {
         // Check to see if we need to clear being logged in
@@ -119,6 +136,8 @@ export default function Home() {
             localStorage.setItem("AffiliateCode", affiliateCode);
         }
 
+        if (!loggedIn) return;
+        console.log("loggedIn", loggedIn);
         userService
             .getUser()
             .then(res => {})
@@ -127,7 +146,7 @@ export default function Home() {
                     wallet.disconnect();
                 }
             });
-    }, [wallet]);
+    }, [wallet?.connected]);
 
     useEffect(() => {
         if (gameState === "betting") {
