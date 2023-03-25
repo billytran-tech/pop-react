@@ -13,6 +13,10 @@ class UserService {
         return createHttp().get(`/profileByUserName?name=${name}`);
     }
 
+    getAllUsers() {
+        return createHttp().get("/allUsers");
+    }
+
     createProfile(name, affiliateCode, discord) {
         return createHttp().post("/signUp", { name, affiliateCode, discord, twitter: "" });
     }

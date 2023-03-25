@@ -1,61 +1,40 @@
-import "../App.css";
-import "bootstrap/dist/css/bootstrap.min.css";
-import Navbar from "../components/Navbar";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { Modal } from "react-bootstrap";
+import bs58 from "bs58";
+import logger from "loglevel";
 import Sidebar from "../components/Sidebar";
 import Arena from "../components/Arena";
 import Interface from "../components/Interface";
-import { useEffect, useMemo, useState } from "react";
-import gameClient from "../getPopGameClient";
-import logger from "loglevel";
-import { WalletAdapterNetwork } from "@solana/wallet-adapter-base";
-import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
-import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
-import { useNavigate } from "react-router-dom";
-import bs58 from "bs58";
-import * as buffer from "buffer";
-import { Modal } from "react-bootstrap";
-import PopChat from "../PopChat";
+import gameClient from "../utils/getPopGameClient";
+import PopChat from "../utils/PopChat";
 import ChatBox from "../components/ChatBox";
-import creditService from "../services/credit.service";
+import MainLayout from "../layouts/MainLayout";
 import authService from "../services/auth.service";
+import creditService from "../services/credit.service";
 import userService from "../services/user.service";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "../App.css";
+import { setGameStarted } from "../store/slices/appSlice";
+import { setLoggedIn, setCredits } from "../store/slices/accountSlice";
 
-logger.setLevel(logger.levels.DEBUG);
-
-window.Buffer = buffer.Buffer;
-
-function Home() {
+export default function Home() {
     const navigate = useNavigate();
-
-    const [gameState, setGameState] = useState("purgatory"); // starting, betting, ...
-    const [balloons, setBalloons] = useState();
-    const [balloonPrice, setBalloonPrice] = useState();
-    const [players, setPlayers] = useState({}); // All of the players
-    const [credits, setCredits] = useState(0);
-    const [playerSessionId, setPlayerSessionId] = useState(); // This player
-    const [darts, setDarts] = useState({});
-    const [ballistas, setBallistas] = useState({
-        topLeftCorner: 0,
-        topRightCorner: 0,
-        bottomRightCorner: 0,
-        bottomLeftCorner: 0,
-    });
-    const [popRoomClient, setPopRoomClient] = useState();
-    const [popRoomKey, setPopRoomKey] = useState("pop_0_1a");
-
-    const [loggedIn, setLoggedIn] = useState(false);
-    const [walletContext, setWalletContext] = useState();
-    const [winningPlayer, setWinningPlayer] = useState();
-    const [bettingEndsAt, setBettingEndsAt] = useState();
-    const [pubKey, setPubkey] = useState();
-    const [winningWallet, setWinningWallet] = useState();
+    const dispatch = useDispatch();
+    const wallet = useSelector(state => state.account.wallet);
+    const loggedIn = useSelector(state => state.account.loggedIn);
+    const gameState = useSelector(state => state.app.gameState);
+    const popRoomClient = useSelector(state => state.app.popRoomClient);
+    const popRoomKey = useSelector(state => state.app.popRoomKey);
+    const bettingEndsAt = useSelector(state => state.app.bettingEndsAt);
+    const gameStarted = useSelector(state => state.app.gameStarted);
+    const winningWallet = useSelector(state => state.app.winningWallet);
 
     const [chatRoomClient, setChatRoomClient] = useState();
-    let [popChat, setPopChat] = useState();
+    const [popChat, setPopChat] = useState();
     const [messages, setMessages] = useState([]);
-
     const [promptShow, setPromptShow] = useState(false);
-    const [gameStarted, setGameStarted] = useState(false);
 
     setInterval(() => {
         setMessages(popChat?.chatHistory);
@@ -64,118 +43,46 @@ function Home() {
         messageDiv.scrollTop = messageDiv.scrollHeight;
     }, 2000);
 
-    // TODO: Move this out of here
-    const network = WalletAdapterNetwork.Mainnet;
-    const endpoint = "https://polished-green-meadow.solana-mainnet.quiknode.pro/1f6da89ca415d7fc83e2173513ed2f81dd0780b8/";
-    const wallets = useMemo(() => [new PhantomWalletAdapter(), new SolflareWalletAdapter({ network })], [network]);
-
-    const getCurrentPlayers = () => {
-        return players;
-    };
-
-    const getCreditBalance = () => {
-        // Do we need to fetch this every time?
-        // Get Credit Balance
-        creditService.getCreditBalance().then(resp => {
-            setCredits(resp.data.balance);
-        });
-    };
-
-    const refreshWinnerBalance = winnerPubkey => {
-        if (winnerPubkey !== walletContext?.publicKey?.toBase58()) {
-            return;
-        }
-
-        getCreditBalance();
-    };
-
-    // Called when the user is forced from the room
-    const onRemovedFromRoom = removedPlayerWallet => {
-        console.log("Player Removed");
-    };
-
-    // Alot of these can probably be combined into a signgle object
-    // That way we wouldn't have so many darn sets
-    // This thing is becoming horrifying
-    const gameStateFunctions = {
-        setPopRoomClient,
-        setPlayers,
-        setBalloons,
-        setGameState,
-        setDarts,
-        setPlayerSessionId,
-        getCurrentPlayers,
-        setBallistas,
-        setCredits,
-        setWinningPlayer,
-        setBettingEndsAt,
-        setWinningWallet,
-        setBalloonPrice,
-        refreshWinnerBalance,
-        onRemovedFromRoom,
-    };
-
-    const reviewIfProfileExist = () => {
-        userService
-            .getProfileByWallet()
-            .then(res => {
-                if (res.data.user.userProfile) {
-                    setLoggedIn(true);
-                    getCreditBalance();
-                } else {
-                    setPromptShow(true);
-                }
-            })
-            .catch(err => {
-                setPromptShow(true);
-            });
-    };
-
-    const goToSignup = () => {
-        navigate("/signup", { replace: true });
-    };
-
-    const markPoppedAnimationRun = balloon => {
-        balloon.poppedAnimationRun = true;
-
-        setBalloons(currentBalloons => {
-            return {
-                ...currentBalloons,
-                [balloon.label]: balloon,
-            };
-        });
-    };
-
     useEffect(() => {
         // Check to see if we need to clear being logged in
         // This logic can be cleaned up
-        if (loggedIn && !walletContext?.connected) {
-            setLoggedIn(false);
+        if (loggedIn && !wallet?.connected) {
+            dispatch(setLoggedIn(false));
             localStorage.removeItem("pop-access-token");
         }
-        if (localStorage.getItem("pop-access-token") && walletContext?.disconnecting) {
-            setLoggedIn(false);
+        if (localStorage.getItem("pop-access-token") && wallet?.disconnecting) {
+            dispatch(setLoggedIn(false));
             if (!gameStarted) {
                 popRoomClient.leave();
             }
             localStorage.removeItem("pop-access-token");
         }
 
-        if (walletContext && walletContext.publicKey) {
-            setPubkey(walletContext.publicKey.toBase58());
-        }
-
-        // TODO: Move this flow to another file. Cluttering up this file
-        // If we're not logged in try to do the login flow
-        if (!loggedIn && walletContext?.publicKey) {
+        if (!loggedIn && wallet?.publicKey) {
             const message = new TextEncoder().encode("pop!012345678901234567890123456789");
 
-            walletContext.signMessage(message).then(signature => {
-                authService.login(walletContext.publicKey.toBase58(), bs58.encode(signature)).then(loginResp => {
+            wallet.signMessage(message).then(signature => {
+                authService.login(wallet.publicKey.toBase58(), bs58.encode(signature)).then(loginResp => {
                     // If successful set jwt in local storage and set logged in
                     if (loginResp.data?.accessToken) {
                         localStorage.setItem("pop-access-token", loginResp.data.accessToken);
-                        reviewIfProfileExist();
+
+                        userService
+                            .getProfileByWallet()
+                            .then(res => {
+                                if (res.data.user.userProfile) {
+                                    dispatch(setLoggedIn(true));
+
+                                    creditService.getCreditBalance().then(resp => {
+                                        dispatch(setCredits(resp.data.balance));
+                                    });
+                                } else {
+                                    setPromptShow(true);
+                                }
+                            })
+                            .catch(err => {
+                                setPromptShow(true);
+                            });
                     }
                 });
             });
@@ -184,28 +91,27 @@ function Home() {
         // Connect to the game room and the chat
         // Only if you're logged in (and by logged in all you have to do is select a wallet)
         if (loggedIn) {
-            gameClient.getPopGameClient(popRoomKey, gameStateFunctions);
+            gameClient.getPopGameClient(dispatch);
         }
 
         // This could probably be idempotent too
         if (!popChat && loggedIn) {
-            popChat = new PopChat(walletContext?.publicKey);
-            popChat.setUpEvents().then(chatRoomClient => {
+            const newPopChat = new PopChat(wallet?.publicKey);
+            newPopChat.setUpEvents().then(chatRoomClient => {
                 logger.debug(`Setting Chat room client`, chatRoomClient);
                 setChatRoomClient(chatRoomClient);
-                setPopChat(popChat);
+                setPopChat(newPopChat);
             });
         }
 
         // Handle the winning wallet being set, then clear it
         // TODO: Revisit this
         if (winningWallet) {
-            if (pubKey === winningWallet.winnerWallet) {
-                setCredits(winningWallet.newCreditBalance);
-                setWinningWallet();
+            if (wallet.publicKey === winningWallet.winnerWallet) {
+                dispatch(setCredits(winningWallet.newCreditBalance));
             }
         }
-    }, [walletContext?.publicKey, popRoomKey, loggedIn, walletContext?.disconnecting, gameState]);
+    }, [wallet?.publicKey, popRoomKey, loggedIn, wallet?.disconnecting, gameState]);
 
     useEffect(() => {
         const affiliateCode = window.location.pathname.substring(1);
@@ -217,72 +123,53 @@ function Home() {
             .getUser()
             .then(res => {})
             .catch(err => {
-                walletContext.disconnect();
+                if (wallet) {
+                    wallet.disconnect();
+                }
             });
-    }, []);
+    }, [wallet]);
 
     useEffect(() => {
         if (gameState === "betting") {
             if (!bettingEndsAt?.value) {
-                setGameStarted(false);
+                dispatch(setGameStarted(false));
                 return;
             }
 
             const now = new Date().getTime();
             const timeUntilGameStarts = bettingEndsAt?.value - now;
             if (timeUntilGameStarts > 0) {
-                setGameStarted(true);
+                dispatch(setGameStarted(true));
             } else {
-                setGameStarted(false);
+                dispatch(setGameStarted(false));
             }
         } else {
-            setGameStarted(true);
+            dispatch(setGameStarted(true));
         }
     }, [gameState, bettingEndsAt]);
 
     return (
-        <>
-            <Navbar credits={credits} setCredits={setCredits} walletContext={walletContext} setWalletContext={setWalletContext} />
+        <MainLayout>
             <div className="w-100 d-flex flex-row custom-margin">
-                <Sidebar setPopRoomKey={setPopRoomKey} roomClient={popRoomClient} setPlayers={setPlayers} sessionId={playerSessionId} gameStarted={gameStarted} />
+                <Sidebar />
+
                 <div className="m-auto d-flex flex-column">
-                    <Arena
-                        players={players}
-                        balloons={balloons}
-                        ballistas={ballistas}
-                        darts={darts}
-                        setAnimationRun={markPoppedAnimationRun}
-                        gameState={gameState}
-                        player={players[playerSessionId]}
-                        roomClient={popRoomClient}
-                        bettingEndsAt={bettingEndsAt}
-                        balloonPrice={balloonPrice}
-                        winningPlayer={winningPlayer}
-                    />
-                    <Interface
-                        gameState={gameState}
-                        player={players[playerSessionId]}
-                        players={players}
-                        roomClient={popRoomClient}
-                        balloonPrice={balloonPrice}
-                        credits={credits}
-                        winningPlayer={winningPlayer}
-                        bettingEndsAt={bettingEndsAt}
-                    />
+                    <Arena />
+
+                    <Interface />
                 </div>
+
                 <ChatBox chatRoomClient={chatRoomClient} messages={messages} />
             </div>
 
             <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
                 <div className="prompt-container d-flex flex-column align-items-center">
                     <span className="fw-bold text-white">You have to make an account!</span>
-                    <button type="button" className="btn w-50 connect-btn text-white text-center" onClick={goToSignup}>
+                    <button type="button" className="btn w-50 connect-btn text-white text-center" onClick={() => navigate("/signup", { replace: true })}>
                         OK
                     </button>
                 </div>
             </Modal>
-        </>
+        </MainLayout>
     );
 }
-
-export default Home;

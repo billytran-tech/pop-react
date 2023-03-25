@@ -11,6 +11,7 @@ import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
 import * as buffer from "buffer";
 import Home from "./pages/Home";
 import SignUp from "./pages/Signup";
+import Leaderboard from "./pages/Leaderboard";
 
 logger.setLevel(logger.levels.DEBUG);
 
@@ -30,6 +31,7 @@ function App() {
                             <Routes>
                                 <Route path="/" element={<Home />} />
                                 <Route path="/signup" element={<SignUp />} />
+                                <Route path="/leaderboard" element={<Leaderboard />} />
                                 <Route path="/*" element={<Home />} />
                             </Routes>
                         </BrowserRouter>
