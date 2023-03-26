@@ -37,7 +37,8 @@
     border-radius: 0 11px 11px 0;
 }
 
-.leaderboard-tabs .leaderboard-tab-active, .leaderboard-tabs .leaderboard-tab:hover {
+.leaderboard-tabs .leaderboard-tab-active,
+.leaderboard-tabs .leaderboard-tab:hover {
     background: linear-gradient(#cc1420, #d69696, #dd525b);
 }
 

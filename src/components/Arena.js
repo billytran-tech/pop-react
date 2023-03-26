@@ -1,15 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import "../assets/styles/arena.css";
 import Balloon from "./Balloon";
 import Ballista from "./Ballista";
-import winnerImg from "../assets/img/winner.png";
-import redBalloon from "../assets/img/balloons/red_static.png";
-import blueBalloon from "../assets/img/balloons/blue_static.png";
-import pinkBalloon from "../assets/img/balloons/pink_static.png";
-import yellowBalloon from "../assets/img/balloons/yellow_static.png";
-import purpleBalloon from "../assets/img/balloons/purple_static.png";
 import Dart from "./Dart";
+import balloonAssets from "../data/balloons";
+import "../assets/styles/arena.css";
+import winnerImg from "../assets/img/winner.png";
 
 export default function Arena() {
     const sessionId = useSelector(state => state.account.sessionId);
@@ -121,8 +117,8 @@ export default function Arena() {
                             <div className="active-balloons m-5">
                                 <div className="active-balloons-left">
                                     {playersGroup1.slice(0, 5).map(player => (
-                                        <div className={`active-balloons-${player?.balloonColor}`}>
-                                            <div className={`${player?.balloonColor}-balloon`}></div>
+                                        <div className="active-balloons-color">
+                                            <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
                                                 <div className="player-name">{getHandleDisplay(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
                                                 <div className="round-balloon-amount">
@@ -140,8 +136,8 @@ export default function Arena() {
                                 </div>
                                 <div className="active-balloons-right">
                                     {playersGroup2.slice(0, 5).map(player => (
-                                        <div className={`active-balloons-${player?.balloonColor}`}>
-                                            <div className={`${player?.balloonColor}-balloon`}></div>
+                                        <div className={"active-balloons-color"}>
+                                            <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
                                                 <div className="player-name">{getHandleDisplay(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
                                                 <div className="round-balloon-amount">
@@ -220,14 +216,24 @@ export default function Arena() {
                                     style={{
                                         backgroundImage: `url('${
                                             getWinningColor() === "red"
-                                                ? redBalloon
+                                                ? balloonAssets.redBalloon.static
                                                 : getWinningColor() === "blue"
-                                                ? blueBalloon
+                                                ? balloonAssets.blueBalloon.static
                                                 : getWinningColor() === "pink"
-                                                ? pinkBalloon
+                                                ? balloonAssets.pinkBalloon.static
                                                 : getWinningColor() === "yellow"
-                                                ? yellowBalloon
-                                                : purpleBalloon
+                                                ? balloonAssets.yellowBalloon.static
+                                                : getWinningColor() === "purple"
+                                                ? balloonAssets.purpleBalloon.static
+                                                : getWinningColor() === "green"
+                                                ? balloonAssets.greenBalloon.static
+                                                : getWinningColor() === "orange"
+                                                ? balloonAssets.orangeBalloon.static
+                                                : getWinningColor() === "robot"
+                                                ? balloonAssets.robotBalloon.static
+                                                : getWinningColor() === "solana"
+                                                ? balloonAssets.solanaBalloon.static
+                                                : balloonAssets.gradientBalloon.static
                                         }')`,
                                         width: "58px",
                                         height: "75px",

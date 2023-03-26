@@ -1,2445 +1,409 @@
-
 .arena {
-  /* background: url('../img/arena.png'); */
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  /* min-height: 100vh; */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-  /* z-index: -1; */
-  padding-top: 100px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(10px + 2vmin);
+    color: white;
+    padding-top: 100px;
 }
 
 #board {
-  background: url('../img/Wood_only_arena.PNG');
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  width: 935px;
-  height: 935px; 
-  /* margin-right: -10%; */
-  border-radius: 10px;
-  margin-top: -14%;
-  /* border: 4px solid black; */
-  display: flex;
-  justify-self: center;
-  padding: 0 !important;
+    background: url("../img/Wood_only_arena.PNG");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 935px;
+    height: 935px;
+    border-radius: 10px;
+    margin-top: -14%;
+    display: flex;
+    justify-self: center;
+    padding: 0 !important;
 }
 
 #test {
-  width: 25px;
-  height: 25px;
-  background-color: blue;
-  position: relative;
+    width: 25px;
+    height: 25px;
+    background-color: blue;
+    position: relative;
 }
 
-#debug { 
-  position: fixed;
-  z-index: 2;
-  bottom: 100px;
-  left: 180px;
-  color: white;
+#debug {
+    position: fixed;
+    z-index: 2;
+    bottom: 100px;
+    left: 180px;
+    color: white;
 }
 
 #debug-balloons {
-  color: white;
-  position: fixed;
-  bottom: 25px;
-  left: 700px;
+    color: white;
+    position: fixed;
+    bottom: 25px;
+    left: 700px;
 }
 
 .balloon {
-  background: url('../img/balloons/red_balloon.png') center cover/center !important;
+    background: url("../img/balloons/red_balloon.png") center cover/center !important;
 }
 
 .round-transition-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 20px;
-
-  /* position: absolute; */
-  /* width: 695px;
-  height: 776px; */
-  /* left: 653px;
-  top: 296px; */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 20px;
 }
 
 .active-balloons {
-  box-sizing: border-box;
+    box-sizing: border-box;
 
-  width: 695px;
-  height: 460px;
+    width: 695px;
+    height: 460px;
 
-  background: rgba(38, 92, 133, 0.7);
-  box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(10px);
-  /* Note: backdrop-filter has minimal browser support */
+    background: rgba(38, 92, 133, 0.7);
+    box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
 
-  border-radius: 12px;
+    border-radius: 12px;
 
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
 }
 
 .active-balloons-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 20px;
 
-  position: absolute;
-  width: 287px;
-  height: 380px;
-  left: 367.19px;
-  top: 40px;
+    position: absolute;
+    width: 287px;
+    height: 380px;
+    left: 367.19px;
+    top: 40px;
 }
-
 
 /* Right column balloon one */
 
-.active-balloons-robot {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 15px;
+.active-balloons-color {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 15px;
 
-  width: 263px;
-  height: 60px;
+    width: 263px;
+    height: 60px;
 
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
 
-  /* Inside auto layout */
+.color-balloon {
+    width: 45px;
+    height: 60px;
 
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    background-image: inherit;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
 }
 
 .robot-balloon {
-  width: 45px;
-  height: 60px;
-
-  background: url("../img/balloons/robot_static.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-robot .player-information {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0px;
-  gap: 10px;
-
-  width: 203px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-robot .player-information .player-name {
-  width: 109px;
-  height: 24px;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height, or 150% */
-  display: flex;
-  align-items: center;
-  text-decoration-line: underline;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-robot .player-information .round-balloon-amount {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-  width: 203px;
-  height: 26px;
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-robot .player-information .round-balloon-amount .amount-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-
-  width: 25px;
-  height: 26px;
-
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-robot .player-information .round-balloon-amount .amount-container p {
-  width: 25px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-robot .player-information .round-balloon-amount p.one{
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-robot .player-information .round-balloon-amount p.two { 
-  /* width: 100px; */
-  height: 24px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 2;
-  flex-grow: 0;
-}
-
-.active-balloons-robot .player-information .round-balloon-amount p.three { 
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 3;
-  flex-grow: 0;
-}
-
-
-.active-balloons-robot .player-information .round-balloon-amount p.four { 
-  width: 95px;
-  height: 24px;
-  
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-  
-  display: flex;
-  align-items: center;
-  
-  color: #FFFFFF;
-  
-  /* Inside auto layout */
-  flex: none;
-  order: 4;
-  flex-grow: 0;
-}
-
-/* Right Column Balloon Two */
-
-.active-balloons-gradient {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 15px;
-
-  width: 263px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    background-image: url("../img/balloons/robot_static.png");
 }
 
 .gradient-balloon {
-  width: 45px;
-  height: 60px;
-
-  background: url("../img/balloons/gradient_static.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-gradient .player-information {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0px;
-  gap: 10px;
-
-  width: 203px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-gradient .player-information .player-name {
-  width: 109px;
-  height: 24px;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height, or 150% */
-  display: flex;
-  align-items: center;
-  text-decoration-line: underline;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-gradient .player-information .round-balloon-amount {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-  width: 203px;
-  height: 26px;
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-gradient .player-information .round-balloon-amount .amount-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-
-  width: 25px;
-  height: 26px;
-
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-gradient .player-information .round-balloon-amount .amount-container p {
-  width: 25px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-gradient .player-information .round-balloon-amount p.one{
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-gradient .player-information .round-balloon-amount p.two { 
-  /* width: 100px; */
-  height: 24px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 2;
-  flex-grow: 0;
-}
-
-.active-balloons-gradient .player-information .round-balloon-amount p.three { 
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 3;
-  flex-grow: 0;
-}
-
-
-.active-balloons-gradient .player-information .round-balloon-amount p.four { 
-  width: 95px;
-  height: 24px;
-  
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-  
-  display: flex;
-  align-items: center;
-  
-  color: #FFFFFF;
-  
-  /* Inside auto layout */
-  flex: none;
-  order: 4;
-  flex-grow: 0;
-}
-
-/* Right Column Balloon Three */
-
-.active-balloons-solana {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 15px;
-
-  width: 263px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    background-image: url("../img/balloons/gradient_static.png");
 }
 
 .solana-balloon {
-  width: 45px;
-  height: 60px;
-
-  background: url("../img/balloons/solana_static.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-solana .player-information {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0px;
-  gap: 10px;
-
-  width: 203px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-solana .player-information .player-name {
-  width: 109px;
-  height: 24px;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height, or 150% */
-  display: flex;
-  align-items: center;
-  text-decoration-line: underline;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-solana .player-information .round-balloon-amount {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-  width: 203px;
-  height: 26px;
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-solana .player-information .round-balloon-amount .amount-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-
-  width: 25px;
-  height: 26px;
-
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-solana .player-information .round-balloon-amount .amount-container p {
-  width: 25px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-solana .player-information .round-balloon-amount p.one{
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-solana .player-information .round-balloon-amount p.two { 
-  /* width: 100px; */
-  height: 24px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 2;
-  flex-grow: 0;
-}
-
-.active-balloons-solana .player-information .round-balloon-amount p.three { 
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 3;
-  flex-grow: 0;
-}
-
-
-.active-balloons-solana .player-information .round-balloon-amount p.four { 
-  width: 95px;
-  height: 24px;
-  
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-  
-  display: flex;
-  align-items: center;
-  
-  color: #FFFFFF;
-  
-  /* Inside auto layout */
-  flex: none;
-  order: 4;
-  flex-grow: 0;
-}
-
-
-/* Right Column Balloon Four */
-
-.active-balloons-yellow {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 15px;
-
-  width: 263px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    background-image: url("../img/balloons/solana_static.png");
 }
 
 .yellow-balloon {
-  width: 45px;
-  height: 60px;
-
-  background: url("../img/balloons/yellow_static.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0px;
-  gap: 10px;
-
-  width: 203px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .player-name {
-  width: 109px;
-  height: 24px;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height, or 150% */
-  display: flex;
-  align-items: center;
-  text-decoration-line: underline;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-  width: 203px;
-  height: 26px;
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount .amount-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-
-  width: 25px;
-  height: 26px;
-
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount .amount-container p {
-  width: 25px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount p.one{
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount p.two { 
-  /* width: 100px; */
-  height: 24px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 2;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount p.three { 
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 3;
-  flex-grow: 0;
-}
-
-
-.active-balloons-yellow .player-information .round-balloon-amount p.four { 
-  width: 95px;
-  height: 24px;
-  
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-  
-  display: flex;
-  align-items: center;
-  
-  color: #FFFFFF;
-  
-  /* Inside auto layout */
-  flex: none;
-  order: 4;
-  flex-grow: 0;
-}
-
-/* Right Column Balloon Five */
-
-.active-balloons-blue {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 15px;
-
-  width: 263px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    background-image: url("../img/balloons/yellow_static.png");
 }
 
 .blue-balloon {
-  width: 45px;
-  height: 60px;
-
-  background: url("../img/balloons/blue_static.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0px;
-  gap: 10px;
-
-  width: 203px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .player-name {
-  width: 109px;
-  height: 24px;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height, or 150% */
-  display: flex;
-  align-items: center;
-  text-decoration-line: underline;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-  width: 203px;
-  height: 26px;
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount .amount-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-
-  width: 25px;
-  height: 26px;
-
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount .amount-container p {
-  width: 25px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount p.one{
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount p.two { 
-  /* width: 100px; */
-  height: 24px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 2;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount p.three { 
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 3;
-  flex-grow: 0;
-}
-
-
-.active-balloons-blue .player-information .round-balloon-amount p.four { 
-  width: 95px;
-  height: 24px;
-  
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-  
-  display: flex;
-  align-items: center;
-  
-  color: #FFFFFF;
-  
-  /* Inside auto layout */
-  flex: none;
-  order: 4;
-  flex-grow: 0;
-}
-
-.active-balloons-left {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 20px;
-
-  position: absolute;
-  width: 263px;
-  height: 380px;
-  left: 40px;
-  top: 40px;
-}
-
-/* Left Column Balloon One */
-
-.active-balloons-yellow {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 15px;
-
-  width: 263px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.yellow-balloon {
-  width: 45px;
-  height: 60px;
-
-  background: url("../img/balloons/yellow_static.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0px;
-  gap: 10px;
-
-  width: 203px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .player-name {
-  width: 109px;
-  height: 24px;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height, or 150% */
-  display: flex;
-  align-items: center;
-  text-decoration-line: underline;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-  width: 203px;
-  height: 26px;
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount .amount-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-
-  width: 25px;
-  height: 26px;
-
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount .amount-container p {
-  width: 25px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount p.one{
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount p.two { 
-  /* width: 100px; */
-  height: 24px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 2;
-  flex-grow: 0;
-}
-
-.active-balloons-yellow .player-information .round-balloon-amount p.three { 
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 3;
-  flex-grow: 0;
-}
-
-
-.active-balloons-yellow .player-information .round-balloon-amount p.four { 
-  width: 95px;
-  height: 24px;
-  
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-  
-  display: flex;
-  align-items: center;
-  
-  color: #FFFFFF;
-  
-  /* Inside auto layout */
-  flex: none;
-  order: 4;
-  flex-grow: 0;
-}
-
-/* Left Column Balloon Two */
-
-.active-balloons-blue {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 15px;
-
-  width: 263px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.blue-balloon {
-  width: 45px;
-  height: 60px;
-
-  background: url("../img/balloons/blue_static.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0px;
-  gap: 10px;
-
-  width: 203px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .player-name {
-  width: 109px;
-  height: 24px;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height, or 150% */
-  display: flex;
-  align-items: center;
-  text-decoration-line: underline;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-  width: 203px;
-  height: 26px;
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount .amount-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-
-  width: 25px;
-  height: 26px;
-
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount .amount-container p {
-  width: 25px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount p.one{
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount p.two { 
-  /* width: 100px; */
-  height: 24px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 2;
-  flex-grow: 0;
-}
-
-.active-balloons-blue .player-information .round-balloon-amount p.three { 
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 3;
-  flex-grow: 0;
-}
-
-
-.active-balloons-blue .player-information .round-balloon-amount p.four { 
-  width: 95px;
-  height: 24px;
-  
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-  
-  display: flex;
-  align-items: center;
-  
-  color: #FFFFFF;
-  
-  /* Inside auto layout */
-  flex: none;
-  order: 4;
-  flex-grow: 0;
-}
-
-/* Left Column Balloon Three */
-
-.active-balloons-pink {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 15px;
-
-  width: 263px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    background-image: url("../img/balloons/blue_static.png");
 }
 
 .pink-balloon {
-  width: 45px;
-  height: 60px;
-
-  background: url("../img/balloons/pink_static.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-pink .player-information {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0px;
-  gap: 10px;
-
-  width: 203px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-pink .player-information .player-name {
-  width: 109px;
-  height: 24px;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height, or 150% */
-  display: flex;
-  align-items: center;
-  text-decoration-line: underline;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-pink .player-information .round-balloon-amount {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-  width: 203px;
-  height: 26px;
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-pink .player-information .round-balloon-amount .amount-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-
-  width: 25px;
-  height: 26px;
-
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-pink .player-information .round-balloon-amount .amount-container p {
-  width: 25px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-pink .player-information .round-balloon-amount p.one{
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-pink .player-information .round-balloon-amount p.two { 
-  /* width: 100px; */
-  height: 24px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 2;
-  flex-grow: 0;
-}
-
-.active-balloons-pink .player-information .round-balloon-amount p.three { 
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 3;
-  flex-grow: 0;
-}
-
-
-.active-balloons-pink .player-information .round-balloon-amount p.four { 
-  width: 95px;
-  height: 24px;
-  
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-  
-  display: flex;
-  align-items: center;
-  
-  color: #FFFFFF;
-  
-  /* Inside auto layout */
-  flex: none;
-  order: 4;
-  flex-grow: 0;
-}
-
-/* Left Column Balloon Four */
-
-.active-balloons-purple {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 15px;
-
-  width: 263px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    background-image: url("../img/balloons/pink_static.png");
 }
 
 .purple-balloon {
-  width: 45px;
-  height: 60px;
-
-  background: url("../img/balloons/purple_static.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-purple .player-information {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0px;
-  gap: 10px;
-
-  width: 203px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-purple .player-information .player-name {
-  width: 109px;
-  height: 24px;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height, or 150% */
-  display: flex;
-  align-items: center;
-  text-decoration-line: underline;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-purple .player-information .round-balloon-amount {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-  width: 203px;
-  height: 26px;
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-purple .player-information .round-balloon-amount .amount-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-
-  width: 25px;
-  height: 26px;
-
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-purple .player-information .round-balloon-amount .amount-container p {
-  width: 25px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-}
-
-.active-balloons-purple .player-information .round-balloon-amount p.one{
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
-}
-
-.active-balloons-purple .player-information .round-balloon-amount p.two { 
-  /* width: 100px; */
-  height: 24px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 2;
-  flex-grow: 0;
-}
-
-.active-balloons-purple .player-information .round-balloon-amount p.three { 
-  width: 12px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 3;
-  flex-grow: 0;
-}
-
-
-.active-balloons-purple .player-information .round-balloon-amount p.four { 
-  width: 95px;
-  height: 24px;
-  
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-  
-  display: flex;
-  align-items: center;
-  
-  color: #FFFFFF;
-  
-  /* Inside auto layout */
-  flex: none;
-  order: 4;
-  flex-grow: 0;
-}
-
-/* Left Column Balloon Five */
-
-.active-balloons-red {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 15px;
-
-  width: 263px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    background-image: url("../img/balloons/purple_static.png");
 }
 
 .red-balloon {
-  width: 45px;
-  height: 60px;
-
-  background: url("../img/balloons/red_static.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    background-image: url("../img/balloons/red_static.png");
 }
 
-.active-balloons-red .player-information {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0px;
-  gap: 10px;
-
-  width: 203px;
-  height: 60px;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
+.green-balloon {
+    background-image: url("../img/balloons/green_static.png");
 }
 
-.active-balloons-red .player-information .player-name {
-  width: 109px;
-  height: 24px;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height, or 150% */
-  display: flex;
-  align-items: center;
-  text-decoration-line: underline;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+.orange-balloon {
+    background-image: url("../img/balloons/orange_static.png");
 }
 
-.active-balloons-red .player-information .round-balloon-amount {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-  width: 203px;
-  height: 26px;
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  flex-grow: 0;
+.active-balloons-color .player-information {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    gap: 10px;
+
+    width: 203px;
+    height: 60px;
+
+    flex: none;
+    order: 1;
+    flex-grow: 0;
 }
 
-.active-balloons-red .player-information .round-balloon-amount .amount-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px;
-  gap: 5px;
-
-  width: 25px;
-  height: 26px;
-
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+.active-balloons-color .player-information .player-name {
+    width: 109px;
+    height: 24px;
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    text-decoration-line: underline;
+    text-transform: uppercase;
+    color: #ffffff;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
 }
 
-.active-balloons-red .player-information .round-balloon-amount .amount-container p {
-  width: 25px;
-  height: 26px;
-
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
-
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+.active-balloons-color .player-information .round-balloon-amount {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0px;
+    gap: 5px;
+    width: 203px;
+    height: 26px;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
 }
 
-.active-balloons-red .player-information .round-balloon-amount p.one{
-  width: 12px;
-  height: 26px;
+.active-balloons-color .player-information .round-balloon-amount .amount-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0px;
+    gap: 5px;
 
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
+    width: 25px;
+    height: 26px;
 
-  display: flex;
-  align-items: center;
-
-  color: #FFFFFF;
-
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
 }
 
-.active-balloons-red .player-information .round-balloon-amount p.two { 
-  /* width: 100px; */
-  height: 24px;
+.active-balloons-color .player-information .round-balloon-amount .amount-container p {
+    width: 25px;
+    height: 26px;
 
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 24px;
 
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
 
-  color: #FFFFFF;
+    color: #ffffff;
 
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 2;
-  flex-grow: 0;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
 }
 
-.active-balloons-red .player-information .round-balloon-amount p.three { 
-  width: 12px;
-  height: 26px;
+.active-balloons-color .player-information .round-balloon-amount p.one {
+    width: 12px;
+    height: 26px;
 
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 21px;
-  line-height: 24px;
-  /* or 114% */
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 24px;
 
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
 
-  color: #FFFFFF;
+    color: #ffffff;
 
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 3;
-  flex-grow: 0;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
 }
 
+.active-balloons-color .player-information .round-balloon-amount p.two {
+    height: 24px;
 
-.active-balloons-red .player-information .round-balloon-amount p.four { 
-  width: 95px;
-  height: 24px;
-  
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
-  
-  display: flex;
-  align-items: center;
-  
-  color: #FFFFFF;
-  
-  /* Inside auto layout */
-  flex: none;
-  order: 4;
-  flex-grow: 0;
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 24px;
+
+    display: flex;
+    align-items: center;
+
+    color: #ffffff;
+
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+}
+
+.active-balloons-color .player-information .round-balloon-amount p.three {
+    width: 12px;
+    height: 26px;
+
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 24px;
+
+    display: flex;
+    align-items: center;
+
+    color: #ffffff;
+
+    flex: none;
+    order: 3;
+    flex-grow: 0;
+}
+
+.active-balloons-color .player-information .round-balloon-amount p.four {
+    width: 95px;
+    height: 24px;
+
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 24px;
+
+    display: flex;
+    align-items: center;
+
+    color: #ffffff;
+
+    flex: none;
+    order: 4;
+    flex-grow: 0;
+}
+
+.active-balloons-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 20px;
+
+    position: absolute;
+    width: 263px;
+    height: 380px;
+    left: 40px;
+    top: 40px;
 }
 
 .round-information {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 20px;
 
-  width: 695px;
-  height: 296px;
+    width: 695px;
+    height: 296px;
 
-
-  /* Inside auto layout */
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
 }
 
- .round-information .total-jackpot {
-  box-sizing: border-box;
+.round-information .total-jackpot {
+    box-sizing: border-box;
 
-  width: 695px;
-  height: 148px;
+    width: 695px;
+    height: 148px;
 
-  background: rgba(38, 92, 133, 0.7);
-  box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(10px);
-  /* Note: backdrop-filter has minimal browser support */
+    background: rgba(38, 92, 133, 0.7);
+    box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
 
-  border-radius: 12px;
+    border-radius: 12px;
 
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
 }
 
 .total-jackpot-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0px;
-  gap: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    gap: 15px;
 
-  position: absolute;
-  width: 164px;
-  height: 108px;
-  left: 265px;
-  top: 16px;
+    position: absolute;
+    width: 164px;
+    height: 108px;
+    left: 265px;
+    top: 16px;
 }
 
 .total-jackpot-container p.one {
-  width: 164px;
-  height: 24px;
+    width: 164px;
+    height: 24px;
 
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 24px;
-  /* identical to box height, or 114% */
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 24px;
 
-  display: flex;
-  align-items: center;
-  text-align: center;
-  text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    text-transform: uppercase;
 
-  color: #FFFFFF;
+    color: #ffffff;
 
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
 
-  /* Inside auto layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-  }
-
-  .sol-amount {
+.sol-amount {
     display: flex;
     flex-direction: row;
     padding: 0px;
@@ -2447,64 +411,56 @@
     gap: 10px;
     width: 80px;
     height: 30px;
-    /* Inside auto layout */
     flex: none;
     order: 1;
     flex-grow: 0;
-  }
+}
 
-  .sol-amount p {
+.sol-amount p {
     height: 24px;
-    font-family: 'Open Sans';
+    font-family: "Open Sans";
     font-style: normal;
     font-weight: 800;
     font-size: 34px;
     line-height: 24px;
-    /* identical to box height, or 71% */
     display: flex;
     align-items: center;
-    color: #FFFFFF;
+    color: #ffffff;
     text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-    /* Inside auto layout */
     flex: none;
     order: 0;
     flex-grow: 0;
-  }
+}
 
-  .sol-amount .solana-image {
+.sol-amount .solana-image {
     width: 30px;
     height: 30px;
-    /* Inside auto layout */
     flex: none;
     order: 1;
     flex-grow: 0;
-  }
+}
 
-  .total-jackpot-container p.two {
+.total-jackpot-container p.two {
     width: 155px;
     height: 24px;
 
-    font-family: 'Open Sans';
+    font-family: "Open Sans";
     font-style: normal;
     font-weight: 600;
     font-size: 14px;
     line-height: 24px;
-    /* identical to box height, or 171% */
 
     display: flex;
     align-items: center;
 
-    color: #DDDDDD;
-
-
-    /* Inside auto layout */
+    color: #dddddd;
 
     flex: none;
     order: 2;
     flex-grow: 0;
-  }
+}
 
-  .round-transition-information {
+.round-transition-information {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
@@ -2514,15 +470,12 @@
     width: 695px;
     height: 128px;
 
-
-    /* Inside auto layout */
-
     flex: none;
     order: 1;
     flex-grow: 0;
-  }
+}
 
-  .round-starts {
+.round-starts {
     box-sizing: border-box;
 
     width: 337px;
@@ -2531,18 +484,15 @@
     background: rgba(38, 92, 133, 0.7);
     box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(10px);
-    /* Note: backdrop-filter has minimal browser support */
 
     border-radius: 12px;
 
-    /* Inside auto layout */
-    
     flex: none;
     order: 0;
     flex-grow: 0;
-  }
+}
 
-  .round-starts-container {
+.round-starts-container {
     flex-direction: column;
     align-items: center;
     padding: 0px;
@@ -2553,61 +503,54 @@
     height: 68px;
     left: 85px;
     top: 30px;
-  }
+}
 
-  .round-starts-container p.one {
+.round-starts-container p.one {
     width: 167px;
     height: 24px;
 
-    font-family: 'Open Sans';
+    font-family: "Open Sans";
     font-style: normal;
     font-weight: 700;
     font-size: 21px;
     line-height: 24px;
-    /* identical to box height, or 114% */
 
     display: flex;
     align-items: center;
     text-transform: uppercase;
 
-    color: #FFFFFF;
-
-
-    /* Inside auto layout */
+    color: #ffffff;
 
     flex: none;
     order: 0;
     flex-grow: 0;
-  }
+}
 
-  .round-starts-container p.two {
+.round-starts-container p.two {
     width: 157px;
     height: 24px;
 
-    font-family: 'Open Sans';
+    font-family: "Open Sans";
     font-style: normal;
     font-weight: 800;
     font-size: 22px;
     line-height: 24px;
-    /* identical to box height, or 86% */
 
     display: flex;
     align-items: center;
     justify-content: center;
     margin-left: 2px;
 
-    color: #FFFFFF;
+    color: #ffffff;
 
     text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-
-    /* Inside auto layout */
 
     flex: none;
     order: 1;
     flex-grow: 0;
-  }
+}
 
-  .odds-to-win {
+.odds-to-win {
     box-sizing: border-box;
 
     width: 337px;
@@ -2616,18 +559,15 @@
     background: rgba(38, 92, 133, 0.7);
     box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(10px);
-    /* Note: backdrop-filter has minimal browser support */
 
     border-radius: 12px;
-
-    /* Inside auto layout */
 
     flex: none;
     order: 1;
     flex-grow: 0;
-  }
+}
 
-  .odds-to-win-container {
+.odds-to-win-container {
     padding: 0px;
     gap: 20px;
 
@@ -2636,73 +576,64 @@
     height: 68px;
     left: 61px;
     top: 30px;
+}
 
-  }
-
-  .odds-to-win-container p.one {
+.odds-to-win-container p.one {
     width: 215px;
     height: 24px;
 
-    font-family: 'Open Sans';
+    font-family: "Open Sans";
     font-style: normal;
     font-weight: 700;
     font-size: 21px;
     line-height: 24px;
-    /* identical to box height, or 114% */
 
     display: flex;
     align-items: center;
     text-transform: uppercase;
 
-    color: #FFFFFF;
-
-
-    /* Inside auto layout */
+    color: #ffffff;
 
     flex: none;
     order: 0;
     flex-grow: 0;
-  }
+}
 
-  .odds-to-win-container p.two {
+.odds-to-win-container p.two {
     height: 24px;
-    font-family: 'Open Sans';
+    font-family: "Open Sans";
     font-style: normal;
     font-weight: 800;
     font-size: 28px;
     line-height: 24px;
-    /* identical to box height, or 86% */
 
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: #FFFFFF;
+    color: #ffffff;
 
     text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-
-    /* Inside auto layout */
 
     flex: none;
     order: 1;
     flex-grow: 0;
-  }
+}
 
-  .success-screen {
+.success-screen {
     box-sizing: border-box;
     z-index: 100;
-    border: 1px solid #FFFFFF;
+    border: 1px solid #ffffff;
     box-shadow: inset 0px 4px 15px rgb(0 0 0 / 35%);
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
     border-radius: 12px;
     padding: 30px;
-  }
+}
 
-
-  .success-screen {
+.success-screen {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-  }
+}

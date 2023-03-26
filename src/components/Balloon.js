@@ -63,7 +63,17 @@ function Balloon({ balloon }) {
             ? balloonAssets.pinkBalloon.img
             : balloon.color === "yellow"
             ? balloonAssets.yellowBalloon.img
-            : balloonAssets.purpleBalloon.img;
+            : balloon.color === "purple"
+            ? balloonAssets.purpleBalloon.img
+            : balloon.color === "green"
+            ? balloonAssets.greenBalloon.img
+            : balloon.color === "orange"
+            ? balloonAssets.orangeBalloon.img
+            : balloon.color === "robot"
+            ? balloonAssets.robotBalloon.img
+            : balloon.color === "solana"
+            ? balloonAssets.solanaBalloon.img
+            : balloonAssets.gradientBalloon.img;
     };
 
     const getPoppingFrame = (balloonColor, currentPoppingFrame) => {

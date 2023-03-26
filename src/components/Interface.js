@@ -2,12 +2,6 @@ import "../assets/styles/interface.css";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
-import redBalloon from "../assets/img/balloons/red_static.png";
-import blueBalloon from "../assets/img/balloons/blue_static.png";
-import pinkBalloon from "../assets/img/balloons/pink_static.png";
-import yellowBalloon from "../assets/img/balloons/yellow_static.png";
-import purpleBalloon from "../assets/img/balloons/purple_static.png";
-
 const maxBalloonCount = 20;
 
 function Interface() {
@@ -124,21 +118,7 @@ function Interface() {
                             </div>
 
                             <div className="balloon-counter-number">
-                                <div
-                                    style={{
-                                        backgroundImage: `url('${
-                                            playerBalloonColor === "red"
-                                                ? redBalloon
-                                                : playerBalloonColor === "blue"
-                                                ? blueBalloon
-                                                : playerBalloonColor === "pink"
-                                                ? pinkBalloon
-                                                : playerBalloonColor === "yellow"
-                                                ? yellowBalloon
-                                                : purpleBalloon
-                                        }')`,
-                                    }}
-                                ></div>
+                                <div className={`${playerBalloonColor ? playerBalloonColor : "purple"}-balloon`}></div>
                                 <p>x{balloonCount}</p>
                             </div>
                         </div>
