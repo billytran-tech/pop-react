@@ -1,113 +1,81 @@
-
-*{
-  margin: 0;
-  padding: 0;
+* {
+    margin: 0;
+    padding: 0;
 }
 
 a {
-  text-decoration: none;
-  color: white;
-  transition: 0.3s all;
-  display: block;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s all;
+    display: block;
 }
-
-/* a:hover {
-  color: #b0d1e9;
-  transform: scale(1.2);
-} */
 
 li {
-  list-style: none;
-  color: white;
-  font-weight: 600;
-  padding: 20px;
-  width: 100%;
-  margin: 1px;
-  transition: 0.3s all;
+    list-style: none;
+    color: white;
+    font-weight: 600;
+    padding: 20px;
+    width: 100%;
+    margin: 1px;
+    transition: 0.3s all;
 }
 
-
 .sidebar {
-  /* position: fixed; */
-  height: 92.55vh;
-  top: 7.5vh;
-  /* background-color: #37b0f2; */
-  width: 12vw;
-  z-index: 0;
-  display: flex;
-  flex-direction: column;
-  left: 0;
+    height: 92.55vh;
+    top: 7.5vh;
+    width: 12vw;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    left: 0;
 }
 
 .sidebar-collapsed {
-  /* position: fixed; */
-  /* height: 92.55vh; */
-  top: 7.5vh;
-  /* background-color: #37b0f2; */
-  width: 5vw;
-  z-index: 0;
-  display: flex;
-  flex-direction: column;
-  left: 0;
+    top: 7.5vh;
+    width: 5vw;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    left: 0;
 }
 
 .sidebar aside {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
 }
 
 .sidebar aside ul {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  margin-top: 65%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 65%;
 }
 
 .sidebar aside ul li:hover {
-  transform: scale(1.08);
-  color: #10feaf;
+    transform: scale(1.08);
+    color: #10feaf;
 }
 
 .flex-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  height: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
 }
 
-
-
 .main-menu {
-  transition: 1s all;
+    transition: 1s all;
 }
 
 .show {
-  opacity: 1;
+    opacity: 1;
 }
 
 .hide {
-  opacity: 0;
+    opacity: 0;
 }
-
-/* .sidebar-collapsed div aside .game-tabs {
-  position: absolute;
-  top: 5vh;
-  left: 0vw;
-} */
-
-/* .sidebar-collapsed div aside .game-tabs .game-tabs-items {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-} */
-
-
-

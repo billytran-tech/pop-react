@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
+import { useSelector } from "react-redux";
 import Modal from "react-bootstrap/Modal";
 import CircularProgress from "@mui/material/CircularProgress";
 import { CopyToClipboard } from "react-copy-to-clipboard";
@@ -6,6 +7,7 @@ import userService from "../services/user.service";
 import "../assets/styles/signup.css";
 
 export default function Profile(props) {
+    const loggedIn = useSelector(state => state.account.loggedIn);
     const [thisName, setThisName] = useState("");
     const [username, setUserName] = useState("");
     const [affiliateLink, setAffiliateLink] = useState("");
@@ -17,6 +19,8 @@ export default function Profile(props) {
     const [copied, setCopied] = useState(false);
 
     useEffect(() => {
+        if (!loggedIn) return;
+
         userService.getProfileByWallet().then(res => {
             const profile = res.data.user.userProfile;
             if (!profile) return;

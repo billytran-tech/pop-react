@@ -1,38 +1,27 @@
-import { useEffect, useRef, useState, useContext, useCallback } from "react";
-import "../assets/styles/arena.css";
+import { useEffect, useRef, useState } from "react";
+import { useSelector } from "react-redux";
 import Balloon from "./Balloon";
 import Ballista from "./Ballista";
-import winnerImg from "../assets/img/winner.png";
-import redBalloon from "../assets/img/balloons/red_static.png";
-import blueBalloon from "../assets/img/balloons/blue_static.png";
-import pinkBalloon from "../assets/img/balloons/pink_static.png";
-import yellowBalloon from "../assets/img/balloons/yellow_static.png";
-import purpleBalloon from "../assets/img/balloons/purple_static.png";
 import Dart from "./Dart";
-import Menulist from "../components/Menulist";
-import { GlobalContext } from "../context/globalContext";
-import Profile from "./Profile";
+import balloonAssets from "../data/balloons";
+import "../assets/styles/arena.css";
+import winnerImg from "../assets/img/winner.png";
 
-const houseCut = 0.05;
-
-function Arena({ balloons, balloonPrice, darts, players, ballistas, player, roomClient, gameState, bettingEndsAt, winningPlayer }) {
+export default function Arena() {
+    const sessionId = useSelector(state => state.account.sessionId);
+    const players = useSelector(state => state.app.players);
+    const balloons = useSelector(state => state.app.balloons);
+    const darts = useSelector(state => state.app.darts);
+    const ballistas = useSelector(state => state.app.ballistas);
+    const gameState = useSelector(state => state.app.gameState);
+    const balloonPrice = useSelector(state => state.app.balloonPrice);
+    const bettingEndsAt = useSelector(state => state.app.bettingEndsAt);
+    const winningPlayer = useSelector(state => state.app.winningPlayer);
+    const player = players[sessionId];
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
     const [roundStartsIn, setRoundStartsIn] = useState();
     const gameStartsAtInterval = useRef();
-
-    const { state, dispatch } = useContext(GlobalContext);
-    const handleMenuOpen = useCallback(() => {
-        dispatch({
-            type: "TOGGLE",
-        });
-    }, [dispatch]);
-
-    const handleSignUpClose = useCallback(() => {
-        dispatch({
-            type: "SignUp",
-        });
-    }, [dispatch]);
 
     useEffect(() => {
         if (!board) {
@@ -108,8 +97,7 @@ function Arena({ balloons, balloonPrice, darts, players, ballistas, player, room
     };
 
     const getWinningColor = () => {
-        for (player in players) {
-            // console.log(players[player]);
+        for (const player in players) {
             if (players[player].wallet === winningPlayer) {
                 return players[player].balloonColor;
             }
@@ -129,8 +117,8 @@ function Arena({ balloons, balloonPrice, darts, players, ballistas, player, room
                             <div className="active-balloons m-5">
                                 <div className="active-balloons-left">
                                     {playersGroup1.slice(0, 5).map(player => (
-                                        <div className={`active-balloons-${player?.balloonColor}`}>
-                                            <div className={`${player?.balloonColor}-balloon`}></div>
+                                        <div className="active-balloons-color">
+                                            <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
                                                 <div className="player-name">{getHandleDisplay(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
                                                 <div className="round-balloon-amount">
@@ -148,8 +136,8 @@ function Arena({ balloons, balloonPrice, darts, players, ballistas, player, room
                                 </div>
                                 <div className="active-balloons-right">
                                     {playersGroup2.slice(0, 5).map(player => (
-                                        <div className={`active-balloons-${player?.balloonColor}`}>
-                                            <div className={`${player?.balloonColor}-balloon`}></div>
+                                        <div className={"active-balloons-color"}>
+                                            <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
                                                 <div className="player-name">{getHandleDisplay(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
                                                 <div className="round-balloon-amount">
@@ -197,29 +185,12 @@ function Arena({ balloons, balloonPrice, darts, players, ballistas, player, room
 
                     {board && (
                         <div className="">
-                            <Ballista
-                                id={"ballista-top-left"}
-                                fireTrigger={ballistas.topLeftCorner}
-                                // boundingClientRect={board.getBoundingClientRect()}
-                                // top={board.getBoundingClientRect().top + 60}
-                                // left={board.getBoundingClientRect().left + 9}
-                                rotate={135}
-                                className={"position-absolute top-0 start-0"}
-                            />
-                            <Ballista
-                                id={"ballista-top-right"}
-                                fireTrigger={ballistas.topRightCorner}
-                                // boundingClientRect={board.getBoundingClientRect()}
-                                // top={board.getBoundingClientRect().top + 60}
-                                // left={board.getBoundingClientRect().right - 60}
-                                rotate={225}
-                                className={"position-absolute top-0 end-0"}
-                            />
+                            <Ballista id={"ballista-top-left"} fireTrigger={ballistas.topLeftCorner} rotate={135} className={"position-absolute top-0 start-0"} />
+                            <Ballista id={"ballista-top-right"} fireTrigger={ballistas.topRightCorner} rotate={225} className={"position-absolute top-0 end-0"} />
 
                             <Ballista
                                 id={"ballista-bottom-left"}
                                 fireTrigger={ballistas.bottomLeftCorner}
-                                // boundingClientRect={board.getBoundingClientRect()}
                                 top={board.getBoundingClientRect().bottom - 120}
                                 left={board.getBoundingClientRect().left + 9}
                                 rotate={45}
@@ -228,7 +199,6 @@ function Arena({ balloons, balloonPrice, darts, players, ballistas, player, room
                             <Ballista
                                 id={"ballista-bottom-right"}
                                 fireTrigger={ballistas.bottomRightCorner}
-                                // boundingClientRect={board.getBoundingClientRect()}
                                 top={board.getBoundingClientRect().bottom - 120}
                                 left={board.getBoundingClientRect().right - 60}
                                 rotate={315}
@@ -240,21 +210,30 @@ function Arena({ balloons, balloonPrice, darts, players, ballistas, player, room
                     {winningPlayer && gameState !== "betting" && (
                         <div className="m-auto">
                             <div className="success-screen">
-                                {/* <h1>Winner</h1> */}
-                                <img src={winnerImg}></img>
+                                <img src={winnerImg} alt="winner"></img>
                                 <h5>{winningPlayer}</h5>
                                 <div
                                     style={{
                                         backgroundImage: `url('${
-                                            getWinningColor() == "red"
-                                                ? redBalloon
-                                                : getWinningColor() == "blue"
-                                                ? blueBalloon
-                                                : getWinningColor() == "pink"
-                                                ? pinkBalloon
-                                                : getWinningColor() == "yellow"
-                                                ? yellowBalloon
-                                                : purpleBalloon
+                                            getWinningColor() === "red"
+                                                ? balloonAssets.redBalloon.static
+                                                : getWinningColor() === "blue"
+                                                ? balloonAssets.blueBalloon.static
+                                                : getWinningColor() === "pink"
+                                                ? balloonAssets.pinkBalloon.static
+                                                : getWinningColor() === "yellow"
+                                                ? balloonAssets.yellowBalloon.static
+                                                : getWinningColor() === "purple"
+                                                ? balloonAssets.purpleBalloon.static
+                                                : getWinningColor() === "green"
+                                                ? balloonAssets.greenBalloon.static
+                                                : getWinningColor() === "orange"
+                                                ? balloonAssets.orangeBalloon.static
+                                                : getWinningColor() === "robot"
+                                                ? balloonAssets.robotBalloon.static
+                                                : getWinningColor() === "solana"
+                                                ? balloonAssets.solanaBalloon.static
+                                                : balloonAssets.gradientBalloon.static
                                         }')`,
                                         width: "58px",
                                         height: "75px",
@@ -270,13 +249,7 @@ function Arena({ balloons, balloonPrice, darts, players, ballistas, player, room
                     {!winningPlayer &&
                         balloons &&
                         Object.values(balloons).map(balloon => {
-                            const coordinates = board.getBoundingClientRect();
-
-                            return balloon.balloonState === "popped" ? (
-                                <></>
-                            ) : (
-                                <Balloon balloon={balloon} />
-                            );
+                            return balloon.balloonState === "popped" ? <></> : <Balloon balloon={balloon} />;
                         })}
 
                     {!winningPlayer &&
@@ -287,13 +260,7 @@ function Arena({ balloons, balloonPrice, darts, players, ballistas, player, room
                             return <Dart dart={dart} coordinates={coordinates} />;
                         })}
                 </>
-
-                <Menulist onHide={handleMenuOpen} show={state?.isOpen} />
-
-                <Profile show={state?.open} onHide={handleSignUpClose} />
             </div>
         </div>
     );
 }
-
-export default Arena;

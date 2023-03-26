@@ -1,23 +1,54 @@
 import Modal from "react-bootstrap/Modal";
+import { useNavigate } from "react-router-dom";
 
 export default function Menulist(props) {
+    const navigate = useNavigate();
+
     return (
         <Modal {...props} aria-labelledby="contained-modal-title-vcenter" centered>
             <div className="layout"></div>
 
             <ul className="menu-list d-flex flex-column align-items-start">
-                <a href="#" className="common-red-bg text-white">
+                <button
+                    type="button"
+                    className="common-red-bg text-white"
+                    onClick={() => {
+                        props.onHide();
+                        navigate("/");
+                    }}
+                >
                     Home
-                </a>
-                <a href="#" className="common-red-bg text-white">
+                </button>
+                <button
+                    type="button"
+                    className="common-red-bg text-white"
+                    onClick={() => {
+                        props.onHide();
+                        navigate("/leaderboard");
+                    }}
+                >
                     Leaderboard
-                </a>
-                <a href="#" className="common-red-bg text-white">
+                </button>
+                <button
+                    type="button"
+                    className="common-red-bg text-white"
+                    onClick={() => {
+                        props.onHide();
+                        navigate("/howtoplay");
+                    }}
+                >
                     How to Play
-                </a>
-                <a href="#" className="common-red-bg text-white">
+                </button>
+                <button
+                    type="button"
+                    className="common-red-bg text-white"
+                    onClick={() => {
+                        props.onHide();
+                        navigate("/faq");
+                    }}
+                >
                     FAQ
-                </a>
+                </button>
             </ul>
 
             <span className="position-absolute closeBtn" onClick={props.onHide}>

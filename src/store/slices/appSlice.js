@@ -1,0 +1,117 @@
+import { createSlice } from "@reduxjs/toolkit";
+
+export const appSlice = createSlice({
+    name: "app",
+    initialState: {
+        players: {},
+        balloons: {},
+        darts: {},
+        ballistas: {
+            topLeftCorner: 0,
+            topRightCorner: 0,
+            bottomRightCorner: 0,
+            bottomLeftCorner: 0,
+        },
+        popRoomClient: null,
+        popRoomKey: "pop_0_1a",
+        gameState: "purgatory",
+        balloonPrice: 0,
+        bettingEndsAt: 0,
+        gameStarted: false,
+        winningPlayer: null,
+        winningWallet: "",
+    },
+    reducers: {
+        setPlayers: (state, action) => {
+            state.players = action.payload;
+        },
+        updatePlayer: (state, action) => {
+            if (state.players[action.payload.key]) {
+                state.players[action.payload.key] = action.payload.value;
+            }
+        },
+        removePlayer: (state, action) => {
+            if (state.players[action.payload]) {
+                delete state.players[action.payload];
+            }
+        },
+        setBalloons: (state, action) => {
+            state.balloons = action.payload;
+        },
+        updateBalloon: (state, action) => {
+            if (state.balloons[action.payload.key]) {
+                state.balloons[action.payload.key] = action.payload.value;
+            }
+        },
+        removeBalloon: (state, action) => {
+            if (state.balloons[action.payload]) {
+                delete state.balloons[action.payload];
+            }
+        },
+        setDarts: (state, action) => {
+            state.darts = action.payload;
+        },
+        updateDart: (state, action) => {
+            if (state.darts[action.payload.key]) {
+                state.darts[action.payload.key] = action.payload.value;
+            }
+        },
+        removeDart: (state, action) => {
+            if (state.darts[action.payload]) {
+                delete state.darts[action.payload];
+            }
+        },
+        setBallista: (state, action) => {
+            if (state.ballistas[action.payload.key]) {
+                state.ballistas[action.payload.key] = action.payload.value;
+            }
+        },
+        setPopRoomClient: (state, action) => {
+            state.popRoomClient = action.payload;
+        },
+        setPopRoomKey: (state, action) => {
+            state.popRoomKey = action.payload;
+        },
+        setGameState: (state, action) => {
+            state.gameState = action.payload;
+        },
+        setBalloonPrice: (state, action) => {
+            state.balloonPrice = action.payload;
+        },
+        setBettingEndsAt: (state, action) => {
+            state.bettingEndsAt = action.payload;
+        },
+        setGameStarted: (state, action) => {
+            state.gameStarted = action.payload;
+        },
+        setWinningPlayer: (state, action) => {
+            state.winningPlayer = action.payload;
+        },
+        setWinningWallet: (state, action) => {
+            state.winningWallet = action.payload;
+        },
+    },
+});
+
+export const {
+    setPlayers,
+    updatePlayer,
+    removePlayer,
+    setBalloons,
+    updateBalloon,
+    removeBalloon,
+    setDarts,
+    updateDart,
+    removeDart,
+    setBallista,
+    setPopRoomClient,
+    setPopRoomKey,
+    setGameState,
+    setBalloonPrice,
+    setBettingEndsAt,
+    setGameStarted,
+    setWinningPlayer,
+    setWinningWallet,
+} = appSlice.actions;
+
+export default appSlice.reducer;

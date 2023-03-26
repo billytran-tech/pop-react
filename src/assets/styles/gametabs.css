@@ -1,168 +1,113 @@
-/* .game-tabs {
-  z-index: 100;
-  display: flex;
-  position: relative;
-  width: 100%;
-  background-color: transparent;
-  justify-content: center;
-  justify-self: flex-start;
-  align-self: flex-start;
-  height: 100vh;
-}
-
-.game-tabs-items {
-  cursor: pointer;
-  display: flex;
-  position: relative;
-}
-
-.game-tabs-items li:nth-child(1) {
- border-top-left-radius: 10px;
-}
-
-.game-tabs-items li:nth-child(10) {
-  border-top-right-radius: 10px;
- }
-
-.game-tab, 
-.game-tab-active {
-  font-weight: 200;
-  font-size: 14px;
-  margin: 0;
-  padding: 12px 22px;
-}
-
-
-
-.arena-container {
-  background-color: #1b1b1b;
-  height: 1000px;
-  width: 1000px;
-  display: grid;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0px 0px 60px;
-  border-bottom: 2px solid #4e4e4e;
-  border-right: 2px solid #4e4e4e;
-  border-left: 2px solid #4e4e4e;
-}
-
-.game-tabs .game-tabs-items li:hover {
-  background-color: #4e4e4e77;
-} */
-
-
 .game-tabs {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
 
-  position: absolute;
-  width: 92px;
-  height: 908px;
-  left: 5px;
-  top: 136px;
+    position: absolute;
+    width: 92px;
+    height: 908px;
+    left: 5px;
+    top: 136px;
 }
 
 .game-tabs .game-tab,
 .game-tabs .game-tab-active {
-  box-sizing: border-box;
+    box-sizing: border-box;
 
-  width: 92px;
-  height: 92px;
-  margin: 1em;
+    width: 92px;
+    height: 92px;
+    margin: 1em;
 
-  background: rgba(38, 92, 133, 0.5);
-  box-shadow: inset 0px 3.67347px 13.7755px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(6.88775px);
-  /* Note: backdrop-filter has minimal browser support */
+    background: rgba(38, 92, 133, 0.5);
+    box-shadow: inset 0px 3.67347px 13.7755px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6.88775px);
+    /* Note: backdrop-filter has minimal browser support */
 
-  border-radius: 11px;
+    border-radius: 11px;
 
-  /* Inside auto layout */
+    /* Inside auto layout */
 
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
 }
 
-.game-tabs .game-tab:hover, .game-tabs .game-tab-active:hover {
-  cursor: pointer !important;
-  background-color:rgba(38, 92, 133, 0.627);
+.game-tabs .game-tab:hover,
+.game-tabs .game-tab-active:hover {
+    cursor: pointer !important;
+    background-color: rgba(38, 92, 133, 0.627);
 }
 
 .game-tab-active {
-  background-color:rgba(38, 92, 133, 0.836) !important;
+    background-color: rgba(38, 92, 133, 0.836) !important;
 }
 
 .game-tabs li .image-div {
-  position: absolute;
-  width: 37.65px;
-  height: 49.59px;
-  left: 26.63px;
-  top: 9.18px;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
+    position: absolute;
+    width: 37.65px;
+    height: 49.59px;
+    left: 26.63px;
+    top: 9.18px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
 }
 
 .game-tabs li .image-div.yellow {
-  background-image: url("../img/balloons/yellow_static.png");
-} 
+    background-image: url("../img/balloons/yellow_static.png");
+}
 
 .game-tabs li .image-div.blue {
-  background-image: url("../img/balloons/blue_static.png");
-} 
+    background-image: url("../img/balloons/blue_static.png");
+}
 
 .game-tabs li .image-div.red {
-  background-image: url("../img/balloons/red_static.png");
+    background-image: url("../img/balloons/red_static.png");
 }
 
 .game-tabs li .image-div.purple {
-  background-image: url("../img/balloons/purple_static.png");
+    background-image: url("../img/balloons/purple_static.png");
 }
 
 .game-tabs li .image-div.pink {
-  background-image: url("../img/balloons/pink_static.png");
+    background-image: url("../img/balloons/pink_static.png");
 }
 
 .game-tabs li .image-div.robot {
-  background-image: url("../img/balloons/robot_static.png");
-} 
+    background-image: url("../img/balloons/robot_static.png");
+}
 
 .game-tabs li .image-div.gradient {
-  background-image: url("../img/balloons/gradient_static.png");
-} 
+    background-image: url("../img/balloons/gradient_static.png");
+}
 
 .game-tabs li .image-div.solana {
-  background-image: url("../img/balloons/solana_static.png");
-} 
-
-
+    background-image: url("../img/balloons/solana_static.png");
+}
 
 .game-tabs li p {
-  position: absolute;
-  width: 65px;
-  height: 23px;
-  left: 18.29px;
-  top: 60.61px;
+    position: absolute;
+    width: 65px;
+    height: 23px;
+    left: 18.29px;
+    top: 60.61px;
 
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 22px;
-  /* or 147% */
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 22px;
+    /* or 147% */
 
-  display: flex;
-  align-items: center;
-  text-align: center;
+    display: flex;
+    align-items: center;
+    text-align: center;
 
-  color: #FFFFFF;
+    color: #ffffff;
 }
 
 .game-tabs-items {
-  padding-left: 0 !important;
+    padding-left: 0 !important;
 }

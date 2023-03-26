@@ -1,47 +1,44 @@
 import { useState, useEffect } from "react";
-import ballista from "../assetObjects/ballista";
+import ballista from "../data/ballista";
 
-function Ballista({ ballistaId, fireTrigger, top, left, rotate, className }) {
-  const [animationRunning, setAnimationRunning] = useState(false);
-  const [currentBallistaFrame, setCurrentBallistaFrame] = useState();
+function Ballista({ ballistaId, fireTrigger, rotate, className }) {
+    const [animationRunning, setAnimationRunning] = useState(false);
+    const [currentBallistaFrame, setCurrentBallistaFrame] = useState();
 
-  const runFireBallistaAnimation = (frameNumber) => {
-    if (frameNumber == ballista.firingFrames.length) {
-      setAnimationRunning(false);
-      return;
-    }
+    const runFireBallistaAnimation = frameNumber => {
+        if (frameNumber === ballista.firingFrames.length) {
+            setAnimationRunning(false);
+            return;
+        }
 
-    const nextFrame = ballista.firingFrames[frameNumber];
-    setCurrentBallistaFrame(nextFrame);
+        const nextFrame = ballista.firingFrames[frameNumber];
+        setCurrentBallistaFrame(nextFrame);
 
-    setTimeout(() => {
-      runFireBallistaAnimation(frameNumber + 1);
-    }, 60);
-  };
+        setTimeout(() => {
+            runFireBallistaAnimation(frameNumber + 1);
+        }, 60);
+    };
 
-  useEffect(() => {
-    if (!animationRunning && fireTrigger !== 0) {
-      setAnimationRunning(true);
+    useEffect(() => {
+        if (!animationRunning && fireTrigger !== 0) {
+            setAnimationRunning(true);
 
-      runFireBallistaAnimation(0);
-    }
-  }, [fireTrigger, currentBallistaFrame]);
+            runFireBallistaAnimation(0);
+        }
+    }, [fireTrigger, currentBallistaFrame]);
 
-  return (
-    <img
-      id={ballistaId}
-      src={animationRunning ? currentBallistaFrame : ballista.img}
-      style={{
-        maxWidth: "50px",
-        scale: "2.5",
-        // position: "absolute",
-        // top: `${top}px`,
-        // left: `${left}px`,
-        transform: `rotate(${rotate}deg)`,
-      }}
-      className={className}
-    />
-  );
+    return (
+        <img
+            id={ballistaId}
+            src={animationRunning ? currentBallistaFrame : ballista.img}
+            style={{
+                maxWidth: "50px",
+                scale: "2.5",
+                transform: `rotate(${rotate}deg)`,
+            }}
+            className={className}
+        />
+    );
 }
 
 export default Ballista;
