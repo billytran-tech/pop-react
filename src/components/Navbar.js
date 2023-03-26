@@ -3,7 +3,6 @@ import { useSelector, useDispatch } from "react-redux";
 import { LAMPORTS_PER_SOL, PublicKey, Transaction, SystemProgram } from "@solana/web3.js";
 import logger from "loglevel";
 import { capitalize } from "lodash";
-import "../assets/styles/navbar.css";
 import loadingImage from "../assets/img/loading_wheel.gif";
 import confirmedImage from "../assets/img/black_check.png";
 import hamburger from "../assets/img/hamburger.png";
@@ -14,8 +13,9 @@ import solanaService from "../services/solana.service";
 import Wallet from "./Wallet";
 import Menulist from "./Menulist";
 import Profile from "./Profile";
-import { setMenu, setSignup, setCredits } from "../store/slices/accountSlice";
+import { setCredits } from "../store/slices/accountSlice";
 import { depositAudio } from "../data/audios";
+import "../assets/styles/navbar.css";
 
 const appWallet = new PublicKey("7UZGSup16aafjtstBNJqxGkmT88xsFPji1FAxKUyg2Hp");
 
@@ -30,11 +30,12 @@ const getFormattedDate = parsedDate => {
 
 export default function Navbar() {
     const dispatch = useDispatch();
-    const menu = useSelector(state => state.app.menu);
     const wallet = useSelector(state => state.account.wallet);
     const credits = useSelector(state => state.account.credits);
     const loggedIn = useSelector(state => state.account.loggedIn);
 
+    const [menuShown, setMenuShown] = useState(false);
+    const [profileShown, setProfileShown] = useState(false);
     const [accountOpen, setAccountOpen] = useState(false);
     const [accountItem, setAccountItem] = useState(1);
     const [loading, setLoading] = useState(false);
@@ -55,19 +56,6 @@ export default function Navbar() {
                 setWalletSolBalance(walletBalanceResp.data.solanaBalance.walletBalance); // Awful Naming
             })
             .catch(err => {});
-    };
-
-    const getHistory = () => {
-        if (!loggedIn) return;
-        logger.debug(`Fetching history from backend`);
-
-        if (!history) {
-            history = [];
-        }
-
-        const historyResp = creditService.getCreditsHistory();
-
-        return historyResp;
     };
 
     const setPendingWithdraw = event => {
@@ -187,16 +175,16 @@ export default function Navbar() {
     return (
         <>
             <Menulist
+                show={menuShown}
                 onHide={() => {
-                    dispatch(setMenu());
+                    setMenuShown(false);
                 }}
-                show={menu}
             />
 
             <Profile
-                show={menu}
+                show={profileShown}
                 onHide={() => {
-                    dispatch(setSignup(true));
+                    setProfileShown(false);
                 }}
             />
 
@@ -209,7 +197,7 @@ export default function Navbar() {
                                 alt="arrow"
                                 className="menu-toggle"
                                 onClick={() => {
-                                    dispatch(setMenu());
+                                    setMenuShown(true);
                                 }}
                             />
                         </div>
@@ -346,7 +334,7 @@ export default function Navbar() {
                     <div className="d-flex align-items-center gap-2">
                         <div id="wallet">
                             <div className="d-flex align-items-center gap-2">
-                                <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12" onClick={() => dispatch(setSignup(true))}>
+                                <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12" onClick={() => setProfileShown(true)}>
                                     <img alt="signup" src={profileImage} width={28} />
                                 </button>
 

@@ -16,7 +16,6 @@ import Sidebar from "../components/Sidebar";
 import Arena from "../components/Arena";
 import Interface from "../components/Interface";
 import ChatBox from "../components/ChatBox";
-import { gamblingAudio } from "../data/audios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../App.css";
 
@@ -44,21 +43,6 @@ export default function Home() {
         if (!messageDiv) return;
         messageDiv.scrollTop = messageDiv.scrollHeight;
     }, 2000);
-
-    useEffect(() => {
-        gamblingAudio.addEventListener(
-            "ended",
-            () => {
-                gamblingAudio.play();
-            },
-            false,
-        );
-        gamblingAudio.loop = true;
-        const gamblingAudioPromise = gamblingAudio.play();
-        if (gamblingAudioPromise) {
-            gamblingAudioPromise.catch(e => {}).then(() => {});
-        }
-    }, []);
 
     useEffect(() => {
         // Check to see if we need to clear being logged in

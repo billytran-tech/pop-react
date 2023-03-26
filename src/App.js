@@ -1,6 +1,6 @@
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import logger from "loglevel";
 import { WalletProvider, ConnectionProvider } from "@solana/wallet-adapter-react";
@@ -12,21 +12,41 @@ import * as buffer from "buffer";
 import Home from "./pages/Home";
 import SignUp from "./pages/Signup";
 import Leaderboard from "./pages/Leaderboard";
+import { gamblingAudio } from "./data/audios";
 
 logger.setLevel(logger.levels.DEBUG);
 
 window.Buffer = buffer.Buffer;
 
 function App() {
+    const appRef = useRef();
+    const [isPlayed, setIsPlayed] = useState(false);
+
     const network = WalletAdapterNetwork.Mainnet;
     const endpoint = "https://polished-green-meadow.solana-mainnet.quiknode.pro/1f6da89ca415d7fc83e2173513ed2f81dd0780b8/";
     const wallets = useMemo(() => [new PhantomWalletAdapter(), new SolflareWalletAdapter({ network })], [network]);
+
+    useEffect(() => {
+        appRef.current.addEventListener("click", playGamblingAudio);
+    }, [appRef]);
+
+    const playGamblingAudio = () => {
+        if (isPlayed) return;
+
+        gamblingAudio.loop = true;
+        const gamblingAudioPromise = gamblingAudio.play();
+        if (gamblingAudioPromise) {
+            gamblingAudioPromise.catch(e => {}).then(() => {});
+        }
+
+        setIsPlayed(true);
+    };
 
     return (
         <ConnectionProvider endpoint={endpoint}>
             <WalletProvider wallets={wallets} autoConnect>
                 <WalletModalProvider>
-                    <div className="App">
+                    <div className="App" ref={appRef}>
                         <BrowserRouter>
                             <Routes>
                                 <Route path="/" element={<Home />} />

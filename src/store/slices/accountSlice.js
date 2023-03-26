@@ -3,8 +3,6 @@ import { createSlice } from "@reduxjs/toolkit";
 export const appSlice = createSlice({
     name: "app",
     initialState: {
-        menu: false,
-        signup: false,
         wallet: {
             publicKey: "",
             signMessage: "",
@@ -18,12 +16,6 @@ export const appSlice = createSlice({
         credits: 0,
     },
     reducers: {
-        setMenu: state => {
-            state.menu = !state.menu;
-        },
-        setSignup: (state, action) => {
-            state.signup = action.payload;
-        },
         setWallet: (state, action) => {
             state.wallet = action.payload;
         },
@@ -39,6 +31,6 @@ export const appSlice = createSlice({
     },
 });
 
-export const { setMenu, setSignup, setWallet, setLoggedIn, setSessionId, setCredits } = appSlice.actions;
+export const { setWallet, setLoggedIn, setSessionId, setCredits } = appSlice.actions;
 
 export default appSlice.reducer;
