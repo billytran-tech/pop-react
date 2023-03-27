@@ -35,14 +35,12 @@ export default function Home() {
     const [chatRoomClient, setChatRoomClient] = useState();
     const [popChat, setPopChat] = useState();
     const [messages, setMessages] = useState([]);
+    const [chatHistory, setChatHistory] = useState([]);
     const [promptShow, setPromptShow] = useState(false);
 
-    setInterval(() => {
+    useEffect(() => {
         setMessages(popChat?.chatHistory);
-        var messageDiv = document.getElementById("messages");
-        if (!messageDiv) return;
-        messageDiv.scrollTop = messageDiv.scrollHeight;
-    }, 2000);
+    }, [chatHistory]);
 
     useEffect(() => {
         // Check to see if we need to clear being logged in
@@ -98,7 +96,7 @@ export default function Home() {
         // This could probably be idempotent too
         if (!popChat && loggedIn) {
             const newPopChat = new PopChat(wallet?.publicKey);
-            newPopChat.setUpEvents().then(chatRoomClient => {
+            newPopChat.setUpEvents(setChatHistory).then(chatRoomClient => {
                 logger.debug(`Setting Chat room client`, chatRoomClient);
                 setChatRoomClient(chatRoomClient);
                 setPopChat(newPopChat);
@@ -121,7 +119,7 @@ export default function Home() {
         }
 
         if (!loggedIn) return;
-        console.log("loggedIn", loggedIn);
+
         userService
             .getUser()
             .then(res => {})

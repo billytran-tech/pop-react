@@ -28,9 +28,6 @@ let popGameClient;
 let joiningGame = false;
 let popRoom;
 
-
-const poppingSounds = [poppingAudio];
-
 export const translateBalloonState = {
     1: "unpopped",
     2: "popping",
@@ -87,7 +84,15 @@ const getPopGameClient = dispatch => {
                 // Do stuff for when a "Player" joins
                 logger.debug("Dart Added", dart);
 
-                const firingAudioPromise = firingAudio.play();
+                const firingAudioClone = firingAudio.cloneNode(true);
+                firingAudioClone.addEventListener(
+                    "ended",
+                    ev => {
+                        ev.target.remove();
+                    },
+                    false,
+                );
+                const firingAudioPromise = firingAudioClone.play();
                 if (firingAudioPromise) {
                     firingAudioPromise.catch(e => {}).then(() => {});
                 }
@@ -198,11 +203,17 @@ const getPopGameClient = dispatch => {
                             // Catch the popping edge
                             if (newBalloonSate === "popping" && previousBallonState === "unpopped") {
                                 // Play a random popping sound from the popping sounds arrays
-                                const randomPopSoundsIndex = Math.floor(Math.random() * poppingSounds.length);
-                                const randomPoppingSound = poppingSounds[randomPopSoundsIndex];
-                                const randomPoppingSoundPromise = randomPoppingSound.cloneNode(true).play();
-                                if (randomPoppingSoundPromise) {
-                                    randomPoppingSoundPromise.catch(e => {}).then(() => {});
+                                const poppingAudioClone = poppingAudio.cloneNode(true);
+                                poppingAudioClone.addEventListener(
+                                    "ended",
+                                    ev => {
+                                        ev.target.remove();
+                                    },
+                                    false,
+                                );
+                                const poppingAudioPromise = poppingAudioClone.play();
+                                if (poppingAudioPromise) {
+                                    poppingAudioPromise.catch(e => {}).then(() => {});
                                 }
                             }
                         }
