@@ -1,20 +1,22 @@
 import { useState, useCallback, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import Modal from "react-bootstrap/Modal";
 import CircularProgress from "@mui/material/CircularProgress";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import userService from "../services/user.service";
+import { setName } from "../store/slices/accountSlice";
 import "../assets/styles/signup.css";
 
 export default function Profile(props) {
+    const dispatch = useDispatch();
     const loggedIn = useSelector(state => state.account.loggedIn);
+
     const [thisName, setThisName] = useState("");
     const [username, setUserName] = useState("");
     const [affiliateLink, setAffiliateLink] = useState("");
     const [balloonsBought, setBalloonsBought] = useState(0);
     const [gamesWon, setGamesWon] = useState(0);
     const [saving, setSaving] = useState(false);
-    const [uname, setUname] = useState(false);
     const [unameConflinct, setUnameConflict] = useState(false);
     const [copied, setCopied] = useState(false);
 
@@ -35,14 +37,14 @@ export default function Profile(props) {
 
     useEffect(() => {
         const timeOutId = setTimeout(() => {
-            if (!username) return;
+            if (!isValidated()) return;
             userService
                 .getProfileByUserName(username)
                 .then(res => {
                     setUnameConflict(true);
                 })
                 .catch(err => {
-                    setUname(username);
+                    setUnameConflict(false);
                 });
         }, 500);
         return () => clearTimeout(timeOutId);
@@ -52,13 +54,23 @@ export default function Profile(props) {
         return username === thisName;
     }, [username]);
 
+    const isValidated = useCallback(() => {
+        return username.match(/^[a-zA-Z0-9_-]+$/);
+    }, [username]);
+
+    const canSave = useCallback(() => {
+        return !unameConflinct && isValidated() && !isThisName();
+    }, [username]);
+
     const saveUserProfile = () => {
-        if (!uname) return;
+        if (unameConflinct || !isValidated() || isThisName()) return;
+
         setSaving(true);
 
         userService
-            .updateProfile(uname)
+            .updateProfile(username)
             .then(res => {
+                dispatch(setName(username));
                 props.onHide();
             })
             .catch(err => {})
@@ -82,15 +94,17 @@ export default function Profile(props) {
                                 value={username}
                                 onChange={e => {
                                     setUserName(e.target.value);
-                                    setUname("");
                                     setUnameConflict(false);
                                 }}
                                 placeholder="username"
-                                className={`form-control border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6 ${unameConflinct && !isThisName() ? "invalid" : ""}`}
+                                className={`form-control border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6 ${
+                                    (unameConflinct || !isValidated()) && !isThisName() ? "invalid" : ""
+                                }`}
                                 required
                             />
                         </div>
                         {unameConflinct && !isThisName() && <div className="invalid-feedback text-center">The username already taken.</div>}
+                        {!unameConflinct && !isThisName() && !isValidated() && <div className="invalid-feedback text-center">The letters can be taken from a-zA-Z0-9_-</div>}
                     </div>
 
                     <div className="d-flex justify-content-between gap-2 mb-3">
@@ -137,12 +151,12 @@ export default function Profile(props) {
                         <CircularProgress style={{ color: "white" }} />
                     </button>
                 )}
-                {!saving && !uname && (
+                {!saving && !canSave() && (
                     <button type="button" className="btn connect-btn text-white text-center mx-auto" disabled>
                         Save
                     </button>
                 )}
-                {!saving && uname && (
+                {!saving && canSave() && (
                     <button type="button" className="btn connect-btn text-white text-center mx-auto" onClick={saveUserProfile}>
                         Save
                     </button>

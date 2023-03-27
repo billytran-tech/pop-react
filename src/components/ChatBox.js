@@ -6,6 +6,8 @@ import userService from "../services/user.service";
 function ChatBox({ chatRoomClient, messages }) {
     const chatInput = useRef();
     const loggedIn = useSelector(state => state.account.loggedIn);
+    const uname = useSelector(state => state.account.name);
+
     const [userHandle, setUserHandle] = useState();
     const [showEdit, setShowEdit] = useState(false);
 
@@ -103,13 +105,13 @@ function ChatBox({ chatRoomClient, messages }) {
                 <div className="your-name-container">
                     {!showEdit && (
                         <>
-                            <p>{getHandleDisplay(userHandle)}</p>
+                            <p>{getHandleDisplay(uname || userHandle)}</p>
                             <div className="edit-image" onClick={() => setShowEdit(true)}></div>
                         </>
                     )}
                     {showEdit && (
                         <>
-                            <input type="text" id="handle" defaultValue={userHandle} />
+                            <input type="text" id="handle" defaultValue={uname || userHandle} />
                             <div className="check-image" onClick={setHandle}></div>
                         </>
                     )}
