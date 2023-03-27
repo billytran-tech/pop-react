@@ -31,7 +31,7 @@ export default function Profile(props) {
             setBalloonsBought(profile.balloonsBought);
             setGamesWon(profile.gamesWon);
         });
-    }, []);
+    }, [props.show]);
 
     useEffect(() => {
         const timeOutId = setTimeout(() => {

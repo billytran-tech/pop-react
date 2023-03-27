@@ -48,11 +48,12 @@ export default function Navbar() {
 
     const accountRef = useRef();
 
-    const getWalletBalance = async () => {
+    const getWalletBalance = () => {
         if (!loggedIn) return;
 
         balanceService
-            .getWalletBalance(walletBalanceResp => {
+            .getWalletBalance()
+            .then(walletBalanceResp => {
                 setWalletSolBalance(walletBalanceResp.data.solanaBalance.walletBalance); // Awful Naming
             })
             .catch(err => {});
