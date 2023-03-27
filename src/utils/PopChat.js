@@ -20,7 +20,7 @@ class PopChat {
         }
     }
 
-    async setUpEvents() {
+    async setUpEvents(setChatHistory) {
         const gameClient = gameClientObject.getGameClient();
 
         const chatRoom = await gameClient.joinOrCreate(this.chatRoom || PopChat.defaultGlobal);
@@ -38,7 +38,7 @@ class PopChat {
 
             // this.chatInAudio.play();
 
-            this.addMessageToChatHistory(messagePayload.chatMessage);
+            this.addMessageToChatHistory(messagePayload.chatMessage, setChatHistory);
         });
 
         // Receive
@@ -59,7 +59,7 @@ class PopChat {
     }
 
     // Adds message to chat history
-    addMessageToChatHistory(message) {
+    addMessageToChatHistory(message, setChatHistory) {
         if (!this.chatHistory) this.chatHistory = [];
 
         this.chatHistory.push(message);
@@ -67,6 +67,10 @@ class PopChat {
         if (this.chatHistory.length > this.CHAT_HISTORY_MAX_LENGTH) this.chatHistory.shift();
 
         this.lastMessageReceivedAt = new Date().getTime();
+
+        setChatHistory(chatHistory => {
+            return [...chatHistory, message];
+        });
     }
 }
 

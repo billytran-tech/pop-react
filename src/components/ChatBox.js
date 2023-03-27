@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 import "../assets/styles/chatbox.css";
 import userService from "../services/user.service";
 
-function ChatBox({ chatRoomClient, messages, player }) {
+function ChatBox({ chatRoomClient, messages }) {
     const chatInput = useRef();
     const loggedIn = useSelector(state => state.account.loggedIn);
     const [userHandle, setUserHandle] = useState();
@@ -45,8 +45,6 @@ function ChatBox({ chatRoomClient, messages, player }) {
 
     const sendMessageToChatRoom = async (client, chatInput) => {
         const jwt = localStorage.getItem("pop-access-token");
-
-        console.log(chatInput.current.value);
 
         const message = chatInput.current.value;
         if (message.trim().length === 0) return;
