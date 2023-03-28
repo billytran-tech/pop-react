@@ -7,12 +7,14 @@ import loadingImage from "../assets/img/loading_wheel.gif";
 import confirmedImage from "../assets/img/black_check.png";
 import hamburger from "../assets/img/hamburger.png";
 import profileImage from "../assets/img/profile.svg";
+import speakerImage from "../assets/img/speaker.svg";
 import balanceService from "../services/balance.service";
 import creditService from "../services/credit.service";
 import solanaService from "../services/solana.service";
 import Wallet from "./Wallet";
 import Menulist from "./Menulist";
 import Profile from "./Profile";
+import AudioSettings from "./AudioSettings";
 import { setCredits } from "../store/slices/accountSlice";
 import { depositAudio } from "../data/audios";
 import "../assets/styles/navbar.css";
@@ -36,6 +38,7 @@ export default function Navbar() {
 
     const [menuShown, setMenuShown] = useState(false);
     const [profileShown, setProfileShown] = useState(false);
+    const [audioSettingsShown, setAudioSettingsShown] = useState(false);
     const [accountOpen, setAccountOpen] = useState(false);
     const [accountItem, setAccountItem] = useState(1);
     const [loading, setLoading] = useState(false);
@@ -189,6 +192,13 @@ export default function Navbar() {
                 }}
             />
 
+            <AudioSettings
+                show={audioSettingsShown}
+                onHide={() => {
+                    setAudioSettingsShown(false);
+                }}
+            ></AudioSettings>
+
             <div className="navbar d-flex flex-column">
                 <header className="navbar-header">
                     <div className="wrapper">
@@ -335,6 +345,10 @@ export default function Navbar() {
                     <div className="d-flex align-items-center gap-2">
                         <div id="wallet">
                             <div className="d-flex align-items-center gap-2">
+                                <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12" onClick={() => setAudioSettingsShown(true)}>
+                                    <img alt="speaker" src={speakerImage} width={28} />
+                                </button>
+
                                 <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12" onClick={() => setProfileShown(true)}>
                                     <img alt="signup" src={profileImage} width={28} />
                                 </button>

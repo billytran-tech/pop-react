@@ -1,6 +1,5 @@
-import "./App.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 import { useState, useEffect, useMemo, useRef } from "react";
+import { useSelector } from "react-redux";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import logger from "loglevel";
 import { WalletProvider, ConnectionProvider } from "@solana/wallet-adapter-react";
@@ -13,6 +12,8 @@ import Home from "./pages/Home";
 import SignUp from "./pages/Signup";
 import Leaderboard from "./pages/Leaderboard";
 import { gamblingAudio } from "./data/audios";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
 
 logger.setLevel(logger.levels.DEBUG);
 
@@ -20,6 +21,7 @@ window.Buffer = buffer.Buffer;
 
 function App() {
     const appRef = useRef();
+    const musicVolume = useSelector(state => state.app.musicVolume);
     const [isPlayed, setIsPlayed] = useState(false);
 
     const network = WalletAdapterNetwork.Mainnet;
@@ -30,9 +32,15 @@ function App() {
         appRef.current.addEventListener("click", playGamblingAudio);
     }, [appRef]);
 
+    useEffect(() => {
+        appRef.current.setAttribute("music-volume", musicVolume);
+        gamblingAudio.volume = musicVolume / 100;
+    }, [musicVolume]);
+
     const playGamblingAudio = () => {
         if (isPlayed) return;
 
+        gamblingAudio.volume = appRef.current.getAttribute("music-volume") / 100;
         gamblingAudio.loop = true;
         const gamblingAudioPromise = gamblingAudio.play();
         if (gamblingAudioPromise) {

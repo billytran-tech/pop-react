@@ -85,6 +85,7 @@ const getPopGameClient = dispatch => {
                 logger.debug("Dart Added", dart);
 
                 const firingAudioClone = firingAudio.cloneNode(true);
+                firingAudioClone.volume = store.getState().app.soundVolume / 100;
                 firingAudioClone.addEventListener(
                     "ended",
                     ev => {
@@ -204,6 +205,7 @@ const getPopGameClient = dispatch => {
                             if (newBalloonSate === "popping" && previousBallonState === "unpopped") {
                                 // Play a random popping sound from the popping sounds arrays
                                 const poppingAudioClone = poppingAudio.cloneNode(true);
+                                poppingAudioClone.volume = store.getState().app.soundVolume / 100;
                                 poppingAudioClone.addEventListener(
                                     "ended",
                                     ev => {
@@ -241,6 +243,7 @@ const getPopGameClient = dispatch => {
                     if (change.field === "winningPlayer") {
                         setTimeout(() => {
                             dispatch(setWinningPlayer(change.value));
+                            winningAudio.volume = store.getState().app.soundVolume / 100;
                             const winningAudioPromise = winningAudio.play();
                             if (winningAudioPromise) {
                                 winningAudioPromise.catch(e => {}).then(() => {});

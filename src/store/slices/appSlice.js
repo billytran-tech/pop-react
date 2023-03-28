@@ -3,6 +3,8 @@ import { createSlice } from "@reduxjs/toolkit";
 export const appSlice = createSlice({
     name: "app",
     initialState: {
+        musicVolume: 50,
+        soundVolume: 50,
         players: {},
         balloons: {},
         darts: {},
@@ -22,6 +24,12 @@ export const appSlice = createSlice({
         winningWallet: "",
     },
     reducers: {
+        setMusicVolume: (state, action) => {
+            state.musicVolume = action.payload;
+        },
+        setSoundVolume: (state, action) => {
+            state.soundVolume = action.payload;
+        },
         setPlayers: (state, action) => {
             state.players = action.payload;
         },
@@ -94,6 +102,8 @@ export const appSlice = createSlice({
 });
 
 export const {
+    setMusicVolume,
+    setSoundVolume,
     setPlayers,
     updatePlayer,
     removePlayer,
