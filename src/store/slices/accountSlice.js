@@ -13,6 +13,7 @@ export const appSlice = createSlice({
         },
         loggedIn: false,
         sessionId: "",
+        name: "",
         credits: 0,
     },
     reducers: {
@@ -25,12 +26,15 @@ export const appSlice = createSlice({
         setSessionId: (state, action) => {
             state.sessionId = action.payload;
         },
+        setName: (state, action) => {
+            state.name = action.payload;
+        },
         setCredits: (state, action) => {
             state.credits = action.payload;
         },
     },
 });
 
-export const { setWallet, setLoggedIn, setSessionId, setCredits } = appSlice.actions;
+export const { setWallet, setLoggedIn, setSessionId, setName, setCredits } = appSlice.actions;
 
 export default appSlice.reducer;

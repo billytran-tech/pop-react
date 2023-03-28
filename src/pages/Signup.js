@@ -16,7 +16,6 @@ export default function SignUp(props) {
     const [legal, setLegal] = useState(false);
     const [saving, setSaving] = useState(false);
     const [promptShow, setPromptShow] = useState(false);
-    const [uname, setUname] = useState(false);
     const [unameConflinct, setUnameConflict] = useState(false);
     const [discordConnected, setDiscordConnected] = useState(false);
 
@@ -55,9 +54,28 @@ export default function SignUp(props) {
         }
     }, [searchParams]);
 
+    useEffect(() => {
+        const timeOutId = setTimeout(() => {
+            if (!isValidated()) return;
+            userService
+                .getProfileByUserName(username)
+                .then(res => {
+                    setUnameConflict(true);
+                })
+                .catch(err => {
+                    setUnameConflict(false);
+                });
+        }, 500);
+        return () => clearTimeout(timeOutId);
+    }, [username]);
+
+    const isValidated = useCallback(() => {
+        return username.match(/^[a-zA-Z0-9_-]+$/);
+    }, [username]);
+
     const canSave = useCallback(() => {
-        return uname && adult && legal;
-    }, [uname, adult, legal]);
+        return isValidated() && adult && legal && !unameConflinct;
+    }, [username, adult, legal, unameConflinct]);
 
     const saveUserProfile = () => {
         if (!canSave()) return;
@@ -66,7 +84,7 @@ export default function SignUp(props) {
         const discordToken = localStorage.getItem("discord_token");
 
         userService
-            .createProfile(uname, code, discordToken ? discordToken : "")
+            .createProfile(username, code, discordToken ? discordToken : "")
             .then(res => {
                 setPromptShow(true);
             })
@@ -87,21 +105,6 @@ export default function SignUp(props) {
         localStorage.removeItem("discord_token");
     };
 
-    useEffect(() => {
-        const timeOutId = setTimeout(() => {
-            if (!username) return;
-            userService
-                .getProfileByUserName(username)
-                .then(res => {
-                    setUnameConflict(true);
-                })
-                .catch(err => {
-                    setUname(username);
-                });
-        }, 500);
-        return () => clearTimeout(timeOutId);
-    }, [username]);
-
     return (
         <>
             <div className="signup-container d-flex flex-column">
@@ -117,15 +120,15 @@ export default function SignUp(props) {
                                 value={username}
                                 onChange={e => {
                                     setUserName(e.target.value);
-                                    setUname("");
                                     setUnameConflict(false);
                                 }}
                                 placeholder="username"
-                                className={`form-control border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6 ${unameConflinct ? "invalid" : ""}`}
+                                className={`form-control border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6 ${unameConflinct || !isValidated() ? "invalid" : ""}`}
                                 required
                             />
                         </div>
                         {unameConflinct && <div className="invalid-feedback">The username already taken.</div>}
+                        {!unameConflinct && !isValidated() && <div className="invalid-feedback text-center">The letters can be taken from a-zA-Z0-9_-</div>}
                     </div>
 
                     <div className="d-flex flex-column gap-1 w-100">
