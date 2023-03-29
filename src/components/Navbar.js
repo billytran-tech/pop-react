@@ -105,15 +105,21 @@ export default function Navbar() {
             setTransactionError(false);
         }
 
-        const depositResult = await creditService.deposit(depositAmount, result.serialize().toString("base64"));
+        try {
+            const depositResult = await creditService.deposit(depositAmount, result.serialize().toString("base64"));
 
-        if (!depositResult) {
+            if (!depositResult || depositResult.data.err) {
+                console.log("==> Deposit Error:", depositResult?.data?.err);
+                setTransactionError(true);
+            } else {
+                setTransactionError(false);
+                dispatch(setCredits(depositResult.data.balance));
+            }
+        } catch (e) {
+            console.log("==> Deposit Error:", e);
             setTransactionError(true);
-        } else {
-            setTransactionError(false);
         }
 
-        dispatch(setCredits(depositResult.data.balance));
         setLoading(false);
         setDepositConfirmed(true);
 
@@ -126,16 +132,20 @@ export default function Navbar() {
     const withdraw = async () => {
         setLoading(true);
         setTransactionError(true);
+        try {
+            const withdrawResp = await creditService.withdraw(withdrawAmount);
 
-        const withdrawResp = await creditService.withdraw(withdrawAmount);
-
-        if (!withdrawResp || withdrawResp.data.err) {
+            if (!withdrawResp || withdrawResp.data.err) {
+                console.log("==> Withdraw Error:", withdrawResp?.data?.err);
+                setTransactionError(true);
+            } else {
+                setTransactionError(false);
+                dispatch(setCredits(withdrawResp.data.remainingBalance));
+            }
+        } catch (e) {
+            console.log("==> Withdraw Error:", e);
             setTransactionError(true);
-        } else {
-            setTransactionError(false);
-            dispatch(setCredits(withdrawResp.data.remainingBalance));
         }
-
         setLoading(false);
         setWithdrawConfirmed(true);
         setTimeout(() => {
@@ -174,7 +184,7 @@ export default function Navbar() {
         return () => {
             document.removeEventListener("mousedown", handler);
         };
-    }, [wallet?.connected]);
+    }, [wallet?.connected, loggedIn]);
 
     return (
         <>
