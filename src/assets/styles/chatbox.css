@@ -2,6 +2,7 @@
     position: sticky;
     width: 300px;
     height: 980px;
+    margin-left: 30px;
 
     background: rgba(38, 92, 133, 0.8);
     border-radius: 12px 0px 0px 12px;
