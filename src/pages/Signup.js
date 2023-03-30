@@ -161,7 +161,7 @@ export default function SignUp(props) {
 
                             <div className="form-check">
                                 <input className="form-check-input" type="checkbox" value={legal} onChange={() => setLegal(!legal)} id="legalCheck" required />
-                                <label className="form-check-label text-white fw-semibold" for="legalCheck">
+                                <label className="form-check-label text-white fw-semibold" htmlFor="legalCheck">
                                     I confirm that online gambling is legal in my region<span className="text-danger">*</span>
                                 </label>
                             </div>

@@ -25,12 +25,14 @@ export default function Home() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const sessionId = useSelector(state => state.account.sessionId);
+    const loggedIn = useSelector(state => state.account.loggedIn);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
     const gameStarted = useSelector(state => state.app.gameStarted);
+
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
-    const [promptShow, setPromptShow] = useState(false);
     const [content, setContent] = useState("");
+    const [promptShow, setPromptShow] = useState(false);
 
     useEffect(() => {
         if (!board) {
@@ -44,20 +46,39 @@ export default function Home() {
     }, [windowSize]);
 
     useEffect(() => {
+        if (!loggedIn) return;
+
         const gameClient = gameClientObject.getGameClient();
+        const accessToken = localStorage.getItem("pop-access-token");
 
         const currentRooms = rooms;
         currentRooms.forEach((currentRoom, index) => {
             gameClient
-                .getAvailableRooms(currentRoom.key)
-                .then(async availableRooms => {
+                .joinOrCreate(currentRoom.key, { accessToken, role: "spectator" })
+                .then(room => {
                     let newRooms = [...rooms];
-                    newRooms[index].players = availableRooms.length === 0 ? 0 : availableRooms[0].clients;
-                    await setRooms(newRooms);
+                    newRooms[index].players = room.state.players.$items.size;
+                    setRooms(newRooms);
+
+                    room.state.players.onAdd = function (player, sessionId) {
+                        console.log(`Player ${sessionId} joined.`);
+                        let newRooms = [...rooms];
+                        newRooms[index].players++;
+                        setRooms(newRooms);
+                    };
+
+                    room.state.players.onRemove = function (player, sessionId) {
+                        console.log(`Player ${sessionId} left.`);
+                        let newRooms = [...rooms];
+                        if (newRooms[index].players > 0) {
+                            newRooms[index].players--;
+                        }
+                        setRooms(newRooms);
+                    };
                 })
-                .catch(e => {});
+                .catch(err => {});
         });
-    }, []);
+    }, [loggedIn]);
 
     const handleSelectRoom = key => {
         if (gameStarted) {
