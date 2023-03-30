@@ -23,7 +23,7 @@ export default function Profile(props) {
     useEffect(() => {
         if (!loggedIn) return;
 
-        userService.getProfileByWallet().then(res => {
+        userService.getMyProfile().then(res => {
             const profile = res.data.user.userProfile;
             if (!profile) return;
 

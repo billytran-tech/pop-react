@@ -88,7 +88,7 @@ function App() {
                         localStorage.setItem("pop-access-token", loginResp.data.accessToken);
 
                         userService
-                            .getProfileByWallet()
+                            .getMyProfile()
                             .then(res => {
                                 if (res.data.user.userProfile) {
                                     dispatch(setLoggedIn(true));

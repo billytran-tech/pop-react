@@ -17,6 +17,7 @@ export default function Arena() {
     const balloonPrice = useSelector(state => state.app.balloonPrice);
     const bettingEndsAt = useSelector(state => state.app.bettingEndsAt);
     const winningPlayer = useSelector(state => state.app.winningPlayer);
+    const winningName = useSelector(state => state.app.winningName);
     const player = players[sessionId];
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
@@ -210,7 +211,8 @@ export default function Arena() {
                     {winningPlayer && gameState !== "betting" && (
                         <div className="m-auto">
                             <div className="success-screen">
-                                <img src={winnerImg} alt="winner"></img>
+                                <img src={winnerImg} alt="winner" />
+                                <h1>{winningName}</h1>
                                 <h5>{winningPlayer}</h5>
                                 <div
                                     style={{

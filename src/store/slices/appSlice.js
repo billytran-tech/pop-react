@@ -21,6 +21,7 @@ export const appSlice = createSlice({
         bettingEndsAt: 0,
         gameStarted: false,
         winningPlayer: null,
+        winningName: "",
         winningWallet: "",
     },
     reducers: {
@@ -95,6 +96,9 @@ export const appSlice = createSlice({
         setWinningPlayer: (state, action) => {
             state.winningPlayer = action.payload;
         },
+        setWinningName: (state, action) => {
+            state.winningName = action.payload;
+        },
         setWinningWallet: (state, action) => {
             state.winningWallet = action.payload;
         },
@@ -121,6 +125,7 @@ export const {
     setBettingEndsAt,
     setGameStarted,
     setWinningPlayer,
+    setWinningName,
     setWinningWallet,
 } = appSlice.actions;
 
