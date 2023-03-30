@@ -1,16 +1,20 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import logger from "loglevel";
-import { WalletProvider, ConnectionProvider } from "@solana/wallet-adapter-react";
+import * as buffer from "buffer";
+import bs58 from "bs58";
+import { Modal } from "react-bootstrap";
+import { WalletProvider, ConnectionProvider, useWallet } from "@solana/wallet-adapter-react";
 import { WalletAdapterNetwork } from "@solana/wallet-adapter-base";
 import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
 import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
 import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
-import * as buffer from "buffer";
-import Home from "./pages/Home";
-import SignUp from "./pages/Signup";
-import Leaderboard from "./pages/Leaderboard";
+import { setLoggedIn, setCredits } from "./store/slices/accountSlice";
+import authService from "./services/auth.service";
+import creditService from "./services/credit.service";
+import userService from "./services/user.service";
+import { Home, Leaderboard, Room, SignUp } from "./pages";
 import { gamblingAudio } from "./data/audios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
@@ -21,8 +25,17 @@ window.Buffer = buffer.Buffer;
 
 function App() {
     const appRef = useRef();
+    const dispatch = useDispatch();
+    const { disconnect } = useWallet();
+
     const musicVolume = useSelector(state => state.app.musicVolume);
+    const wallet = useSelector(state => state.account.wallet);
+    const loggedIn = useSelector(state => state.account.loggedIn);
+    const popRoomClient = useSelector(state => state.app.popRoomClient);
+    const gameStarted = useSelector(state => state.app.gameStarted);
+
     const [isPlayed, setIsPlayed] = useState(false);
+    const [promptShow, setPromptShow] = useState(false);
 
     const network = WalletAdapterNetwork.Mainnet;
     const endpoint = "https://polished-green-meadow.solana-mainnet.quiknode.pro/1f6da89ca415d7fc83e2173513ed2f81dd0780b8/";
@@ -50,6 +63,70 @@ function App() {
         setIsPlayed(true);
     };
 
+    useEffect(() => {
+        // Check to see if we need to clear being logged in
+        // This logic can be cleaned up
+        if (loggedIn && !wallet?.connected) {
+            dispatch(setLoggedIn(false));
+            localStorage.removeItem("pop-access-token");
+        }
+        if (localStorage.getItem("pop-access-token") && wallet?.disconnecting) {
+            dispatch(setLoggedIn(false));
+            if (!gameStarted) {
+                popRoomClient.leave();
+            }
+            localStorage.removeItem("pop-access-token");
+        }
+
+        if (!loggedIn && wallet?.publicKey) {
+            const message = new TextEncoder().encode("pop!012345678901234567890123456789");
+
+            wallet.signMessage(message).then(signature => {
+                authService.login(wallet.publicKey.toBase58(), bs58.encode(signature)).then(loginResp => {
+                    // If successful set jwt in local storage and set logged in
+                    if (loginResp.data?.accessToken) {
+                        localStorage.setItem("pop-access-token", loginResp.data.accessToken);
+
+                        userService
+                            .getProfileByWallet()
+                            .then(res => {
+                                if (res.data.user.userProfile) {
+                                    dispatch(setLoggedIn(true));
+
+                                    creditService.getCreditBalance().then(resp => {
+                                        dispatch(setCredits(resp.data.balance));
+                                    });
+                                } else {
+                                    setPromptShow(true);
+                                }
+                            })
+                            .catch(err => {
+                                setPromptShow(true);
+                            });
+                    }
+                });
+            });
+        }
+    }, [wallet?.publicKey, loggedIn, wallet?.disconnecting]);
+
+    useEffect(() => {
+        const affiliateCode = window.location.pathname.substring(1);
+        if (affiliateCode) {
+            localStorage.setItem("AffiliateCode", affiliateCode);
+        }
+
+        if (!loggedIn) return;
+
+        userService
+            .getUser()
+            .then(res => {})
+            .catch(err => {
+                if (wallet) {
+                    disconnect();
+                }
+            });
+    }, [wallet?.connected]);
+
     return (
         <ConnectionProvider endpoint={endpoint}>
             <WalletProvider wallets={wallets} autoConnect>
@@ -60,10 +137,26 @@ function App() {
                                 <Route path="/" element={<Home />} />
                                 <Route path="/signup" element={<SignUp />} />
                                 <Route path="/leaderboard" element={<Leaderboard />} />
+                                <Route path="/room/*" element={<Room />} />
                                 <Route path="/*" element={<Home />} />
                             </Routes>
                         </BrowserRouter>
                     </div>
+
+                    <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
+                        <div className="prompt-container d-flex flex-column align-items-center">
+                            <span className="fw-bold text-white">You have to make an account!</span>
+                            <button
+                                type="button"
+                                className="btn w-50 connect-btn text-white text-center"
+                                onClick={() => {
+                                    window.location.href = "/signup";
+                                }}
+                            >
+                                OK
+                            </button>
+                        </div>
+                    </Modal>
                 </WalletModalProvider>
             </WalletProvider>
         </ConnectionProvider>

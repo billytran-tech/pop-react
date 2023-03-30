@@ -28,6 +28,8 @@ let popGameClient;
 let joiningGame = false;
 let popRoom;
 
+export const roomMaxClients = 10;
+
 export const translateBalloonState = {
     1: "unpopped",
     2: "popping",
