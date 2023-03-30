@@ -1,172 +1,130 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { Modal } from "react-bootstrap";
-import bs58 from "bs58";
-import logger from "loglevel";
-import { setGameStarted } from "../store/slices/appSlice";
-import { setLoggedIn, setCredits } from "../store/slices/accountSlice";
-import authService from "../services/auth.service";
-import creditService from "../services/credit.service";
-import userService from "../services/user.service";
-import gameClient from "../utils/getPopGameClient";
-import PopChat from "../utils/PopChat";
+import { removePlayer, setPopRoomKey } from "../store/slices/appSlice";
 import MainLayout from "../layouts/MainLayout";
-import Sidebar from "../components/Sidebar";
-import Arena from "../components/Arena";
-import Interface from "../components/Interface";
-import ChatBox from "../components/ChatBox";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "../App.css";
+import RoomItem from "../components/RoomItem/RoomItem";
+import Ballista from "../components/Ballista";
+import gameClientObject, { roomMaxClients } from "../utils/getPopGameClient";
+import "../assets/styles/home.css";
 
 export default function Home() {
+    const [rooms, setRooms] = useState([
+        { key: "pop_0_1a", color: "yellow", amount: 0.1, players: 0 },
+        { key: "pop_0_1b", color: "blue", amount: 0.1, players: 0 },
+        { key: "pop_0_25a", color: "pink", amount: 0.25, players: 0 },
+        { key: "pop_0_25b", color: "purple", amount: 0.25, players: 0 },
+        { key: "pop_0_5", color: "green", amount: 0.5, players: 0 },
+        { key: "pop_1_0", color: "orange", amount: 1.0, players: 0 },
+        { key: "pop_2_0", color: "robot", amount: 2.0, players: 0 },
+        { key: "pop_5_0", color: "gradient", amount: 5.0, players: 0 },
+        { key: "pop_10_0", color: "solana", amount: 10.0, players: 0 },
+    ]);
+
     const navigate = useNavigate();
-
     const dispatch = useDispatch();
-    const wallet = useSelector(state => state.account.wallet);
-    const loggedIn = useSelector(state => state.account.loggedIn);
-    const gameState = useSelector(state => state.app.gameState);
+    const sessionId = useSelector(state => state.account.sessionId);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
-    const popRoomKey = useSelector(state => state.app.popRoomKey);
-    const bettingEndsAt = useSelector(state => state.app.bettingEndsAt);
     const gameStarted = useSelector(state => state.app.gameStarted);
-    const winningWallet = useSelector(state => state.app.winningWallet);
-
-    const [chatRoomClient, setChatRoomClient] = useState();
-    const [popChat, setPopChat] = useState();
-    const [messages, setMessages] = useState([]);
-    const [chatHistory, setChatHistory] = useState([]);
+    const [board, setBoard] = useState();
+    const [windowSize, setWindowSize] = useState();
     const [promptShow, setPromptShow] = useState(false);
+    const [content, setContent] = useState("");
 
     useEffect(() => {
-        setMessages(popChat?.chatHistory);
-    }, [chatHistory]);
+        if (!board) {
+            const temp = document.getElementById("panel");
+            setBoard(temp);
+        }
+
+        window.onresize = () => {
+            setWindowSize(`${window.innerWidth}x${window.innerHeight}`);
+        };
+    }, [windowSize]);
 
     useEffect(() => {
-        // Check to see if we need to clear being logged in
-        // This logic can be cleaned up
-        if (loggedIn && !wallet?.connected) {
-            dispatch(setLoggedIn(false));
-            localStorage.removeItem("pop-access-token");
+        const gameClient = gameClientObject.getGameClient();
+
+        const currentRooms = rooms;
+        currentRooms.forEach((currentRoom, index) => {
+            gameClient
+                .getAvailableRooms(currentRoom.key)
+                .then(async availableRooms => {
+                    let newRooms = [...rooms];
+                    newRooms[index].players = availableRooms.length === 0 ? 0 : availableRooms[0].clients;
+                    await setRooms(newRooms);
+                })
+                .catch(e => {});
+        });
+    }, []);
+
+    const handleSelectRoom = key => {
+        if (gameStarted) {
+            setContent("The game already started.");
+            setPromptShow(true);
+            return;
         }
-        if (localStorage.getItem("pop-access-token") && wallet?.disconnecting) {
-            dispatch(setLoggedIn(false));
-            if (!gameStarted) {
-                popRoomClient.leave();
+
+        let roomFull = false;
+        rooms.forEach(room => {
+            if (room.key === key && room.players >= roomMaxClients) {
+                roomFull = true;
             }
-            localStorage.removeItem("pop-access-token");
+        });
+        if (roomFull) {
+            setContent("The room is full.");
+            setPromptShow(true);
+            return;
         }
 
-        if (!loggedIn && wallet?.publicKey) {
-            const message = new TextEncoder().encode("pop!012345678901234567890123456789");
-
-            wallet.signMessage(message).then(signature => {
-                authService.login(wallet.publicKey.toBase58(), bs58.encode(signature)).then(loginResp => {
-                    // If successful set jwt in local storage and set logged in
-                    if (loginResp.data?.accessToken) {
-                        localStorage.setItem("pop-access-token", loginResp.data.accessToken);
-
-                        userService
-                            .getProfileByWallet()
-                            .then(res => {
-                                if (res.data.user.userProfile) {
-                                    dispatch(setLoggedIn(true));
-
-                                    creditService.getCreditBalance().then(resp => {
-                                        dispatch(setCredits(resp.data.balance));
-                                    });
-                                } else {
-                                    setPromptShow(true);
-                                }
-                            })
-                            .catch(err => {
-                                setPromptShow(true);
-                            });
-                    }
-                });
-            });
-        }
-
-        // Connect to the game room and the chat
-        // Only if you're logged in (and by logged in all you have to do is select a wallet)
-        if (loggedIn) {
-            gameClient.getPopGameClient(dispatch);
-        }
-
-        // This could probably be idempotent too
-        if (!popChat && loggedIn) {
-            const newPopChat = new PopChat(wallet?.publicKey);
-            newPopChat.setUpEvents(setChatHistory).then(chatRoomClient => {
-                logger.debug(`Setting Chat room client`, chatRoomClient);
-                setChatRoomClient(chatRoomClient);
-                setPopChat(newPopChat);
-            });
-        }
-
-        // Handle the winning wallet being set, then clear it
-        // TODO: Revisit this
-        if (winningWallet) {
-            if (wallet.publicKey === winningWallet.winnerWallet) {
-                dispatch(setCredits(winningWallet.newCreditBalance));
-            }
-        }
-    }, [wallet?.publicKey, popRoomKey, loggedIn, wallet?.disconnecting, gameState]);
-
-    useEffect(() => {
-        const affiliateCode = window.location.pathname.substring(1);
-        if (affiliateCode) {
-            localStorage.setItem("AffiliateCode", affiliateCode);
-        }
-
-        if (!loggedIn) return;
-
-        userService
-            .getUser()
-            .then(res => {})
-            .catch(err => {
-                if (wallet) {
-                    wallet.disconnect();
-                }
-            });
-    }, [wallet?.connected]);
-
-    useEffect(() => {
-        if (gameState === "betting") {
-            if (!bettingEndsAt?.value) {
-                dispatch(setGameStarted(false));
-                return;
-            }
-
-            const now = new Date().getTime();
-            const timeUntilGameStarts = bettingEndsAt?.value - now;
-            if (timeUntilGameStarts > 0) {
-                dispatch(setGameStarted(true));
-            } else {
-                dispatch(setGameStarted(false));
-            }
-        } else {
-            dispatch(setGameStarted(true));
-        }
-    }, [gameState, bettingEndsAt]);
+        popRoomClient?.leave();
+        dispatch(setPopRoomKey(key));
+        dispatch(removePlayer(sessionId));
+        navigate(`/room/${key}`);
+    };
 
     return (
         <MainLayout>
-            <div className="w-100 d-flex flex-row custom-margin">
-                <Sidebar />
+            <div className="room-items" id="panel">
+                {rooms.map(room => {
+                    return (
+                        <RoomItem
+                            key={room.key}
+                            color={room.color}
+                            amount={room.amount}
+                            players={room.players}
+                            clickFunc={() => {
+                                handleSelectRoom(room.key);
+                            }}
+                        />
+                    );
+                })}
 
-                <div className="m-auto d-flex flex-column">
-                    <Arena />
-
-                    <Interface />
+                <div className="">
+                    <Ballista id={"ballista-top-left"} rotate={135} className={"position-absolute top-0 start-0"} />
+                    <Ballista id={"ballista-top-right"} rotate={225} className={"position-absolute top-0 end-0"} />
+                    <Ballista
+                        id={"ballista-bottom-left"}
+                        top={board?.getBoundingClientRect().bottom - 120}
+                        left={board?.getBoundingClientRect().left + 9}
+                        rotate={45}
+                        className={"position-absolute bottom-0 start-0"}
+                    />
+                    <Ballista
+                        id={"ballista-bottom-right"}
+                        top={board?.getBoundingClientRect().bottom - 120}
+                        left={board?.getBoundingClientRect().right - 60}
+                        rotate={315}
+                        className={"position-absolute bottom-0 end-0"}
+                    />
                 </div>
-
-                <ChatBox chatRoomClient={chatRoomClient} messages={messages} />
             </div>
 
             <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
                 <div className="prompt-container d-flex flex-column align-items-center">
-                    <span className="fw-bold text-white">You have to make an account!</span>
-                    <button type="button" className="btn w-50 connect-btn text-white text-center" onClick={() => navigate("/signup", { replace: true })}>
+                    <span className="fw-bold text-white h4">{content}</span>
+                    <button type="button" className="btn w-50 connect-btn text-white text-center" onClick={() => setPromptShow(false)}>
                         OK
                     </button>
                 </div>

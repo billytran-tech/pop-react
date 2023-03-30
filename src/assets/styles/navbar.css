@@ -792,8 +792,8 @@ td {
     border-radius: 12px;
     padding: 30px 50px;
     gap: 20px;
-    width: 281px;
-    height: 320px;
+    width: 280px;
+    height: 330px;
 }
 
 .signup-container {
@@ -825,5 +825,5 @@ td {
     font-weight: 700;
     font-size: 18px;
     line-height: 24px;
-    color: #f8f8ff;
+    width: 100%;
 }

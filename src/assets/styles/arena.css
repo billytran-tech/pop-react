@@ -8,7 +8,6 @@
     justify-content: center;
     font-size: calc(10px + 2vmin);
     color: white;
-    padding-top: 100px;
 }
 
 #board {
@@ -19,7 +18,7 @@
     width: 935px;
     height: 935px;
     border-radius: 10px;
-    margin-top: -14%;
+    margin-top: 0;
     display: flex;
     justify-self: center;
     padding: 0 !important;

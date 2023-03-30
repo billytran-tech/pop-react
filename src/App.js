@@ -8,9 +8,7 @@ import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
 import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
 import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
 import * as buffer from "buffer";
-import Home from "./pages/Home";
-import SignUp from "./pages/Signup";
-import Leaderboard from "./pages/Leaderboard";
+import { Home, Leaderboard, Room, SignUp } from "./pages";
 import { gamblingAudio } from "./data/audios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
@@ -60,6 +58,7 @@ function App() {
                                 <Route path="/" element={<Home />} />
                                 <Route path="/signup" element={<SignUp />} />
                                 <Route path="/leaderboard" element={<Leaderboard />} />
+                                <Route path="/room/*" element={<Room />} />
                                 <Route path="/*" element={<Home />} />
                             </Routes>
                         </BrowserRouter>
