@@ -1,7 +1,8 @@
 import { useRef, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import "../assets/styles/chatbox.css";
 import userService from "../services/user.service";
+import "../assets/styles/chatbox.css";
+import arrowRight from "../assets/img/arrow-right.svg";
 
 function ChatBox({ chatRoomClient, messages }) {
     const chatInput = useRef();
@@ -10,6 +11,7 @@ function ChatBox({ chatRoomClient, messages }) {
 
     const [userHandle, setUserHandle] = useState();
     const [showEdit, setShowEdit] = useState(false);
+    const [boxHidden, setBoxHidden] = useState(false);
 
     const getUserHandle = async () => {
         if (!loggedIn) return;
@@ -99,9 +101,16 @@ function ChatBox({ chatRoomClient, messages }) {
     }, [chatRoomClient]);
 
     return (
-        <div className="chat-box">
+        <div className={`chat-box ${boxHidden ? "chat-box-hidden" : ""}`}>
             <div className="set-handle-container">
-                <div className="set-avatar-image"></div>
+                <div
+                    className={`chatbox-button ${boxHidden ? "chatbox-button-left" : "chatbox-button-right"}`}
+                    onClick={() => {
+                        setBoxHidden(!boxHidden);
+                    }}
+                >
+                    <img src={arrowRight} />
+                </div>
                 <div className="your-name-container">
                     {!showEdit && (
                         <>

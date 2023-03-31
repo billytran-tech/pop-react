@@ -7,7 +7,7 @@ import gameClient from "../utils/getPopGameClient";
 import PopChat from "../utils/PopChat";
 import MainLayout from "../layouts/MainLayout";
 import Sidebar from "../components/Sidebar/Sidebar";
-import Arena from "../components/Arena";
+import Arena from "../components/Arena/Arena";
 import Interface from "../components/Interface";
 import ChatBox from "../components/ChatBox";
 import "bootstrap/dist/css/bootstrap.min.css";

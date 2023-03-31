@@ -67,19 +67,22 @@ html {
     box-shadow: 0px 4px 0px rgba(0, 0, 0, 0.25), 0px 4px 6px #8c3232;
 }
 
+.interface {
+    margin: 30px 0;
+}
+
+@media (max-width: 1199px) {
+    .interface {
+        margin: 130px 0;
+    }
+}
+
 .interface-container {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
-    padding: 0px;
     gap: 20px;
-    /* position: absolute; */
-    width: 930px;
-    height: 176px;
-    /* left: 33%;
-  top: 1037px; */
-    margin: auto;
     justify-content: center;
+    margin: auto;
 }
 
 .balloon-container {

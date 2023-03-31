@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import Balloon from "./Balloon";
-import Ballista from "./Ballista";
-import Dart from "./Dart";
-import balloonAssets from "../data/balloons";
-import "../assets/styles/arena.css";
-import winnerImg from "../assets/img/winner.png";
+import Balloon from "../Balloon";
+import Ballista from "../Ballista";
+import Dart from "../Dart";
+import balloonAssets from "../../data/balloons";
+import "./arena.css";
+import winnerImg from "../../assets/img/winner.png";
 
 export default function Arena() {
     const sessionId = useSelector(state => state.account.sessionId);
@@ -113,7 +113,7 @@ export default function Arena() {
         <div className="arena">
             <div id="board" className="position-relative">
                 {gameState === "betting" && (
-                    <div className="m-auto">
+                    <div className="m-auto betting-board">
                         <div className="active-balloons m-5">
                             <div className="active-balloons-left">
                                 {playersGroup1.slice(0, 5).map(player => (

@@ -4,7 +4,12 @@
     align-items: flex-start;
     gap: 10px;
     padding: 0px;
-    margin-right: 14px;
+}
+
+@media (max-width: 991px) {
+    .game-tabs {
+        display: none;
+    }
 }
 
 .game-tabs .game-tab,

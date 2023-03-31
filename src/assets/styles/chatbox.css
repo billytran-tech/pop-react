@@ -1,11 +1,16 @@
 .chat-box {
-    position: sticky;
+    position: absolute;
+    right: 0;
+    z-index: 999;
     width: 300px;
     height: 980px;
-    margin-left: 30px;
 
     background: rgba(38, 92, 133, 0.8);
     border-radius: 12px 0px 0px 12px;
+}
+
+.chat-box.chat-box-hidden {
+    margin-right: -300px;
 }
 
 .send-message {
@@ -201,20 +206,34 @@
     flex-grow: 0;
 }
 
-.set-handle-container .set-avatar-image {
-    width: 25px;
-    height: 25px;
-    background: url("../img/solana_image_transparent.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 4px;
+.set-handle-container .chatbox-button {
+    display: flex;
+    -webkit-box-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    align-items: center;
+    gap: 10px;
+    border-style: solid;
+    border: 0px;
+    cursor: pointer;
+}
 
-    /* Inside auto layout */
+.set-handle-container .chatbox-button-left {
+    width: 46px;
+    height: 46px;
+    background: rgb(36, 47, 66);
+    border-radius: 5px;
+    transition: all 0.5s ease 0s;
+    transform: translateX(-50px) rotate(180deg);
+}
 
-    flex: none;
-    order: 0;
-    flex-grow: 0;
+.set-handle-container .chatbox-button-right {
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
+    border-radius: 5px;
+    transition: all 0.5s ease 0s;
+    transform: translateX(0px) rotate(0deg);
 }
 
 .your-name-container {
@@ -222,7 +241,7 @@
     flex-direction: row;
     padding: 0px;
     gap: 5px;
-    width: 246px;
+    width: 200px;
     height: 21.61px;
     flex: none;
     order: 1;
@@ -230,7 +249,7 @@
 }
 
 .your-name-container p {
-    width: 219px;
+    width: 200px;
     height: 15px;
     font-family: "Open Sans";
     font-style: normal;
