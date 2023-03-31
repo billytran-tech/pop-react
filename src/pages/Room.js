@@ -81,7 +81,7 @@ export default function Room() {
             <div className="w-100 d-flex flex-row custom-margin">
                 <Sidebar />
 
-                <div className="m-auto d-flex flex-column">
+                <div className="m-auto d-flex flex-column pe-xxl-124">
                     <Arena />
 
                     <Interface />

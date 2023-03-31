@@ -11,7 +11,7 @@ function ChatBox({ chatRoomClient, messages }) {
 
     const [userHandle, setUserHandle] = useState();
     const [showEdit, setShowEdit] = useState(false);
-    const [boxHidden, setBoxHidden] = useState(false);
+    const [boxHidden, setBoxHidden] = useState(true);
 
     const getUserHandle = async () => {
         if (!loggedIn) return;
