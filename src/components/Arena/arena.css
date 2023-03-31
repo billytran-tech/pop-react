@@ -199,6 +199,8 @@
     font-size: 16px;
     line-height: 24px;
     display: flex;
+    justify-content: center;
+    white-space: nowrap;
     align-items: center;
     text-decoration-line: underline;
     text-transform: uppercase;
