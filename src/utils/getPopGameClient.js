@@ -17,11 +17,13 @@ import {
     setBalloonPrice,
     setBettingEndsAt,
     setWinningPlayer,
+    setWinningName,
     setWinningWallet,
 } from "../store/slices/appSlice";
 import { setSessionId, setCredits } from "../store/slices/accountSlice";
 import store from "../store/store";
 import creditService from "../services/credit.service";
+import userService from "../services/user.service.js";
 import { poppingAudio, firingAudio, winningAudio } from "../data/audios.js";
 
 let popGameClient;
@@ -245,11 +247,21 @@ const getPopGameClient = dispatch => {
                     if (change.field === "winningPlayer") {
                         setTimeout(() => {
                             dispatch(setWinningPlayer(change.value));
-                            winningAudio.volume = store.getState().app.soundVolume / 100;
-                            const winningAudioPromise = winningAudio.play();
-                            if (winningAudioPromise) {
-                                winningAudioPromise.catch(e => {}).then(() => {});
-                            }
+
+                            if (!change.value) return;
+
+                            userService.getProfileByWallet(change.value).then(res => {
+                                const profile = res.data.userProfile.user.userProfile;
+                                if (!profile) return;
+
+                                dispatch(setWinningName(profile.name));
+
+                                winningAudio.volume = store.getState().app.soundVolume / 100;
+                                const winningAudioPromise = winningAudio.play();
+                                if (winningAudioPromise) {
+                                    winningAudioPromise.catch(e => {}).then(() => {});
+                                }
+                            });
                         }, 2000);
                     }
 

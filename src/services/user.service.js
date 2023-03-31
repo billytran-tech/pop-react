@@ -5,8 +5,12 @@ class UserService {
         return createHttp().get("/me");
     }
 
-    getProfileByWallet() {
+    getMyProfile() {
         return createHttp().get("/myProfile");
+    }
+
+    getProfileByWallet(wallet) {
+        return createHttp().get(`/profileByWallet?wallet=${wallet}`);
     }
 
     getProfileByUserName(name) {
