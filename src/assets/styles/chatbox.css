@@ -109,7 +109,7 @@
     width: 25px;
     height: 25px;
 
-    background: url("../img/solana_image_transparent.png");
+    background: url("../img/solana_image_transparent.webp");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -264,7 +264,7 @@
 }
 
 .edit-image {
-    background: url("../img/edit-2.png");
+    background: url("../img/edit-2.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -276,7 +276,7 @@
 }
 
 .check-image {
-    background: url("../img/check.png");
+    background: url("../img/check.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

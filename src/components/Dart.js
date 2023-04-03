@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Phaser from "phaser";
 import { ItemPositionFeed } from "../utils/ItemPositionFeed";
-import arrow from "../assets/img/arrow.png";
+import arrow from "../assets/img/arrow.webp";
 
 function Dart({ dart, coordinates }) {
     const [motionStarted, setMotionStarted] = useState();
