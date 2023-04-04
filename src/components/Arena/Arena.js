@@ -5,7 +5,7 @@ import Ballista from "../Ballista";
 import Dart from "../Dart";
 import balloonAssets from "../../data/balloons";
 import "./arena.css";
-import winnerImg from "../../assets/img/winner.png";
+import winnerImg from "../../assets/img/winner.webp";
 
 export default function Arena() {
     const sessionId = useSelector(state => state.account.sessionId);

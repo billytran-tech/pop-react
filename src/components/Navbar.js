@@ -4,8 +4,8 @@ import { LAMPORTS_PER_SOL, PublicKey, Transaction, SystemProgram } from "@solana
 import logger from "loglevel";
 import { capitalize } from "lodash";
 import loadingImage from "../assets/img/loading_wheel.gif";
-import confirmedImage from "../assets/img/black_check.png";
-import hamburger from "../assets/img/hamburger.png";
+import confirmedImage from "../assets/img/black_check.webp";
+import hamburger from "../assets/img/hamburger.webp";
 import profileImage from "../assets/img/profile.svg";
 import speakerImage from "../assets/img/speaker.svg";
 import balanceService from "../services/balance.service";

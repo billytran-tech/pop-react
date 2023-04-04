@@ -29,7 +29,7 @@ export default function Profile(props) {
 
             setThisName(profile.name);
             setUserName(profile.name);
-            setAffiliateLink(`${window.location.origin}/${profile.name}`);
+            setAffiliateLink(`${window.location.origin}?affiliate=${profile.name}`);
             setBalloonsBought(profile.balloonsBought);
             setGamesWon(profile.gamesWon);
         });
@@ -147,17 +147,17 @@ export default function Profile(props) {
                 </form>
 
                 {saving && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto" disabled>
+                    <button type="button" className="btn connect-btn text-white text-center mx-auto w-25" disabled>
                         <CircularProgress style={{ color: "white" }} />
                     </button>
                 )}
                 {!saving && !canSave() && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto" disabled>
+                    <button type="button" className="btn connect-btn text-white text-center mx-auto w-25" disabled>
                         Save
                     </button>
                 )}
                 {!saving && canSave() && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto" onClick={saveUserProfile}>
+                    <button type="button" className="btn connect-btn text-white text-center mx-auto w-25" onClick={saveUserProfile}>
                         Save
                     </button>
                 )}

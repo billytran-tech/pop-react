@@ -27,6 +27,7 @@ function App() {
     const appRef = useRef();
     const dispatch = useDispatch();
     const { disconnect } = useWallet();
+    const searchParams = new URLSearchParams(document.location.search);
 
     const musicVolume = useSelector(state => state.app.musicVolume);
     const wallet = useSelector(state => state.account.wallet);
@@ -110,7 +111,7 @@ function App() {
     }, [wallet?.publicKey, loggedIn, wallet?.disconnecting]);
 
     useEffect(() => {
-        const affiliateCode = window.location.pathname.substring(1);
+        const affiliateCode = searchParams.get("affiliate");
         if (affiliateCode) {
             localStorage.setItem("AffiliateCode", affiliateCode);
         }
