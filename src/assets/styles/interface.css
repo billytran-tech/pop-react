@@ -414,43 +414,43 @@ html {
 }
 
 .balloon-counter-number .robot-balloon {
-    background-image: url("../img/balloons/robot_static.png");
+    background-image: url("../img/balloons/robot_static.webp");
 }
 
 .balloon-counter-number .gradient-balloon {
-    background-image: url("../img/balloons/gradient_static.png");
+    background-image: url("../img/balloons/gradient_static.webp");
 }
 
 .balloon-counter-number .solana-balloon {
-    background-image: url("../img/balloons/solana_static.png");
+    background-image: url("../img/balloons/solana_static.webp");
 }
 
 .balloon-counter-number .yellow-balloon {
-    background-image: url("../img/balloons/yellow_static.png");
+    background-image: url("../img/balloons/yellow_static.webp");
 }
 
 .balloon-counter-number .blue-balloon {
-    background-image: url("../img/balloons/blue_static.png");
+    background-image: url("../img/balloons/blue_static.webp");
 }
 
 .balloon-counter-number .pink-balloon {
-    background-image: url("../img/balloons/pink_static.png");
+    background-image: url("../img/balloons/pink_static.webp");
 }
 
 .balloon-counter-number .purple-balloon {
-    background-image: url("../img/balloons/purple_static.png");
+    background-image: url("../img/balloons/purple_static.webp");
 }
 
 .balloon-counter-number .red-balloon {
-    background-image: url("../img/balloons/red_static.png");
+    background-image: url("../img/balloons/red_static.webp");
 }
 
 .balloon-counter-number .green-balloon {
-    background-image: url("../img/balloons/green_static.png");
+    background-image: url("../img/balloons/green_static.webp");
 }
 
 .balloon-counter-number .orange-balloon {
-    background-image: url("../img/balloons/orange_static.png");
+    background-image: url("../img/balloons/orange_static.webp");
 }
 
 .balloon-counter-number p {
@@ -503,7 +503,7 @@ html {
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
-    gap: 20px;
+    gap: 28px;
 
     position: absolute;
     width: 126px;
@@ -570,7 +570,7 @@ html {
 }
 
 .current-jackpot p {
-    height: 24px;
+    height: 30px;
 
     font-family: "Open Sans";
     font-style: normal;
@@ -594,9 +594,9 @@ html {
 }
 
 .current-jackpot div {
-    width: 30px;
-    height: 30px;
-    background: url("../img/solana_image_transparent.png");
+    width: 32px;
+    height: 32px;
+    background: url("../img/solana_image_transparent.webp");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
