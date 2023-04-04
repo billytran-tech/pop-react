@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { useParams } from "react-router-dom";
 import logger from "loglevel";
-import { setGameStarted } from "../store/slices/appSlice";
+import { setGameStarted, setPopRoomKey } from "../store/slices/appSlice";
 import { setCredits } from "../store/slices/accountSlice";
 import gameClient from "../utils/getPopGameClient";
 import PopChat from "../utils/PopChat";
@@ -14,6 +15,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "../App.css";
 
 export default function Room() {
+    const { roomKey } = useParams();
     const dispatch = useDispatch();
     const wallet = useSelector(state => state.account.wallet);
     const loggedIn = useSelector(state => state.account.loggedIn);
@@ -28,6 +30,12 @@ export default function Room() {
     const [chatHistory, setChatHistory] = useState([]);
 
     useEffect(() => {
+        if (!popRoomKey) {
+            dispatch(setPopRoomKey(roomKey));
+        }
+    }, []);
+
+    useEffect(() => {
         setMessages(popChat?.chatHistory);
     }, [chatHistory]);
 
@@ -35,7 +43,7 @@ export default function Room() {
         // Connect to the game room and the chat
         // Only if you're logged in (and by logged in all you have to do is select a wallet)
         if (loggedIn) {
-            gameClient.getPopGameClient(dispatch);
+            gameClient.getPopGameClient(popRoomKey, dispatch);
         }
 
         // This could probably be idempotent too

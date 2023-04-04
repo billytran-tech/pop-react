@@ -150,7 +150,7 @@ function App() {
                                 <Route path="/" element={<Home />} />
                                 <Route path="/signup" element={<SignUp />} />
                                 <Route path="/leaderboard" element={<Leaderboard />} />
-                                <Route path="/room/*" element={<Room />} />
+                                <Route path="/room/:roomKey" element={<Room />} />
                                 <Route path="/*" element={<Home />} />
                             </Routes>
                         </BrowserRouter>

@@ -104,7 +104,7 @@ export default function AudioSettings(props) {
                         </Stack>
 
                         <Stack>
-                            <button type="button" className="btn connect-btn text-white text-center mx-auto" onClick={handleSave}>
+                            <button type="button" className="btn connect-btn text-white text-center mx-auto w-25" onClick={handleSave}>
                                 OK
                             </button>
                         </Stack>
