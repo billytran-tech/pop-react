@@ -10,7 +10,7 @@ import { WalletAdapterNetwork } from "@solana/wallet-adapter-base";
 import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
 import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
 import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
-import { setLoggedIn, setCredits } from "./store/slices/accountSlice";
+import { setLoggedIn, setCredits, setWallet } from "./store/slices/accountSlice";
 import authService from "./services/auth.service";
 import creditService from "./services/credit.service";
 import userService from "./services/user.service";
@@ -70,13 +70,6 @@ function App() {
             dispatch(setLoggedIn(false));
             localStorage.removeItem("pop-access-token");
         }
-        if (localStorage.getItem("pop-access-token") && wallet?.disconnecting) {
-            dispatch(setLoggedIn(false));
-            if (!gameStarted) {
-                popRoomClient.leave();
-            }
-            localStorage.removeItem("pop-access-token");
-        }
 
         if (!loggedIn && wallet?.publicKey) {
             const message = new TextEncoder().encode("pop!012345678901234567890123456789");
@@ -107,7 +100,27 @@ function App() {
                 });
             });
         }
-    }, [wallet?.publicKey, loggedIn, wallet?.disconnecting]);
+    }, [wallet?.publicKey, loggedIn]);
+
+    useEffect(() => {
+        if (localStorage.getItem("pop-access-token") && wallet?.disconnecting) {
+            dispatch(setLoggedIn(false));
+            dispatch(
+                setWallet({
+                    publicKey: "",
+                    signMessage: "",
+                    signTransaction: "",
+                    connected: false,
+                    connecting: false,
+                    disconnecting: false,
+                }),
+            );
+            if (!gameStarted && popRoomClient) {
+                popRoomClient.leave();
+            }
+            localStorage.removeItem("pop-access-token");
+        }
+    }, [wallet?.disconnecting]);
 
     useEffect(() => {
         const affiliateCode = window.location.pathname.substring(1);
