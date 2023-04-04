@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 export const appSlice = createSlice({
     name: "app",
     initialState: {
-        musicVolume: 50,
+        musicVolume: 20,
         soundVolume: 50,
         players: {},
         balloons: {},
@@ -15,7 +15,7 @@ export const appSlice = createSlice({
             bottomLeftCorner: 0,
         },
         popRoomClient: null,
-        popRoomKey: "pop_0_1a",
+        popRoomKey: "",
         gameState: "purgatory",
         balloonPrice: 0,
         bettingEndsAt: 0,

@@ -1,15 +1,21 @@
 import { useState, useEffect } from "react";
+import { useDispatch } from "react-redux";
 import "../App.css";
 import "../assets/styles/leaderboard.css";
 import MainLayout from "../layouts/MainLayout";
 import userService from "../services/user.service";
 import { trim } from "../utils/trim";
+import { setPopRoomKey } from "../store/slices/appSlice";
 
 export default function Leaderboard() {
+    const dispatch = useDispatch();
+
     const [board, setBoard] = useState(0);
     const [players, setPlayers] = useState([]);
 
     useEffect(() => {
+        dispatch(setPopRoomKey(""));
+
         userService
             .getAllUsers()
             .then(res => {

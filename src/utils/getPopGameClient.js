@@ -19,6 +19,7 @@ import {
     setWinningPlayer,
     setWinningName,
     setWinningWallet,
+    setGameStarted,
 } from "../store/slices/appSlice";
 import { setSessionId, setCredits } from "../store/slices/accountSlice";
 import store from "../store/store";
@@ -51,12 +52,14 @@ const refreshWinnerBalance = (winnerPubkey, dispatch) => {
 // Place to put colyseus client build up stuff?
 // A lot of this stuff needs to be collapsed into common objects just
 // to make things easier to reason about
-const getPopGameClient = dispatch => {
+const getPopGameClient = (popRoomKey, dispatch) => {
+    if (!popRoomKey) return;
+
     const gameClient = getGameClient();
 
     // Check what room we're already connected to
-    if (joiningGame || popRoom?.name === store.getState().app.popRoomKey) {
-        console.log("Already joining a game or connected to", store.getState().app.popRoomKey);
+    if (joiningGame || popRoom?.name === popRoomKey) {
+        console.log("Already joining a game or connected to", popRoomKey);
 
         return;
     }
@@ -66,11 +69,11 @@ const getPopGameClient = dispatch => {
 
     // Attempt to join the game here
     gameClient
-        .joinOrCreate(store.getState().app.popRoomKey, { accessToken })
+        .joinOrCreate(popRoomKey, { accessToken })
         .then(room_instance => {
             const room = room_instance;
 
-            logger.debug(`Joining New Room ${store.getState().app.popRoomKey}`);
+            logger.debug(`Joining New Room ${popRoomKey}`);
 
             popRoom = room;
             dispatch(setPopRoomClient(popRoom));
@@ -90,6 +93,7 @@ const getPopGameClient = dispatch => {
 
                 const firingAudioClone = firingAudio.cloneNode(true);
                 firingAudioClone.volume = store.getState().app.soundVolume / 100;
+                firingAudioClone.muted = store.getState().app.popRoomKey !== popRoom?.name;
                 firingAudioClone.addEventListener(
                     "ended",
                     ev => {
@@ -210,6 +214,7 @@ const getPopGameClient = dispatch => {
                                 // Play a random popping sound from the popping sounds arrays
                                 const poppingAudioClone = poppingAudio.cloneNode(true);
                                 poppingAudioClone.volume = store.getState().app.soundVolume / 100;
+                                poppingAudioClone.muted = store.getState().app.popRoomKey !== popRoom?.name;
                                 poppingAudioClone.addEventListener(
                                     "ended",
                                     ev => {
@@ -257,6 +262,7 @@ const getPopGameClient = dispatch => {
                                 dispatch(setWinningName(profile.name));
 
                                 winningAudio.volume = store.getState().app.soundVolume / 100;
+                                winningAudio.muted = store.getState().app.popRoomKey !== popRoom?.name;
                                 const winningAudioPromise = winningAudio.play();
                                 if (winningAudioPromise) {
                                     winningAudioPromise.catch(e => {}).then(() => {});
@@ -301,6 +307,7 @@ const getPopGameClient = dispatch => {
                 console.log("Received winning message");
                 refreshWinnerBalance(winnerWallet, dispatch);
                 dispatch(setWinningWallet({ winnerWallet, newCreditBalance }));
+                dispatch(setGameStarted(false));
             });
 
             room.onMessage("update-balance", msg => {

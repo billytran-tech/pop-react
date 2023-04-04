@@ -1,18 +1,23 @@
-import "../assets/styles/interface.css";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { Modal } from "react-bootstrap";
+import { LAMPORTS_PER_SOL } from "@solana/web3.js";
+import "../App.css";
+import "../assets/styles/interface.css";
 
 const maxBalloonCount = 20;
 
 function Interface() {
-    const sessionId = useSelector(state => state.account.sessionId);
     const players = useSelector(state => state.app.players);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
     const gameState = useSelector(state => state.app.gameState);
     const balloonPrice = useSelector(state => state.app.balloonPrice);
+    const sessionId = useSelector(state => state.account.sessionId);
+    const credits = useSelector(state => state.account.credits);
     const player = players[sessionId];
     const [balloonCount, setBalloonCount] = useState(5);
     const [playerBalloonColor, setPlayerBalloonColor] = useState();
+    const [promptShow, setPromptShow] = useState(false);
 
     const onRemoveClick = () => {
         if (!(balloonCount > 0)) return;
@@ -41,6 +46,10 @@ function Interface() {
     };
 
     const onConfirm = () => {
+        if (balloonPrice * balloonCount > credits / LAMPORTS_PER_SOL) {
+            setPromptShow(true);
+            return;
+        }
         const authToken = localStorage.getItem("pop-access-token");
         popRoomClient.send("buy-balloons", { balloonCount, authToken });
     };
@@ -153,6 +162,21 @@ function Interface() {
                     </div>
                 </div>
             </div>
+
+            <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
+                <div className="prompt-container d-flex flex-column align-items-center">
+                    <span className="fw-bold text-white h5">You have no enough credit.</span>
+                    <button
+                        type="button"
+                        className="btn w-50 confirm-btn text-white text-center"
+                        onClick={() => {
+                            setPromptShow(false);
+                        }}
+                    >
+                        OK
+                    </button>
+                </div>
+            </Modal>
         </div>
     );
 }

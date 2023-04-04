@@ -35,6 +35,10 @@ export default function Home() {
     const [promptShow, setPromptShow] = useState(false);
 
     useEffect(() => {
+        dispatch(setPopRoomKey(""));
+    }, []);
+
+    useEffect(() => {
         if (!board) {
             const temp = document.getElementById("panel");
             setBoard(temp);
