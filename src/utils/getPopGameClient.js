@@ -26,6 +26,7 @@ import store from "../store/store";
 import creditService from "../services/credit.service";
 import userService from "../services/user.service.js";
 import { poppingAudio, firingAudio, winningAudio } from "../data/audios.js";
+import { ROOM_FULL_FILLED_ERROR } from "../data/errors.js";
 
 let popGameClient;
 let joiningGame = false;
@@ -320,6 +321,13 @@ const getPopGameClient = (popRoomKey, dispatch) => {
             room.onLeave((client, consented) => {
                 console.log("Leaving Room");
             });
+        })
+        .catch(reason => {
+            if (reason === ROOM_FULL_FILLED_ERROR) {
+                console.error(`Could not join to the room because already full-filled max clients count`);
+            }
+            console.error(reason);
+            dispatch(setGameStarted(false));
         })
         .finally(() => {
             logger.debug(`Set joining room to false`);
