@@ -130,6 +130,8 @@ import gradientPoppingBalloonFrame8 from "../assets/img/balloons/popping/gradien
 import gradientPoppingBalloonFrame9 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_9.webp";
 import gradientPoppingBalloonFrame10 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_10.webp";
 
+import blankBalloon from "../assets/img/balloons/blank.png";
+
 const redBalloon = {
     static: redBalloonStatic,
     img: redBalloonImage,
@@ -311,4 +313,5 @@ export default {
     robotBalloon,
     solanaBalloon,
     gradientBalloon,
+    blankBalloon,
 };

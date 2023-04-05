@@ -1,28 +1,59 @@
-import { useEffect, useRef, useState } from "react";
-import { useSelector } from "react-redux";
+import { useState, useEffect, useRef } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import Balloon from "../Balloon";
 import Ballista from "../Ballista";
 import Dart from "../Dart";
 import balloonAssets from "../../data/balloons";
+import gameClient from "../../utils/getPopGameClient";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 
+const colors = ["blank", "red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
+
 export default function Arena() {
+    const gameStartsAtInterval = useRef();
+    const canvasRef = useRef();
+    const balloonsRef = useRef([]);
+    const dispatch = useDispatch();
+
+    const wallet = useSelector(state => state.account.wallet);
+    const loggedIn = useSelector(state => state.account.loggedIn);
     const sessionId = useSelector(state => state.account.sessionId);
     const players = useSelector(state => state.app.players);
     const balloons = useSelector(state => state.app.balloons);
     const darts = useSelector(state => state.app.darts);
     const ballistas = useSelector(state => state.app.ballistas);
+    const popRoomKey = useSelector(state => state.app.popRoomKey);
     const gameState = useSelector(state => state.app.gameState);
     const balloonPrice = useSelector(state => state.app.balloonPrice);
     const bettingEndsAt = useSelector(state => state.app.bettingEndsAt);
+    const gameStarted = useSelector(state => state.app.gameStarted);
     const winningPlayer = useSelector(state => state.app.winningPlayer);
     const winningName = useSelector(state => state.app.winningName);
     const player = players[sessionId];
+
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
     const [roundStartsIn, setRoundStartsIn] = useState();
-    const gameStartsAtInterval = useRef();
+    const [canvasSide, setCanvasSide] = useState();
+    const [canvasData, setCanvasData] = useState({});
+    const [requestIds, setRequestIds] = useState({});
+    const [prevBalloons, setPrevBalloons] = useState({});
+
+    useEffect(() => {
+        setCanvasSide(window.innerWidth >= 1200 ? 935 : 725);
+        window.onresize = () => {
+            setCanvasSide(window.innerWidth >= 1200 ? 935 : 725);
+        };
+    }, []);
+
+    useEffect(() => {
+        // Connect to the game room and the chat
+        // Only if you're logged in (and by logged in all you have to do is select a wallet)
+        if (loggedIn) {
+            gameClient.getPopGameClient(popRoomKey, dispatch, setPrevBalloons);
+        }
+    }, [wallet?.publicKey, popRoomKey, loggedIn, wallet?.disconnecting, gameState]);
 
     useEffect(() => {
         if (!board) {
@@ -109,8 +140,108 @@ export default function Arena() {
     const playersGroup1 = playersAry.filter((_, index) => index % 2 === 0);
     const playersGroup2 = playersAry.filter((_, index) => index % 2 === 1);
 
+    const getBalloonImage = color => {
+        return color === "red"
+            ? balloonAssets.redBalloon.static
+            : color === "blue"
+            ? balloonAssets.blueBalloon.static
+            : color === "pink"
+            ? balloonAssets.pinkBalloon.static
+            : color === "yellow"
+            ? balloonAssets.yellowBalloon.static
+            : color === "purple"
+            ? balloonAssets.purpleBalloon.static
+            : color === "green"
+            ? balloonAssets.greenBalloon.static
+            : color === "orange"
+            ? balloonAssets.orangeBalloon.static
+            : color === "robot"
+            ? balloonAssets.robotBalloon.static
+            : color === "gradient"
+            ? balloonAssets.gradientBalloon.static
+            : color === "solana"
+            ? balloonAssets.solanaBalloon.static
+            : balloonAssets.blankBalloon;
+    };
+
+    const handleImageLoad = index => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 38;
+        canvas.height = 50;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(balloonsRef.current[index], 0, 0);
+        setCanvasData(canvasData => {
+            return { ...canvasData, [colors[index]]: canvas };
+        });
+    };
+
+    const render = (balloon, prevBalloon, repeat) => {
+        if (!canvasRef.current || !prevBalloon) return;
+
+        const ctx = canvasRef.current.getContext("2d");
+
+        ctx.drawImage(canvasData.blank, prevBalloon.x - 19, prevBalloon.y - 25);
+        prevBalloon.x = Math.round(prevBalloon.x + prevBalloon.dx);
+        prevBalloon.y = Math.round(prevBalloon.y + prevBalloon.dy);
+        ctx.drawImage(canvasData[balloon.color], prevBalloon.x - 19, prevBalloon.y - 25);
+
+        if (prevBalloon.x > balloon.x || prevBalloon.y > balloon.y || (repeat && !requestIds[balloon.label])) {
+            ctx.drawImage(canvasData.blank, prevBalloon.x - 19, prevBalloon.y - 25);
+            cancelAnimationFrame(requestIds[balloon.label]);
+            setRequestIds(requestIds => {
+                delete requestIds[balloon.label];
+                return {
+                    ...requestIds,
+                };
+            });
+        } else {
+            const requestId = requestAnimationFrame(() => {
+                render(balloon, prevBalloon, true);
+            });
+            setRequestIds(requestIds => {
+                return {
+                    ...requestIds,
+                    [balloon.label]: requestId,
+                };
+            });
+        }
+    };
+
+    useEffect(() => {
+        if (!canvasRef.current) return;
+
+        canvasRef.current.width = canvasRef.current.width;
+        Object.values(balloons).forEach(balloon => {
+            if (balloon.balloonState === "unpopped") {
+                if (requestIds[balloon.label]) {
+                    cancelAnimationFrame(requestIds[balloon.label]);
+                    setRequestIds(requestIds => {
+                        delete requestIds[balloon.label];
+                        return {
+                            ...requestIds,
+                        };
+                    });
+                }
+                render(balloon, prevBalloons[balloon.label], false);
+            }
+        });
+    }, [balloons]);
+
     return (
         <div className="arena">
+            <div className="d-none">
+                {colors.map((color, i) => (
+                    <img
+                        key={color}
+                        ref={el => (balloonsRef.current[i] = el)}
+                        src={getBalloonImage(color)}
+                        onLoad={() => {
+                            handleImageLoad(i);
+                        }}
+                    />
+                ))}
+            </div>
+
             <div id="board" className="position-relative">
                 {gameState === "betting" && (
                     <div className="m-auto betting-board">
@@ -251,10 +382,11 @@ export default function Arena() {
                     </div>
                 )}
 
+                {!winningPlayer && <canvas ref={canvasRef} width={canvasSide} height={canvasSide} className="position-absolute top-0 left-0" />}
                 {!winningPlayer &&
                     balloons &&
                     Object.values(balloons).map(balloon => {
-                        return balloon.balloonState === "popped" ? <></> : <Balloon balloon={balloon} />;
+                        return balloon.balloonState === "popping" ? <Balloon balloon={balloon} /> : <></>;
                     })}
 
                 {!winningPlayer &&

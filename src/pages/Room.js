@@ -4,7 +4,6 @@ import { useParams } from "react-router-dom";
 import logger from "loglevel";
 import { setGameStarted, setPopRoomKey } from "../store/slices/appSlice";
 import { setCredits } from "../store/slices/accountSlice";
-import gameClient from "../utils/getPopGameClient";
 import PopChat from "../utils/PopChat";
 import MainLayout from "../layouts/MainLayout";
 import Sidebar from "../components/Sidebar/Sidebar";
@@ -40,12 +39,6 @@ export default function Room() {
     }, [chatHistory]);
 
     useEffect(() => {
-        // Connect to the game room and the chat
-        // Only if you're logged in (and by logged in all you have to do is select a wallet)
-        if (loggedIn) {
-            gameClient.getPopGameClient(popRoomKey, dispatch);
-        }
-
         // This could probably be idempotent too
         if (!popChat && loggedIn) {
             const newPopChat = new PopChat(wallet?.publicKey);
