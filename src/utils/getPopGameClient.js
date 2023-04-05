@@ -52,7 +52,7 @@ const refreshWinnerBalance = (winnerPubkey, dispatch) => {
 // Place to put colyseus client build up stuff?
 // A lot of this stuff needs to be collapsed into common objects just
 // to make things easier to reason about
-const getPopGameClient = (popRoomKey, dispatch, setPrevBalloons) => {
+const getPopGameClient = (popRoomKey, dispatch) => {
     if (!popRoomKey) return;
 
     const gameClient = getGameClient();
@@ -189,14 +189,6 @@ const getPopGameClient = (popRoomKey, dispatch, setPrevBalloons) => {
 
             // Set up Balloon Stuff
             room.state.balloons.onAdd = (balloon, sessionId) => {
-                const newValue = { x: balloon.x, y: balloon.y, dx: 0, dy: 0 };
-                setPrevBalloons(prevBalloons => {
-                    return {
-                        ...prevBalloons,
-                        [balloon.label]: newValue,
-                    };
-                });
-
                 const newBalloon = {
                     ...balloon,
                     balloonState: translateBalloonState[balloon.balloonState],
@@ -208,15 +200,6 @@ const getPopGameClient = (popRoomKey, dispatch, setPrevBalloons) => {
                 // Register the on changes
                 balloon.onChange = changes => {
                     const currentValue = Object.assign({}, store.getState().app.balloons[balloon.label]);
-
-                    const prevValue = { x: currentValue.x, y: currentValue.y, dx: (balloon.x - currentValue.x) / 10, dy: (balloon.y - currentValue.y) / 10 };
-                    setPrevBalloons(prevBalloons => {
-                        return {
-                            ...prevBalloons,
-                            [balloon.label]: prevValue,
-                        };
-                    });
-
                     currentValue.x = balloon.x;
                     currentValue.y = balloon.y;
 

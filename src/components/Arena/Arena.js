@@ -8,7 +8,7 @@ import gameClient from "../../utils/getPopGameClient";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 
-const colors = ["blank", "red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
+const colors = ["red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
 
 export default function Arena() {
     const gameStartsAtInterval = useRef();
@@ -35,14 +35,12 @@ export default function Arena() {
     const [windowSize, setWindowSize] = useState();
     const [roundStartsIn, setRoundStartsIn] = useState();
     const [canvasData, setCanvasData] = useState({});
-    const [requestIds, setRequestIds] = useState({});
-    const [prevBalloons, setPrevBalloons] = useState({});
 
     useEffect(() => {
         // Connect to the game room and the chat
         // Only if you're logged in (and by logged in all you have to do is select a wallet)
         if (loggedIn) {
-            gameClient.getPopGameClient(popRoomKey, dispatch, setPrevBalloons);
+            gameClient.getPopGameClient(popRoomKey, dispatch);
         }
     }, [wallet?.publicKey, popRoomKey, loggedIn, wallet?.disconnecting, gameState]);
 
@@ -150,9 +148,7 @@ export default function Arena() {
             ? balloonAssets.robotBalloon.static
             : color === "gradient"
             ? balloonAssets.gradientBalloon.static
-            : color === "solana"
-            ? balloonAssets.solanaBalloon.static
-            : balloonAssets.blankBalloon;
+            : balloonAssets.solanaBalloon.static;
     };
 
     const handleImageLoad = index => {
@@ -166,67 +162,15 @@ export default function Arena() {
         });
     };
 
-    const render = (balloon, prevBalloon, repeat) => {
-        if (!canvasRef.current || !prevBalloon) return;
-
-        const ctx = canvasRef.current.getContext("2d");
-
-        if (repeat && !requestIds[balloon.label]) {
-            ctx.drawImage(canvasData.blank, prevBalloon.x - 19, prevBalloon.y - 25);
-            setRequestIds(requestIds => {
-                delete requestIds[balloon.label];
-                return {
-                    ...requestIds,
-                };
-            });
-            return;
-        }
-
-        ctx.drawImage(canvasData.blank, prevBalloon.x - 19, prevBalloon.y - 25);
-        prevBalloon.x = Math.round(prevBalloon.x + prevBalloon.dx);
-        prevBalloon.y = Math.round(prevBalloon.y + prevBalloon.dy);
-        ctx.drawImage(canvasData[balloon.color], prevBalloon.x - 19, prevBalloon.y - 25);
-
-        if (prevBalloon.x >= balloon.x || prevBalloon.y >= balloon.y) {
-            ctx.drawImage(canvasData.blank, prevBalloon.x - 19, prevBalloon.y - 25);
-            cancelAnimationFrame(requestIds[balloon.label]);
-            setRequestIds(requestIds => {
-                delete requestIds[balloon.label];
-                return {
-                    ...requestIds,
-                };
-            });
-        } else {
-            setTimeout(() => {
-                const requestId = requestAnimationFrame(() => {
-                    render(balloon, prevBalloon, true);
-                });
-                setRequestIds(requestIds => {
-                    return {
-                        ...requestIds,
-                        [balloon.label]: requestId,
-                    };
-                });
-            }, 17);
-        }
-    };
-
     useEffect(() => {
         if (!canvasRef.current) return;
 
+        const ctx = canvasRef.current.getContext("2d");
         canvasRef.current.width = canvasRef.current.width;
+
         Object.values(balloons).forEach(balloon => {
             if (balloon.balloonState === "unpopped") {
-                if (requestIds[balloon.label]) {
-                    cancelAnimationFrame(requestIds[balloon.label]);
-                    setRequestIds(requestIds => {
-                        delete requestIds[balloon.label];
-                        return {
-                            ...requestIds,
-                        };
-                    });
-                }
-                render(balloon, prevBalloons[balloon.label], false);
+                ctx.drawImage(canvasData[balloon.color], balloon.x - 19, balloon.y - 25);
             }
         });
     }, [balloons]);
