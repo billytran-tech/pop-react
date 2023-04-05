@@ -5,7 +5,7 @@ import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import "../App.css";
 import "../assets/styles/interface.css";
 
-const maxBalloonCount = 20;
+const maxBalloonCount = 10;
 
 function Interface() {
     const players = useSelector(state => state.app.players);
@@ -86,7 +86,7 @@ function Interface() {
                                     <p>+5</p>
                                 </div>
 
-                                <div
+                                {/* <div
                                     className="add-balloons-ten"
                                     onClick={() => {
                                         for (let i = 0; i < 10; i++) {
@@ -101,7 +101,7 @@ function Interface() {
                                     }}
                                 >
                                     <p>+10</p>
-                                </div>
+                                </div> */}
                             </div>
 
                             <div
