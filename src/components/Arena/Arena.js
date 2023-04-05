@@ -27,7 +27,6 @@ export default function Arena() {
     const gameState = useSelector(state => state.app.gameState);
     const balloonPrice = useSelector(state => state.app.balloonPrice);
     const bettingEndsAt = useSelector(state => state.app.bettingEndsAt);
-    const gameStarted = useSelector(state => state.app.gameStarted);
     const winningPlayer = useSelector(state => state.app.winningPlayer);
     const winningName = useSelector(state => state.app.winningName);
     const player = players[sessionId];
@@ -35,17 +34,9 @@ export default function Arena() {
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
     const [roundStartsIn, setRoundStartsIn] = useState();
-    const [canvasSide, setCanvasSide] = useState();
     const [canvasData, setCanvasData] = useState({});
     const [requestIds, setRequestIds] = useState({});
     const [prevBalloons, setPrevBalloons] = useState({});
-
-    useEffect(() => {
-        setCanvasSide(window.innerWidth >= 1200 ? 935 : 725);
-        window.onresize = () => {
-            setCanvasSide(window.innerWidth >= 1200 ? 935 : 725);
-        };
-    }, []);
 
     useEffect(() => {
         // Connect to the game room and the chat
@@ -382,7 +373,7 @@ export default function Arena() {
                     </div>
                 )}
 
-                {!winningPlayer && <canvas ref={canvasRef} width={canvasSide} height={canvasSide} className="position-absolute top-0 left-0" />}
+                {!winningPlayer && <canvas ref={canvasRef} width={935} height={935} className="position-absolute top-0 left-0" />}
                 {!winningPlayer &&
                     balloons &&
                     Object.values(balloons).map(balloon => {
