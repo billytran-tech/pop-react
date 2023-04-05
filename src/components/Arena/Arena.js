@@ -27,7 +27,6 @@ export default function Arena() {
     const gameState = useSelector(state => state.app.gameState);
     const balloonPrice = useSelector(state => state.app.balloonPrice);
     const bettingEndsAt = useSelector(state => state.app.bettingEndsAt);
-    const gameStarted = useSelector(state => state.app.gameStarted);
     const winningPlayer = useSelector(state => state.app.winningPlayer);
     const winningName = useSelector(state => state.app.winningName);
     const player = players[sessionId];
@@ -35,17 +34,9 @@ export default function Arena() {
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
     const [roundStartsIn, setRoundStartsIn] = useState();
-    const [canvasSide, setCanvasSide] = useState();
     const [canvasData, setCanvasData] = useState({});
     const [requestIds, setRequestIds] = useState({});
     const [prevBalloons, setPrevBalloons] = useState({});
-
-    useEffect(() => {
-        setCanvasSide(window.innerWidth >= 1200 ? 935 : 725);
-        window.onresize = () => {
-            setCanvasSide(window.innerWidth >= 1200 ? 935 : 725);
-        };
-    }, []);
 
     useEffect(() => {
         // Connect to the game room and the chat
@@ -180,12 +171,23 @@ export default function Arena() {
 
         const ctx = canvasRef.current.getContext("2d");
 
+        if (repeat && !requestIds[balloon.label]) {
+            ctx.drawImage(canvasData.blank, prevBalloon.x - 19, prevBalloon.y - 25);
+            setRequestIds(requestIds => {
+                delete requestIds[balloon.label];
+                return {
+                    ...requestIds,
+                };
+            });
+            return;
+        }
+
         ctx.drawImage(canvasData.blank, prevBalloon.x - 19, prevBalloon.y - 25);
         prevBalloon.x = Math.round(prevBalloon.x + prevBalloon.dx);
         prevBalloon.y = Math.round(prevBalloon.y + prevBalloon.dy);
         ctx.drawImage(canvasData[balloon.color], prevBalloon.x - 19, prevBalloon.y - 25);
 
-        if (prevBalloon.x > balloon.x || prevBalloon.y > balloon.y || (repeat && !requestIds[balloon.label])) {
+        if (prevBalloon.x >= balloon.x || prevBalloon.y >= balloon.y) {
             ctx.drawImage(canvasData.blank, prevBalloon.x - 19, prevBalloon.y - 25);
             cancelAnimationFrame(requestIds[balloon.label]);
             setRequestIds(requestIds => {
@@ -195,15 +197,17 @@ export default function Arena() {
                 };
             });
         } else {
-            const requestId = requestAnimationFrame(() => {
-                render(balloon, prevBalloon, true);
-            });
-            setRequestIds(requestIds => {
-                return {
-                    ...requestIds,
-                    [balloon.label]: requestId,
-                };
-            });
+            setTimeout(() => {
+                const requestId = requestAnimationFrame(() => {
+                    render(balloon, prevBalloon, true);
+                });
+                setRequestIds(requestIds => {
+                    return {
+                        ...requestIds,
+                        [balloon.label]: requestId,
+                    };
+                });
+            }, 17);
         }
     };
 
@@ -382,7 +386,7 @@ export default function Arena() {
                     </div>
                 )}
 
-                {!winningPlayer && <canvas ref={canvasRef} width={canvasSide} height={canvasSide} className="position-absolute top-0 left-0" />}
+                {!winningPlayer && <canvas ref={canvasRef} width={935} height={935} className="position-absolute top-0 left-0" />}
                 {!winningPlayer &&
                     balloons &&
                     Object.values(balloons).map(balloon => {

@@ -24,21 +24,6 @@
     padding: 0 !important;
 }
 
-@media (max-width: 1199px) {
-    #board {
-        width: 725px;
-        height: 725px;
-        margin: 0 auto;
-    }
-
-    .betting-board {
-        z-index: 999;
-        position: absolute;
-        top: -13px;
-        left: -33px;
-    }
-}
-
 #test {
     width: 25px;
     height: 25px;
