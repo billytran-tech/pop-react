@@ -171,12 +171,23 @@ export default function Arena() {
 
         const ctx = canvasRef.current.getContext("2d");
 
+        if (repeat && !requestIds[balloon.label]) {
+            ctx.drawImage(canvasData.blank, prevBalloon.x - 19, prevBalloon.y - 25);
+            setRequestIds(requestIds => {
+                delete requestIds[balloon.label];
+                return {
+                    ...requestIds,
+                };
+            });
+            return;
+        }
+
         ctx.drawImage(canvasData.blank, prevBalloon.x - 19, prevBalloon.y - 25);
         prevBalloon.x = Math.round(prevBalloon.x + prevBalloon.dx);
         prevBalloon.y = Math.round(prevBalloon.y + prevBalloon.dy);
         ctx.drawImage(canvasData[balloon.color], prevBalloon.x - 19, prevBalloon.y - 25);
 
-        if (prevBalloon.x > balloon.x || prevBalloon.y > balloon.y || (repeat && !requestIds[balloon.label])) {
+        if (prevBalloon.x >= balloon.x || prevBalloon.y >= balloon.y) {
             ctx.drawImage(canvasData.blank, prevBalloon.x - 19, prevBalloon.y - 25);
             cancelAnimationFrame(requestIds[balloon.label]);
             setRequestIds(requestIds => {
@@ -186,15 +197,17 @@ export default function Arena() {
                 };
             });
         } else {
-            const requestId = requestAnimationFrame(() => {
-                render(balloon, prevBalloon, true);
-            });
-            setRequestIds(requestIds => {
-                return {
-                    ...requestIds,
-                    [balloon.label]: requestId,
-                };
-            });
+            setTimeout(() => {
+                const requestId = requestAnimationFrame(() => {
+                    render(balloon, prevBalloon, true);
+                });
+                setRequestIds(requestIds => {
+                    return {
+                        ...requestIds,
+                        [balloon.label]: requestId,
+                    };
+                });
+            }, 17);
         }
     };
 
