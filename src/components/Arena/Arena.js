@@ -42,7 +42,6 @@ export default function Arena() {
     const [canvasNum, setCanvasNum] = useState(0);
     const [prevBalloons, setPrevBalloons] = useState([]);
     const [prevDarts, setPrevDarts] = useState([]);
-    const [declared, setDeclared] = useState(false);
 
     useEffect(() => {
         const arr = [];
@@ -214,7 +213,6 @@ export default function Arena() {
 
     useEffect(() => {
         if (!gameStarted) {
-            setDeclared(false);
             Array.from(Array(canvasCount).keys()).forEach(i => {
                 render(i, balloons);
             });
@@ -233,11 +231,7 @@ export default function Arena() {
     useEffect(() => {
         if (Object.keys(winningWallet).length === 0) return;
         if (!prevBalloons[nextCanvasIndex()]) return;
-
         if (Object.keys(prevBalloons[nextCanvasIndex()]).length === 0) {
-            setTimeout(() => {
-                setDeclared(true);
-            }, 1000);
             return;
         }
 
@@ -427,13 +421,13 @@ export default function Arena() {
                     />
                 ))}
 
-                {!declared &&
+                {!winningPlayer &&
                     prevBalloons[canvasNum] &&
                     Object.values(prevBalloons[canvasNum]).map(balloon => {
                         return balloon.balloonState !== "unpopped" ? <Balloon balloon={balloon} /> : <></>;
                     })}
 
-                {!declared &&
+                {!winningPlayer &&
                     prevDarts[canvasNum] &&
                     Object.values(prevDarts[canvasNum]).map(dart => {
                         const coordinates = board.getBoundingClientRect();
