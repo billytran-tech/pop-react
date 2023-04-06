@@ -81,6 +81,7 @@ const getPopGameClient = (popRoomKey, dispatch) => {
             dispatch(setSessionId(room.sessionId));
             dispatch(setPlayers(room.state.players.values())); // reset players when join another room
             dispatch(setGameState(room.state.currentGameState));
+            dispatch(setWinningWallet({}));
 
             room.onStateChange.once(state => {
                 dispatch(setBettingEndsAt({ value: state.bettingEndsAt }));

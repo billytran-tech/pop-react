@@ -113,7 +113,7 @@ function Balloon({ balloon }) {
         }
     };
 
-    if (balloon.balloonState === "popping" && !animationStarted) {
+    if (balloon.balloonState !== "unpopped" && !animationStarted) {
         console.log("popping:", balloon.label);
         setAnimationStarted(true);
         requestAnimationFrame(runBalloonPopAnimation);
@@ -186,7 +186,7 @@ function Balloon({ balloon }) {
                     height: "102px",
                     translate: `${balloon.x - 50}px ${balloon.y - 43}px`,
                 }}
-                src={balloon.balloonState === "popping" ? getPoppingFrame(balloon.color, 1) : getBalloonImage(balloon)}
+                src={balloon.balloonState !== "unpopped" ? getPoppingFrame(balloon.color, 1) : getBalloonImage(balloon)}
             ></img>
         </div>
     );

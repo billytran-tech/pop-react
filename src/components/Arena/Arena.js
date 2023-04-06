@@ -5,6 +5,7 @@ import Ballista from "../Ballista";
 import Dart from "../Dart";
 import balloonAssets from "../../data/balloons";
 import gameClient from "../../utils/getPopGameClient";
+import { setWinningWallet } from "../../store/slices/appSlice";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 
@@ -29,6 +30,7 @@ export default function Arena() {
     const balloonPrice = useSelector(state => state.app.balloonPrice);
     const bettingEndsAt = useSelector(state => state.app.bettingEndsAt);
     const gameStarted = useSelector(state => state.app.gameStarted);
+    const winningWallet = useSelector(state => state.app.winningWallet);
     const winningPlayer = useSelector(state => state.app.winningPlayer);
     const winningName = useSelector(state => state.app.winningName);
     const player = players[sessionId];
@@ -40,6 +42,7 @@ export default function Arena() {
     const [canvasNum, setCanvasNum] = useState(0);
     const [prevBalloons, setPrevBalloons] = useState([]);
     const [prevDarts, setPrevDarts] = useState([]);
+    const [declared, setDeclared] = useState(false);
 
     useEffect(() => {
         const arr = [];
@@ -202,7 +205,14 @@ export default function Arena() {
     }, [canvasNum]);
 
     useEffect(() => {
+        if (gameState === "betting") {
+            dispatch(setWinningWallet({}));
+        }
+    }, [gameState]);
+
+    useEffect(() => {
         if (!gameStarted) {
+            setDeclared(false);
             Array.from(Array(canvasCount).keys()).forEach(i => {
                 render(i, balloons);
             });
@@ -218,9 +228,7 @@ export default function Arena() {
         setPrevDarts(currentDarts);
     }, [darts]);
 
-    useEffect(() => {
-        if (!winningPlayer) return;
-
+    const initialize = () => {
         Array.from(Array(canvasCount).keys()).forEach(i => {
             canvasRef.current[i].width = canvasRef.current[i].width;
         });
@@ -231,6 +239,28 @@ export default function Arena() {
         });
         setPrevBalloons(arr);
         setPrevDarts(arr);
+    };
+
+    useEffect(() => {
+        if (Object.keys(winningWallet).length === 0) return;
+        if (!prevBalloons[nextCanvasIndex()]) return;
+
+        if (Object.keys(prevBalloons[nextCanvasIndex()]).length === 0) {
+            setTimeout(() => {
+                setDeclared(true);
+                initialize();
+            }, 1000);
+            return;
+        }
+
+        const currentBalloons = prevBalloons.slice();
+        currentBalloons[prevCanvasIndex()] = {};
+        setPrevBalloons(currentBalloons);
+        setCanvasNum(nextCanvasIndex());
+    }, [winningWallet, canvasNum]);
+
+    useEffect(() => {
+        initialize();
     }, [winningPlayer]);
 
     return (
@@ -398,13 +428,13 @@ export default function Arena() {
                     />
                 ))}
 
-                {!winningPlayer &&
+                {!declared &&
                     prevBalloons[canvasNum] &&
                     Object.values(prevBalloons[canvasNum]).map(balloon => {
-                        return balloon.balloonState === "popping" ? <Balloon balloon={balloon} /> : <></>;
+                        return balloon.balloonState !== "unpopped" ? <Balloon balloon={balloon} /> : <></>;
                     })}
 
-                {!winningPlayer &&
+                {!declared &&
                     prevDarts[canvasNum] &&
                     Object.values(prevDarts[canvasNum]).map(dart => {
                         const coordinates = board.getBoundingClientRect();
