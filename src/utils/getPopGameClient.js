@@ -83,6 +83,7 @@ const getPopGameClient = (popRoomKey, dispatch) => {
             dispatch(setGameState(room.state.currentGameState));
             dispatch(setBalloons({}));
             dispatch(setDarts({}));
+            dispatch(setWinningWallet({}));
 
             room.onStateChange.once(state => {
                 dispatch(setBettingEndsAt({ value: state.bettingEndsAt }));
