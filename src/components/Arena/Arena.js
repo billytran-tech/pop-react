@@ -163,17 +163,21 @@ export default function Arena() {
     };
 
     useEffect(() => {
-        if (!canvasRef.current) return;
+        if (!canvasRef.current || !canvasData) return;
 
         const ctx = canvasRef.current.getContext("2d");
+        if (!ctx) return;
         canvasRef.current.width = canvasRef.current.width;
+
+        ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.width);
 
         Object.values(balloons).forEach(balloon => {
             if (balloon.balloonState === "unpopped") {
+                if (!canvasData[balloon?.color]) return;
                 ctx.drawImage(canvasData[balloon.color], balloon.x - 19, balloon.y - 25);
             }
         });
-    }, [balloons]);
+    }, [balloons, winningPlayer, gameState, canvasData, canvasRef, popRoomKey]);
 
     return (
         <div className="arena">
@@ -339,6 +343,7 @@ export default function Arena() {
 
                 {!winningPlayer &&
                     darts &&
+                    board &&
                     Object.values(darts).map(dart => {
                         const coordinates = board.getBoundingClientRect();
 

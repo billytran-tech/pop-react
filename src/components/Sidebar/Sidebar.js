@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { removePlayer, setPopRoomKey } from "../../store/slices/appSlice";
 import "./sidebar.css";
 
-export default function Sidebar() {
+export default function Sidebar({ setPromptShow, setContent }) {
     const rooms = [
         { color: "yellow", amount: 0.1, key: "pop_0_1a" },
         { color: "blue", amount: 0.1, key: "pop_0_1b" },
@@ -21,10 +21,18 @@ export default function Sidebar() {
     const sessionId = useSelector(state => state.account.sessionId);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
     const popRoomKey = useSelector(state => state.app.popRoomKey);
+    const players = useSelector(state => state.app.players);
     const gameStarted = useSelector(state => state.app.gameStarted);
+    const player = players[sessionId];
 
     const handleSelectRoom = key => {
-        if (popRoomKey === key || gameStarted) return;
+        if (popRoomKey === key) return;
+        if (gameStarted && player?.startingBalloons) {
+            console.log("Already playing game");
+            setContent("Please wait until game ends");
+            setPromptShow(true);
+            return;
+        }
 
         popRoomClient?.leave();
         dispatch(setPopRoomKey(key));

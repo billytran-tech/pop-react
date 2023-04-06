@@ -60,7 +60,7 @@ const getPopGameClient = (popRoomKey, dispatch) => {
 
     // Check what room we're already connected to
     if (joiningGame || popRoom?.name === popRoomKey) {
-        console.log("Already joining a game or connected to", popRoomKey);
+        console.log("Already joining a game or connected to", joiningGame, popRoom?.name, popRoomKey);
 
         return;
     }
@@ -81,6 +81,8 @@ const getPopGameClient = (popRoomKey, dispatch) => {
             dispatch(setSessionId(room.sessionId));
             dispatch(setPlayers(room.state.players.values())); // reset players when join another room
             dispatch(setGameState(room.state.currentGameState));
+            dispatch(setBalloons({}));
+            dispatch(setDarts({}));
 
             room.onStateChange.once(state => {
                 dispatch(setBettingEndsAt({ value: state.bettingEndsAt }));
@@ -320,6 +322,7 @@ const getPopGameClient = (popRoomKey, dispatch) => {
 
             room.onLeave((client, consented) => {
                 console.log("Leaving Room");
+                popRoom = undefined;
             });
         })
         .catch(reason => {

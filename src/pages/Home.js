@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Modal } from "react-bootstrap";
-import { removePlayer, setPopRoomKey } from "../store/slices/appSlice";
+import { removePlayer, setGameStarted, setPlayers, setPopRoomKey } from "../store/slices/appSlice";
 import MainLayout from "../layouts/MainLayout";
 import RoomItem from "../components/RoomItem/RoomItem";
 import Ballista from "../components/Ballista";
@@ -27,7 +27,6 @@ export default function Home() {
     const sessionId = useSelector(state => state.account.sessionId);
     const loggedIn = useSelector(state => state.account.loggedIn);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
-    const gameStarted = useSelector(state => state.app.gameStarted);
 
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
@@ -35,7 +34,11 @@ export default function Home() {
     const [promptShow, setPromptShow] = useState(false);
 
     useEffect(() => {
+        popRoomClient?.leave();
+        dispatch(setPlayers({}));
         dispatch(setPopRoomKey(""));
+        dispatch(setGameStarted(false));
+        gameClientObject.popRoom = undefined;
     }, []);
 
     useEffect(() => {
@@ -65,18 +68,16 @@ export default function Home() {
                     setRooms(newRooms);
 
                     room.state.players.onAdd = function (player, sessionId) {
-                        console.log(`Player ${player?.wallet}-${sessionId} joined.`);
+                        console.log(`Player ${player?.wallet}::${sessionId} joined.`);
                         let newRooms = [...rooms];
-                        newRooms[index].players++;
+                        newRooms[index].players = room.state.players.size;
                         setRooms(newRooms);
                     };
 
                     room.state.players.onRemove = function (player, sessionId) {
-                        console.log(`Player ${player?.wallet}-${sessionId} left.`);
+                        console.log(`Player ${player?.wallet}::${sessionId} left.`);
                         let newRooms = [...rooms];
-                        if (newRooms[index].players > 0) {
-                            newRooms[index].players--;
-                        }
+                        newRooms[index].players = room.state.players.size;
                         setRooms(newRooms);
                     };
                 })
@@ -85,27 +86,10 @@ export default function Home() {
     }, [loggedIn]);
 
     const handleSelectRoom = key => {
-        if (gameStarted) {
-            setContent("The game already started.");
-            setPromptShow(true);
-            return;
-        }
-
-        let roomFull = false;
-        rooms.forEach(room => {
-            if (room.key === key && room.players >= roomMaxClients) {
-                roomFull = true;
-            }
-        });
-        if (roomFull) {
-            setContent("The room is full.");
-            setPromptShow(true);
-            return;
-        }
-
         popRoomClient?.leave();
-        dispatch(setPopRoomKey(key));
         dispatch(removePlayer(sessionId));
+        dispatch(setPopRoomKey(key));
+        gameClientObject.popRoom = undefined;
         navigate(`/room/${key}`);
     };
 
