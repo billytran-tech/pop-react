@@ -9,7 +9,7 @@ import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 
 const colors = ["red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
-const canvasCount = 12;
+const canvasCount = 6;
 
 export default function Arena() {
     const gameStartsAtInterval = useRef();
@@ -38,8 +38,8 @@ export default function Arena() {
     const [roundStartsIn, setRoundStartsIn] = useState();
     const [canvasData, setCanvasData] = useState({});
     const [canvasNum, setCanvasNum] = useState(0);
-    const [renderCount, setRenderCount] = useState(0);
     const [prevBalloons, setPrevBalloons] = useState([]);
+    const [prevDarts, setPrevDarts] = useState([]);
 
     useEffect(() => {
         const arr = [];
@@ -47,6 +47,7 @@ export default function Arena() {
             arr.push({});
         });
         setPrevBalloons(arr);
+        setPrevDarts(arr);
     }, []);
 
     useEffect(() => {
@@ -205,19 +206,31 @@ export default function Arena() {
             Array.from(Array(canvasCount).keys()).forEach(i => {
                 render(i, balloons);
             });
-            setRenderCount(0);
         } else {
             render(prevCanvasIndex(), balloons);
             setCanvasNum(nextCanvasIndex());
-            setRenderCount(renderCount + 1);
         }
     }, [balloons, gameStarted]);
 
     useEffect(() => {
+        const currentDarts = prevDarts.slice();
+        currentDarts[prevCanvasIndex()] = darts;
+        setPrevDarts(currentDarts);
+    }, [darts]);
+
+    useEffect(() => {
         if (!winningPlayer) return;
+
         Array.from(Array(canvasCount).keys()).forEach(i => {
             canvasRef.current[i].width = canvasRef.current[i].width;
         });
+
+        const arr = [];
+        Array.from(Array(canvasCount).keys()).forEach(i => {
+            arr.push({});
+        });
+        setPrevBalloons(arr);
+        setPrevDarts(arr);
     }, [winningPlayer]);
 
     return (
@@ -392,9 +405,8 @@ export default function Arena() {
                     })}
 
                 {!winningPlayer &&
-                    renderCount >= canvasCount - 1 &&
-                    darts &&
-                    Object.values(darts).map(dart => {
+                    prevDarts[canvasNum] &&
+                    Object.values(prevDarts[canvasNum]).map(dart => {
                         const coordinates = board.getBoundingClientRect();
 
                         return <Dart dart={dart} coordinates={coordinates} />;
