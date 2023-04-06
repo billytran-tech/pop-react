@@ -228,19 +228,6 @@ export default function Arena() {
         setPrevDarts(currentDarts);
     }, [darts]);
 
-    const initialize = () => {
-        Array.from(Array(canvasCount).keys()).forEach(i => {
-            canvasRef.current[i].width = canvasRef.current[i].width;
-        });
-
-        const arr = [];
-        Array.from(Array(canvasCount).keys()).forEach(i => {
-            arr.push({});
-        });
-        setPrevBalloons(arr);
-        setPrevDarts(arr);
-    };
-
     useEffect(() => {
         if (Object.keys(winningWallet).length === 0) return;
         if (!prevBalloons[nextCanvasIndex()]) return;
@@ -248,7 +235,6 @@ export default function Arena() {
         if (Object.keys(prevBalloons[nextCanvasIndex()]).length === 0) {
             setTimeout(() => {
                 setDeclared(true);
-                initialize();
             }, 1000);
             return;
         }
@@ -260,7 +246,18 @@ export default function Arena() {
     }, [winningWallet, canvasNum]);
 
     useEffect(() => {
-        initialize();
+        if (!winningPlayer) return;
+
+        Array.from(Array(canvasCount).keys()).forEach(i => {
+            canvasRef.current[i].width = canvasRef.current[i].width;
+        });
+
+        const arr = [];
+        Array.from(Array(canvasCount).keys()).forEach(i => {
+            arr.push({});
+        });
+        setPrevBalloons(arr);
+        setPrevDarts(arr);
     }, [winningPlayer]);
 
     return (
