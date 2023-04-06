@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Balloon from "../Balloon";
 import Ballista from "../Ballista";
@@ -9,11 +9,12 @@ import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 
 const colors = ["red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
+const canvasCount = 12;
 
 export default function Arena() {
     const gameStartsAtInterval = useRef();
-    const canvasRef = useRef();
     const balloonsRef = useRef([]);
+    const canvasRef = useRef([]);
     const dispatch = useDispatch();
 
     const wallet = useSelector(state => state.account.wallet);
@@ -27,6 +28,7 @@ export default function Arena() {
     const gameState = useSelector(state => state.app.gameState);
     const balloonPrice = useSelector(state => state.app.balloonPrice);
     const bettingEndsAt = useSelector(state => state.app.bettingEndsAt);
+    const gameStarted = useSelector(state => state.app.gameStarted);
     const winningPlayer = useSelector(state => state.app.winningPlayer);
     const winningName = useSelector(state => state.app.winningName);
     const player = players[sessionId];
@@ -35,6 +37,17 @@ export default function Arena() {
     const [windowSize, setWindowSize] = useState();
     const [roundStartsIn, setRoundStartsIn] = useState();
     const [canvasData, setCanvasData] = useState({});
+    const [canvasNum, setCanvasNum] = useState(0);
+    const [renderCount, setRenderCount] = useState(0);
+    const [prevBalloons, setPrevBalloons] = useState([]);
+
+    useEffect(() => {
+        const arr = [];
+        Array.from(Array(canvasCount).keys()).forEach(i => {
+            arr.push({});
+        });
+        setPrevBalloons(arr);
+    }, []);
 
     useEffect(() => {
         // Connect to the game room and the chat
@@ -162,18 +175,50 @@ export default function Arena() {
         });
     };
 
-    useEffect(() => {
-        if (!canvasRef.current) return;
+    const render = (canvasIndex, objects) => {
+        const currentBalloons = prevBalloons.slice();
+        currentBalloons[canvasIndex] = objects;
+        setPrevBalloons(currentBalloons);
 
-        const ctx = canvasRef.current.getContext("2d");
-        canvasRef.current.width = canvasRef.current.width;
+        if (!canvasRef.current[canvasIndex]) return;
 
-        Object.values(balloons).forEach(balloon => {
+        canvasRef.current[canvasIndex].width = canvasRef.current[canvasIndex].width;
+        const ctx = canvasRef.current[canvasIndex].getContext("2d");
+
+        Object.values(objects).forEach(balloon => {
             if (balloon.balloonState === "unpopped") {
                 ctx.drawImage(canvasData[balloon.color], balloon.x - 19, balloon.y - 25);
             }
         });
-    }, [balloons]);
+    };
+
+    const prevCanvasIndex = useCallback(() => {
+        return canvasNum === 0 ? canvasCount - 1 : canvasNum - 1;
+    }, [canvasNum]);
+
+    const nextCanvasIndex = useCallback(() => {
+        return canvasNum === canvasCount - 1 ? 0 : canvasNum + 1;
+    }, [canvasNum]);
+
+    useEffect(() => {
+        if (!gameStarted) {
+            Array.from(Array(canvasCount).keys()).forEach(i => {
+                render(i, balloons);
+            });
+            setRenderCount(0);
+        } else {
+            render(prevCanvasIndex(), balloons);
+            setCanvasNum(nextCanvasIndex());
+            setRenderCount(renderCount + 1);
+        }
+    }, [balloons, gameStarted]);
+
+    useEffect(() => {
+        if (!winningPlayer) return;
+        Array.from(Array(canvasCount).keys()).forEach(i => {
+            canvasRef.current[i].width = canvasRef.current[i].width;
+        });
+    }, [winningPlayer]);
 
     return (
         <div className="arena">
@@ -330,14 +375,24 @@ export default function Arena() {
                     </div>
                 )}
 
-                {!winningPlayer && <canvas ref={canvasRef} width={935} height={935} className="position-absolute top-0 left-0" />}
+                {Array.from(Array(canvasCount).keys()).map(i => (
+                    <canvas
+                        key={`canvas-${i}`}
+                        ref={el => (canvasRef.current[i] = el)}
+                        width={935}
+                        height={935}
+                        className={`position-absolute top-0 left-0 ${canvasNum === i ? "" : "d-none"}`}
+                    />
+                ))}
+
                 {!winningPlayer &&
-                    balloons &&
-                    Object.values(balloons).map(balloon => {
+                    prevBalloons[canvasNum] &&
+                    Object.values(prevBalloons[canvasNum]).map(balloon => {
                         return balloon.balloonState === "popping" ? <Balloon balloon={balloon} /> : <></>;
                     })}
 
                 {!winningPlayer &&
+                    renderCount >= canvasCount - 1 &&
                     darts &&
                     Object.values(darts).map(dart => {
                         const coordinates = board.getBoundingClientRect();
