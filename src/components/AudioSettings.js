@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Modal from "react-bootstrap/Modal";
 import Box from "@mui/material/Box";
@@ -16,6 +16,11 @@ export default function AudioSettings(props) {
 
     const [musicValue, setMusicValue] = useState(musicVolume);
     const [soundValue, setSoundValue] = useState(soundVolume);
+
+    useEffect(() => {
+        setMusicValue(musicVolume);
+        setSoundValue(soundVolume);
+    }, [props.show, musicVolume, soundVolume]);
 
     const handleMusicChange = (event, newValue) => {
         setMusicValue(newValue);
