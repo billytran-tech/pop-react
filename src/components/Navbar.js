@@ -247,110 +247,6 @@ export default function Navbar() {
                             </div>
                         </div>
                     </div>
-                    <div className={`account-interface ${accountOpen ? "active" : "inactive"}`}>
-                        <div className="overlay"></div>
-                        <div className="account-interface-content" ref={accountRef}>
-                            <ul className="account-item-tabs">
-                                <li
-                                    className={accountItem === 1 ? `tab-active one` : `tab one`}
-                                    onClick={() => {
-                                        setAccountItem(1);
-                                    }}
-                                >
-                                    <p>Deposit</p>
-                                </li>
-                                <li
-                                    className={accountItem === 2 ? `tab-active two` : `tab two`}
-                                    onClick={() => {
-                                        setAccountItem(2);
-                                    }}
-                                >
-                                    <p>Withdraw</p>
-                                </li>
-                                <li
-                                    className={accountItem === 3 ? `tab-active three` : `tab three`}
-                                    onClick={() => {
-                                        setAccountItem(3);
-                                    }}
-                                >
-                                    <p>History</p>
-                                </li>
-                            </ul>
-                            <div className="account-item">
-                                {accountItem === 1 ? (
-                                    <div className="deposit-item">
-                                        <div className="current-balance">
-                                            <p>Sol Balance:</p>
-                                            <div>
-                                                <div className="solana-image"></div>
-                                                <p>{(walletSolBalance / LAMPORTS_PER_SOL).toFixed(2)}</p>
-                                            </div>
-                                        </div>
-                                        <div className="input-container">
-                                            <input onChange={setPendingDeposit} defaultValue="0"></input>
-                                            {!transactionError ? (
-                                                loading ? (
-                                                    <button>
-                                                        <img src={loadingImage} alt="loading"></img>
-                                                    </button>
-                                                ) : depositConfirmed ? (
-                                                    <button>
-                                                        <img id="confirmed-image" src={confirmedImage} alt="confirmed"></img>
-                                                    </button>
-                                                ) : (
-                                                    <button onClick={deposit}>Deposit</button>
-                                                )
-                                            ) : (
-                                                <button onClick={deposit}>Deposit</button>
-                                            )}
-                                        </div>
-                                    </div>
-                                ) : accountItem === 2 ? (
-                                    <div className="withdraw-item">
-                                        <div className="current-balance">
-                                            <p>Credits:</p>
-                                            <div>
-                                                <div className="solana-image"></div>
-                                                <p>{(credits / LAMPORTS_PER_SOL).toFixed(2)} </p>
-                                            </div>
-                                        </div>
-                                        <div className="input-container">
-                                            <input onChange={setPendingWithdraw} defaultValue="0"></input>
-                                            {loading ? (
-                                                <button>
-                                                    <img src={loadingImage} alt="loading"></img>
-                                                </button>
-                                            ) : withdrawConfirmed ? (
-                                                <button>
-                                                    <img id="confirmed-image" src={confirmedImage} alt="confirmed"></img>
-                                                </button>
-                                            ) : (
-                                                <button onClick={withdraw}>Withdraw</button>
-                                            )}
-                                        </div>
-                                    </div>
-                                ) : (
-                                    <table className="mb-1">
-                                        <tr>
-                                            <th>Type</th>
-                                            <th>Amount</th>
-                                            <th>Time</th>
-                                        </tr>
-                                        {history?.length &&
-                                            history.map(h => {
-                                                return (
-                                                    <tr>
-                                                        <td>{capitalize(h.type)}</td>
-                                                        <td>{(h.amount / LAMPORTS_PER_SOL).toFixed(2)}</td>
-                                                        <td>{getFormattedDate(Date.parse(h.createdAt))}</td>
-                                                    </tr>
-                                                );
-                                            })}
-                                    </table>
-                                )}
-                            </div>
-                        </div>
-                    </div>
 
                     <div className="d-flex align-items-center gap-2">
                         <div id="wallet">
@@ -368,6 +264,111 @@ export default function Navbar() {
                         </div>
                     </div>
                 </header>
+            </div>
+
+            <div className={`account-interface ${accountOpen ? "active" : "inactive"}`}>
+                <div className="overlay"></div>
+                <div className="account-interface-content" ref={accountRef}>
+                    <ul className="account-item-tabs">
+                        <li
+                            className={accountItem === 1 ? `tab-active one` : `tab one`}
+                            onClick={() => {
+                                setAccountItem(1);
+                            }}
+                        >
+                            <p>Deposit</p>
+                        </li>
+                        <li
+                            className={accountItem === 2 ? `tab-active two` : `tab two`}
+                            onClick={() => {
+                                setAccountItem(2);
+                            }}
+                        >
+                            <p>Withdraw</p>
+                        </li>
+                        <li
+                            className={accountItem === 3 ? `tab-active three` : `tab three`}
+                            onClick={() => {
+                                setAccountItem(3);
+                            }}
+                        >
+                            <p>History</p>
+                        </li>
+                    </ul>
+                    <div className="account-item">
+                        {accountItem === 1 ? (
+                            <div className="deposit-item">
+                                <div className="current-balance">
+                                    <p>Sol Balance:</p>
+                                    <div>
+                                        <div className="solana-image"></div>
+                                        <p>{(walletSolBalance / LAMPORTS_PER_SOL).toFixed(2)}</p>
+                                    </div>
+                                </div>
+                                <div className="input-container">
+                                    <input onChange={setPendingDeposit} defaultValue="0"></input>
+                                    {!transactionError ? (
+                                        loading ? (
+                                            <button>
+                                                <img src={loadingImage} alt="loading"></img>
+                                            </button>
+                                        ) : depositConfirmed ? (
+                                            <button>
+                                                <img id="confirmed-image" src={confirmedImage} alt="confirmed"></img>
+                                            </button>
+                                        ) : (
+                                            <button onClick={deposit}>Deposit</button>
+                                        )
+                                    ) : (
+                                        <button onClick={deposit}>Deposit</button>
+                                    )}
+                                </div>
+                            </div>
+                        ) : accountItem === 2 ? (
+                            <div className="withdraw-item">
+                                <div className="current-balance">
+                                    <p>Credits:</p>
+                                    <div>
+                                        <div className="solana-image"></div>
+                                        <p>{(credits / LAMPORTS_PER_SOL).toFixed(2)} </p>
+                                    </div>
+                                </div>
+                                <div className="input-container">
+                                    <input onChange={setPendingWithdraw} defaultValue="0"></input>
+                                    {loading ? (
+                                        <button>
+                                            <img src={loadingImage} alt="loading"></img>
+                                        </button>
+                                    ) : withdrawConfirmed ? (
+                                        <button>
+                                            <img id="confirmed-image" src={confirmedImage} alt="confirmed"></img>
+                                        </button>
+                                    ) : (
+                                        <button onClick={withdraw}>Withdraw</button>
+                                    )}
+                                </div>
+                            </div>
+                        ) : (
+                            <table className="mb-1">
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Time</th>
+                                </tr>
+                                {history?.length &&
+                                    history.map(h => {
+                                        return (
+                                            <tr>
+                                                <td>{capitalize(h.type)}</td>
+                                                <td>{(h.amount / LAMPORTS_PER_SOL).toFixed(2)}</td>
+                                                <td>{getFormattedDate(Date.parse(h.createdAt))}</td>
+                                            </tr>
+                                        );
+                                    })}
+                            </table>
+                        )}
+                    </div>
+                </div>
             </div>
         </>
     );

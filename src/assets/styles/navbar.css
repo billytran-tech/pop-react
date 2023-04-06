@@ -176,10 +176,6 @@ input:focus {
     margin-right: 2px;
 }
 
-.account-interface {
-    position: absolute;
-}
-
 .dropdown-menu.active {
     display: block;
 }
@@ -191,7 +187,7 @@ input:focus {
 .account-interface.active {
     opacity: 1;
     visibility: visible;
-    transition: 0.5s ease;
+    transition: 0.2s ease;
 }
 
 .account-interface.inactive {
@@ -220,8 +216,11 @@ input:focus {
     position: absolute;
     width: 500px;
     height: 234px;
-    left: -200px;
-    top: 414px;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
 
     background: #1a3c57;
     border: 1px solid #ffffff;
@@ -627,6 +626,7 @@ td {
     box-shadow: inset 0px 3.67347px 13.7755px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(6.88775px);
     border-radius: 11px;
+    cursor: pointer;
 }
 
 .account {
@@ -794,6 +794,7 @@ td {
     gap: 20px;
     width: 320px;
     height: 340px;
+    margin: auto;
 }
 
 .signup-container {
@@ -812,7 +813,7 @@ td {
 
 .closeBtn {
     top: -50px;
-    right: 132px;
+    right: 40px;
     cursor: pointer;
 }
 

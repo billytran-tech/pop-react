@@ -14,7 +14,7 @@
 }
 
 .custom-margin {
-    margin-top: 125px;
+    margin-top: 85px;
 }
 
 .App-logo {
@@ -69,6 +69,6 @@
 
 @media (min-width: 1400px) {
     .pe-xxl-124 {
-      padding-right: 124px;
+        padding-right: 124px;
     }
 }
