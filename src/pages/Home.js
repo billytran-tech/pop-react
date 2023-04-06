@@ -65,14 +65,14 @@ export default function Home() {
                     setRooms(newRooms);
 
                     room.state.players.onAdd = function (player, sessionId) {
-                        console.log(`Player ${sessionId} joined.`);
+                        console.log(`Player ${player?.wallet}-${sessionId} joined.`);
                         let newRooms = [...rooms];
                         newRooms[index].players++;
                         setRooms(newRooms);
                     };
 
                     room.state.players.onRemove = function (player, sessionId) {
-                        console.log(`Player ${sessionId} left.`);
+                        console.log(`Player ${player?.wallet}-${sessionId} left.`);
                         let newRooms = [...rooms];
                         if (newRooms[index].players > 0) {
                             newRooms[index].players--;

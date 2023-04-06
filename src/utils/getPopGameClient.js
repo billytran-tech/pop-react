@@ -26,7 +26,7 @@ import store from "../store/store";
 import creditService from "../services/credit.service";
 import userService from "../services/user.service.js";
 import { poppingAudio, firingAudio, winningAudio } from "../data/audios.js";
-import { ROOM_FULL_FILLED_ERROR } from "../data/errors.js";
+import { ROOM_FULL_FILLED_ERROR } from "../data/errors";
 
 let popGameClient;
 let joiningGame = false;
