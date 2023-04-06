@@ -26,7 +26,7 @@ import store from "../store/store";
 import creditService from "../services/credit.service";
 import userService from "../services/user.service.js";
 import { poppingAudio, firingAudio, winningAudio } from "../data/audios.js";
-import { ROOM_FULL_FILLED_ERROR } from "../data/errors.js";
+import { ROOM_FULL_FILLED_ERROR } from "../data/errors";
 
 let popGameClient;
 let joiningGame = false;
@@ -60,7 +60,7 @@ const getPopGameClient = (popRoomKey, dispatch) => {
 
     // Check what room we're already connected to
     if (joiningGame || popRoom?.name === popRoomKey) {
-        console.log("Already joining a game or connected to", popRoomKey);
+        console.log("Already joining a game or connected to", joiningGame, popRoom?.name, popRoomKey);
 
         return;
     }
@@ -81,6 +81,8 @@ const getPopGameClient = (popRoomKey, dispatch) => {
             dispatch(setSessionId(room.sessionId));
             dispatch(setPlayers(room.state.players.values())); // reset players when join another room
             dispatch(setGameState(room.state.currentGameState));
+            dispatch(setBalloons({}));
+            dispatch(setDarts({}));
             dispatch(setWinningWallet({}));
 
             room.onStateChange.once(state => {
@@ -321,6 +323,7 @@ const getPopGameClient = (popRoomKey, dispatch) => {
 
             room.onLeave((client, consented) => {
                 console.log("Leaving Room");
+                popRoom = undefined;
             });
         })
         .catch(reason => {

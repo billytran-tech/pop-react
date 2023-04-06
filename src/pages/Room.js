@@ -12,6 +12,7 @@ import Interface from "../components/Interface";
 import ChatBox from "../components/ChatBox";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../App.css";
+import { Modal } from "react-bootstrap";
 
 export default function Room() {
     const { roomKey } = useParams();
@@ -27,9 +28,11 @@ export default function Room() {
     const [popChat, setPopChat] = useState();
     const [messages, setMessages] = useState([]);
     const [chatHistory, setChatHistory] = useState([]);
+    const [content, setContent] = useState("");
+    const [promptShow, setPromptShow] = useState(false);
 
     useEffect(() => {
-        if (!popRoomKey) {
+        if (popRoomKey !== roomKey) {
             dispatch(setPopRoomKey(roomKey));
         }
     }, []);
@@ -80,7 +83,7 @@ export default function Room() {
     return (
         <MainLayout>
             <div className="w-100 d-flex flex-row custom-margin">
-                <Sidebar />
+                <Sidebar setContent={setContent} setPromptShow={setPromptShow} />
 
                 <div className="m-auto d-flex flex-column pe-xxl-124">
                     <Arena />
@@ -90,6 +93,15 @@ export default function Room() {
 
                 <ChatBox chatRoomClient={chatRoomClient} messages={messages} />
             </div>
+
+            <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
+                <div className="prompt-container d-flex flex-column align-items-center">
+                    <span className="fw-bold text-white h4">{content}</span>
+                    <button type="button" className="btn w-50 connect-btn text-white text-center" onClick={() => setPromptShow(false)}>
+                        OK
+                    </button>
+                </div>
+            </Modal>
         </MainLayout>
     );
 }

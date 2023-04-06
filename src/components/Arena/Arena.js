@@ -188,9 +188,11 @@ export default function Arena() {
 
         canvasRef.current[canvasIndex].width = canvasRef.current[canvasIndex].width;
         const ctx = canvasRef.current[canvasIndex].getContext("2d");
+        ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.width);
 
         Object.values(objects).forEach(balloon => {
             if (balloon.balloonState === "unpopped") {
+                if (!canvasData[balloon?.color]) return;
                 ctx.drawImage(canvasData[balloon.color], balloon.x - 19, balloon.y - 25);
             }
         });
