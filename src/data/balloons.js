@@ -20,115 +20,117 @@ import robotBalloonImage from "../assets/img/balloons/robot_balloon.webp";
 import solanaBalloonImage from "../assets/img/balloons/solana_balloon.webp";
 import gradientBalloonImage from "../assets/img/balloons/gradient_balloon.webp";
 
-import redPoppingBalloonFrame1 from "../assets/img/balloons/popping/red/red_balloon_popping_1.webp";
-import redPoppingBalloonFrame2 from "../assets/img/balloons/popping/red/red_balloon_popping_2.webp";
-import redPoppingBalloonFrame3 from "../assets/img/balloons/popping/red/red_balloon_popping_3.webp";
-import redPoppingBalloonFrame4 from "../assets/img/balloons/popping/red/red_balloon_popping_4.webp";
-import redPoppingBalloonFrame5 from "../assets/img/balloons/popping/red/red_balloon_popping_5.webp";
-import redPoppingBalloonFrame6 from "../assets/img/balloons/popping/red/red_balloon_popping_6.webp";
-import redPoppingBalloonFrame7 from "../assets/img/balloons/popping/red/red_balloon_popping_7.webp";
-import redPoppingBalloonFrame8 from "../assets/img/balloons/popping/red/red_balloon_popping_8.webp";
-import redPoppingBalloonFrame9 from "../assets/img/balloons/popping/red/red_balloon_popping_9.webp";
-import redPoppingBalloonFrame10 from "../assets/img/balloons/popping/red/red_balloon_popping_10.webp";
+import redPoppingBalloonFrame1 from "../assets/img/balloons/popping/red/red_balloon_popping_1.png";
+import redPoppingBalloonFrame2 from "../assets/img/balloons/popping/red/red_balloon_popping_2.png";
+import redPoppingBalloonFrame3 from "../assets/img/balloons/popping/red/red_balloon_popping_3.png";
+import redPoppingBalloonFrame4 from "../assets/img/balloons/popping/red/red_balloon_popping_4.png";
+import redPoppingBalloonFrame5 from "../assets/img/balloons/popping/red/red_balloon_popping_5.png";
+import redPoppingBalloonFrame6 from "../assets/img/balloons/popping/red/red_balloon_popping_6.png";
+import redPoppingBalloonFrame7 from "../assets/img/balloons/popping/red/red_balloon_popping_7.png";
+import redPoppingBalloonFrame8 from "../assets/img/balloons/popping/red/red_balloon_popping_8.png";
+import redPoppingBalloonFrame9 from "../assets/img/balloons/popping/red/red_balloon_popping_9.png";
+import redPoppingBalloonFrame10 from "../assets/img/balloons/popping/red/red_balloon_popping_10.png";
 
-import bluePoppingBalloonFrame1 from "../assets/img/balloons/popping/blue/blue_balloon_popping_1.webp";
-import bluePoppingBalloonFrame2 from "../assets/img/balloons/popping/blue/blue_balloon_popping_2.webp";
-import bluePoppingBalloonFrame3 from "../assets/img/balloons/popping/blue/blue_balloon_popping_3.webp";
-import bluePoppingBalloonFrame4 from "../assets/img/balloons/popping/blue/blue_balloon_popping_4.webp";
-import bluePoppingBalloonFrame5 from "../assets/img/balloons/popping/blue/blue_balloon_popping_5.webp";
-import bluePoppingBalloonFrame6 from "../assets/img/balloons/popping/blue/blue_balloon_popping_6.webp";
-import bluePoppingBalloonFrame7 from "../assets/img/balloons/popping/blue/blue_balloon_popping_7.webp";
-import bluePoppingBalloonFrame8 from "../assets/img/balloons/popping/blue/blue_balloon_popping_8.webp";
-import bluePoppingBalloonFrame9 from "../assets/img/balloons/popping/blue/blue_balloon_popping_9.webp";
-import bluePoppingBalloonFrame10 from "../assets/img/balloons/popping/blue/blue_balloon_popping_10.webp";
+import bluePoppingBalloonFrame1 from "../assets/img/balloons/popping/blue/blue_balloon_popping_1.png";
+import bluePoppingBalloonFrame2 from "../assets/img/balloons/popping/blue/blue_balloon_popping_2.png";
+import bluePoppingBalloonFrame3 from "../assets/img/balloons/popping/blue/blue_balloon_popping_3.png";
+import bluePoppingBalloonFrame4 from "../assets/img/balloons/popping/blue/blue_balloon_popping_4.png";
+import bluePoppingBalloonFrame5 from "../assets/img/balloons/popping/blue/blue_balloon_popping_5.png";
+import bluePoppingBalloonFrame6 from "../assets/img/balloons/popping/blue/blue_balloon_popping_6.png";
+import bluePoppingBalloonFrame7 from "../assets/img/balloons/popping/blue/blue_balloon_popping_7.png";
+import bluePoppingBalloonFrame8 from "../assets/img/balloons/popping/blue/blue_balloon_popping_8.png";
+import bluePoppingBalloonFrame9 from "../assets/img/balloons/popping/blue/blue_balloon_popping_9.png";
+import bluePoppingBalloonFrame10 from "../assets/img/balloons/popping/blue/blue_balloon_popping_10.png";
 
-import pinkPoppingBalloonFrame1 from "../assets/img/balloons/popping/pink/pink_balloon_popping_1.webp";
-import pinkPoppingBalloonFrame2 from "../assets/img/balloons/popping/pink/pink_balloon_popping_2.webp";
-import pinkPoppingBalloonFrame3 from "../assets/img/balloons/popping/pink/pink_balloon_popping_3.webp";
-import pinkPoppingBalloonFrame4 from "../assets/img/balloons/popping/pink/pink_balloon_popping_4.webp";
-import pinkPoppingBalloonFrame5 from "../assets/img/balloons/popping/pink/pink_balloon_popping_5.webp";
-import pinkPoppingBalloonFrame6 from "../assets/img/balloons/popping/pink/pink_balloon_popping_6.webp";
-import pinkPoppingBalloonFrame7 from "../assets/img/balloons/popping/pink/pink_balloon_popping_7.webp";
-import pinkPoppingBalloonFrame8 from "../assets/img/balloons/popping/pink/pink_balloon_popping_8.webp";
-import pinkPoppingBalloonFrame9 from "../assets/img/balloons/popping/pink/pink_balloon_popping_9.webp";
-import pinkPoppingBalloonFrame10 from "../assets/img/balloons/popping/pink/pink_balloon_popping_10.webp";
+import pinkPoppingBalloonFrame1 from "../assets/img/balloons/popping/pink/pink_balloon_popping_1.png";
+import pinkPoppingBalloonFrame2 from "../assets/img/balloons/popping/pink/pink_balloon_popping_2.png";
+import pinkPoppingBalloonFrame3 from "../assets/img/balloons/popping/pink/pink_balloon_popping_3.png";
+import pinkPoppingBalloonFrame4 from "../assets/img/balloons/popping/pink/pink_balloon_popping_4.png";
+import pinkPoppingBalloonFrame5 from "../assets/img/balloons/popping/pink/pink_balloon_popping_5.png";
+import pinkPoppingBalloonFrame6 from "../assets/img/balloons/popping/pink/pink_balloon_popping_6.png";
+import pinkPoppingBalloonFrame7 from "../assets/img/balloons/popping/pink/pink_balloon_popping_7.png";
+import pinkPoppingBalloonFrame8 from "../assets/img/balloons/popping/pink/pink_balloon_popping_8.png";
+import pinkPoppingBalloonFrame9 from "../assets/img/balloons/popping/pink/pink_balloon_popping_9.png";
+import pinkPoppingBalloonFrame10 from "../assets/img/balloons/popping/pink/pink_balloon_popping_10.png";
 
-import yellowPoppingBalloonFrame1 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_1.webp";
-import yellowPoppingBalloonFrame2 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_2.webp";
-import yellowPoppingBalloonFrame3 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_3.webp";
-import yellowPoppingBalloonFrame4 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_4.webp";
-import yellowPoppingBalloonFrame5 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_5.webp";
-import yellowPoppingBalloonFrame6 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_6.webp";
-import yellowPoppingBalloonFrame7 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_7.webp";
-import yellowPoppingBalloonFrame8 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_8.webp";
-import yellowPoppingBalloonFrame9 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_9.webp";
-import yellowPoppingBalloonFrame10 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_10.webp";
+import yellowPoppingBalloonFrame1 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_1.png";
+import yellowPoppingBalloonFrame2 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_2.png";
+import yellowPoppingBalloonFrame3 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_3.png";
+import yellowPoppingBalloonFrame4 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_4.png";
+import yellowPoppingBalloonFrame5 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_5.png";
+import yellowPoppingBalloonFrame6 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_6.png";
+import yellowPoppingBalloonFrame7 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_7.png";
+import yellowPoppingBalloonFrame8 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_8.png";
+import yellowPoppingBalloonFrame9 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_9.png";
+import yellowPoppingBalloonFrame10 from "../assets/img/balloons/popping/yellow/yellow_balloon_popping_10.png";
 
-import purplePoppingBalloonFrame1 from "../assets/img/balloons/popping/purple/purple_balloon_popping_1.webp";
-import purplePoppingBalloonFrame2 from "../assets/img/balloons/popping/purple/purple_balloon_popping_2.webp";
-import purplePoppingBalloonFrame3 from "../assets/img/balloons/popping/purple/purple_balloon_popping_3.webp";
-import purplePoppingBalloonFrame4 from "../assets/img/balloons/popping/purple/purple_balloon_popping_4.webp";
-import purplePoppingBalloonFrame5 from "../assets/img/balloons/popping/purple/purple_balloon_popping_5.webp";
-import purplePoppingBalloonFrame6 from "../assets/img/balloons/popping/purple/purple_balloon_popping_6.webp";
-import purplePoppingBalloonFrame7 from "../assets/img/balloons/popping/purple/purple_balloon_popping_7.webp";
-import purplePoppingBalloonFrame8 from "../assets/img/balloons/popping/purple/purple_balloon_popping_8.webp";
-import purplePoppingBalloonFrame9 from "../assets/img/balloons/popping/purple/purple_balloon_popping_9.webp";
-import purplePoppingBalloonFrame10 from "../assets/img/balloons/popping/purple/purple_balloon_popping_10.webp";
+import purplePoppingBalloonFrame1 from "../assets/img/balloons/popping/purple/purple_balloon_popping_1.png";
+import purplePoppingBalloonFrame2 from "../assets/img/balloons/popping/purple/purple_balloon_popping_2.png";
+import purplePoppingBalloonFrame3 from "../assets/img/balloons/popping/purple/purple_balloon_popping_3.png";
+import purplePoppingBalloonFrame4 from "../assets/img/balloons/popping/purple/purple_balloon_popping_4.png";
+import purplePoppingBalloonFrame5 from "../assets/img/balloons/popping/purple/purple_balloon_popping_5.png";
+import purplePoppingBalloonFrame6 from "../assets/img/balloons/popping/purple/purple_balloon_popping_6.png";
+import purplePoppingBalloonFrame7 from "../assets/img/balloons/popping/purple/purple_balloon_popping_7.png";
+import purplePoppingBalloonFrame8 from "../assets/img/balloons/popping/purple/purple_balloon_popping_8.png";
+import purplePoppingBalloonFrame9 from "../assets/img/balloons/popping/purple/purple_balloon_popping_9.png";
+import purplePoppingBalloonFrame10 from "../assets/img/balloons/popping/purple/purple_balloon_popping_10.png";
 
-import greenPoppingBalloonFrame1 from "../assets/img/balloons/popping/green/green_balloon_popping_1.webp";
-import greenPoppingBalloonFrame2 from "../assets/img/balloons/popping/green/green_balloon_popping_2.webp";
-import greenPoppingBalloonFrame3 from "../assets/img/balloons/popping/green/green_balloon_popping_3.webp";
-import greenPoppingBalloonFrame4 from "../assets/img/balloons/popping/green/green_balloon_popping_4.webp";
-import greenPoppingBalloonFrame5 from "../assets/img/balloons/popping/green/green_balloon_popping_5.webp";
-import greenPoppingBalloonFrame6 from "../assets/img/balloons/popping/green/green_balloon_popping_6.webp";
-import greenPoppingBalloonFrame7 from "../assets/img/balloons/popping/green/green_balloon_popping_7.webp";
-import greenPoppingBalloonFrame8 from "../assets/img/balloons/popping/green/green_balloon_popping_8.webp";
-import greenPoppingBalloonFrame9 from "../assets/img/balloons/popping/green/green_balloon_popping_9.webp";
-import greenPoppingBalloonFrame10 from "../assets/img/balloons/popping/green/green_balloon_popping_10.webp";
+import greenPoppingBalloonFrame1 from "../assets/img/balloons/popping/green/green_balloon_popping_1.png";
+import greenPoppingBalloonFrame2 from "../assets/img/balloons/popping/green/green_balloon_popping_2.png";
+import greenPoppingBalloonFrame3 from "../assets/img/balloons/popping/green/green_balloon_popping_3.png";
+import greenPoppingBalloonFrame4 from "../assets/img/balloons/popping/green/green_balloon_popping_4.png";
+import greenPoppingBalloonFrame5 from "../assets/img/balloons/popping/green/green_balloon_popping_5.png";
+import greenPoppingBalloonFrame6 from "../assets/img/balloons/popping/green/green_balloon_popping_6.png";
+import greenPoppingBalloonFrame7 from "../assets/img/balloons/popping/green/green_balloon_popping_7.png";
+import greenPoppingBalloonFrame8 from "../assets/img/balloons/popping/green/green_balloon_popping_8.png";
+import greenPoppingBalloonFrame9 from "../assets/img/balloons/popping/green/green_balloon_popping_9.png";
+import greenPoppingBalloonFrame10 from "../assets/img/balloons/popping/green/green_balloon_popping_10.png";
 
-import orangePoppingBalloonFrame1 from "../assets/img/balloons/popping/orange/orange_balloon_popping_1.webp";
-import orangePoppingBalloonFrame2 from "../assets/img/balloons/popping/orange/orange_balloon_popping_2.webp";
-import orangePoppingBalloonFrame3 from "../assets/img/balloons/popping/orange/orange_balloon_popping_3.webp";
-import orangePoppingBalloonFrame4 from "../assets/img/balloons/popping/orange/orange_balloon_popping_4.webp";
-import orangePoppingBalloonFrame5 from "../assets/img/balloons/popping/orange/orange_balloon_popping_5.webp";
-import orangePoppingBalloonFrame6 from "../assets/img/balloons/popping/orange/orange_balloon_popping_6.webp";
-import orangePoppingBalloonFrame7 from "../assets/img/balloons/popping/orange/orange_balloon_popping_7.webp";
-import orangePoppingBalloonFrame8 from "../assets/img/balloons/popping/orange/orange_balloon_popping_8.webp";
-import orangePoppingBalloonFrame9 from "../assets/img/balloons/popping/orange/orange_balloon_popping_9.webp";
-import orangePoppingBalloonFrame10 from "../assets/img/balloons/popping/orange/orange_balloon_popping_10.webp";
+import orangePoppingBalloonFrame1 from "../assets/img/balloons/popping/orange/orange_balloon_popping_1.png";
+import orangePoppingBalloonFrame2 from "../assets/img/balloons/popping/orange/orange_balloon_popping_2.png";
+import orangePoppingBalloonFrame3 from "../assets/img/balloons/popping/orange/orange_balloon_popping_3.png";
+import orangePoppingBalloonFrame4 from "../assets/img/balloons/popping/orange/orange_balloon_popping_4.png";
+import orangePoppingBalloonFrame5 from "../assets/img/balloons/popping/orange/orange_balloon_popping_5.png";
+import orangePoppingBalloonFrame6 from "../assets/img/balloons/popping/orange/orange_balloon_popping_6.png";
+import orangePoppingBalloonFrame7 from "../assets/img/balloons/popping/orange/orange_balloon_popping_7.png";
+import orangePoppingBalloonFrame8 from "../assets/img/balloons/popping/orange/orange_balloon_popping_8.png";
+import orangePoppingBalloonFrame9 from "../assets/img/balloons/popping/orange/orange_balloon_popping_9.png";
+import orangePoppingBalloonFrame10 from "../assets/img/balloons/popping/orange/orange_balloon_popping_10.png";
 
-import robotPoppingBalloonFrame1 from "../assets/img/balloons/popping/robot/robot_balloon_popping_1.webp";
-import robotPoppingBalloonFrame2 from "../assets/img/balloons/popping/robot/robot_balloon_popping_2.webp";
-import robotPoppingBalloonFrame3 from "../assets/img/balloons/popping/robot/robot_balloon_popping_3.webp";
-import robotPoppingBalloonFrame4 from "../assets/img/balloons/popping/robot/robot_balloon_popping_4.webp";
-import robotPoppingBalloonFrame5 from "../assets/img/balloons/popping/robot/robot_balloon_popping_5.webp";
-import robotPoppingBalloonFrame6 from "../assets/img/balloons/popping/robot/robot_balloon_popping_6.webp";
-import robotPoppingBalloonFrame7 from "../assets/img/balloons/popping/robot/robot_balloon_popping_7.webp";
-import robotPoppingBalloonFrame8 from "../assets/img/balloons/popping/robot/robot_balloon_popping_8.webp";
-import robotPoppingBalloonFrame9 from "../assets/img/balloons/popping/robot/robot_balloon_popping_9.webp";
-import robotPoppingBalloonFrame10 from "../assets/img/balloons/popping/robot/robot_balloon_popping_10.webp";
+import robotPoppingBalloonFrame1 from "../assets/img/balloons/popping/robot/robot_balloon_popping_1.png";
+import robotPoppingBalloonFrame2 from "../assets/img/balloons/popping/robot/robot_balloon_popping_2.png";
+import robotPoppingBalloonFrame3 from "../assets/img/balloons/popping/robot/robot_balloon_popping_3.png";
+import robotPoppingBalloonFrame4 from "../assets/img/balloons/popping/robot/robot_balloon_popping_4.png";
+import robotPoppingBalloonFrame5 from "../assets/img/balloons/popping/robot/robot_balloon_popping_5.png";
+import robotPoppingBalloonFrame6 from "../assets/img/balloons/popping/robot/robot_balloon_popping_6.png";
+import robotPoppingBalloonFrame7 from "../assets/img/balloons/popping/robot/robot_balloon_popping_7.png";
+import robotPoppingBalloonFrame8 from "../assets/img/balloons/popping/robot/robot_balloon_popping_8.png";
+import robotPoppingBalloonFrame9 from "../assets/img/balloons/popping/robot/robot_balloon_popping_9.png";
+import robotPoppingBalloonFrame10 from "../assets/img/balloons/popping/robot/robot_balloon_popping_10.png";
 
-import solanaPoppingBalloonFrame1 from "../assets/img/balloons/popping/solana/solana_balloon_popping_1.webp";
-import solanaPoppingBalloonFrame2 from "../assets/img/balloons/popping/solana/solana_balloon_popping_2.webp";
-import solanaPoppingBalloonFrame3 from "../assets/img/balloons/popping/solana/solana_balloon_popping_3.webp";
-import solanaPoppingBalloonFrame4 from "../assets/img/balloons/popping/solana/solana_balloon_popping_4.webp";
-import solanaPoppingBalloonFrame5 from "../assets/img/balloons/popping/solana/solana_balloon_popping_5.webp";
-import solanaPoppingBalloonFrame6 from "../assets/img/balloons/popping/solana/solana_balloon_popping_6.webp";
-import solanaPoppingBalloonFrame7 from "../assets/img/balloons/popping/solana/solana_balloon_popping_7.webp";
-import solanaPoppingBalloonFrame8 from "../assets/img/balloons/popping/solana/solana_balloon_popping_8.webp";
-import solanaPoppingBalloonFrame9 from "../assets/img/balloons/popping/solana/solana_balloon_popping_9.webp";
-import solanaPoppingBalloonFrame10 from "../assets/img/balloons/popping/solana/solana_balloon_popping_10.webp";
+import gradientPoppingBalloonFrame1 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_1.png";
+import gradientPoppingBalloonFrame2 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_2.png";
+import gradientPoppingBalloonFrame3 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_3.png";
+import gradientPoppingBalloonFrame4 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_4.png";
+import gradientPoppingBalloonFrame5 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_5.png";
+import gradientPoppingBalloonFrame6 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_6.png";
+import gradientPoppingBalloonFrame7 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_7.png";
+import gradientPoppingBalloonFrame8 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_8.png";
+import gradientPoppingBalloonFrame9 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_9.png";
+import gradientPoppingBalloonFrame10 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_10.png";
 
-import gradientPoppingBalloonFrame1 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_1.webp";
-import gradientPoppingBalloonFrame2 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_2.webp";
-import gradientPoppingBalloonFrame3 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_3.webp";
-import gradientPoppingBalloonFrame4 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_4.webp";
-import gradientPoppingBalloonFrame5 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_5.webp";
-import gradientPoppingBalloonFrame6 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_6.webp";
-import gradientPoppingBalloonFrame7 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_7.webp";
-import gradientPoppingBalloonFrame8 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_8.webp";
-import gradientPoppingBalloonFrame9 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_9.webp";
-import gradientPoppingBalloonFrame10 from "../assets/img/balloons/popping/gradient/gradient_balloon_popping_10.webp";
+import solanaPoppingBalloonFrame1 from "../assets/img/balloons/popping/solana/solana_balloon_popping_1.png";
+import solanaPoppingBalloonFrame2 from "../assets/img/balloons/popping/solana/solana_balloon_popping_2.png";
+import solanaPoppingBalloonFrame3 from "../assets/img/balloons/popping/solana/solana_balloon_popping_3.png";
+import solanaPoppingBalloonFrame4 from "../assets/img/balloons/popping/solana/solana_balloon_popping_4.png";
+import solanaPoppingBalloonFrame5 from "../assets/img/balloons/popping/solana/solana_balloon_popping_5.png";
+import solanaPoppingBalloonFrame6 from "../assets/img/balloons/popping/solana/solana_balloon_popping_6.png";
+import solanaPoppingBalloonFrame7 from "../assets/img/balloons/popping/solana/solana_balloon_popping_7.png";
+import solanaPoppingBalloonFrame8 from "../assets/img/balloons/popping/solana/solana_balloon_popping_8.png";
+import solanaPoppingBalloonFrame9 from "../assets/img/balloons/popping/solana/solana_balloon_popping_9.png";
+import solanaPoppingBalloonFrame10 from "../assets/img/balloons/popping/solana/solana_balloon_popping_10.png";
+
+import balloonMask from "../assets/img/balloons/balloon_mask.png";
 
 const redBalloon = {
     static: redBalloonStatic,
@@ -266,23 +268,6 @@ const robotBalloon = {
     },
 };
 
-const solanaBalloon = {
-    static: solanaBalloonStatic,
-    img: solanaBalloonImage,
-    poppingFrames: {
-        frame1: solanaPoppingBalloonFrame1,
-        frame2: solanaPoppingBalloonFrame2,
-        frame3: solanaPoppingBalloonFrame3,
-        frame4: solanaPoppingBalloonFrame4,
-        frame5: solanaPoppingBalloonFrame5,
-        frame6: solanaPoppingBalloonFrame6,
-        frame7: solanaPoppingBalloonFrame7,
-        frame8: solanaPoppingBalloonFrame8,
-        frame9: solanaPoppingBalloonFrame9,
-        frame10: solanaPoppingBalloonFrame10,
-    },
-};
-
 const gradientBalloon = {
     static: gradientBalloonStatic,
     img: gradientBalloonImage,
@@ -300,6 +285,23 @@ const gradientBalloon = {
     },
 };
 
+const solanaBalloon = {
+    static: solanaBalloonStatic,
+    img: solanaBalloonImage,
+    poppingFrames: {
+        frame1: solanaPoppingBalloonFrame1,
+        frame2: solanaPoppingBalloonFrame2,
+        frame3: solanaPoppingBalloonFrame3,
+        frame4: solanaPoppingBalloonFrame4,
+        frame5: solanaPoppingBalloonFrame5,
+        frame6: solanaPoppingBalloonFrame6,
+        frame7: solanaPoppingBalloonFrame7,
+        frame8: solanaPoppingBalloonFrame8,
+        frame9: solanaPoppingBalloonFrame9,
+        frame10: solanaPoppingBalloonFrame10,
+    },
+};
+
 export default {
     redBalloon,
     blueBalloon,
@@ -309,6 +311,7 @@ export default {
     greenBalloon,
     orangeBalloon,
     robotBalloon,
-    solanaBalloon,
     gradientBalloon,
+    solanaBalloon,
+    balloonMask,
 };

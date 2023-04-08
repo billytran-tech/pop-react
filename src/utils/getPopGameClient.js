@@ -27,6 +27,7 @@ import creditService from "../services/credit.service";
 import userService from "../services/user.service.js";
 import { poppingAudio, firingAudio, winningAudio } from "../data/audios.js";
 import { ROOM_FULL_FILLED_ERROR } from "../data/errors";
+import Balloon from "./Balloon";
 
 let popGameClient;
 let joiningGame = false;
@@ -53,7 +54,7 @@ const refreshWinnerBalance = (winnerPubkey, dispatch) => {
 // Place to put colyseus client build up stuff?
 // A lot of this stuff needs to be collapsed into common objects just
 // to make things easier to reason about
-const getPopGameClient = (popRoomKey, dispatch) => {
+const getPopGameClient = (dispatch, popRoomKey, canvasCtx, images) => {
     if (!popRoomKey) return;
 
     const gameClient = getGameClient();
@@ -193,25 +194,15 @@ const getPopGameClient = (popRoomKey, dispatch) => {
 
             // Set up Balloon Stuff
             room.state.balloons.onAdd = (balloon, sessionId) => {
-                const newBalloon = {
-                    ...balloon,
-                    balloonState: translateBalloonState[balloon.balloonState],
-                    poppedAnimationRun: false,
-                    color: balloon.owner.balloonColor,
-                };
-                dispatch(setBalloons({ ...store.getState().app.balloons, [balloon.label]: newBalloon }));
+                let currentBalloonSate = "unpopped";
 
                 // Register the on changes
                 balloon.onChange = changes => {
-                    const currentValue = Object.assign({}, store.getState().app.balloons[balloon.label]);
-                    currentValue.x = balloon.x;
-                    currentValue.y = balloon.y;
-
                     changes.forEach(change => {
                         if (change.field === "balloonState" && change.previousValue) {
                             const newBalloonSate = translateBalloonState[change.value];
                             const previousBallonState = translateBalloonState[change.previousValue];
-                            currentValue.balloonState = newBalloonSate;
+                            currentBalloonSate = newBalloonSate;
 
                             // Catch the popping edge
                             if (newBalloonSate === "popping" && previousBallonState === "unpopped") {
@@ -234,7 +225,16 @@ const getPopGameClient = (popRoomKey, dispatch) => {
                         }
                     });
 
-                    dispatch(updateBalloon({ key: balloon.label, value: currentValue }));
+                    if (!store.getState().app.balloons[balloon.label]) {
+                        dispatch(
+                            setBalloons({
+                                ...store.getState().app.balloons,
+                                [balloon.label]: new Balloon(canvasCtx, images[balloon.owner.balloonColor], images.mask, balloon.x, balloon.y),
+                            }),
+                        );
+                    } else {
+                        dispatch(updateBalloon({ key: balloon.label, value: { state: currentBalloonSate, x: balloon.x, y: balloon.y } }));
+                    }
                 };
 
                 balloon.onRemove = () => {
