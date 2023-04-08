@@ -4,6 +4,7 @@ import Ballista from "../Ballista";
 import Dart from "../Dart";
 import balloonAssets from "../../data/balloons";
 import gameClient from "../../utils/getPopGameClient";
+import { clearBalloons } from "../../store/slices/appSlice";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 
@@ -84,7 +85,6 @@ export default function Arena() {
         // Connect to the game room and the chat
         // Only if you're logged in (and by logged in all you have to do is select a wallet)
         if (loggedIn && canvasCtx && "mask" in images) {
-            console.log(canvasCtx, images);
             setTimeout(() => {
                 canvasRef.current.width = canvasRef.current.width;
                 canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
@@ -180,8 +180,11 @@ export default function Arena() {
 
     useEffect(() => {
         if (winningPlayer) {
-            canvasRef.current.width = canvasRef.current.width;
-            canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+            dispatch(clearBalloons());
+            setTimeout(() => {
+                canvasRef.current.width = canvasRef.current.width;
+                canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+            }, 100);
         }
     }, [winningPlayer]);
 
