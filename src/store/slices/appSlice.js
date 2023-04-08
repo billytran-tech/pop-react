@@ -49,7 +49,7 @@ export const appSlice = createSlice({
         },
         updateBalloon: (state, action) => {
             if (state.balloons[action.payload.key]) {
-                state.balloons[action.payload.key] = action.payload.value;
+                state.balloons[action.payload.key].update(action.payload.value);
             }
         },
         removeBalloon: (state, action) => {
