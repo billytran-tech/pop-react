@@ -46,18 +46,18 @@ export default function Arena() {
         const ctx = canvasRef.current.getContext("2d");
         setCanvasCtx(ctx);
 
-        // let img = new Image();
-        // img.onload = () => {
-        //     const canvas = document.createElement("canvas");
-        //     canvas.width = 102;
-        //     canvas.height = 102;
-        //     const tmpCtx = canvas.getContext("2d");
-        //     tmpCtx.drawImage(img, 0, 0);
-        //     setImages(currentImages => {
-        //         return { ...currentImages, blank: canvas };
-        //     });
-        // }
-        // img.src = balloonAssets.blankBalloon;
+        let img = new Image();
+        img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = 102;
+            canvas.height = 102;
+            const tmpCtx = canvas.getContext("2d");
+            tmpCtx.drawImage(img, 0, 0);
+            setImages(currentImages => {
+                return { ...currentImages, mask: canvas };
+            });
+        };
+        img.src = balloonAssets.balloonMask;
 
         colors.forEach(color => {
             let imageUrls = [

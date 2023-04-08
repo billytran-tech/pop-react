@@ -12,11 +12,13 @@ export default class Balloon {
     state = "unpopped";
     ctx;
     images = [];
+    mask;
     requestId = 0;
 
-    constructor(ctx, images, x, y) {
+    constructor(ctx, images, mask, x, y) {
         this.ctx = ctx;
         this.images = images;
+        this.mask = mask;
         this.x = x;
         this.y = y;
     }
@@ -28,10 +30,11 @@ export default class Balloon {
             return;
         }
 
-        this.ctx.clearRect(Math.round(this.px - this.dw), Math.round(this.py - this.dh), this.s, this.s);
-        // this.ctx.drawImage(this.images[this.images.length - 1], Math.round(this.px - this.dw), Math.round(this.py - this.dh));
+        this.ctx.globalCompositeOperation = "destination-out";
+        this.ctx.drawImage(this.mask, Math.round(this.px - this.dw), Math.round(this.py - this.dh));
         this.px += this.dx;
         this.py += this.dy;
+        this.ctx.globalCompositeOperation = "source-over";
         this.ctx.drawImage(this.images[0], Math.round(this.px - this.dw), Math.round(this.py - this.dh));
 
         this.requestId = requestAnimationFrame(() => {
@@ -47,7 +50,6 @@ export default class Balloon {
         }
 
         this.ctx.clearRect(Math.round(this.x - this.dw), Math.round(this.y - this.dh), this.s, this.s);
-        // this.ctx.drawImage(this.images[this.images.length - 1], Math.round(this.x - this.dw), Math.round(this.y - this.dh));
         this.ctx.drawImage(this.images[steps], Math.round(this.x - this.dw), Math.round(this.y - this.dh));
 
         this.requestId = requestAnimationFrame(() => {
@@ -62,6 +64,8 @@ export default class Balloon {
         if (this.requestId !== 0) {
             cancelAnimationFrame(this.requestId);
             this.requestId = 0;
+            this.ctx.globalCompositeOperation = "destination-out";
+            this.ctx.drawImage(this.mask, Math.round(this.px - this.dw), Math.round(this.py - this.dh));
         }
 
         this.dx = (x - this.x) / this.steps;

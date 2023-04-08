@@ -229,7 +229,7 @@ const getPopGameClient = (dispatch, popRoomKey, canvasCtx, images) => {
                         dispatch(
                             setBalloons({
                                 ...store.getState().app.balloons,
-                                [balloon.label]: new Balloon(canvasCtx, images[balloon.owner.balloonColor], balloon.x, balloon.y),
+                                [balloon.label]: new Balloon(canvasCtx, images[balloon.owner.balloonColor], images.mask, balloon.x, balloon.y),
                             }),
                         );
                     } else {
