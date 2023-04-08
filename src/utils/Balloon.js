@@ -82,4 +82,11 @@ export default class Balloon {
             this.pop(0);
         }
     }
+
+    stop() {
+        if (this.requestId !== 0) {
+            cancelAnimationFrame(this.requestId);
+        }
+        this.ctx.clearRect(Math.round(this.x - this.dw), Math.round(this.y - this.dh), this.s, this.s);
+    }
 }

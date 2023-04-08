@@ -22,7 +22,6 @@ export default function Arena() {
     const canvasRef = useRef();
     const dispatch = useDispatch();
 
-    const wallet = useSelector(state => state.account.wallet);
     const loggedIn = useSelector(state => state.account.loggedIn);
     const sessionId = useSelector(state => state.account.sessionId);
     const players = useSelector(state => state.app.players);
@@ -77,12 +76,6 @@ export default function Arena() {
                 let img = new Image();
                 img.src = imageUrl;
                 images[color].push(img);
-                // img.addEventListener("load", () => {
-                //     tmpCtx.width = tmpCtx.width;
-                //     tmpCtx.clearRect(0, 0, canvas.width, canvas.height);
-                //     tmpCtx.drawImage(img, 0, 0);
-                //     images[color].push(canvas);
-                // });
             });
         });
     }, []);
@@ -90,10 +83,15 @@ export default function Arena() {
     useEffect(() => {
         // Connect to the game room and the chat
         // Only if you're logged in (and by logged in all you have to do is select a wallet)
-        if (loggedIn) {
+        if (loggedIn && canvasCtx && "mask" in images) {
+            console.log(canvasCtx, images);
+            setTimeout(() => {
+                canvasRef.current.width = canvasRef.current.width;
+                canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+            }, 100);
             gameClient.getPopGameClient(dispatch, popRoomKey, canvasCtx, images);
         }
-    }, [wallet?.publicKey, popRoomKey, loggedIn, wallet?.disconnecting, gameState]);
+    }, [popRoomKey, loggedIn, canvasCtx, images]);
 
     useEffect(() => {
         if (!board) {
@@ -113,9 +111,6 @@ export default function Arena() {
                 // Stop using this as trigger
                 if (timeUntilGameStarts < 0) clearInterval(gameStartsAtInterval);
             }, 150);
-
-            canvasRef.current.width = canvasRef.current.width;
-            canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.width);
         }
 
         return () => {
@@ -186,7 +181,7 @@ export default function Arena() {
     useEffect(() => {
         if (winningPlayer) {
             canvasRef.current.width = canvasRef.current.width;
-            canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.width);
+            canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
         }
     }, [winningPlayer]);
 
@@ -335,6 +330,7 @@ export default function Arena() {
                 <canvas ref={canvasRef} width={935} height={935} className="position-absolute top-0 left-0" />
 
                 {!winningPlayer &&
+                    board &&
                     darts &&
                     Object.values(darts).map(dart => {
                         const coordinates = board.getBoundingClientRect();

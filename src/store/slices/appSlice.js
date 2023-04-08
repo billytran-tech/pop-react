@@ -20,7 +20,7 @@ export const appSlice = createSlice({
         balloonPrice: 0,
         bettingEndsAt: 0,
         gameStarted: false,
-        winningPlayer: null,
+        winningPlayer: "",
         winningName: "",
         winningWallet: "",
     },
@@ -56,6 +56,12 @@ export const appSlice = createSlice({
             if (state.balloons[action.payload]) {
                 delete state.balloons[action.payload];
             }
+        },
+        clearBalloons: (state, action) => {
+            Object.keys(state.balloons).forEach(key => {
+                state.balloons[key].stop();
+                delete state.balloons[key];
+            });
         },
         setDarts: (state, action) => {
             state.darts = action.payload;
@@ -114,6 +120,7 @@ export const {
     setBalloons,
     updateBalloon,
     removeBalloon,
+    clearBalloons,
     setDarts,
     updateDart,
     removeDart,

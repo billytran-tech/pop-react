@@ -8,6 +8,7 @@ import {
     setBalloons,
     updateBalloon,
     removeBalloon,
+    clearBalloons,
     setDarts,
     updateDart,
     removeDart,
@@ -82,9 +83,10 @@ const getPopGameClient = (dispatch, popRoomKey, canvasCtx, images) => {
             dispatch(setSessionId(room.sessionId));
             dispatch(setPlayers(room.state.players.values())); // reset players when join another room
             dispatch(setGameState(room.state.currentGameState));
-            dispatch(setBalloons({}));
+            dispatch(clearBalloons());
             dispatch(setDarts({}));
             dispatch(setWinningWallet({}));
+            dispatch(setWinningPlayer(""));
 
             room.onStateChange.once(state => {
                 dispatch(setBettingEndsAt({ value: state.bettingEndsAt }));
