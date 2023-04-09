@@ -7,6 +7,7 @@ import gameClient from "../../utils/getPopGameClient";
 import { clearBalloons } from "../../store/slices/appSlice";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
+import dartImage from "../../assets/img/dart.png";
 
 const colors = ["red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
 
@@ -46,19 +47,6 @@ export default function Arena() {
         const ctx = canvasRef.current.getContext("2d");
         setCanvasCtx(ctx);
 
-        let img = new Image();
-        img.onload = () => {
-            const canvas = document.createElement("canvas");
-            canvas.width = 102;
-            canvas.height = 102;
-            const tmpCtx = canvas.getContext("2d");
-            tmpCtx.drawImage(img, 0, 0);
-            setImages(currentImages => {
-                return { ...currentImages, mask: canvas };
-            });
-        };
-        img.src = balloonAssets.balloonMask;
-
         colors.forEach(color => {
             let imageUrls = [
                 balloonAssets[`${color}Balloon`].poppingFrames.frame1,
@@ -79,19 +67,38 @@ export default function Arena() {
                 images[color].push(img);
             });
         });
+
+        let dartImg = new Image();
+        dartImg.src = dartImage;
+        setImages(currentImages => {
+            return { ...currentImages, dart: dartImg };
+        });
+
+        let maskImg = new Image();
+        maskImg.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = 102;
+            canvas.height = 102;
+            const tmpCtx = canvas.getContext("2d");
+            tmpCtx.drawImage(maskImg, 0, 0);
+            setImages(currentImages => {
+                return { ...currentImages, mask: canvas };
+            });
+        };
+        maskImg.src = balloonAssets.balloonMask;
     }, []);
 
     useEffect(() => {
         // Connect to the game room and the chat
         // Only if you're logged in (and by logged in all you have to do is select a wallet)
-        if (loggedIn && canvasCtx && "mask" in images) {
+        if (loggedIn && board && canvasCtx && "mask" in images) {
             setTimeout(() => {
                 canvasRef.current.width = canvasRef.current.width;
                 canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
             }, 100);
-            gameClient.getPopGameClient(dispatch, popRoomKey, canvasCtx, images);
+            gameClient.getPopGameClient(dispatch, popRoomKey, board, canvasCtx, images);
         }
-    }, [popRoomKey, loggedIn, canvasCtx, images]);
+    }, [popRoomKey, loggedIn, board, canvasCtx, images]);
 
     useEffect(() => {
         if (!board) {
@@ -331,15 +338,6 @@ export default function Arena() {
                 )}
 
                 <canvas ref={canvasRef} width={935} height={935} className="position-absolute top-0 left-0" />
-
-                {!winningPlayer &&
-                    board &&
-                    darts &&
-                    Object.values(darts).map(dart => {
-                        const coordinates = board.getBoundingClientRect();
-
-                        return <Dart dart={dart} coordinates={coordinates} />;
-                    })}
             </div>
         </div>
     );
