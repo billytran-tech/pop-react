@@ -294,7 +294,7 @@ export default function Arena() {
                     <div className="m-auto">
                         <div className="success-screen">
                             <img src={winnerImg} alt="winner" />
-                            <h1>{winningName}</h1>
+                            <h1 className="winner-name">{winningName}</h1>
                             <h5>{winningPlayer}</h5>
                             <div
                                 style={{

@@ -638,3 +638,7 @@
     justify-content: center;
     align-items: center;
 }
+
+.winner-name {
+    color: #6b00f9c7;
+}
