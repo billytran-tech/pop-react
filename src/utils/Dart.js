@@ -1,5 +1,5 @@
 export default class Dart {
-    steps = 5;
+    steps = 16;
     px = 0;
     py = 0;
     x = 0;
@@ -7,7 +7,6 @@ export default class Dart {
     dx = 0;
     dy = 0;
     angle = 0;
-    s = 50;
     ctx;
     image;
     coordinates;
@@ -86,6 +85,8 @@ export default class Dart {
     stop() {
         if (this.requestId !== 0) {
             cancelAnimationFrame(this.requestId);
+            this.requestId = 0;
         }
+        this.clear();
     }
 }

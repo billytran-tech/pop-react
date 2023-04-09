@@ -54,6 +54,7 @@ export const appSlice = createSlice({
         },
         removeBalloon: (state, action) => {
             if (state.balloons[action.payload]) {
+                state.balloons[action.payload].stop();
                 delete state.balloons[action.payload];
             }
         },
@@ -73,6 +74,7 @@ export const appSlice = createSlice({
         },
         removeDart: (state, action) => {
             if (state.darts[action.payload]) {
+                state.darts[action.payload].stop();
                 delete state.darts[action.payload];
             }
         },

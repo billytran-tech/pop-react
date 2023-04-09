@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Ballista from "../Ballista";
-import Dart from "../Dart";
 import balloonAssets from "../../data/balloons";
 import gameClient from "../../utils/getPopGameClient";
-import { clearBalloons } from "../../store/slices/appSlice";
+import { clearBalloons, clearDarts } from "../../store/slices/appSlice";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 import dartImage from "../../assets/img/dart.png";
@@ -27,7 +26,6 @@ export default function Arena() {
     const loggedIn = useSelector(state => state.account.loggedIn);
     const sessionId = useSelector(state => state.account.sessionId);
     const players = useSelector(state => state.app.players);
-    const darts = useSelector(state => state.app.darts);
     const ballistas = useSelector(state => state.app.ballistas);
     const popRoomKey = useSelector(state => state.app.popRoomKey);
     const gameState = useSelector(state => state.app.gameState);
@@ -188,6 +186,7 @@ export default function Arena() {
     useEffect(() => {
         if (winningPlayer) {
             dispatch(clearBalloons());
+            dispatch(clearDarts());
             setTimeout(() => {
                 canvasRef.current.width = canvasRef.current.width;
                 canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
