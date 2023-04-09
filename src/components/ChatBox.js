@@ -6,6 +6,7 @@ import arrowRight from "../assets/img/arrow-right.svg";
 
 function ChatBox({ chatRoomClient, messages }) {
     const chatInput = useRef();
+    const ref = useChatScroll(messages?.length);
     const loggedIn = useSelector(state => state.account.loggedIn);
     const uname = useSelector(state => state.account.name);
 
@@ -100,6 +101,16 @@ function ChatBox({ chatRoomClient, messages }) {
         };
     }, [chatRoomClient]);
 
+    function useChatScroll(dep) {
+        const ref = useRef();
+        useEffect(() => {
+            if (ref.current) {
+                ref.current.scrollTop = ref.current.scrollHeight;
+            }
+        }, [dep]);
+        return ref;
+    }
+
     return (
         <div className={`chat-box ${boxHidden ? "chat-box-hidden" : ""}`}>
             <div className="set-handle-container">
@@ -131,7 +142,7 @@ function ChatBox({ chatRoomClient, messages }) {
                     <input ref={chatInput} id="chat-message" placeholder="type here"></input>
                 </div>
             </div>
-            <div className="messages" id="messages">
+            <div className="messages" id="messages" ref={ref}>
                 <div className="message-container">
                     {messages &&
                         messages.map((chatMessage, index) => {
