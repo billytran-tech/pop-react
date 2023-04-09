@@ -12,6 +12,7 @@ import {
     setDarts,
     updateDart,
     removeDart,
+    clearDarts,
     setBallista,
     setPopRoomClient,
     setGameState,
@@ -29,6 +30,7 @@ import userService from "../services/user.service.js";
 import { poppingAudio, firingAudio, winningAudio } from "../data/audios.js";
 import { ROOM_FULL_FILLED_ERROR } from "../data/errors";
 import Balloon from "./Balloon";
+import Dart from "./Dart";
 
 let popGameClient;
 let joiningGame = false;
@@ -55,7 +57,7 @@ const refreshWinnerBalance = (winnerPubkey, dispatch) => {
 // Place to put colyseus client build up stuff?
 // A lot of this stuff needs to be collapsed into common objects just
 // to make things easier to reason about
-const getPopGameClient = (dispatch, popRoomKey, canvasCtx, images) => {
+const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
     if (!popRoomKey) return;
 
     const gameClient = getGameClient();
@@ -84,7 +86,7 @@ const getPopGameClient = (dispatch, popRoomKey, canvasCtx, images) => {
             dispatch(setPlayers(room.state.players.values())); // reset players when join another room
             dispatch(setGameState(room.state.currentGameState));
             dispatch(clearBalloons());
-            dispatch(setDarts({}));
+            dispatch(clearDarts());
             dispatch(setWinningWallet({}));
             dispatch(setWinningPlayer(""));
 
@@ -125,7 +127,7 @@ const getPopGameClient = (dispatch, popRoomKey, canvasCtx, images) => {
                 };
 
                 // Add the dart to the arena
-                dispatch(setDarts({ ...store.getState().app.darts, [dart.label]: newDart }));
+                dispatch(setDarts({ ...store.getState().app.darts, [dart.label]: new Dart(canvasCtx, images.dart, newDart, board.getBoundingClientRect()) }));
 
                 // We're setting the
                 const labelTokenLength = dart.label.split("_").length;

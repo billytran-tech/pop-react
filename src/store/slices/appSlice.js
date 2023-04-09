@@ -54,6 +54,7 @@ export const appSlice = createSlice({
         },
         removeBalloon: (state, action) => {
             if (state.balloons[action.payload]) {
+                state.balloons[action.payload].stop();
                 delete state.balloons[action.payload];
             }
         },
@@ -68,13 +69,20 @@ export const appSlice = createSlice({
         },
         updateDart: (state, action) => {
             if (state.darts[action.payload.key]) {
-                state.darts[action.payload.key] = action.payload.value;
+                state.darts[action.payload.key].update(action.payload.value);
             }
         },
         removeDart: (state, action) => {
             if (state.darts[action.payload]) {
+                state.darts[action.payload].stop();
                 delete state.darts[action.payload];
             }
+        },
+        clearDarts: (state, action) => {
+            Object.keys(state.darts).forEach(key => {
+                state.darts[key].stop();
+                delete state.darts[key];
+            });
         },
         setBallista: (state, action) => {
             if (state.ballistas[action.payload.key]) {
@@ -124,6 +132,7 @@ export const {
     setDarts,
     updateDart,
     removeDart,
+    clearDarts,
     setBallista,
     setPopRoomClient,
     setPopRoomKey,
