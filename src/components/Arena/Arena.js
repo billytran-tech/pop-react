@@ -8,6 +8,7 @@ import Interface from "../Interface";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 import dartImage from "../../assets/img/dart.png";
+import dartMask from "../../assets/img/dart_mask.png";
 
 const colors = ["red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
 
@@ -73,24 +74,37 @@ export default function Arena() {
             return { ...currentImages, dart: dartImg };
         });
 
-        let maskImg = new Image();
-        maskImg.onload = () => {
+        let balloonMaskImg = new Image();
+        balloonMaskImg.onload = () => {
             const canvas = document.createElement("canvas");
             canvas.width = 102;
             canvas.height = 102;
             const tmpCtx = canvas.getContext("2d");
-            tmpCtx.drawImage(maskImg, 0, 0);
+            tmpCtx.drawImage(balloonMaskImg, 0, 0);
             setImages(currentImages => {
-                return { ...currentImages, mask: canvas };
+                return { ...currentImages, balloonMask: canvas };
             });
         };
-        maskImg.src = balloonAssets.balloonMask;
+        balloonMaskImg.src = balloonAssets.balloonMask;
+
+        let dartMaskImg = new Image();
+        dartMaskImg.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = 15;
+            canvas.height = 52;
+            const tmpCtx = canvas.getContext("2d");
+            tmpCtx.drawImage(dartMaskImg, 0, 0, 15, 52);
+            setImages(currentImages => {
+                return { ...currentImages, dartMask: canvas };
+            });
+        };
+        dartMaskImg.src = dartMask;
     }, []);
 
     useEffect(() => {
         // Connect to the game room and the chat
         // Only if you're logged in (and by logged in all you have to do is select a wallet)
-        if (loggedIn && board && canvasCtx && "mask" in images) {
+        if (loggedIn && board && canvasCtx && "balloonMask" in images && "dartMask" in images) {
             setTimeout(() => {
                 canvasRef.current.width = canvasRef.current.width;
                 canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);

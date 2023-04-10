@@ -25,7 +25,7 @@ function Interface() {
         return MAX_BALLOON_COUNT - player.startingBalloons;
     }, [player?.startingBalloons]);
 
-    const onRemoveClick = () => {
+    const onRemove = () => {
         if (!(balloonCount > 0)) return;
 
         setBalloonCount(currentBalloonCount => {
@@ -33,23 +33,13 @@ function Interface() {
         });
     };
 
-    const onAdd = amount => {
+    const onAdd = () => {
         if (!player) return;
         if (balloonCount >= MAX_BALLOON_COUNT - player.startingBalloons) return;
 
         setBalloonCount(currentBalloonCount => {
             return ++currentBalloonCount;
         });
-    };
-
-    const getTotalJackpot = () => {
-        let sum = 0;
-
-        Object.values(players).forEach(player => {
-            sum = sum + player.startingBalloons * balloonPrice;
-        });
-
-        return sum;
     };
 
     const onConfirm = () => {
@@ -139,7 +129,7 @@ function Interface() {
                                 <div className="plus" onClick={onAdd}>
                                     <p>+</p>
                                 </div>
-                                <div className="minus" onClick={onRemoveClick}>
+                                <div className="minus" onClick={onRemove}>
                                     <p>-</p>
                                 </div>
                             </div>

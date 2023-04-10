@@ -9,12 +9,14 @@ export default class Dart {
     angle = 0;
     ctx;
     image;
+    mask;
     coordinates;
     requestId = 0;
 
-    constructor(ctx, image, data, coordinates) {
+    constructor(ctx, image, mask, data, coordinates) {
         this.ctx = ctx;
         this.image = image;
+        this.mask = mask;
         this.x = data.x;
         this.y = data.y;
         this.angle = data.angle;
@@ -32,7 +34,8 @@ export default class Dart {
         this.ctx.save();
         this.ctx.translate(Math.round(this.px), Math.round(this.py));
         this.ctx.rotate((this.angle * Math.PI) / 180);
-        this.ctx.clearRect(-1, -1, 6, 52);
+        this.ctx.globalCompositeOperation = "destination-out";
+        this.ctx.drawImage(this.mask, -7, -1);
         this.ctx.restore();
     }
 
@@ -55,7 +58,7 @@ export default class Dart {
         this.ctx.save();
         this.ctx.translate(Math.round(this.px), Math.round(this.py));
         this.ctx.rotate((this.angle * Math.PI) / 180);
-        this.ctx.drawImage(this.image, 0, 0);
+        this.ctx.drawImage(this.image, -6, 0, 13, 50);
         this.ctx.restore();
 
         this.requestId = requestAnimationFrame(() => {

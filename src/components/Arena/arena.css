@@ -24,6 +24,10 @@
     padding: 0 !important;
 }
 
+.betting-board {
+    z-index: 1;
+}
+
 #test {
     width: 25px;
     height: 25px;

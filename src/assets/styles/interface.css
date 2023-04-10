@@ -71,12 +71,6 @@ html {
     margin: 1rem 0;
 }
 
-@media (max-width: 1199px) {
-    .interface {
-        margin: 130px 0;
-    }
-}
-
 .interface-container {
     display: flex;
     flex-direction: row;
