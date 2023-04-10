@@ -2,9 +2,8 @@
     background-color: transparent;
     z-index: 1;
     position: fixed;
-    width: 100vw;
+    width: 100%;
     font-family: "Roboto Mono", monospace;
-    height: 7.5vh;
     top: 0;
     left: 0;
 }

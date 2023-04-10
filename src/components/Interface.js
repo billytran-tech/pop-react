@@ -162,23 +162,6 @@ function Interface() {
                         Confirm
                     </button>
                 </div>
-
-                <div className="jackpot-container">
-                    <div className="jackpot">
-                        <div className="jackpot-amount">
-                            <p className="total-jackpot">Total Jackpot</p>
-                            <div className="current-jackpot">
-                                <p>{getTotalJackpot().toFixed(2)}</p>
-                                <div></div>
-                            </div>
-                        </div>
-
-                        <div className="players">
-                            <p className="players-label">Players:</p>
-                            <p className="players-amount">{Object?.values(players).length}</p>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
