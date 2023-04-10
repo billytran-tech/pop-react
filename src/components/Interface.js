@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { Modal } from "react-bootstrap";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import "../App.css";
 import "../assets/styles/interface.css";
 
-const maxBalloonCount = 10;
+const MAX_BALLOON_COUNT = 10;
 
 function Interface() {
     const players = useSelector(state => state.app.players);
@@ -18,6 +18,12 @@ function Interface() {
     const [balloonCount, setBalloonCount] = useState(5);
     const [playerBalloonColor, setPlayerBalloonColor] = useState();
     const [promptShow, setPromptShow] = useState(false);
+    const [errorMsg, setErrorMsg] = useState("");
+
+    const maxBalloonCount = useMemo(() => {
+        if (!player) return MAX_BALLOON_COUNT;
+        return MAX_BALLOON_COUNT - player.startingBalloons;
+    }, [player?.startingBalloons]);
 
     const onRemoveClick = () => {
         if (!(balloonCount > 0)) return;
@@ -28,7 +34,8 @@ function Interface() {
     };
 
     const onAdd = amount => {
-        if (balloonCount >= maxBalloonCount) return;
+        if (!player) return;
+        if (balloonCount >= MAX_BALLOON_COUNT - player.startingBalloons) return;
 
         setBalloonCount(currentBalloonCount => {
             return ++currentBalloonCount;
@@ -46,7 +53,14 @@ function Interface() {
     };
 
     const onConfirm = () => {
+        if (!player || !balloonCount) return;
+        if (balloonCount > MAX_BALLOON_COUNT - player.startingBalloons) {
+            setErrorMsg(`You already purchased ${player.startingBalloons}. Max is ${MAX_BALLOON_COUNT}`);
+            setPromptShow(true);
+            return;
+        }
         if (balloonPrice * balloonCount > credits / LAMPORTS_PER_SOL) {
+            setErrorMsg(`You don't have enough credits.`);
             setPromptShow(true);
             return;
         }
@@ -59,6 +73,10 @@ function Interface() {
             setPlayerBalloonColor(player.balloonColor);
         }
     }, [player, player?.remainingBalloons, gameState]);
+
+    useEffect(() => {
+        if (balloonCount > maxBalloonCount) setBalloonCount(maxBalloonCount);
+    }, [maxBalloonCount, balloonCount]);
 
     return (
         <div className="interface">
@@ -165,7 +183,7 @@ function Interface() {
 
             <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
                 <div className="prompt-container d-flex flex-column align-items-center">
-                    <span className="fw-bold text-white h5">You don't have enough credits.</span>
+                    <span className="fw-bold text-white h5">{errorMsg}</span>
                     <button
                         type="button"
                         className="btn w-50 confirm-btn text-white text-center"
