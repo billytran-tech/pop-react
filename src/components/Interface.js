@@ -165,7 +165,7 @@ function Interface() {
 
             <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
                 <div className="prompt-container d-flex flex-column align-items-center">
-                    <span className="fw-bold text-white h5">You have no enough credit.</span>
+                    <span className="fw-bold text-white h5">You don't have enough credits.</span>
                     <button
                         type="button"
                         className="btn w-50 confirm-btn text-white text-center"
