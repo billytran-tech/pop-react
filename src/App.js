@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useLayoutEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import logger from "loglevel";
@@ -11,6 +11,7 @@ import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
 import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
 import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
 import { setLoggedIn, setCredits, setWallet } from "./store/slices/accountSlice";
+import { setMusicVolume, setSoundVolume } from "./store/slices/appSlice";
 import authService from "./services/auth.service";
 import creditService from "./services/credit.service";
 import userService from "./services/user.service";
@@ -26,10 +27,24 @@ window.Buffer = buffer.Buffer;
 const bestWidth = 1024;
 const bestHeight = 1180;
 
+function useWindowSize() {
+    const [size, setSize] = useState([0, 0]);
+    useLayoutEffect(() => {
+        function updateSize() {
+            setSize([window.innerWidth, window.innerHeight]);
+        }
+        window.addEventListener("resize", updateSize);
+        updateSize();
+        return () => window.removeEventListener("resize", updateSize);
+    }, []);
+    return size;
+}
+
 function App() {
     const appRef = useRef();
     const dispatch = useDispatch();
     const { disconnect } = useWallet();
+    const [width, height] = useWindowSize();
     const searchParams = new URLSearchParams(document.location.search);
 
     const musicVolume = useSelector(state => state.app.musicVolume);
@@ -40,25 +55,28 @@ function App() {
 
     const [isPlayed, setIsPlayed] = useState(false);
     const [promptShow, setPromptShow] = useState(false);
-    const [windowSize, setWindowSize] = useState();
     const [ratio, setRatio] = useState();
 
     const network = WalletAdapterNetwork.Mainnet;
     const endpoint = process.env.REACT_APP_ENDPOINT;
     const wallets = useMemo(() => [new PhantomWalletAdapter(), new SolflareWalletAdapter({ network })], [network]);
 
-    const handleResize = () => {
-        setWindowSize(`${window.innerWidth}x${window.innerHeight}`);
+    useEffect(() => {
+        const musicVal = localStorage.getItem("MusicVolume");
+        if (musicVal) {
+            dispatch(setMusicVolume(musicVal));
+        }
+        const soundVal = localStorage.getItem("SoundVolume");
+        if (soundVal) {
+            dispatch(setSoundVolume(soundVal));
+        }
+    }, []);
 
+    useEffect(() => {
         const wRatio = window.innerWidth / bestWidth;
         const hRatio = window.innerHeight / bestHeight;
         setRatio(wRatio <= hRatio ? wRatio : hRatio);
-    };
-
-    useEffect(() => {
-        window.onload = handleResize;
-        window.onresize = handleResize;
-    }, [windowSize]);
+    }, [width, height]);
 
     useEffect(() => {
         appRef.current.addEventListener("click", playGamblingAudio);
