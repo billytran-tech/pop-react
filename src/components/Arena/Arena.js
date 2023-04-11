@@ -42,6 +42,7 @@ export default function Arena() {
     const [roundStartsIn, setRoundStartsIn] = useState();
     const [canvasCtx, setCanvasCtx] = useState(null);
     const [images, setImages] = useState(getEmptyImages(colors));
+    const [playerBalloonColor, setPlayerBalloonColor] = useState();
 
     useEffect(() => {
         const ctx = canvasRef.current.getContext("2d");
@@ -189,6 +190,12 @@ export default function Arena() {
 
         return formattedHandle;
     };
+
+    useEffect(() => {
+        if (player?.balloonColor) {
+            setPlayerBalloonColor(player.balloonColor);
+        }
+    }, [player, player?.remainingBalloons, gameState]);
 
     const getWinningColor = () => {
         for (const player in players) {
@@ -352,7 +359,10 @@ export default function Arena() {
             </div>
 
             <div className="total-jackpot">
-                <div className="total-jackpot-title">Total Jackpot</div>
+                <div className="total-jackpot-title">
+                    <img src={balloonAssets[`${playerBalloonColor ? playerBalloonColor : "purple"}Balloon`].static} width={39} height={50} />
+                    <span>Total Jackpot</span>
+                </div>
 
                 <div className="total-jackpot-amount">
                     <div className="sol-amount">

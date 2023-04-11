@@ -181,7 +181,7 @@ input:focus {
 .account-interface.active {
     opacity: 1;
     visibility: visible;
-    transition: 0.2s ease;
+    transition: 0.1s ease;
 }
 
 .account-interface.inactive {
@@ -215,6 +215,7 @@ input:focus {
     right: 0;
     bottom: 0;
     margin: auto;
+    padding: 20px;
 
     background: #1a3c57;
     border: 1px solid #ffffff;
@@ -229,11 +230,9 @@ input:focus {
     flex-direction: row;
     align-items: flex-start;
     padding: 0px;
-    position: absolute;
+    margin: 10px 30px;
     width: 401px;
     height: 50px;
-    left: calc(50% - 401px / 2 + 0.5px);
-    top: 30px;
 }
 
 .account-item-tabs li.one {
@@ -381,6 +380,8 @@ input:focus {
 
 .account-item {
     color: white;
+    height: 120px;
+    overflow-y: auto;
 }
 
 .account-item-tabs li:hover {
@@ -570,9 +571,7 @@ input:focus {
 }
 
 .account-item table {
-    position: absolute;
-    top: 40%;
-    left: 18%;
+    width: 100%;
 }
 
 th,
