@@ -82,7 +82,7 @@ export default function Room() {
 
     return (
         <MainLayout>
-            <div className="w-100 d-flex flex-row" style={{ marginTop: "106px" }}>
+            <div className="w-100 d-flex flex-row">
                 <Sidebar setContent={setContent} setPromptShow={setPromptShow} />
 
                 <Arena />
