@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Modal from "react-bootstrap/Modal";
 import Box from "@mui/material/Box";
@@ -9,7 +9,7 @@ import VolumeDownRounded from "@mui/icons-material/VolumeDownRounded";
 import { setMusicVolume, setSoundVolume } from "../store/slices/appSlice";
 import "../assets/styles/signup.css";
 
-export default function AudioSettings(props) {
+export default function AudioSettings({ show, onHide }) {
     const dispatch = useDispatch();
     const musicVolume = useSelector(state => state.app.musicVolume);
     const soundVolume = useSelector(state => state.app.soundVolume);
@@ -20,24 +20,28 @@ export default function AudioSettings(props) {
     useEffect(() => {
         setMusicValue(musicVolume);
         setSoundValue(soundVolume);
-    }, [props.show, musicVolume, soundVolume]);
+    }, [show]);
 
     const handleMusicChange = (event, newValue) => {
-        setMusicValue(newValue);
+        dispatch(setMusicVolume(newValue));
     };
 
     const handleSoundChange = (event, newValue) => {
-        setSoundValue(newValue);
+        dispatch(setSoundVolume(newValue));
     };
 
     const handleSave = () => {
+        onHide();
+    };
+
+    const handleHide = () => {
         dispatch(setMusicVolume(musicValue));
         dispatch(setSoundVolume(soundValue));
-        props.onHide();
+        onHide();
     };
 
     return (
-        <Modal {...props} aria-labelledby="contained-modal-title-vcenter" centered>
+        <Modal show={show} onHide={handleHide} aria-labelledby="contained-modal-title-vcenter" centered>
             <div className="layout"></div>
 
             <div className="signup-container d-flex flex-column">
@@ -54,7 +58,7 @@ export default function AudioSettings(props) {
                                     <VolumeDownRounded htmlColor={"rgba(255,255,255,1)"} />
                                     <Slider
                                         aria-label="Volume"
-                                        value={musicValue}
+                                        value={musicVolume}
                                         sx={{
                                             color: "#fff",
                                             "& .MuiSlider-track": {
@@ -82,7 +86,7 @@ export default function AudioSettings(props) {
                                     <VolumeDownRounded htmlColor={"rgba(255,255,255,1)"} />
                                     <Slider
                                         aria-label="Volume"
-                                        value={soundValue}
+                                        value={soundVolume}
                                         sx={{
                                             color: "#fff",
                                             "& .MuiSlider-track": {
@@ -117,7 +121,7 @@ export default function AudioSettings(props) {
                 </Box>
             </div>
 
-            <span className="position-absolute end-0 p-2" onClick={props.onHide}>
+            <span className="position-absolute end-0 p-2" onClick={handleHide}>
                 <svg width={20} height={20} viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         fillRule="evenodd"

@@ -8,7 +8,6 @@ import PopChat from "../utils/PopChat";
 import MainLayout from "../layouts/MainLayout";
 import Sidebar from "../components/Sidebar/Sidebar";
 import Arena from "../components/Arena/Arena";
-import Interface from "../components/Interface";
 import ChatBox from "../components/ChatBox";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../App.css";
@@ -82,7 +81,7 @@ export default function Room() {
 
     return (
         <MainLayout>
-            <div className="w-100 d-flex flex-row">
+            <div className="w-100 d-flex flex-row" style={{ marginTop: "100px" }}>
                 <Sidebar setContent={setContent} setPromptShow={setPromptShow} />
 
                 <Arena />
