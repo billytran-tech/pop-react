@@ -23,6 +23,9 @@ logger.setLevel(logger.levels.DEBUG);
 
 window.Buffer = buffer.Buffer;
 
+const bestWidth = 1024;
+const bestHeight = 1180;
+
 function App() {
     const appRef = useRef();
     const dispatch = useDispatch();
@@ -37,10 +40,25 @@ function App() {
 
     const [isPlayed, setIsPlayed] = useState(false);
     const [promptShow, setPromptShow] = useState(false);
+    const [windowSize, setWindowSize] = useState();
+    const [ratio, setRatio] = useState();
 
     const network = WalletAdapterNetwork.Mainnet;
     const endpoint = process.env.REACT_APP_ENDPOINT;
     const wallets = useMemo(() => [new PhantomWalletAdapter(), new SolflareWalletAdapter({ network })], [network]);
+
+    const handleResize = () => {
+        setWindowSize(`${window.innerWidth}x${window.innerHeight}`);
+
+        const wRatio = window.innerWidth / bestWidth;
+        const hRatio = window.innerHeight / bestHeight;
+        setRatio(wRatio <= hRatio ? wRatio : hRatio);
+    };
+
+    useEffect(() => {
+        window.onload = handleResize;
+        window.onresize = handleResize;
+    }, [windowSize]);
 
     useEffect(() => {
         appRef.current.addEventListener("click", playGamblingAudio);
@@ -145,6 +163,12 @@ function App() {
         <ConnectionProvider endpoint={endpoint}>
             <WalletProvider wallets={wallets} autoConnect>
                 <WalletModalProvider>
+                    <style>
+                        {`#arena {
+                                zoom: ${ratio}
+                            }`}
+                    </style>
+
                     <div className="App" ref={appRef}>
                         <BrowserRouter>
                             <Routes>
