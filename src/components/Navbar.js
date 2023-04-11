@@ -21,8 +21,6 @@ import "../assets/styles/navbar.css";
 
 const appWallet = new PublicKey(process.env.REACT_APP_WALLET);
 
-let history;
-
 const getFormattedDate = parsedDate => {
     console.log("Parse date", parsedDate);
     const date = new Date(parsedDate);
@@ -48,6 +46,7 @@ export default function Navbar() {
     const [walletSolBalance, setWalletSolBalance] = useState(0);
     const [withdrawAmount, setWithdrawAmount] = useState();
     const [depositAmount, setDepositAmount] = useState(0);
+    const [history, setHistory] = useState([]);
 
     const accountRef = useRef();
 
@@ -167,24 +166,16 @@ export default function Navbar() {
             getWalletBalance();
         }
 
-        if (!history) {
-            logger.debug(`Fetching history from backend`);
-
-            if (!history) {
-                history = [];
-            }
-
-            if (loggedIn) {
-                creditService.getCreditsHistory().then(historyResp => {
-                    history = historyResp.data.history.slice(0, 4);
-                });
-            }
+        if (loggedIn && accountOpen) {
+            creditService.getCreditsHistory().then(historyResp => {
+                setHistory(historyResp.data.history);
+            });
         }
 
         return () => {
             document.removeEventListener("mousedown", handler);
         };
-    }, [wallet?.connected, loggedIn]);
+    }, [wallet?.connected, loggedIn, accountOpen]);
 
     return (
         <>
@@ -350,21 +341,25 @@ export default function Navbar() {
                             </div>
                         ) : (
                             <table className="mb-1">
-                                <tr>
-                                    <th>Type</th>
-                                    <th>Amount</th>
-                                    <th>Time</th>
-                                </tr>
-                                {history?.length &&
-                                    history.map(h => {
-                                        return (
-                                            <tr>
-                                                <td>{capitalize(h.type)}</td>
-                                                <td>{(h.amount / LAMPORTS_PER_SOL).toFixed(2)}</td>
-                                                <td>{getFormattedDate(Date.parse(h.createdAt))}</td>
-                                            </tr>
-                                        );
-                                    })}
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {history?.length &&
+                                        history.map(h => {
+                                            return (
+                                                <tr>
+                                                    <td>{capitalize(h.type)}</td>
+                                                    <td>{(h.amount / LAMPORTS_PER_SOL).toFixed(2)}</td>
+                                                    <td>{getFormattedDate(Date.parse(h.createdAt))}</td>
+                                                </tr>
+                                            );
+                                        })}
+                                </tbody>
                             </table>
                         )}
                     </div>
