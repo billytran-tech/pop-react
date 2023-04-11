@@ -82,14 +82,10 @@ export default function Room() {
 
     return (
         <MainLayout>
-            <div className="w-100 d-flex flex-row custom-margin">
+            <div className="w-100 d-flex flex-row" style={{ marginTop: "106px" }}>
                 <Sidebar setContent={setContent} setPromptShow={setPromptShow} />
 
-                <div className="m-auto d-flex flex-column pe-xxl-124">
-                    <Arena />
-
-                    <Interface />
-                </div>
+                <Arena />
 
                 <ChatBox chatRoomClient={chatRoomClient} messages={messages} />
             </div>

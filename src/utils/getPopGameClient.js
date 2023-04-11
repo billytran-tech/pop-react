@@ -127,7 +127,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                 };
 
                 // Add the dart to the arena
-                dispatch(setDarts({ ...store.getState().app.darts, [dart.label]: new Dart(canvasCtx, images.dart, newDart, board.getBoundingClientRect()) }));
+                dispatch(setDarts({ ...store.getState().app.darts, [dart.label]: new Dart(canvasCtx, images.dart, images.dartMask, newDart, board.getBoundingClientRect()) }));
 
                 // We're setting the
                 const labelTokenLength = dart.label.split("_").length;
@@ -233,7 +233,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                         dispatch(
                             setBalloons({
                                 ...store.getState().app.balloons,
-                                [balloon.label]: new Balloon(canvasCtx, images[balloon.owner.balloonColor], images.mask, balloon.x, balloon.y),
+                                [balloon.label]: new Balloon(canvasCtx, images[balloon.owner.balloonColor], images.balloonMask, balloon.x, balloon.y),
                             }),
                         );
                     } else {

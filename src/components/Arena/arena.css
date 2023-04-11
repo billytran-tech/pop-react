@@ -24,6 +24,10 @@
     padding: 0 !important;
 }
 
+.betting-board {
+    z-index: 1;
+}
+
 #test {
     width: 25px;
     height: 25px;
@@ -69,6 +73,7 @@
     backdrop-filter: blur(10px);
 
     border-radius: 12px;
+    margin: 1rem 3rem;
 
     flex: none;
     order: 0;
@@ -341,123 +346,11 @@
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
-    gap: 20px;
 
     width: 695px;
-    height: 296px;
 
     flex: none;
     order: 1;
-    flex-grow: 0;
-}
-
-.round-information .total-jackpot {
-    box-sizing: border-box;
-
-    width: 695px;
-    height: 148px;
-
-    background: rgba(38, 92, 133, 0.7);
-    box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(10px);
-
-    border-radius: 12px;
-
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-}
-
-.total-jackpot-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0px;
-    gap: 15px;
-
-    position: absolute;
-    width: 164px;
-    height: 108px;
-    left: 265px;
-    top: 16px;
-}
-
-.total-jackpot-container p.one {
-    width: 164px;
-    height: 24px;
-
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 21px;
-    line-height: 24px;
-
-    display: flex;
-    align-items: center;
-    text-align: center;
-    text-transform: uppercase;
-
-    color: #ffffff;
-
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-}
-
-.sol-amount {
-    display: flex;
-    flex-direction: row;
-    padding: 0px;
-    margin-top: -10px;
-    gap: 10px;
-    width: 80px;
-    height: 30px;
-    flex: none;
-    order: 1;
-    flex-grow: 0;
-}
-
-.sol-amount p {
-    height: 30px;
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 800;
-    font-size: 34px;
-    line-height: 24px;
-    display: flex;
-    align-items: center;
-    color: #ffffff;
-    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-}
-
-.sol-amount .solana-image {
-    width: 32px;
-    height: 32px;
-    flex: none;
-    order: 1;
-    flex-grow: 0;
-}
-
-.total-jackpot-container p.two {
-    width: 155px;
-    height: 24px;
-
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 24px;
-
-    display: flex;
-    align-items: center;
-
-    color: #dddddd;
-
-    flex: none;
-    order: 2;
     flex-grow: 0;
 }
 
@@ -641,4 +534,150 @@
 
 .winner-name {
     color: #6b00f9c7;
+}
+
+.total-jackpot {
+    box-sizing: border-box;
+
+    width: 695px;
+    margin: 1rem auto;
+    padding: 2rem 0;
+
+    background: rgba(38, 92, 133, 0.7);
+    box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
+
+    border-radius: 12px;
+
+    display: flex;
+    justify-content: space-around;
+}
+
+.total-jackpot .total-jackpot-title {
+    width: 140px;
+
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 24px;
+
+    align-items: center;
+    text-align: center;
+    text-transform: uppercase;
+
+    color: #ffffff;
+}
+
+.total-jackpot .total-jackpot-amount .sol-amount {
+    display: flex;
+    gap: 10px;
+}
+
+.total-jackpot .total-jackpot-amount .sol-amount p {
+    margin-bottom: 0;
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 800;
+    font-size: 34px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.total-jackpot .total-jackpot-amount .sol-amount .solana-image {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+}
+
+.total-jackpot .sol-fee {
+    width: 155px;
+
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 24px;
+
+    display: flex;
+    align-items: center;
+
+    color: #dddddd;
+
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+}
+
+.players {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    padding: 0px;
+    margin-top: 10px;
+    gap: 14px;
+
+    width: 95px;
+    height: 24px;
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+}
+
+.players .players-label {
+    width: 71px;
+    height: 24px;
+
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    /* identical to box height, or 150% */
+
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+
+    color: #ffffff;
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.players .players-amount {
+    width: 19px;
+    height: 24px;
+
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 24px;
+    /* identical to box height, or 150% */
+
+    display: flex;
+    align-items: center;
+
+    color: #ffffff;
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 1;
+    flex-grow: 0;
 }

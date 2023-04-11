@@ -4,9 +4,11 @@ import Ballista from "../Ballista";
 import balloonAssets from "../../data/balloons";
 import gameClient from "../../utils/getPopGameClient";
 import { clearBalloons, clearDarts } from "../../store/slices/appSlice";
+import Interface from "../Interface";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 import dartImage from "../../assets/img/dart.png";
+import dartMask from "../../assets/img/dart_mask.png";
 
 const colors = ["red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
 
@@ -72,24 +74,37 @@ export default function Arena() {
             return { ...currentImages, dart: dartImg };
         });
 
-        let maskImg = new Image();
-        maskImg.onload = () => {
+        let balloonMaskImg = new Image();
+        balloonMaskImg.onload = () => {
             const canvas = document.createElement("canvas");
             canvas.width = 102;
             canvas.height = 102;
             const tmpCtx = canvas.getContext("2d");
-            tmpCtx.drawImage(maskImg, 0, 0);
+            tmpCtx.drawImage(balloonMaskImg, 0, 0);
             setImages(currentImages => {
-                return { ...currentImages, mask: canvas };
+                return { ...currentImages, balloonMask: canvas };
             });
         };
-        maskImg.src = balloonAssets.balloonMask;
+        balloonMaskImg.src = balloonAssets.balloonMask;
+
+        let dartMaskImg = new Image();
+        dartMaskImg.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = 15;
+            canvas.height = 52;
+            const tmpCtx = canvas.getContext("2d");
+            tmpCtx.drawImage(dartMaskImg, 0, 0, 15, 52);
+            setImages(currentImages => {
+                return { ...currentImages, dartMask: canvas };
+            });
+        };
+        dartMaskImg.src = dartMask;
     }, []);
 
     useEffect(() => {
         // Connect to the game room and the chat
         // Only if you're logged in (and by logged in all you have to do is select a wallet)
-        if (loggedIn && board && canvasCtx && "mask" in images) {
+        if (loggedIn && board && canvasCtx && "balloonMask" in images && "dartMask" in images) {
             setTimeout(() => {
                 canvasRef.current.width = canvasRef.current.width;
                 canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
@@ -195,148 +210,158 @@ export default function Arena() {
     }, [winningPlayer]);
 
     return (
-        <div className="arena">
-            <div id="board" className="position-relative">
-                {gameState === "betting" && (
-                    <div className="m-auto betting-board">
-                        <div className="active-balloons m-5">
-                            <div className="active-balloons-left">
-                                {playersGroup1.slice(0, 5).map(player => (
-                                    <div className="active-balloons-color">
-                                        <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
-                                        <div className="player-information">
-                                            <div className="player-name">{getHandleDisplay(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
-                                            <div className="round-balloon-amount">
-                                                <div className="amount-container">
-                                                    <p>{player?.startingBalloons}</p>
+        <div className="mx-auto my-5 d-flex flex-column pe-xxl-124">
+            <div className="arena">
+                <div id="board" className="position-relative">
+                    {gameState === "betting" && (
+                        <div className="m-auto betting-board">
+                            <div className="active-balloons">
+                                <div className="active-balloons-left">
+                                    {playersGroup1.slice(0, 5).map(player => (
+                                        <div className="active-balloons-color">
+                                            <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
+                                            <div className="player-information">
+                                                <div className="player-name">{getHandleDisplay(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
+                                                <div className="round-balloon-amount">
+                                                    <div className="amount-container">
+                                                        <p>{player?.startingBalloons}</p>
+                                                    </div>
+                                                    <p className="one">x</p>
+                                                    <p className="two">{balloonPrice} SOL</p>
+                                                    <p className="three">=</p>
+                                                    <p className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</p>
                                                 </div>
-                                                <p className="one">x</p>
-                                                <p className="two">{balloonPrice} SOL</p>
-                                                <p className="three">=</p>
-                                                <p className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</p>
                                             </div>
                                         </div>
-                                    </div>
-                                ))}
-                            </div>
+                                    ))}
+                                </div>
 
-                            <div className="active-balloons-right">
-                                {playersGroup2.slice(0, 5).map(player => (
-                                    <div className={"active-balloons-color"}>
-                                        <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
-                                        <div className="player-information">
-                                            <div className="player-name">{getHandleDisplay(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
-                                            <div className="round-balloon-amount">
-                                                <div className="amount-container">
-                                                    <p>{player?.startingBalloons}</p>
+                                <div className="active-balloons-right">
+                                    {playersGroup2.slice(0, 5).map(player => (
+                                        <div className={"active-balloons-color"}>
+                                            <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
+                                            <div className="player-information">
+                                                <div className="player-name">{getHandleDisplay(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
+                                                <div className="round-balloon-amount">
+                                                    <div className="amount-container">
+                                                        <p>{player?.startingBalloons}</p>
+                                                    </div>
+                                                    <p className="one">x</p>
+                                                    <p className="two">{balloonPrice} SOL</p>
+                                                    <p className="three">=</p>
+                                                    <p className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</p>
                                                 </div>
-                                                <p className="one">x</p>
-                                                <p className="two">{balloonPrice} SOL</p>
-                                                <p className="three">=</p>
-                                                <p className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</p>
                                             </div>
                                         </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="round-information mx-5 mb-5">
-                            <div className="total-jackpot">
-                                <div className="total-jackpot-container">
-                                    <p className="one">Total Jackpot</p>
-                                    <div className="sol-amount">
-                                        <p>{getTotalJackpot().toFixed(2)}</p>
-                                        <div className="solana-image"></div>
-                                    </div>
-                                    <p className="two">House fee - {(getTotalJackpot() * 0.05).toFixed(3)} SOL</p>
+                                    ))}
                                 </div>
                             </div>
 
-                            <div className="round-transition-information">
-                                <div className="round-starts">
-                                    <div className="round-starts-container">
-                                        <p className="one">Round Starts:</p>
-                                        <p className="two pt-3">{roundStartsIn < 0 ? "Waiting for Players.." : roundStartsIn?.toFixed(1)}</p>
+                            <div className="round-information mx-5 mb-1">
+                                <div className="round-transition-information">
+                                    <div className="round-starts">
+                                        <div className="round-starts-container">
+                                            <p className="one">Round Starts:</p>
+                                            <p className="two pt-3">{roundStartsIn < 0 ? "Waiting for Players.." : roundStartsIn?.toFixed(1)}</p>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div className="odds-to-win">
-                                    <div className="odds-to-win-container">
-                                        <p className="one">Your odds to win:</p>
-                                        <p className="two">{player?.startingBalloons ? `${(getOddsToWin() * 100).toFixed(2)}%` : `0%`} </p>
+                                    <div className="odds-to-win">
+                                        <div className="odds-to-win-container">
+                                            <p className="one">Your odds to win:</p>
+                                            <p className="two">{player?.startingBalloons ? `${(getOddsToWin() * 100).toFixed(2)}%` : `0%`} </p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+
+                            <Interface />
                         </div>
-                    </div>
-                )}
+                    )}
 
-                {board && (
-                    <div className="">
-                        <Ballista id={"ballista-top-left"} fireTrigger={ballistas.topLeftCorner} rotate={135} className={"position-absolute top-0 start-0"} />
-                        <Ballista id={"ballista-top-right"} fireTrigger={ballistas.topRightCorner} rotate={225} className={"position-absolute top-0 end-0"} />
+                    {board && (
+                        <div className="">
+                            <Ballista id={"ballista-top-left"} fireTrigger={ballistas.topLeftCorner} rotate={135} className={"position-absolute top-0 start-0"} />
+                            <Ballista id={"ballista-top-right"} fireTrigger={ballistas.topRightCorner} rotate={225} className={"position-absolute top-0 end-0"} />
 
-                        <Ballista
-                            id={"ballista-bottom-left"}
-                            fireTrigger={ballistas.bottomLeftCorner}
-                            top={board.getBoundingClientRect().bottom - 120}
-                            left={board.getBoundingClientRect().left + 9}
-                            rotate={45}
-                            className={"position-absolute bottom-0 start-0"}
-                        />
-                        <Ballista
-                            id={"ballista-bottom-right"}
-                            fireTrigger={ballistas.bottomRightCorner}
-                            top={board.getBoundingClientRect().bottom - 120}
-                            left={board.getBoundingClientRect().right - 60}
-                            rotate={315}
-                            className={"position-absolute bottom-0 end-0"}
-                        />
-                    </div>
-                )}
-
-                {winningPlayer && gameState !== "betting" && (
-                    <div className="m-auto">
-                        <div className="success-screen">
-                            <img src={winnerImg} alt="winner" />
-                            <h1 className="winner-name">{winningName}</h1>
-                            <h5>{winningPlayer}</h5>
-                            <div
-                                style={{
-                                    backgroundImage: `url('${
-                                        getWinningColor() === "red"
-                                            ? balloonAssets.redBalloon.static
-                                            : getWinningColor() === "blue"
-                                            ? balloonAssets.blueBalloon.static
-                                            : getWinningColor() === "pink"
-                                            ? balloonAssets.pinkBalloon.static
-                                            : getWinningColor() === "yellow"
-                                            ? balloonAssets.yellowBalloon.static
-                                            : getWinningColor() === "purple"
-                                            ? balloonAssets.purpleBalloon.static
-                                            : getWinningColor() === "green"
-                                            ? balloonAssets.greenBalloon.static
-                                            : getWinningColor() === "orange"
-                                            ? balloonAssets.orangeBalloon.static
-                                            : getWinningColor() === "robot"
-                                            ? balloonAssets.robotBalloon.static
-                                            : getWinningColor() === "solana"
-                                            ? balloonAssets.solanaBalloon.static
-                                            : balloonAssets.gradientBalloon.static
-                                    }')`,
-                                    width: "58px",
-                                    height: "75px",
-                                    backgroundSize: "cover",
-                                    backgroundRepeat: "no-repeat",
-                                    backgroundPosition: "center",
-                                }}
-                            ></div>
+                            <Ballista
+                                id={"ballista-bottom-left"}
+                                fireTrigger={ballistas.bottomLeftCorner}
+                                top={board.getBoundingClientRect().bottom - 120}
+                                left={board.getBoundingClientRect().left + 9}
+                                rotate={45}
+                                className={"position-absolute bottom-0 start-0"}
+                            />
+                            <Ballista
+                                id={"ballista-bottom-right"}
+                                fireTrigger={ballistas.bottomRightCorner}
+                                top={board.getBoundingClientRect().bottom - 120}
+                                left={board.getBoundingClientRect().right - 60}
+                                rotate={315}
+                                className={"position-absolute bottom-0 end-0"}
+                            />
                         </div>
-                    </div>
-                )}
+                    )}
 
-                <canvas ref={canvasRef} width={935} height={935} className="position-absolute top-0 left-0" />
+                    {winningPlayer && gameState !== "betting" && (
+                        <div className="m-auto">
+                            <div className="success-screen">
+                                <img src={winnerImg} alt="winner" />
+                                <h1 className="winner-name">{winningName}</h1>
+                                <h5>{winningPlayer}</h5>
+                                <div
+                                    style={{
+                                        backgroundImage: `url('${
+                                            getWinningColor() === "red"
+                                                ? balloonAssets.redBalloon.static
+                                                : getWinningColor() === "blue"
+                                                ? balloonAssets.blueBalloon.static
+                                                : getWinningColor() === "pink"
+                                                ? balloonAssets.pinkBalloon.static
+                                                : getWinningColor() === "yellow"
+                                                ? balloonAssets.yellowBalloon.static
+                                                : getWinningColor() === "purple"
+                                                ? balloonAssets.purpleBalloon.static
+                                                : getWinningColor() === "green"
+                                                ? balloonAssets.greenBalloon.static
+                                                : getWinningColor() === "orange"
+                                                ? balloonAssets.orangeBalloon.static
+                                                : getWinningColor() === "robot"
+                                                ? balloonAssets.robotBalloon.static
+                                                : getWinningColor() === "solana"
+                                                ? balloonAssets.solanaBalloon.static
+                                                : balloonAssets.gradientBalloon.static
+                                        }')`,
+                                        width: "58px",
+                                        height: "75px",
+                                        backgroundSize: "cover",
+                                        backgroundRepeat: "no-repeat",
+                                        backgroundPosition: "center",
+                                    }}
+                                ></div>
+                            </div>
+                        </div>
+                    )}
+
+                    <canvas ref={canvasRef} width={935} height={935} className="position-absolute top-0 left-0" />
+                </div>
+            </div>
+
+            <div className="total-jackpot">
+                <div className="total-jackpot-title">Total Jackpot</div>
+
+                <div className="total-jackpot-amount">
+                    <div className="sol-amount">
+                        <p>{getTotalJackpot().toFixed(2)}</p>
+                        <div className="solana-image"></div>
+                    </div>
+                    <div className="sol-fee">House fee - {(getTotalJackpot() * 0.05).toFixed(3)} SOL</div>
+                </div>
+
+                <div className="players">
+                    <p className="players-label">Players:</p>
+                    <p className="players-amount">{Object?.values(players).length}</p>
+                </div>
             </div>
         </div>
     );
