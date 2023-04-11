@@ -10,6 +10,9 @@ import winnerImg from "../../assets/img/winner.webp";
 import dartImage from "../../assets/img/dart.png";
 import dartMask from "../../assets/img/dart_mask.png";
 
+const bestWidth = 1024;
+const bestHeight = 1180;
+
 const colors = ["red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
 
 const getEmptyImages = colors => {
@@ -39,6 +42,7 @@ export default function Arena() {
 
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
+    const [ratio, setRatio] = useState();
     const [roundStartsIn, setRoundStartsIn] = useState();
     const [canvasCtx, setCanvasCtx] = useState(null);
     const [images, setImages] = useState(getEmptyImages(colors));
@@ -113,14 +117,22 @@ export default function Arena() {
         }
     }, [popRoomKey, loggedIn, board, canvasCtx, images]);
 
+    const handleResize = () => {
+        setWindowSize(`${window.innerWidth}x${window.innerHeight}`);
+
+        const wRatio = window.innerWidth / bestWidth;
+        const hRatio = window.innerHeight / bestHeight;
+        setRatio(wRatio <= hRatio ? wRatio : hRatio);
+    };
+
     useEffect(() => {
         if (!board) {
             let temp = document.getElementById("board");
             setBoard(temp);
         }
-        window.onresize = () => {
-            setWindowSize(`${window.innerWidth}x${window.innerHeight}`);
-        };
+
+        window.onload = handleResize;
+        window.onresize = handleResize;
 
         // Set a timer for the game starts clock
         if (bettingEndsAt) {
@@ -210,7 +222,7 @@ export default function Arena() {
     }, [winningPlayer]);
 
     return (
-        <div className="mx-auto my-5 d-flex flex-column pe-xxl-124">
+        <div className="mx-auto my-5 d-flex flex-column pe-xxl-124" style={{ zoom: ratio }}>
             <div className="arena">
                 <div id="board" className="position-relative">
                     {gameState === "betting" && (

@@ -19,7 +19,7 @@ import { setCredits } from "../store/slices/accountSlice";
 import { depositAudio } from "../data/audios";
 import "../assets/styles/navbar.css";
 
-const appWallet = new PublicKey("7UZGSup16aafjtstBNJqxGkmT88xsFPji1FAxKUyg2Hp");
+const appWallet = new PublicKey(process.env.REACT_APP_WALLET);
 
 let history;
 
