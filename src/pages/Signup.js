@@ -2,12 +2,12 @@ import { useState, useCallback, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Modal } from "react-bootstrap";
 import CircularProgress from "@mui/material/CircularProgress";
-import "../App.css";
-import "../assets/styles/signup.css";
+import { apiUrl } from "../services/http.common";
+import userService from "../services/user.service";
 import discordIcon from "../assets/img/logo-discord.svg";
 import twitterIcon from "../assets/img/logo-twitter.svg";
-import userService from "../services/user.service";
-import { apiUrl } from "../services/http.common";
+import "../App.css";
+import "../assets/styles/signup.css";
 
 export default function SignUp(props) {
     const [username, setUserName] = useState("");
@@ -18,6 +18,7 @@ export default function SignUp(props) {
     const [promptShow, setPromptShow] = useState(false);
     const [unameConflinct, setUnameConflict] = useState(false);
     const [discordConnected, setDiscordConnected] = useState(false);
+    const [registered, setRegistered] = useState(false);
 
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -28,7 +29,7 @@ export default function SignUp(props) {
             setDiscordConnected(e.data.discordConnected);
         });
 
-        const affiliateCode = localStorage.getItem("AffiliateCode");
+        const affiliateCode = sessionStorage.getItem("AffiliateCode");
         if (affiliateCode) {
             setCode(affiliateCode);
         }
@@ -86,9 +87,13 @@ export default function SignUp(props) {
         userService
             .createProfile(username, code, discordToken ? discordToken : "")
             .then(res => {
+                setRegistered(true);
                 setPromptShow(true);
             })
-            .catch(err => {})
+            .catch(err => {
+                setRegistered(false);
+                setPromptShow(true);
+            })
             .finally(() => setSaving(false));
     };
 
@@ -165,30 +170,22 @@ export default function SignUp(props) {
                                     I confirm that online gambling is legal in my region<span className="text-danger">*</span>
                                 </label>
                             </div>
-
-                            <input
-                                type="text"
-                                value={code}
-                                onChange={val => setCode(val.target.value)}
-                                placeholder="affiliate code"
-                                className="border border-0 w-100 rounded ps-2 py-2 fw-semibold fs-6"
-                            />
                         </div>
                     </div>
                 </form>
 
                 {saving && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto" disabled>
+                    <button type="button" className="btn connect-btn text-white text-center mx-auto mt-2" disabled>
                         <CircularProgress style={{ color: "white" }} />
                     </button>
                 )}
                 {!saving && !canSave() && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto" disabled>
+                    <button type="button" className="btn connect-btn text-white text-center mx-auto mt-2" disabled>
                         Register
                     </button>
                 )}
                 {!saving && canSave() && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto" onClick={saveUserProfile}>
+                    <button type="button" className="btn connect-btn text-white text-center mx-auto mt-2" onClick={saveUserProfile}>
                         Register
                     </button>
                 )}
@@ -196,8 +193,15 @@ export default function SignUp(props) {
 
             <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
                 <div className="prompt-container d-flex flex-column align-items-center">
-                    <span className="fw-bold text-white">Your account created.</span>
-                    <button type="button" className="btn w-50 connect-btn text-white text-center" onClick={goToHome}>
+                    <span className="fw-bold text-white">{registered ? "Your account created." : "Your sign up failed, try again."}</span>
+                    <button
+                        type="button"
+                        className="btn w-50 connect-btn text-white text-center"
+                        onClick={() => {
+                            if (registered) goToHome();
+                            else setPromptShow(false);
+                        }}
+                    >
                         OK
                     </button>
                 </div>

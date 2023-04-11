@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { Modal } from "react-bootstrap";
 import { removePlayer, setGameStarted, setPlayers, setPopRoomKey } from "../store/slices/appSlice";
 import MainLayout from "../layouts/MainLayout";
 import RoomItem from "../components/RoomItem/RoomItem";
 import Ballista from "../components/Ballista";
-import gameClientObject, { roomMaxClients } from "../utils/getPopGameClient";
+import gameClientObject from "../utils/getPopGameClient";
 import "../assets/styles/home.css";
 
 export default function Home() {
@@ -30,8 +29,6 @@ export default function Home() {
 
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
-    const [content, setContent] = useState("");
-    const [promptShow, setPromptShow] = useState(false);
 
     useEffect(() => {
         popRoomClient?.leave();
@@ -129,15 +126,6 @@ export default function Home() {
                     />
                 </div>
             </div>
-
-            <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
-                <div className="prompt-container d-flex flex-column align-items-center">
-                    <span className="fw-bold text-white h4">{content}</span>
-                    <button type="button" className="btn w-50 connect-btn text-white text-center" onClick={() => setPromptShow(false)}>
-                        OK
-                    </button>
-                </div>
-            </Modal>
         </MainLayout>
     );
 }

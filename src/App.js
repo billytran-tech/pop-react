@@ -162,7 +162,7 @@ function App() {
     useEffect(() => {
         const affiliateCode = searchParams.get("affiliate");
         if (affiliateCode) {
-            localStorage.setItem("AffiliateCode", affiliateCode);
+            sessionStorage.setItem("AffiliateCode", affiliateCode);
         }
 
         if (!loggedIn) return;
