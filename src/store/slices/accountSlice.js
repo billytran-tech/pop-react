@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-export const appSlice = createSlice({
-    name: "app",
+export const accountSlice = createSlice({
+    name: "account",
     initialState: {
         wallet: {
             publicKey: "",
@@ -35,6 +35,6 @@ export const appSlice = createSlice({
     },
 });
 
-export const { setWallet, setLoggedIn, setSessionId, setName, setCredits } = appSlice.actions;
+export const { setWallet, setLoggedIn, setSessionId, setName, setCredits } = accountSlice.actions;
 
-export default appSlice.reducer;
+export default accountSlice.reducer;
