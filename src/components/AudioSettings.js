@@ -24,10 +24,12 @@ export default function AudioSettings({ show, onHide }) {
 
     const handleMusicChange = (event, newValue) => {
         dispatch(setMusicVolume(newValue));
+        localStorage.setItem("MusicVolume", newValue);
     };
 
     const handleSoundChange = (event, newValue) => {
         dispatch(setSoundVolume(newValue));
+        localStorage.setItem("SoundVolume", newValue);
     };
 
     const handleSave = () => {
@@ -36,7 +38,9 @@ export default function AudioSettings({ show, onHide }) {
 
     const handleHide = () => {
         dispatch(setMusicVolume(musicValue));
+        localStorage.setItem("MusicVolume", musicValue);
         dispatch(setSoundVolume(soundValue));
+        localStorage.setItem("SoundVolume", soundValue);
         onHide();
     };
 
