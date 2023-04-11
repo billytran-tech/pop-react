@@ -39,7 +39,7 @@ function App() {
     const [promptShow, setPromptShow] = useState(false);
 
     const network = WalletAdapterNetwork.Mainnet;
-    const endpoint = "https://polished-green-meadow.solana-mainnet.quiknode.pro/1f6da89ca415d7fc83e2173513ed2f81dd0780b8/";
+    const endpoint = process.env.REACT_APP_ENDPOINT;
     const wallets = useMemo(() => [new PhantomWalletAdapter(), new SolflareWalletAdapter({ network })], [network]);
 
     useEffect(() => {
