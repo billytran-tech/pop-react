@@ -89,6 +89,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             dispatch(clearDarts());
             dispatch(setWinningWallet({}));
             dispatch(setWinningPlayer(""));
+            dispatch(setWinningName(""));
 
             room.onStateChange.once(state => {
                 dispatch(setBettingEndsAt({ value: state.bettingEndsAt }));
@@ -260,6 +261,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                     if (change.field === "winningPlayer") {
                         setTimeout(() => {
                             dispatch(setWinningPlayer(change.value));
+                            dispatch(setWinningName(""));
 
                             if (!change.value) return;
 

@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { Modal } from "react-bootstrap";
 import Pagination from "@mui/material/Pagination";
 import userService from "../../services/user.service";
-import { trim } from "../../utils/trim";
-import { setPopRoomKey } from "../../store/slices/appSlice";
+import { trimNumber, trimString } from "../../utils/trim";
 import "../../App.css";
 import "./leaderboard.css";
 
@@ -15,8 +14,6 @@ const getCleanValue = val => {
 };
 
 export default function Leaderboard(props) {
-    const dispatch = useDispatch();
-
     const wallet = useSelector(state => state.account.wallet);
 
     const [board, setBoard] = useState(0);
@@ -97,10 +94,10 @@ export default function Leaderboard(props) {
                                 players.map(player => {
                                     return (
                                         <tr key={player.name} className={`${wallet && wallet.publicKey && wallet.publicKey.toString() === player.wallet ? "player-active" : ""}`}>
-                                            <td>{player.name}</td>
+                                            <td>{trimString(player.name)}</td>
                                             <td>
                                                 {new Intl.NumberFormat("en-US").format(
-                                                    trim(
+                                                    trimNumber(
                                                         board === 0
                                                             ? getCleanValue(player.solWon) / Math.pow(10, 9)
                                                             : board === 1
@@ -120,7 +117,7 @@ export default function Leaderboard(props) {
                     </table>
 
                     <div className="mt-3">
-                        <Pagination count={pageCount} page={page + 1} onChange={handleChange} size="large" showFirstButton showLastButton />
+                        <Pagination count={pageCount} page={page + 1} onChange={handleChange} showFirstButton showLastButton />
                     </div>
                 </div>
             </div>

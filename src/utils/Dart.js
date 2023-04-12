@@ -1,5 +1,5 @@
 export default class Dart {
-    steps = 16;
+    steps = 5;
     px = 0;
     py = 0;
     x = 0;
@@ -39,21 +39,20 @@ export default class Dart {
         this.ctx.restore();
     }
 
-    move(steps) {
-        if (steps <= 0) {
+    move() {
+        if (!this.isVisible(this.px, this.py)) {
             cancelAnimationFrame(this.requestId);
             this.requestId = 0;
-
-            if (!this.isVisible(this.px, this.py)) {
-                this.clear();
-            }
+            this.clear();
             return;
         }
 
         this.clear();
 
-        this.px += this.dx;
-        this.py += this.dy;
+        if (this.px + this.dx <= this.x && this.py + this.dy <= this.y) {
+            this.px += this.dx;
+            this.py += this.dy;
+        }
 
         this.ctx.save();
         this.ctx.translate(Math.round(this.px), Math.round(this.py));
@@ -62,7 +61,7 @@ export default class Dart {
         this.ctx.restore();
 
         this.requestId = requestAnimationFrame(() => {
-            this.move(steps - 1);
+            this.move();
         });
     }
 
@@ -82,7 +81,7 @@ export default class Dart {
         this.x = x;
         this.y = y;
 
-        this.move(this.steps);
+        this.move();
     }
 
     stop() {
