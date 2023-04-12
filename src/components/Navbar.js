@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { LAMPORTS_PER_SOL, PublicKey, Transaction, SystemProgram } from "@solana/web3.js";
 import logger from "loglevel";
 import { capitalize } from "lodash";
@@ -29,6 +30,7 @@ const getFormattedDate = parsedDate => {
 };
 
 export default function Navbar() {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const wallet = useSelector(state => state.account.wallet);
     const credits = useSelector(state => state.account.credits);
@@ -214,7 +216,12 @@ export default function Navbar() {
                             />
                         </div>
                     </div>
-                    <div className="logo-div">
+                    <div
+                        className="logo-div"
+                        onClick={() => {
+                            navigate("/");
+                        }}
+                    >
                         <div></div>
                     </div>
 
@@ -349,7 +356,13 @@ export default function Navbar() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {history?.length &&
+                                    {(!history || history.length === 0) && (
+                                        <tr>
+                                            <td colSpan={3}>No history exist</td>
+                                        </tr>
+                                    )}
+                                    {history &&
+                                        history.length > 0 &&
                                         history.map(h => {
                                             return (
                                                 <tr>

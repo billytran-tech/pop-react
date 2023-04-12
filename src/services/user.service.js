@@ -21,6 +21,10 @@ class UserService {
         return createHttp().get("/allUsers");
     }
 
+    getPagedUsers(usersPerPage, pageIndex, sortBy) {
+        return createHttp().get(`/pagedUsers?usersPerPage=${usersPerPage}&pageIndex=${pageIndex}&sortBy=${sortBy}`);
+    }
+
     createProfile(name, affiliateCode, discord) {
         return createHttp().post("/signUp", { name, affiliateCode, discord, twitter: "" });
     }

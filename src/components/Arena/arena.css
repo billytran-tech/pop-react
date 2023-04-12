@@ -517,7 +517,7 @@
 .success-screen {
     box-sizing: border-box;
     z-index: 100;
-    border: 1px solid #ffffff;
+    background-color: rgba(38, 92, 133, 0.7);
     box-shadow: inset 0px 4px 15px rgb(0 0 0 / 35%);
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
@@ -530,10 +530,6 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-}
-
-.winner-name {
-    color: #6b00f9c7;
 }
 
 .total-jackpot {
