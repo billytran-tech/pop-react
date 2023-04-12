@@ -49,7 +49,7 @@
 
 .leaderboard-tabs .leaderboard-tab-active,
 .leaderboard-tabs .leaderboard-tab:hover {
-    background: linear-gradient(#cc1420, #d69696, #dd525b);
+    background: linear-gradient(#cc1420, #bf6b6b, #dd525b);
 }
 
 .leaderboard-pane {
@@ -66,8 +66,8 @@
     overflow-y: auto;
 }
 
-.MuiButtonBase-root.MuiPaginationItem-root {
-    color: white;
+.MuiPaginationItem-root {
+    color: white !important;
 }
 
 .MuiButtonBase-root.MuiPaginationItem-root.Mui-selected {

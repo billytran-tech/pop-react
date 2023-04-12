@@ -22,7 +22,7 @@ export const appSlice = createSlice({
         gameStarted: false,
         winningPlayer: "",
         winningName: "",
-        winningWallet: "",
+        winningWallet: {},
     },
     reducers: {
         setMusicVolume: (state, action) => {

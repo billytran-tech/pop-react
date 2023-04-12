@@ -3,8 +3,9 @@ import { useSelector, useDispatch } from "react-redux";
 import Ballista from "../Ballista";
 import balloonAssets from "../../data/balloons";
 import gameClient from "../../utils/getPopGameClient";
-import { clearBalloons, clearDarts } from "../../store/slices/appSlice";
+import { clearBalloons, clearDarts, setWinningName, setWinningWallet } from "../../store/slices/appSlice";
 import Interface from "../Interface";
+import { trimString } from "../../utils/trim";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 import dartImage from "../../assets/img/dart.png";
@@ -178,19 +179,6 @@ export default function Arena() {
         return player.startingBalloons / totalBallons;
     };
 
-    // Applies some logic around displaying the chat handle based on the length
-    const getHandleDisplay = chatHandle => {
-        let formattedHandle;
-
-        if (chatHandle?.length > 12) {
-            formattedHandle = `${chatHandle.slice(0, 6)}...${chatHandle.slice(chatHandle.length - 6, chatHandle.length)}`;
-        } else {
-            formattedHandle = chatHandle;
-        }
-
-        return formattedHandle;
-    };
-
     useEffect(() => {
         if (player?.balloonColor) {
             setPlayerBalloonColor(player.balloonColor);
@@ -217,6 +205,9 @@ export default function Arena() {
                 canvasRef.current.width = canvasRef.current.width;
                 canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
             }, 100);
+        } else {
+            dispatch(setWinningName(""));
+            dispatch(setWinningWallet({}));
         }
     }, [winningPlayer]);
 
@@ -232,7 +223,7 @@ export default function Arena() {
                                         <div className="active-balloons-color">
                                             <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
-                                                <div className="player-name">{getHandleDisplay(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
+                                                <div className="player-name">{trimString(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
                                                 <div className="round-balloon-amount">
                                                     <div className="amount-container">
                                                         <p>{player?.startingBalloons}</p>
@@ -252,7 +243,7 @@ export default function Arena() {
                                         <div className={"active-balloons-color"}>
                                             <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
-                                                <div className="player-name">{getHandleDisplay(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
+                                                <div className="player-name">{trimString(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
                                                 <div className="round-balloon-amount">
                                                     <div className="amount-container">
                                                         <p>{player?.startingBalloons}</p>
@@ -318,7 +309,7 @@ export default function Arena() {
                         <div className="m-auto">
                             <div className="success-screen">
                                 <img src={winnerImg} alt="winner" />
-                                <h1>{winningName}</h1>
+                                <h1>{trimString(winningName)}</h1>
                                 <h5>{winningPlayer}</h5>
                                 <div
                                     style={{
