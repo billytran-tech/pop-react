@@ -15,7 +15,7 @@ body {
     overflow-x: hidden !important;
     background: url("./assets/img/arena.webp");
     background-position: center;
-    background-repeat: no-repeat;
+    background-repeat: repeat;
     background-size: cover;
 }
 

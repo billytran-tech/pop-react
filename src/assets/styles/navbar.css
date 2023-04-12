@@ -52,6 +52,7 @@ input:focus {
 
 .logo-div {
     max-width: 50px;
+    cursor: pointer;
 }
 
 .logo-div div {

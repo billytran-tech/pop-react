@@ -1,18 +1,20 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { Modal } from "react-bootstrap";
 import Pagination from "@mui/material/Pagination";
-import MainLayout from "../layouts/MainLayout";
-import userService from "../services/user.service";
-import { trim } from "../utils/trim";
-import { setPopRoomKey } from "../store/slices/appSlice";
-import "../App.css";
-import "../assets/styles/leaderboard.css";
+import userService from "../../services/user.service";
+import { trim } from "../../utils/trim";
+import { setPopRoomKey } from "../../store/slices/appSlice";
+import "../../App.css";
+import "./leaderboard.css";
+
+const DEFAULT_USER_COUNT_PER_PAGE = 10;
 
 const getCleanValue = val => {
     return val ? val : 0;
 };
 
-export default function Leaderboard() {
+export default function Leaderboard(props) {
     const dispatch = useDispatch();
 
     const wallet = useSelector(state => state.account.wallet);
@@ -20,54 +22,49 @@ export default function Leaderboard() {
     const [board, setBoard] = useState(0);
     const [players, setPlayers] = useState([]);
     const [pageCount, setPageCount] = useState(1);
-    const [page, setPage] = useState(1);
+    const [page, setPage] = useState(0);
 
     useEffect(() => {
-        dispatch(setPopRoomKey(""));
+        if (!props.show) return;
 
         userService
-            .getAllUsers()
+            .getPagedUsers(DEFAULT_USER_COUNT_PER_PAGE, page, board)
             .then(res => {
-                setPageCount(Math.ceil(res.data.length / 10));
-                setPlayers(
-                    res.data.sort((a, b) => {
-                        return getCleanValue(b.solWon) - getCleanValue(a.solWon);
-                    }),
-                );
+                setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
+                setPlayers(res.data.users);
             })
             .catch(err => {});
-    }, []);
+    }, [props.show]);
 
     const handleSelect = item => {
+        setPage(0);
         setBoard(item);
 
-        if (item === 0) {
-            setPlayers(
-                players.sort((a, b) => {
-                    return getCleanValue(b.solWon) - getCleanValue(a.solWon);
-                }),
-            );
-        } else if (item === 1) {
-            setPlayers(
-                players.sort((a, b) => {
-                    return getCleanValue(b.balloonPurchased) - getCleanValue(a.balloonPurchased);
-                }),
-            );
-        } else if (item === 2) {
-            setPlayers(
-                players.sort((a, b) => {
-                    return getCleanValue(b.gameWon) - getCleanValue(a.gameWon);
-                }),
-            );
-        }
+        userService
+            .getPagedUsers(DEFAULT_USER_COUNT_PER_PAGE, 0, item)
+            .then(res => {
+                setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
+                setPlayers(res.data.users);
+            })
+            .catch(err => {});
     };
 
     const handleChange = (event, value) => {
-        setPage(value);
+        setPage(value - 1);
+
+        userService
+            .getPagedUsers(DEFAULT_USER_COUNT_PER_PAGE, value - 1, board)
+            .then(res => {
+                setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
+                setPlayers(res.data.users);
+            })
+            .catch(err => {});
     };
 
     return (
-        <MainLayout>
+        <Modal {...props} aria-labelledby="contained-modal-title-vcenter" centered>
+            <div className="layout"></div>
+
             <div className="leaderboard-container">
                 <ul className="leaderboard-tabs">
                     <li className={`leaderboard-tab ${board === 0 ? "leaderboard-tab-active" : ""}`} onClick={() => handleSelect(0)}>
@@ -97,9 +94,9 @@ export default function Leaderboard() {
                                 </tr>
                             )}
                             {players.length > 0 &&
-                                players.slice(10 * (page - 1), page < pageCount ? 10 * page : players.length).map(player => {
+                                players.map(player => {
                                     return (
-                                        <tr key={player.name} className={`${wallet && wallet.publicKey.toString() === player.wallet ? 'player-active':''}`}>
+                                        <tr key={player.name} className={`${wallet && wallet.publicKey && wallet.publicKey.toString() === player.wallet ? "player-active" : ""}`}>
                                             <td>{player.name}</td>
                                             <td>
                                                 {new Intl.NumberFormat("en-US").format(
@@ -123,10 +120,27 @@ export default function Leaderboard() {
                     </table>
 
                     <div className="mt-3">
-                        <Pagination count={pageCount} page={page} onChange={handleChange} size="large" showFirstButton showLastButton />
+                        <Pagination count={pageCount} page={page + 1} onChange={handleChange} size="large" showFirstButton showLastButton />
                     </div>
                 </div>
             </div>
-        </MainLayout>
+
+            <span className="position-absolute end-0 p-2" onClick={props.onHide} style={{ cursor: "pointer" }}>
+                <svg width={20} height={20} viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M12.5001 37.5C11.733 36.7329 11.733 35.4893 12.5001 34.7222L34.7223 12.5C35.4894 11.7329 36.733 11.7329 37.5001 12.5C38.2672 13.267 38.2672 14.5107 37.5001 15.2778L15.2779 37.5C14.5108 38.267 13.2672 38.267 12.5001 37.5Z"
+                        fill="white"
+                    />
+                    <path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M12.5001 12.5C13.2672 11.733 14.5108 11.733 15.2779 12.5L37.5001 34.7222C38.2672 35.4893 38.2672 36.733 37.5001 37.5C36.733 38.2671 35.4894 38.2671 34.7223 37.5L12.5001 15.2778C11.733 14.5107 11.733 13.2671 12.5001 12.5Z"
+                        fill="white"
+                    />
+                </svg>
+            </span>
+        </Modal>
     );
 }

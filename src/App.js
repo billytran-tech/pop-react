@@ -15,7 +15,7 @@ import { setMusicVolume, setSoundVolume } from "./store/slices/appSlice";
 import authService from "./services/auth.service";
 import creditService from "./services/credit.service";
 import userService from "./services/user.service";
-import { Home, Leaderboard, Room, SignUp } from "./pages";
+import { Home, Room, SignUp } from "./pages";
 import { gamblingAudio } from "./data/audios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
@@ -64,11 +64,11 @@ function App() {
     useEffect(() => {
         const musicVal = localStorage.getItem("MusicVolume");
         if (musicVal) {
-            dispatch(setMusicVolume(musicVal));
+            dispatch(setMusicVolume(Number(musicVal)));
         }
         const soundVal = localStorage.getItem("SoundVolume");
         if (soundVal) {
-            dispatch(setSoundVolume(soundVal));
+            dispatch(setSoundVolume(Number(soundVal)));
         }
     }, []);
 
@@ -192,7 +192,6 @@ function App() {
                             <Routes>
                                 <Route path="/" element={<Home />} />
                                 <Route path="/signup" element={<SignUp />} />
-                                <Route path="/leaderboard" element={<Leaderboard />} />
                                 <Route path="/room/:roomKey" element={<Room />} />
                                 <Route path="/*" element={<Home />} />
                             </Routes>
