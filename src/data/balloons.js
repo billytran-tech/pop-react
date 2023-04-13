@@ -131,6 +131,7 @@ import solanaPoppingBalloonFrame9 from "../assets/img/balloons/popping/solana/so
 import solanaPoppingBalloonFrame10 from "../assets/img/balloons/popping/solana/solana_balloon_popping_10.png";
 
 import balloonMask from "../assets/img/balloons/balloon_mask.png";
+import blankBalloon from "../assets/img/balloons/blank_balloon.png";
 
 const redBalloon = {
     static: redBalloonStatic,
@@ -314,4 +315,5 @@ export default {
     gradientBalloon,
     solanaBalloon,
     balloonMask,
+    blankBalloon,
 };
