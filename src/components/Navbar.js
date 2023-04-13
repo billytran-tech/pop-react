@@ -19,7 +19,7 @@ import { setCredits } from "../store/slices/accountSlice";
 import { depositAudio } from "../data/audios";
 import "../assets/styles/navbar.css";
 
-const appWallet = new PublicKey(process.env.DEPOSIT_WALLET);
+const appWallet = new PublicKey(process.env.REACT_APP_DEPOSIT_WALLET);
 
 const getFormattedDate = parsedDate => {
     console.log("Parse date", parsedDate);
