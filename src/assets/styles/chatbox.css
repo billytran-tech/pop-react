@@ -23,7 +23,7 @@
     background: rgba(20, 53, 79, 0.6);
 }
 
-.input-container {
+.send-message .input-container {
     position: absolute;
     width: 270px;
     height: 35px;

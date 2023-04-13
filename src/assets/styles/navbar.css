@@ -210,7 +210,7 @@ input:focus {
     z-index: 100;
     position: absolute;
     width: 500px;
-    height: 234px;
+    height: 242px;
     left: 0;
     top: 0;
     right: 0;
@@ -381,8 +381,8 @@ input:focus {
 
 .account-item {
     color: white;
-    height: 120px;
     overflow-y: auto;
+    height: 132px;
 }
 
 .account-item-tabs li:hover {
@@ -396,37 +396,32 @@ input:focus {
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
-    gap: 10px;
-
-    position: absolute;
+    margin: 0 auto;
     width: 401px;
-    height: 84px;
-    left: calc(50% - 401px / 2 + 0.5px);
-    top: 120px;
+}
+
+.withdraw-item {
+    margin: 24px auto 0;
 }
 
 .deposit-item .current-balance,
 .withdraw-item .current-balance {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
-    padding: 0px;
-    gap: 10px;
-
-    width: 187px;
-    height: 24px;
-
-    /* Inside auto layout */
-
+    align-items: flex-end;
     flex: none;
     order: 0;
     flex-grow: 0;
+    padding: 0px;
+    margin: 0px;
+    gap: 10px;
+    width: 187px;
 }
 
 .deposit-item .current-balance p,
 .withdraw-item .current-balance p {
     width: 111px;
-    height: 24px;
+    margin: 0;
 
     font-family: "Open Sans";
     font-style: normal;
@@ -494,16 +489,13 @@ input:focus {
     flex-direction: row;
     align-items: flex-start;
     padding: 0px;
-    position: absolute;
-    left: 0;
-    top: 35px;
+    margin: 5px 0;
     width: 401px;
     height: 50px;
 
     /* Inside auto layout */
 
     flex: none;
-    order: 1;
     flex-grow: 0;
 }
 
@@ -821,4 +813,9 @@ td {
     font-size: 24px;
     line-height: 24px;
     width: 100%;
+}
+
+.msg-error {
+    color: #dd525b;
+    font-size: 14px;
 }

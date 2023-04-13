@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { LAMPORTS_PER_SOL, PublicKey, Transaction, SystemProgram } from "@solana/web3.js";
-import logger from "loglevel";
 import { capitalize } from "lodash";
 import loadingImage from "../assets/img/loading_wheel.gif";
 import confirmedImage from "../assets/img/black_check.webp";
@@ -79,14 +78,17 @@ export default function Navbar() {
         }
 
         setLoading(true);
-        setTransactionError(true);
+        setTransactionError(false);
+        setDepositConfirmed(false);
 
         const rBlockhashResp = await solanaService.getRecentBlockhash();
 
         if (!rBlockhashResp) {
             setTransactionError(true);
-        } else {
-            setTransactionError(false);
+            setTimeout(() => {
+                setTransactionError(false);
+                setLoading(false);
+            }, 2000);
         }
 
         const depositTx = new Transaction();
@@ -102,57 +104,58 @@ export default function Navbar() {
 
         if (!result) {
             setTransactionError(true);
-        } else {
-            setTransactionError(false);
-        }
-
-        try {
-            const depositResult = await creditService.deposit(depositAmount, result.serialize().toString("base64"));
-
-            if (!depositResult || depositResult.data.err) {
-                console.log("==> Deposit Error:", depositResult?.data?.err);
-                setTransactionError(true);
-            } else {
+            setTimeout(() => {
                 setTransactionError(false);
-                dispatch(setCredits(depositResult.data.balance));
-            }
-        } catch (e) {
-            console.log("==> Deposit Error:", e);
-            setTransactionError(true);
+                setLoading(false);
+            }, 2000);
+            return;
         }
 
-        setLoading(false);
-        setDepositConfirmed(true);
-
-        setTimeout(() => {
-            setDepositConfirmed(false);
-            setTransactionError(false);
-        }, 2000);
+        creditService
+            .deposit(depositAmount, result.serialize().toString("base64"))
+            .then(resp => {
+                dispatch(setCredits(resp.data.balance));
+                setDepositConfirmed(true);
+                setTimeout(() => {
+                    setDepositConfirmed(false);
+                }, 2000);
+            })
+            .catch(err => {
+                console.log("==> Deposit Error:", err);
+                setTransactionError(true);
+                setTimeout(() => {
+                    setTransactionError(false);
+                }, 2000);
+            })
+            .finally(() => {
+                setLoading(false);
+            });
     };
 
     const withdraw = async () => {
         setLoading(true);
-        setTransactionError(true);
-        try {
-            const withdrawResp = await creditService.withdraw(withdrawAmount);
+        setTransactionError(false);
+        setWithdrawConfirmed(false);
 
-            if (!withdrawResp || withdrawResp.data.err) {
-                console.log("==> Withdraw Error:", withdrawResp?.data?.err);
+        creditService
+            .withdraw(withdrawAmount)
+            .then(resp => {
+                dispatch(setCredits(resp.data.remainingBalance));
+                setWithdrawConfirmed(true);
+                setTimeout(() => {
+                    setWithdrawConfirmed(false);
+                }, 2000);
+            })
+            .catch(err => {
+                console.log("==> Withdraw Error:", err);
                 setTransactionError(true);
-            } else {
-                setTransactionError(false);
-                dispatch(setCredits(withdrawResp.data.remainingBalance));
-            }
-        } catch (e) {
-            console.log("==> Withdraw Error:", e);
-            setTransactionError(true);
-        }
-        setLoading(false);
-        setWithdrawConfirmed(true);
-        setTimeout(() => {
-            setWithdrawConfirmed(false);
-            setTransactionError(false);
-        }, 2000);
+                setTimeout(() => {
+                    setTransactionError(false);
+                }, 2000);
+            })
+            .finally(() => {
+                setLoading(false);
+            });
     };
 
     useEffect(() => {
@@ -305,21 +308,18 @@ export default function Navbar() {
                                 </div>
                                 <div className="input-container">
                                     <input onChange={setPendingDeposit} defaultValue="0"></input>
-                                    {!transactionError ? (
-                                        loading ? (
-                                            <button>
-                                                <img src={loadingImage} alt="loading"></img>
-                                            </button>
-                                        ) : depositConfirmed ? (
-                                            <button>
-                                                <img id="confirmed-image" src={confirmedImage} alt="confirmed"></img>
-                                            </button>
-                                        ) : (
-                                            <button onClick={deposit}>Deposit</button>
-                                        )
+                                    {loading ? (
+                                        <button>
+                                            <img src={loadingImage} alt="loading"></img>
+                                        </button>
+                                    ) : depositConfirmed ? (
+                                        <button>
+                                            <img id="confirmed-image" src={confirmedImage} alt="confirmed"></img>
+                                        </button>
                                     ) : (
                                         <button onClick={deposit}>Deposit</button>
                                     )}
+                                    {transactionError && <div className="d-flex m-auto msg-error">Error while depositing</div>}
                                 </div>
                             </div>
                         ) : accountItem === 2 ? (
@@ -345,6 +345,7 @@ export default function Navbar() {
                                         <button onClick={withdraw}>Withdraw</button>
                                     )}
                                 </div>
+                                {transactionError && <div className="d-flex m-auto msg-error">Error while withdrawing</div>}
                             </div>
                         ) : (
                             <table className="mb-1">
