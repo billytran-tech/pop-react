@@ -14,6 +14,7 @@ import {
     removeDart,
     clearDarts,
     setBallista,
+    setPopRoomKey,
     setPopRoomClient,
     setGameState,
     setBalloonPrice,
@@ -299,6 +300,9 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                 console.log("Player Removed", player.sessionId, player.wallet);
 
                 dispatch(removePlayer(sessionId));
+                if (player.wallet === store.getState().account.wallet.publicKey.toString()) {
+                    dispatch(setPopRoomClient(null));
+                }
             };
 
             room.onMessage("error", error => {
@@ -330,6 +334,8 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             room.onLeave((client, consented) => {
                 console.log("Leaving Room");
                 popRoom = undefined;
+                dispatch(setPopRoomKey(""));
+                dispatch(setPopRoomClient(null));
             });
         })
         .catch(reason => {

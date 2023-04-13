@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { Modal } from "react-bootstrap";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
+import balloonAssets from "../data/balloons";
 import "../App.css";
 import "../assets/styles/interface.css";
 
@@ -16,7 +17,7 @@ function Interface() {
     const credits = useSelector(state => state.account.credits);
     const player = players[sessionId];
     const [balloonCount, setBalloonCount] = useState(5);
-    const [playerBalloonColor, setPlayerBalloonColor] = useState();
+    const [playerBalloonColor, setPlayerBalloonColor] = useState("");
     const [promptShow, setPromptShow] = useState(false);
     const [errorMsg, setErrorMsg] = useState("");
 
@@ -59,10 +60,12 @@ function Interface() {
     };
 
     useEffect(() => {
-        if (player?.balloonColor) {
+        if (player) {
             setPlayerBalloonColor(player.balloonColor);
+        } else {
+            setPlayerBalloonColor("");
         }
-    }, [player, player?.remainingBalloons, gameState]);
+    }, [player, gameState]);
 
     useEffect(() => {
         if (balloonCount > maxBalloonCount) setBalloonCount(maxBalloonCount);
@@ -135,7 +138,7 @@ function Interface() {
                             </div>
 
                             <div className="balloon-counter-number">
-                                <div className={`${playerBalloonColor ? playerBalloonColor : "purple"}-balloon`}></div>
+                                <img src={playerBalloonColor ? balloonAssets[`${playerBalloonColor}Balloon`].static : balloonAssets.blankBalloon} width={45} height={60} />
                                 <p>x{balloonCount}</p>
                             </div>
                         </div>
@@ -143,14 +146,22 @@ function Interface() {
 
                     <div className="rectangle"></div>
 
-                    <button
-                        className="confirm"
-                        onClick={() => {
-                            onConfirm();
-                        }}
-                    >
-                        Confirm
-                    </button>
+                    {!popRoomClient && (
+                        <button type="button" className="btn confirm" disabled>
+                            Confirm
+                        </button>
+                    )}
+                    {popRoomClient && (
+                        <button
+                            type="button"
+                            className="btn confirm"
+                            onClick={() => {
+                                onConfirm();
+                            }}
+                        >
+                            Confirm
+                        </button>
+                    )}
                 </div>
             </div>
 

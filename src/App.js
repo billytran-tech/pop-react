@@ -11,11 +11,12 @@ import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
 import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
 import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
 import { setLoggedIn, setCredits, setWallet } from "./store/slices/accountSlice";
-import { setMusicVolume, setSoundVolume } from "./store/slices/appSlice";
+import { setMusicVolume, setSoundVolume, updateRoom } from "./store/slices/appSlice";
 import authService from "./services/auth.service";
 import creditService from "./services/credit.service";
 import userService from "./services/user.service";
 import { Home, Room, SignUp } from "./pages";
+import gameClientObject from "./utils/getPopGameClient";
 import { gamblingAudio } from "./data/audios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
@@ -52,6 +53,7 @@ function App() {
     const loggedIn = useSelector(state => state.account.loggedIn);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
     const gameStarted = useSelector(state => state.app.gameStarted);
+    const rooms = useSelector(state => state.app.rooms);
 
     const [isPlayed, setIsPlayed] = useState(false);
     const [promptShow, setPromptShow] = useState(false);
@@ -176,6 +178,38 @@ function App() {
                 }
             });
     }, [wallet?.connected]);
+
+    useEffect(() => {
+        if (!loggedIn) return;
+
+        const gameClient = gameClientObject.getGameClient();
+        const accessToken = localStorage.getItem("pop-access-token");
+
+        Object.keys(rooms).forEach(currentRoomKey => {
+            gameClient
+                .joinOrCreate(currentRoomKey, { accessToken, role: "spectator" })
+                .then(room => {
+                    const currentRoom = Object.assign({}, rooms[currentRoomKey]);
+                    currentRoom.players = room.state.players.$items.size;
+                    dispatch(updateRoom({ key: currentRoomKey, value: currentRoom }));
+
+                    room.state.players.onAdd = function (player, sessionId) {
+                        console.log(`Player ${player?.wallet}::${sessionId} joined.`);
+                        const thisRoom = Object.assign({}, rooms[currentRoomKey]);
+                        thisRoom.players = room.state.players.size;
+                        dispatch(updateRoom({ key: currentRoomKey, value: thisRoom }));
+                    };
+
+                    room.state.players.onRemove = function (player, sessionId) {
+                        console.log(`Player ${player?.wallet}::${sessionId} left.`);
+                        const thisRoom = Object.assign({}, rooms[currentRoomKey]);
+                        thisRoom.players = room.state.players.size;
+                        dispatch(updateRoom({ key: currentRoomKey, value: thisRoom }));
+                    };
+                })
+                .catch(err => {});
+        });
+    }, [loggedIn]);
 
     return (
         <ConnectionProvider endpoint={endpoint}>

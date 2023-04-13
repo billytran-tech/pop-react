@@ -23,6 +23,17 @@ export const appSlice = createSlice({
         winningPlayer: "",
         winningName: "",
         winningWallet: {},
+        rooms: {
+            pop_0_1a: { color: "yellow", amount: 0.1, players: 0 },
+            pop_0_1b: { color: "blue", amount: 0.1, players: 0 },
+            pop_0_25a: { color: "pink", amount: 0.25, players: 0 },
+            pop_0_25b: { color: "purple", amount: 0.25, players: 0 },
+            pop_0_5: { color: "green", amount: 0.5, players: 0 },
+            pop_1_0: { color: "orange", amount: 1.0, players: 0 },
+            pop_2_0: { color: "robot", amount: 2.0, players: 0 },
+            pop_5_0: { color: "gradient", amount: 5.0, players: 0 },
+            pop_10_0: { color: "solana", amount: 10.0, players: 0 },
+        },
     },
     reducers: {
         setMusicVolume: (state, action) => {
@@ -116,6 +127,11 @@ export const appSlice = createSlice({
         setWinningWallet: (state, action) => {
             state.winningWallet = action.payload;
         },
+        updateRoom: (state, action) => {
+            if (state.rooms[action.payload.key]) {
+                state.rooms[action.payload.key] = action.payload.value;
+            }
+        },
     },
 });
 
@@ -143,6 +159,7 @@ export const {
     setWinningPlayer,
     setWinningName,
     setWinningWallet,
+    updateRoom,
 } = appSlice.actions;
 
 export default appSlice.reducer;

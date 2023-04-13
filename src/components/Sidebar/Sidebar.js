@@ -1,21 +1,10 @@
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { removePlayer, setPopRoomKey } from "../../store/slices/appSlice";
+import { roomMaxClients } from "../../utils/getPopGameClient";
 import "./sidebar.css";
 
 export default function Sidebar({ setPromptShow, setContent }) {
-    const rooms = [
-        { color: "yellow", amount: 0.1, key: "pop_0_1a" },
-        { color: "blue", amount: 0.1, key: "pop_0_1b" },
-        { color: "pink", amount: 0.25, key: "pop_0_25a" },
-        { color: "purple", amount: 0.25, key: "pop_0_25b" },
-        { color: "green", amount: 0.5, key: "pop_0_5" },
-        { color: "orange", amount: 1.0, key: "pop_1_0" },
-        { color: "robot", amount: 2.0, key: "pop_2_0" },
-        { color: "gradient", amount: 5.0, key: "pop_5_0" },
-        { color: "solana", amount: 10.0, key: "pop_10_0" },
-    ];
-
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const sessionId = useSelector(state => state.account.sessionId);
@@ -23,6 +12,7 @@ export default function Sidebar({ setPromptShow, setContent }) {
     const popRoomKey = useSelector(state => state.app.popRoomKey);
     const players = useSelector(state => state.app.players);
     const gameStarted = useSelector(state => state.app.gameStarted);
+    const rooms = useSelector(state => state.app.rooms);
     const player = players[sessionId];
 
     const handleSelectRoom = key => {
@@ -43,17 +33,20 @@ export default function Sidebar({ setPromptShow, setContent }) {
     return (
         <div className="game-tabs">
             <ul className="game-tabs-items">
-                {rooms.map(room => {
+                {Object.keys(rooms).map(key => {
                     return (
                         <li
-                            key={room.key}
-                            className={popRoomKey === room.key ? `game-tab-active` : `game-tab`}
+                            key={key}
+                            className={popRoomKey === key ? `game-tab-active` : `game-tab`}
                             onClick={() => {
-                                handleSelectRoom(room.key);
+                                handleSelectRoom(key);
                             }}
                         >
-                            <div className={`image-div ${room.color}`}></div>
-                            <p>{room.amount} SOL</p>
+                            <div className={`image-div ${rooms[key].color}`}></div>
+                            <div className="room-amount">{rooms[key].amount} SOL</div>
+                            <div className={`room-players ${rooms[key].players >= roomMaxClients ? "room-full" : ""}`}>
+                                ({rooms[key].players}/{roomMaxClients})
+                            </div>
                         </li>
                     );
                 })}

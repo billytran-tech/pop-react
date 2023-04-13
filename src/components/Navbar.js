@@ -319,8 +319,8 @@ export default function Navbar() {
                                     ) : (
                                         <button onClick={deposit}>Deposit</button>
                                     )}
-                                    {transactionError && <div className="d-flex m-auto msg-error">Error while depositing</div>}
                                 </div>
+                                {transactionError && <div className="d-flex m-auto msg-error">Error while depositing</div>}
                             </div>
                         ) : accountItem === 2 ? (
                             <div className="withdraw-item">

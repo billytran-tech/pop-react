@@ -43,7 +43,7 @@ export default function Arena() {
     const [roundStartsIn, setRoundStartsIn] = useState();
     const [canvasCtx, setCanvasCtx] = useState(null);
     const [images, setImages] = useState(getEmptyImages(colors));
-    const [playerBalloonColor, setPlayerBalloonColor] = useState();
+    const [playerBalloonColor, setPlayerBalloonColor] = useState("");
 
     useEffect(() => {
         const ctx = canvasRef.current.getContext("2d");
@@ -180,10 +180,12 @@ export default function Arena() {
     };
 
     useEffect(() => {
-        if (player?.balloonColor) {
+        if (player) {
             setPlayerBalloonColor(player.balloonColor);
+        } else {
+            setPlayerBalloonColor("");
         }
-    }, [player, player?.remainingBalloons, gameState]);
+    }, [player, gameState]);
 
     const getWinningColor = () => {
         for (const player in players) {
@@ -310,7 +312,6 @@ export default function Arena() {
                             <div className="success-screen">
                                 <img src={winnerImg} alt="winner" />
                                 <h1>{trimString(winningName)}</h1>
-                                <h5>{winningPlayer}</h5>
                                 <div
                                     style={{
                                         backgroundImage: `url('${
@@ -351,7 +352,7 @@ export default function Arena() {
 
             <div className="total-jackpot">
                 <div className="total-jackpot-title">
-                    <img src={balloonAssets[`${playerBalloonColor ? playerBalloonColor : "purple"}Balloon`].static} width={39} height={50} />
+                    <img src={playerBalloonColor ? balloonAssets[`${playerBalloonColor}Balloon`].static : balloonAssets.blankBalloon} width={45} height={60} />
                     <span>Total Jackpot</span>
                 </div>
 
