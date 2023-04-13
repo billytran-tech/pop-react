@@ -9,23 +9,11 @@ import gameClientObject from "../utils/getPopGameClient";
 import "../assets/styles/home.css";
 
 export default function Home() {
-    const [rooms, setRooms] = useState([
-        { key: "pop_0_1a", color: "yellow", amount: 0.1, players: 0 },
-        { key: "pop_0_1b", color: "blue", amount: 0.1, players: 0 },
-        { key: "pop_0_25a", color: "pink", amount: 0.25, players: 0 },
-        { key: "pop_0_25b", color: "purple", amount: 0.25, players: 0 },
-        { key: "pop_0_5", color: "green", amount: 0.5, players: 0 },
-        { key: "pop_1_0", color: "orange", amount: 1.0, players: 0 },
-        { key: "pop_2_0", color: "robot", amount: 2.0, players: 0 },
-        { key: "pop_5_0", color: "gradient", amount: 5.0, players: 0 },
-        { key: "pop_10_0", color: "solana", amount: 10.0, players: 0 },
-    ]);
-
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const sessionId = useSelector(state => state.account.sessionId);
-    const loggedIn = useSelector(state => state.account.loggedIn);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
+    const rooms = useSelector(state => state.app.rooms);
 
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
@@ -49,39 +37,6 @@ export default function Home() {
         };
     }, [windowSize]);
 
-    useEffect(() => {
-        if (!loggedIn) return;
-
-        const gameClient = gameClientObject.getGameClient();
-        const accessToken = localStorage.getItem("pop-access-token");
-
-        const currentRooms = rooms;
-        currentRooms.forEach((currentRoom, index) => {
-            gameClient
-                .joinOrCreate(currentRoom.key, { accessToken, role: "spectator" })
-                .then(room => {
-                    let newRooms = [...rooms];
-                    newRooms[index].players = room.state.players.$items.size;
-                    setRooms(newRooms);
-
-                    room.state.players.onAdd = function (player, sessionId) {
-                        console.log(`Player ${player?.wallet}::${sessionId} joined.`);
-                        let newRooms = [...rooms];
-                        newRooms[index].players = room.state.players.size;
-                        setRooms(newRooms);
-                    };
-
-                    room.state.players.onRemove = function (player, sessionId) {
-                        console.log(`Player ${player?.wallet}::${sessionId} left.`);
-                        let newRooms = [...rooms];
-                        newRooms[index].players = room.state.players.size;
-                        setRooms(newRooms);
-                    };
-                })
-                .catch(err => {});
-        });
-    }, [loggedIn]);
-
     const handleSelectRoom = key => {
         popRoomClient?.leave();
         dispatch(removePlayer(sessionId));
@@ -93,15 +48,15 @@ export default function Home() {
     return (
         <MainLayout>
             <div className="room-items" id="panel">
-                {rooms.map(room => {
+                {Object.keys(rooms).map(key => {
                     return (
                         <RoomItem
-                            key={room.key}
-                            color={room.color}
-                            amount={room.amount}
-                            players={room.players}
+                            key={key}
+                            color={rooms[key].color}
+                            amount={rooms[key].amount}
+                            players={rooms[key].players}
                             clickFunc={() => {
-                                handleSelectRoom(room.key);
+                                handleSelectRoom(key);
                             }}
                         />
                     );
