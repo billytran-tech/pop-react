@@ -45,6 +45,7 @@ export default function Navbar() {
     const [walletSolBalance, setWalletSolBalance] = useState(0);
     const [withdrawAmount, setWithdrawAmount] = useState();
     const [depositAmount, setDepositAmount] = useState(0);
+    const [depositErr, setDepositErr] = useState();
     const [history, setHistory] = useState([]);
 
     const endpoint = process.env.REACT_APP_ENDPOINT;
@@ -123,6 +124,7 @@ export default function Navbar() {
                 })
                 .catch(err => {
                     console.log("==> Deposit Error:", err);
+                    setDepositErr(err);
                     setTransactionError(true);
                     setTimeout(() => {
                         setTransactionError(false);
@@ -328,7 +330,11 @@ export default function Navbar() {
                                         <button onClick={deposit}>Deposit</button>
                                     )}
                                 </div>
-                                {transactionError && <div className="d-flex m-auto msg-error">Error while depositing</div>}
+                                {transactionError && depositErr ? (
+                                    <div className="d-flex m-auto msg-error">{depositErr}</div>
+                                ) : (
+                                    transactionError && <div className="d-flex m-auto msg-error">Error while depositing</div>
+                                )}
                             </div>
                         ) : accountItem === 2 ? (
                             <div className="withdraw-item">
