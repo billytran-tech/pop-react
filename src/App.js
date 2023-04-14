@@ -158,6 +158,9 @@ function App() {
                 popRoomClient.leave();
             }
             localStorage.removeItem("pop-access-token");
+            setTimeout(() => {
+                window.location.href = "/";
+            }, 500);
         }
     }, [wallet?.disconnecting]);
 
