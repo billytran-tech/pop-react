@@ -132,10 +132,7 @@ export const appSlice = createSlice({
             if (state.rooms[action.payload.key]) {
                 state.rooms[action.payload.key] = action.payload.value;
             }
-        },
-        setLastConfirmBtnDisableSec: (state, action) => {
-            state.lastConfirmBtnDisableSec = action.payload;
-        },
+        }
     },
 });
 
@@ -163,8 +160,7 @@ export const {
     setWinningPlayer,
     setWinningName,
     setWinningWallet,
-    updateRoom,
-    setLastConfirmBtnDisableSec
+    updateRoom
 } = appSlice.actions;
 
 export default appSlice.reducer;
