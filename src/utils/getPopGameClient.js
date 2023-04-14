@@ -199,6 +199,14 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
 
             // Set up Balloon Stuff
             room.state.balloons.onAdd = (balloon, sessionId) => {
+                console.log("Balloon Added", balloon);
+                dispatch(
+                    setBalloons({
+                        ...store.getState().app.balloons,
+                        [balloon.label]: new Balloon(canvasCtx, images[balloon.owner.balloonColor], images.balloonMask, balloon.x, balloon.y),
+                    }),
+                );
+
                 let currentBalloonSate = "unpopped";
 
                 // Register the on changes
@@ -230,14 +238,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                         }
                     });
 
-                    if (!store.getState().app.balloons[balloon.label]) {
-                        dispatch(
-                            setBalloons({
-                                ...store.getState().app.balloons,
-                                [balloon.label]: new Balloon(canvasCtx, images[balloon.owner.balloonColor], images.balloonMask, balloon.x, balloon.y),
-                            }),
-                        );
-                    } else {
+                    if (store.getState().app.balloons[balloon.label]) {
                         dispatch(updateBalloon({ key: balloon.label, value: { state: currentBalloonSate, x: balloon.x, y: balloon.y } }));
                     }
                 };
@@ -270,7 +271,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                         }
 
                         userService.getUserByWallet(change.value).then(res => {
-                            console.log('profile', res)
                             const profile = res.data.user.userProfile;
                             if (!profile) return;
 
@@ -284,7 +284,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                                 if (winningAudioPromise) {
                                     winningAudioPromise.catch(e => {}).then(() => {});
                                 }
-                            }, 2000);
+                            }, 1000);
                         });
                     }
 
