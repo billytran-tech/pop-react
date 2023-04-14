@@ -8,7 +8,8 @@ import "../assets/styles/interface.css";
 
 const MAX_BALLOON_COUNT = 10;
 
-function Interface() {
+function Interface(props) {
+    console.log('here', props.confirmDisable)
     const players = useSelector(state => state.app.players);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
     const gameState = useSelector(state => state.app.gameState);
@@ -146,12 +147,12 @@ function Interface() {
 
                     <div className="rectangle"></div>
 
-                    {(!popRoomClient || !playerBalloonColor) && (
+                    {(!popRoomClient || !playerBalloonColor || props.confirmDisable) && (
                         <button type="button" className="btn confirm" disabled>
                             Confirm
                         </button>
                     )}
-                    {playerBalloonColor && (
+                    {(playerBalloonColor && !props.confirmDisable) && (
                         <button
                             type="button"
                             className="btn confirm"

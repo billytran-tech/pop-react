@@ -275,8 +275,11 @@ export default function Arena() {
                                     </div>
                                 </div>
                             </div>
-
-                            <Interface />
+                            {
+                                roundStartsIn <= 1.5 & roundStartsIn > 0 ?
+                                    <Interface confirmDisable={true} /> :
+                                    <Interface confirmDisable={false} />
+                            }
                         </div>
                     )}
 
