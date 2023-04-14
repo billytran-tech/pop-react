@@ -9,6 +9,7 @@ function ChatBox({ chatRoomClient, messages }) {
     const ref = useChatScroll(messages?.length);
     const loggedIn = useSelector(state => state.account.loggedIn);
     const uname = useSelector(state => state.account.name);
+    const wallet = useSelector(state => state.account.wallet);
 
     const [userHandle, setUserHandle] = useState();
     const [showEdit, setShowEdit] = useState(false);
@@ -19,11 +20,11 @@ function ChatBox({ chatRoomClient, messages }) {
         console.log("Getting User handle");
 
         userService
-            .getUser()
+            .getUserByWallet(wallet.publicKey.toBase58())
             .then(popUserResp => {
                 popUserResp
-                    ? popUserResp.data.user.chatHandle
-                        ? setUserHandle(popUserResp.data.user.chatHandle)
+                    ? popUserResp.data.user.userProfile.name
+                        ? setUserHandle(popUserResp.data.user.userProfile.name)
                         : setUserHandle(popUserResp.data.user.wallet)
                     : setUserHandle("Handle");
             })

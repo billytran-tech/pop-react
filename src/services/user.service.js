@@ -1,28 +1,20 @@
 import { createHttp } from "./http.common";
 
 class UserService {
-    getUser() {
-        return createHttp().get("/me");
+    getUserByWallet(wallet) {
+        return createHttp().get(`/user?wallet=${wallet}`);
     }
 
-    getMyProfile() {
-        return createHttp().get("/myProfile");
-    }
-
-    getProfileByWallet(wallet) {
-        return createHttp().get(`/profileByWallet?wallet=${wallet}`);
-    }
-
-    getProfileByUserName(name) {
-        return createHttp().get(`/profileByUserName?name=${name}`);
+    getUserByName(name) {
+        return createHttp().get(`/user?name=${name}`);
     }
 
     getAllUsers() {
-        return createHttp().get("/allUsers");
+        return createHttp().get("/users");
     }
 
     getPagedUsers(usersPerPage, pageIndex, sortBy) {
-        return createHttp().get(`/pagedUsers?usersPerPage=${usersPerPage}&pageIndex=${pageIndex}&sortBy=${sortBy}`);
+        return createHttp().get(`/users?usersPerPage=${usersPerPage}&pageIndex=${pageIndex}&sortBy=${sortBy}`);
     }
 
     createProfile(name, affiliateCode, discord) {

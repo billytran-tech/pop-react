@@ -1,12 +1,12 @@
 import { createHttp } from "./http.common";
 
 class CreditService {
-    getCreditsHistory() {
-        return createHttp().get("/credits/history");
+    getCreditsHistory(wallet) {
+        return createHttp().get(`/credits/history?wallet=${wallet}`);
     }
 
-    getCreditBalance() {
-        return createHttp().get("/credits");
+    getCreditBalance(wallet) {
+        return createHttp().get(`/credits?wallet=${wallet}`);
     }
 
     deposit(creditDepositAmount, tx) {
