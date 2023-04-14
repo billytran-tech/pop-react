@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { LAMPORTS_PER_SOL, PublicKey, Transaction, SystemProgram } from "@solana/web3.js";
+import { LAMPORTS_PER_SOL, PublicKey, Transaction, SystemProgram, Connection } from "@solana/web3.js";
 import { capitalize } from "lodash";
 import loadingImage from "../assets/img/loading_wheel.gif";
 import confirmedImage from "../assets/img/black_check.webp";
@@ -49,17 +49,17 @@ export default function Navbar() {
     const [depositAmount, setDepositAmount] = useState(0);
     const [history, setHistory] = useState([]);
 
+    const endpoint = process.env.REACT_APP_ENDPOINT;
+
     const accountRef = useRef();
 
     const getWalletBalance = () => {
         if (!loggedIn) return;
 
-        balanceService
-            .getWalletBalance()
-            .then(walletBalanceResp => {
-                setWalletSolBalance(walletBalanceResp.data.solanaBalance.walletBalance); // Awful Naming
-            })
-            .catch(err => {});
+        const conn = new Connection(endpoint);
+        conn.getBalance(wallet.publicKey).then((bal) => {
+            setWalletSolBalance(bal)
+        });
     };
 
     const setPendingWithdraw = event => {

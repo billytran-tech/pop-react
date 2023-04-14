@@ -10,6 +10,7 @@ import "../assets/styles/signup.css";
 export default function Profile(props) {
     const dispatch = useDispatch();
     const loggedIn = useSelector(state => state.account.loggedIn);
+    const wallet = useSelector(state => state.account.wallet);
 
     const [thisName, setThisName] = useState("");
     const [username, setUserName] = useState("");
@@ -23,8 +24,8 @@ export default function Profile(props) {
     useEffect(() => {
         if (!loggedIn) return;
 
-        userService.getMyProfile().then(res => {
-            const profile = res.data.user.userProfile;
+        userService.getUserByWallet(wallet?.publicKey.toBase58()).then(res => {
+            const profile = res.data.user.user.userProfile;
             if (!profile) return;
 
             setThisName(profile.name);
@@ -39,7 +40,7 @@ export default function Profile(props) {
         const timeOutId = setTimeout(() => {
             if (!isValidated()) return;
             userService
-                .getProfileByUserName(username)
+                .getUserByName(username)
                 .then(res => {
                     setUnameConflict(true);
                 })

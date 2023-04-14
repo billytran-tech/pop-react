@@ -5,8 +5,8 @@ class CreditService {
         return createHttp().get("/credits/history");
     }
 
-    getCreditBalance() {
-        return createHttp().get("/credits");
+    getCreditBalance(wallet) {
+        return createHttp().get(`/credits?wallet=${wallet}`);
     }
 
     deposit(creditDepositAmount, tx) {

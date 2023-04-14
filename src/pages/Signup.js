@@ -59,7 +59,7 @@ export default function SignUp(props) {
         const timeOutId = setTimeout(() => {
             if (!isValidated()) return;
             userService
-                .getProfileByUserName(username)
+                .getUserByName(username)
                 .then(res => {
                     setUnameConflict(true);
                 })

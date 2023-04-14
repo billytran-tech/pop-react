@@ -50,7 +50,7 @@ const refreshWinnerBalance = (winnerPubkey, dispatch) => {
         return;
     }
 
-    creditService.getCreditBalance().then(resp => {
+    creditService.getCreditBalance(store.getState().account.wallet?.publicKey?.toBase58()).then(resp => {
         dispatch(setCredits(resp.data.balance));
     });
 };
@@ -266,7 +266,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
 
                             if (!change.value) return;
 
-                            userService.getProfileByWallet(change.value).then(res => {
+                            userService.getUserByWallet(change.value).then(res => {
                                 const profile = res.data.userProfile.user.userProfile;
                                 if (!profile) return;
 
