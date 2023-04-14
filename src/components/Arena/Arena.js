@@ -12,6 +12,7 @@ import dartImage from "../../assets/img/dart.png";
 import dartMask from "../../assets/img/dart_mask.png";
 
 const colors = ["red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
+const lastConfirmBtnDisableSec = 1; // 1s
 
 const getEmptyImages = colors => {
     let object = {};
@@ -276,7 +277,7 @@ export default function Arena() {
                                 </div>
                             </div>
                             {
-                                roundStartsIn <= 1.5 & roundStartsIn > 0 ?
+                                roundStartsIn <= lastConfirmBtnDisableSec && roundStartsIn > 0 ?
                                     <Interface confirmDisable={true} /> :
                                     <Interface confirmDisable={false} />
                             }
