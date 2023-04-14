@@ -34,6 +34,7 @@ export const appSlice = createSlice({
             pop_5_0: { color: "gradient", amount: 5.0, players: 0 },
             pop_10_0: { color: "solana", amount: 10.0, players: 0 },
         },
+        lastConfirmBtnDisableSec: 1,
     },
     reducers: {
         setMusicVolume: (state, action) => {
@@ -131,7 +132,7 @@ export const appSlice = createSlice({
             if (state.rooms[action.payload.key]) {
                 state.rooms[action.payload.key] = action.payload.value;
             }
-        },
+        }
     },
 });
 

@@ -27,6 +27,7 @@ export default function Arena() {
     const dispatch = useDispatch();
 
     const loggedIn = useSelector(state => state.account.loggedIn);
+    const lastConfirmBtnDisableSec = useSelector(state => state.app.lastConfirmBtnDisableSec);
     const sessionId = useSelector(state => state.account.sessionId);
     const players = useSelector(state => state.app.players);
     const ballistas = useSelector(state => state.app.ballistas);
@@ -275,8 +276,11 @@ export default function Arena() {
                                     </div>
                                 </div>
                             </div>
-
-                            <Interface />
+                            {
+                                roundStartsIn <= lastConfirmBtnDisableSec && roundStartsIn > 0 ?
+                                    <Interface confirmDisable={true} /> :
+                                    <Interface confirmDisable={false} />
+                            }
                         </div>
                     )}
 
