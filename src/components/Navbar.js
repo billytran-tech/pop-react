@@ -311,7 +311,7 @@ export default function Navbar() {
                                     <p>Sol Balance:</p>
                                     <div>
                                         <div className="solana-image"></div>
-                                        <p>{walletSolBalance / LAMPORTS_PER_SOL}</p>
+                                        <p>{Math.floor(1000 * (walletSolBalance / LAMPORTS_PER_SOL)) / 1000}</p>
                                     </div>
                                 </div>
                                 <div className="input-container">
