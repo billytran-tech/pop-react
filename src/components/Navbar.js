@@ -50,13 +50,12 @@ export default function Navbar() {
     const [history, setHistory] = useState([]);
 
     const endpoint = process.env.REACT_APP_ENDPOINT;
+    const conn = new Connection(endpoint);
 
     const accountRef = useRef();
 
     const getWalletBalance = () => {
         if (!loggedIn) return;
-
-        const conn = new Connection(endpoint);
         conn.getBalance(wallet.publicKey).then((bal) => {
             setWalletSolBalance(bal)
         });
@@ -81,7 +80,7 @@ export default function Navbar() {
         setTransactionError(false);
         setDepositConfirmed(false);
 
-        const rBlockhashResp = await solanaService.getRecentBlockhash();
+        const rBlockhashResp = await conn.getLatestBlockhash();
 
         if (!rBlockhashResp) {
             setTransactionError(true);
@@ -99,7 +98,7 @@ export default function Navbar() {
         });
         depositTx.add(depositIx);
         depositTx.feePayer = wallet.publicKey;
-        depositTx.recentBlockhash = rBlockhashResp.data.blockhash;
+        depositTx.recentBlockhash = rBlockhashResp.blockhash;
         const result = await wallet.signTransaction(depositTx);
 
         if (!result) {
