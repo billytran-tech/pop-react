@@ -169,7 +169,7 @@ export default function Navbar() {
         }
 
         if (loggedIn && accountOpen) {
-            creditService.getCreditsHistory().then(historyResp => {
+            creditService.getCreditsHistory(wallet.publicKey.toBase58()).then(historyResp => {
                 setHistory(historyResp.data.history);
             });
         }
