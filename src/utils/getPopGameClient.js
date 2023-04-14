@@ -210,7 +210,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                             currentBalloonSate = newBalloonSate;
 
                             // Catch the popping edge
-                            if (newBalloonSate === "popping" && previousBallonState === "unpopped") {
+                            if (newBalloonSate === "popped" && previousBallonState === "unpopped") {
                                 // Play a random popping sound from the popping sounds arrays
                                 const poppingAudioClone = poppingAudio.cloneNode(true);
                                 poppingAudioClone.volume = store.getState().app.soundVolume / 100;
@@ -274,18 +274,17 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                             if (!profile) return;
 
                             dispatch(setWinningName(profile.name));
+                            setTimeout(() => {
+                                dispatch(setWinningPlayer(change.value));
 
-                            winningAudio.volume = store.getState().app.soundVolume / 100;
-                            winningAudio.muted = store.getState().app.popRoomKey !== popRoom?.name;
-                            const winningAudioPromise = winningAudio.play();
-                            if (winningAudioPromise) {
-                                winningAudioPromise.catch(e => {}).then(() => {});
-                            }
+                                winningAudio.volume = store.getState().app.soundVolume / 100;
+                                winningAudio.muted = store.getState().app.popRoomKey !== popRoom?.name;
+                                const winningAudioPromise = winningAudio.play();
+                                if (winningAudioPromise) {
+                                    winningAudioPromise.catch(e => {}).then(() => {});
+                                }
+                            }, 2000);
                         });
-
-                        setTimeout(() => {
-                            dispatch(setWinningPlayer(change.value));
-                        }, 2000);
                     }
 
                     if (change.field === "bettingEndsAt") {
