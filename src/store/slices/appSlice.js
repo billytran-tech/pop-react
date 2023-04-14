@@ -160,7 +160,7 @@ export const {
     setWinningPlayer,
     setWinningName,
     setWinningWallet,
-    updateRoom
+    updateRoom,
 } = appSlice.actions;
 
 export default appSlice.reducer;
