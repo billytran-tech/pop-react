@@ -72,6 +72,8 @@ export default function Navbar() {
 
     // Buttons
     const deposit = async () => {
+        if (!depositAmount || Number(depositAmount) < 0) return;
+
         const depositAudioPromise = depositAudio.play();
         if (depositAudioPromise) {
             depositAudioPromise.catch(e => {}).then(() => {});
@@ -100,39 +102,46 @@ export default function Navbar() {
         depositTx.add(depositIx);
         depositTx.feePayer = wallet.publicKey;
         depositTx.recentBlockhash = rBlockhashResp.data.blockhash;
-        const result = await wallet.signTransaction(depositTx);
 
-        if (!result) {
-            setTransactionError(true);
-            setTimeout(() => {
-                setTransactionError(false);
-                setLoading(false);
-            }, 2000);
-            return;
-        }
+        try {
+            const result = await wallet.signTransaction(depositTx);
 
-        creditService
-            .deposit(depositAmount, result.serialize().toString("base64"))
-            .then(resp => {
-                dispatch(setCredits(resp.data.balance));
-                setDepositConfirmed(true);
-                setTimeout(() => {
-                    setDepositConfirmed(false);
-                }, 2000);
-            })
-            .catch(err => {
-                console.log("==> Deposit Error:", err);
+            if (!result) {
                 setTransactionError(true);
                 setTimeout(() => {
                     setTransactionError(false);
+                    setLoading(false);
                 }, 2000);
-            })
-            .finally(() => {
-                setLoading(false);
-            });
+                return;
+            }
+
+            creditService
+                .deposit(depositAmount, result.serialize().toString("base64"))
+                .then(resp => {
+                    dispatch(setCredits(resp.data.balance));
+                    setDepositConfirmed(true);
+                    setTimeout(() => {
+                        setDepositConfirmed(false);
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.log("==> Deposit Error:", err);
+                    setTransactionError(true);
+                    setTimeout(() => {
+                        setTransactionError(false);
+                    }, 2000);
+                })
+                .finally(() => {
+                    setLoading(false);
+                });
+        } catch (ex) {
+            setLoading(false);
+        }
     };
 
     const withdraw = async () => {
+        if (!withdrawAmount || Number(withdrawAmount) < 0) return;
+
         setLoading(true);
         setTransactionError(false);
         setWithdrawConfirmed(false);
@@ -296,6 +305,7 @@ export default function Navbar() {
                             <p>History</p>
                         </li>
                     </ul>
+
                     <div className="account-item">
                         {accountItem === 1 ? (
                             <div className="deposit-item">

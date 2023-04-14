@@ -86,6 +86,7 @@ export default class Balloon {
     stop() {
         if (this.requestId !== 0) {
             cancelAnimationFrame(this.requestId);
+            this.requestId = 0;
         }
         this.ctx.clearRect(Math.round(this.x - this.dw), Math.round(this.y - this.dh), this.s, this.s);
     }

@@ -200,16 +200,13 @@ export default function Arena() {
     const playersGroup2 = playersAry.filter((_, index) => index % 2 === 1);
 
     useEffect(() => {
-        if (winningPlayer) {
-            dispatch(clearBalloons());
-            dispatch(clearDarts());
+        dispatch(clearDarts());
+        dispatch(clearBalloons());
+        if (canvasCtx) {
             setTimeout(() => {
                 canvasRef.current.width = canvasRef.current.width;
                 canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
-            }, 100);
-        } else {
-            dispatch(setWinningName(""));
-            dispatch(setWinningWallet({}));
+            }, 500);
         }
     }, [winningPlayer]);
 

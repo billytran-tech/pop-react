@@ -187,7 +187,7 @@ function App() {
 
         Object.keys(rooms).forEach(currentRoomKey => {
             gameClient
-                .joinOrCreate(currentRoomKey, { accessToken, role: "spectator" })
+                .joinOrCreate(currentRoomKey, { accessToken, role: "visitor" })
                 .then(room => {
                     const currentRoom = Object.assign({}, rooms[currentRoomKey]);
                     currentRoom.players = room.state.players.$items.size;

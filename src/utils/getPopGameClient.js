@@ -14,7 +14,6 @@ import {
     removeDart,
     clearDarts,
     setBallista,
-    setPopRoomKey,
     setPopRoomClient,
     setGameState,
     setBalloonPrice,
@@ -260,25 +259,32 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                     }
 
                     if (change.field === "winningPlayer") {
+                        console.log("Winning Player", change.value);
+
+                        dispatch(setWinningName(""));
+
+                        if (!change.value) {
+                            dispatch(setWinningWallet({}));
+                            dispatch(setWinningPlayer(change.value));
+                            return;
+                        }
+
+                        userService.getProfileByWallet(change.value).then(res => {
+                            const profile = res.data.userProfile.user.userProfile;
+                            if (!profile) return;
+
+                            dispatch(setWinningName(profile.name));
+
+                            winningAudio.volume = store.getState().app.soundVolume / 100;
+                            winningAudio.muted = store.getState().app.popRoomKey !== popRoom?.name;
+                            const winningAudioPromise = winningAudio.play();
+                            if (winningAudioPromise) {
+                                winningAudioPromise.catch(e => {}).then(() => {});
+                            }
+                        });
+
                         setTimeout(() => {
                             dispatch(setWinningPlayer(change.value));
-                            dispatch(setWinningName(""));
-
-                            if (!change.value) return;
-
-                            userService.getProfileByWallet(change.value).then(res => {
-                                const profile = res.data.userProfile.user.userProfile;
-                                if (!profile) return;
-
-                                dispatch(setWinningName(profile.name));
-
-                                winningAudio.volume = store.getState().app.soundVolume / 100;
-                                winningAudio.muted = store.getState().app.popRoomKey !== popRoom?.name;
-                                const winningAudioPromise = winningAudio.play();
-                                if (winningAudioPromise) {
-                                    winningAudioPromise.catch(e => {}).then(() => {});
-                                }
-                            });
                         }, 2000);
                     }
 
@@ -334,7 +340,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             room.onLeave((client, consented) => {
                 console.log("Leaving Room");
                 popRoom = undefined;
-                dispatch(setPopRoomKey(""));
                 dispatch(setPopRoomClient(null));
             });
         })

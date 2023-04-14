@@ -44,7 +44,7 @@ function Interface() {
     };
 
     const onConfirm = () => {
-        if (!player || !balloonCount) return;
+        if (!popRoomClient || !player || !balloonCount) return;
         if (balloonCount > MAX_BALLOON_COUNT - player.startingBalloons) {
             setErrorMsg(`You already purchased ${player.startingBalloons}. Max is ${MAX_BALLOON_COUNT}`);
             setPromptShow(true);
@@ -139,19 +139,19 @@ function Interface() {
 
                             <div className="balloon-counter-number">
                                 <img src={playerBalloonColor ? balloonAssets[`${playerBalloonColor}Balloon`].static : balloonAssets.blankBalloon} width={45} height={60} />
-                                <p>x{balloonCount}</p>
+                                <p>x{playerBalloonColor ? balloonCount : 0}</p>
                             </div>
                         </div>
                     </div>
 
                     <div className="rectangle"></div>
 
-                    {!popRoomClient && (
+                    {(!popRoomClient || !playerBalloonColor) && (
                         <button type="button" className="btn confirm" disabled>
                             Confirm
                         </button>
                     )}
-                    {popRoomClient && (
+                    {playerBalloonColor && (
                         <button
                             type="button"
                             className="btn confirm"
