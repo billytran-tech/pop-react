@@ -9,7 +9,6 @@ import "../assets/styles/interface.css";
 const MAX_BALLOON_COUNT = 10;
 
 function Interface(props) {
-    console.log('here', props.confirmDisable)
     const players = useSelector(state => state.app.players);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
     const gameState = useSelector(state => state.app.gameState);

@@ -12,7 +12,6 @@ import dartImage from "../../assets/img/dart.png";
 import dartMask from "../../assets/img/dart_mask.png";
 
 const colors = ["red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
-const lastConfirmBtnDisableSec = 1; // 1s
 
 const getEmptyImages = colors => {
     let object = {};
@@ -28,6 +27,7 @@ export default function Arena() {
     const dispatch = useDispatch();
 
     const loggedIn = useSelector(state => state.account.loggedIn);
+    const lastConfirmBtnDisableSec = useSelector(state => state.app.lastConfirmBtnDisableSec);
     const sessionId = useSelector(state => state.account.sessionId);
     const players = useSelector(state => state.app.players);
     const ballistas = useSelector(state => state.app.ballistas);
