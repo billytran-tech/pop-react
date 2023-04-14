@@ -105,7 +105,9 @@ export default function Leaderboard(props) {
                                                             ? getCleanValue(player.solWon) / Math.pow(10, 9)
                                                             : board === 1
                                                             ? getCleanValue(player.balloonPurchased)
-                                                            : getCleanValue(player.gameWon),
+                                                            : board === 2
+                                                            ? getCleanValue(player.gameWon)
+                                                            : getCleanValue(player.totalSolWagered) / Math.pow(10, 9),
                                                         2,
                                                     ),
                                                 )}
