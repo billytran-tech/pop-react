@@ -120,12 +120,12 @@ function App() {
                         localStorage.setItem("pop-access-token", loginResp.data.accessToken);
 
                         userService
-                            .getMyProfile()
+                            .getUserByWallet(wallet?.publicKey.toBase58())
                             .then(res => {
                                 if (res.data.user.userProfile) {
                                     dispatch(setLoggedIn(true));
 
-                                    creditService.getCreditBalance().then(resp => {
+                                    creditService.getCreditBalance(wallet.publicKey.toBase58()).then(resp => {
                                         dispatch(setCredits(resp.data.balance));
                                     });
                                 } else {
@@ -158,6 +158,9 @@ function App() {
                 popRoomClient.leave();
             }
             localStorage.removeItem("pop-access-token");
+            setTimeout(() => {
+                window.location.href = "/";
+            }, 500);
         }
     }, [wallet?.disconnecting]);
 
@@ -170,7 +173,7 @@ function App() {
         if (!loggedIn) return;
 
         userService
-            .getUser()
+            .getUserByWallet(wallet.publicKey.toBase58())
             .then(res => {})
             .catch(err => {
                 if (wallet) {
@@ -187,7 +190,7 @@ function App() {
 
         Object.keys(rooms).forEach(currentRoomKey => {
             gameClient
-                .joinOrCreate(currentRoomKey, { accessToken, role: "spectator" })
+                .joinOrCreate(currentRoomKey, { accessToken, role: "visitor" })
                 .then(room => {
                     const currentRoom = Object.assign({}, rooms[currentRoomKey]);
                     currentRoom.players = room.state.players.$items.size;

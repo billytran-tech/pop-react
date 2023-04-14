@@ -200,16 +200,13 @@ export default function Arena() {
     const playersGroup2 = playersAry.filter((_, index) => index % 2 === 1);
 
     useEffect(() => {
-        if (winningPlayer) {
-            dispatch(clearBalloons());
-            dispatch(clearDarts());
+        dispatch(clearDarts());
+        dispatch(clearBalloons());
+        if (canvasCtx) {
             setTimeout(() => {
                 canvasRef.current.width = canvasRef.current.width;
                 canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
-            }, 100);
-        } else {
-            dispatch(setWinningName(""));
-            dispatch(setWinningWallet({}));
+            }, 500);
         }
     }, [winningPlayer]);
 
@@ -307,44 +304,42 @@ export default function Arena() {
                         </div>
                     )}
 
-                    {winningPlayer && gameState !== "betting" && (
-                        <div className="m-auto">
-                            <div className="success-screen">
-                                <img src={winnerImg} alt="winner" />
-                                <h1>{trimString(winningName)}</h1>
-                                <div
-                                    style={{
-                                        backgroundImage: `url('${
-                                            getWinningColor() === "red"
-                                                ? balloonAssets.redBalloon.static
-                                                : getWinningColor() === "blue"
-                                                ? balloonAssets.blueBalloon.static
-                                                : getWinningColor() === "pink"
-                                                ? balloonAssets.pinkBalloon.static
-                                                : getWinningColor() === "yellow"
-                                                ? balloonAssets.yellowBalloon.static
-                                                : getWinningColor() === "purple"
-                                                ? balloonAssets.purpleBalloon.static
-                                                : getWinningColor() === "green"
-                                                ? balloonAssets.greenBalloon.static
-                                                : getWinningColor() === "orange"
-                                                ? balloonAssets.orangeBalloon.static
-                                                : getWinningColor() === "robot"
-                                                ? balloonAssets.robotBalloon.static
-                                                : getWinningColor() === "solana"
-                                                ? balloonAssets.solanaBalloon.static
-                                                : balloonAssets.gradientBalloon.static
-                                        }')`,
-                                        width: "58px",
-                                        height: "75px",
-                                        backgroundSize: "cover",
-                                        backgroundRepeat: "no-repeat",
-                                        backgroundPosition: "center",
-                                    }}
-                                ></div>
-                            </div>
+                    <div className={`m-auto ${winningPlayer && gameState !== "betting" ? "" : "d-none"}`}>
+                        <div className="success-screen">
+                            <img src={winnerImg} alt="winner" />
+                            <h1>{trimString(winningName)}</h1>
+                            <div
+                                style={{
+                                    backgroundImage: `url('${
+                                        getWinningColor() === "red"
+                                            ? balloonAssets.redBalloon.static
+                                            : getWinningColor() === "blue"
+                                            ? balloonAssets.blueBalloon.static
+                                            : getWinningColor() === "pink"
+                                            ? balloonAssets.pinkBalloon.static
+                                            : getWinningColor() === "yellow"
+                                            ? balloonAssets.yellowBalloon.static
+                                            : getWinningColor() === "purple"
+                                            ? balloonAssets.purpleBalloon.static
+                                            : getWinningColor() === "green"
+                                            ? balloonAssets.greenBalloon.static
+                                            : getWinningColor() === "orange"
+                                            ? balloonAssets.orangeBalloon.static
+                                            : getWinningColor() === "robot"
+                                            ? balloonAssets.robotBalloon.static
+                                            : getWinningColor() === "solana"
+                                            ? balloonAssets.solanaBalloon.static
+                                            : balloonAssets.gradientBalloon.static
+                                    }')`,
+                                    width: "58px",
+                                    height: "75px",
+                                    backgroundSize: "cover",
+                                    backgroundRepeat: "no-repeat",
+                                    backgroundPosition: "center",
+                                }}
+                            ></div>
                         </div>
-                    )}
+                    </div>
 
                     <canvas ref={canvasRef} width={935} height={935} className="position-absolute top-0 left-0" />
                 </div>

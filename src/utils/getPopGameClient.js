@@ -14,7 +14,6 @@ import {
     removeDart,
     clearDarts,
     setBallista,
-    setPopRoomKey,
     setPopRoomClient,
     setGameState,
     setBalloonPrice,
@@ -50,7 +49,7 @@ const refreshWinnerBalance = (winnerPubkey, dispatch) => {
         return;
     }
 
-    creditService.getCreditBalance().then(resp => {
+    creditService.getCreditBalance(store.getState().account.wallet?.publicKey?.toBase58()).then(resp => {
         dispatch(setCredits(resp.data.balance));
     });
 };
@@ -211,7 +210,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                             currentBalloonSate = newBalloonSate;
 
                             // Catch the popping edge
-                            if (newBalloonSate === "popping" && previousBallonState === "unpopped") {
+                            if (newBalloonSate === "popped" && previousBallonState === "unpopped") {
                                 // Play a random popping sound from the popping sounds arrays
                                 const poppingAudioClone = poppingAudio.cloneNode(true);
                                 poppingAudioClone.volume = store.getState().app.soundVolume / 100;
@@ -260,17 +259,24 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                     }
 
                     if (change.field === "winningPlayer") {
-                        setTimeout(() => {
+                        console.log("Winning Player", change.value);
+
+                        dispatch(setWinningName(""));
+
+                        if (!change.value) {
+                            dispatch(setWinningWallet({}));
                             dispatch(setWinningPlayer(change.value));
-                            dispatch(setWinningName(""));
+                            return;
+                        }
 
-                            if (!change.value) return;
+                        userService.getUserByWallet(change.value).then(res => {
+                            console.log('profile', res)
+                            const profile = res.data.user.userProfile;
+                            if (!profile) return;
 
-                            userService.getProfileByWallet(change.value).then(res => {
-                                const profile = res.data.userProfile.user.userProfile;
-                                if (!profile) return;
-
-                                dispatch(setWinningName(profile.name));
+                            dispatch(setWinningName(profile.name));
+                            setTimeout(() => {
+                                dispatch(setWinningPlayer(change.value));
 
                                 winningAudio.volume = store.getState().app.soundVolume / 100;
                                 winningAudio.muted = store.getState().app.popRoomKey !== popRoom?.name;
@@ -278,8 +284,8 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                                 if (winningAudioPromise) {
                                     winningAudioPromise.catch(e => {}).then(() => {});
                                 }
-                            });
-                        }, 2000);
+                            }, 2000);
+                        });
                     }
 
                     if (change.field === "bettingEndsAt") {
@@ -334,7 +340,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             room.onLeave((client, consented) => {
                 console.log("Leaving Room");
                 popRoom = undefined;
-                dispatch(setPopRoomKey(""));
                 dispatch(setPopRoomClient(null));
             });
         })

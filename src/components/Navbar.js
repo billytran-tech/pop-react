@@ -1,16 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { LAMPORTS_PER_SOL, PublicKey, Transaction, SystemProgram } from "@solana/web3.js";
+import { LAMPORTS_PER_SOL, PublicKey, Transaction, SystemProgram, Connection } from "@solana/web3.js";
 import { capitalize } from "lodash";
 import loadingImage from "../assets/img/loading_wheel.gif";
 import confirmedImage from "../assets/img/black_check.webp";
 import hamburger from "../assets/img/hamburger.webp";
 import profileImage from "../assets/img/profile.svg";
 import speakerImage from "../assets/img/speaker.svg";
-import balanceService from "../services/balance.service";
 import creditService from "../services/credit.service";
-import solanaService from "../services/solana.service";
 import Wallet from "./Wallet";
 import Menulist from "./Menulist";
 import Profile from "./Profile";
@@ -49,17 +47,16 @@ export default function Navbar() {
     const [depositAmount, setDepositAmount] = useState(0);
     const [history, setHistory] = useState([]);
 
+    const endpoint = process.env.REACT_APP_ENDPOINT;
+    const conn = new Connection(endpoint);
+
     const accountRef = useRef();
 
     const getWalletBalance = () => {
         if (!loggedIn) return;
-
-        balanceService
-            .getWalletBalance()
-            .then(walletBalanceResp => {
-                setWalletSolBalance(walletBalanceResp.data.solanaBalance.walletBalance); // Awful Naming
-            })
-            .catch(err => {});
+        conn.getBalance(wallet.publicKey).then(bal => {
+            setWalletSolBalance(bal);
+        });
     };
 
     const setPendingWithdraw = event => {
@@ -72,6 +69,8 @@ export default function Navbar() {
 
     // Buttons
     const deposit = async () => {
+        if (!depositAmount || Number(depositAmount) < 0) return;
+
         const depositAudioPromise = depositAudio.play();
         if (depositAudioPromise) {
             depositAudioPromise.catch(e => {}).then(() => {});
@@ -81,58 +80,66 @@ export default function Navbar() {
         setTransactionError(false);
         setDepositConfirmed(false);
 
-        const rBlockhashResp = await solanaService.getRecentBlockhash();
+        try {
+            const rBlockhashResp = await conn.getLatestBlockhash();
 
-        if (!rBlockhashResp) {
-            setTransactionError(true);
-            setTimeout(() => {
-                setTransactionError(false);
-                setLoading(false);
-            }, 2000);
-        }
-
-        const depositTx = new Transaction();
-        const depositIx = SystemProgram.transfer({
-            fromPubkey: wallet.publicKey,
-            toPubkey: appWallet,
-            lamports: Number(depositAmount) * LAMPORTS_PER_SOL,
-        });
-        depositTx.add(depositIx);
-        depositTx.feePayer = wallet.publicKey;
-        depositTx.recentBlockhash = rBlockhashResp.data.blockhash;
-        const result = await wallet.signTransaction(depositTx);
-
-        if (!result) {
-            setTransactionError(true);
-            setTimeout(() => {
-                setTransactionError(false);
-                setLoading(false);
-            }, 2000);
-            return;
-        }
-
-        creditService
-            .deposit(depositAmount, result.serialize().toString("base64"))
-            .then(resp => {
-                dispatch(setCredits(resp.data.balance));
-                setDepositConfirmed(true);
-                setTimeout(() => {
-                    setDepositConfirmed(false);
-                }, 2000);
-            })
-            .catch(err => {
-                console.log("==> Deposit Error:", err);
+            if (!rBlockhashResp) {
                 setTransactionError(true);
                 setTimeout(() => {
                     setTransactionError(false);
+                    setLoading(false);
                 }, 2000);
-            })
-            .finally(() => {
-                setLoading(false);
+            }
+
+            const depositTx = new Transaction();
+            const depositIx = SystemProgram.transfer({
+                fromPubkey: wallet.publicKey,
+                toPubkey: appWallet,
+                lamports: Number(depositAmount) * LAMPORTS_PER_SOL,
             });
+            depositTx.add(depositIx);
+            depositTx.feePayer = wallet.publicKey;
+            depositTx.recentBlockhash = rBlockhashResp.blockhash;
+
+            const result = await wallet.signTransaction(depositTx);
+
+            if (!result) {
+                setTransactionError(true);
+                setTimeout(() => {
+                    setTransactionError(false);
+                    setLoading(false);
+                }, 2000);
+                return;
+            }
+
+            creditService
+                .deposit(depositAmount, result.serialize().toString("base64"))
+                .then(resp => {
+                    dispatch(setCredits(resp.data.balance));
+                    setDepositConfirmed(true);
+                    setTimeout(() => {
+                        setDepositConfirmed(false);
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.log("==> Deposit Error:", err);
+                    setTransactionError(true);
+                    setTimeout(() => {
+                        setTransactionError(false);
+                    }, 2000);
+                })
+                .finally(() => {
+                    setLoading(false);
+                });
+        } catch (ex) {
+            console.log("deposit ex", ex);
+            setLoading(false);
+        }
     };
 
     const withdraw = async () => {
+        if (!withdrawAmount || Number(withdrawAmount) < 0) return;
+
         setLoading(true);
         setTransactionError(false);
         setWithdrawConfirmed(false);
@@ -172,7 +179,7 @@ export default function Navbar() {
         }
 
         if (loggedIn && accountOpen) {
-            creditService.getCreditsHistory().then(historyResp => {
+            creditService.getCreditsHistory(wallet.publicKey.toBase58()).then(historyResp => {
                 setHistory(historyResp.data.history);
             });
         }
@@ -244,7 +251,7 @@ export default function Navbar() {
                             {/* <div className="expand-arrow"></div> */}
                             <div className="balance">
                                 <div className="solana-image"></div>
-                                <p>{(credits / LAMPORTS_PER_SOL).toFixed(2)}</p>
+                                <p>{credits / LAMPORTS_PER_SOL}</p>
                             </div>
                         </div>
                     </div>
@@ -296,6 +303,7 @@ export default function Navbar() {
                             <p>History</p>
                         </li>
                     </ul>
+
                     <div className="account-item">
                         {accountItem === 1 ? (
                             <div className="deposit-item">
@@ -303,7 +311,7 @@ export default function Navbar() {
                                     <p>Sol Balance:</p>
                                     <div>
                                         <div className="solana-image"></div>
-                                        <p>{(walletSolBalance / LAMPORTS_PER_SOL).toFixed(2)}</p>
+                                        <p>{walletSolBalance / LAMPORTS_PER_SOL}</p>
                                     </div>
                                 </div>
                                 <div className="input-container">
@@ -328,7 +336,7 @@ export default function Navbar() {
                                     <p>Credits:</p>
                                     <div>
                                         <div className="solana-image"></div>
-                                        <p>{(credits / LAMPORTS_PER_SOL).toFixed(2)} </p>
+                                        <p>{credits / LAMPORTS_PER_SOL} </p>
                                     </div>
                                 </div>
                                 <div className="input-container">

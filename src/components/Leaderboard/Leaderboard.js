@@ -73,6 +73,9 @@ export default function Leaderboard(props) {
                     <li className={`leaderboard-tab ${board === 2 ? "leaderboard-tab-active" : ""}`} onClick={() => handleSelect(2)}>
                         Game Won
                     </li>
+                    <li className={`leaderboard-tab ${board === 3 ? "leaderboard-tab-active" : ""}`} onClick={() => handleSelect(3)}>
+                        SOL Wagered
+                    </li>
                 </ul>
 
                 <div className="leaderboard-pane">
