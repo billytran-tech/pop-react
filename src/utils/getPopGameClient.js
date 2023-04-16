@@ -271,10 +271,12 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                         }
 
                         userService.getUserByWallet(change.value).then(res => {
-                            const profile = res.data.user.userProfile;
-                            if (!profile) return;
+                            let winningName = "";
+                            if (res.data.user && res.data.user.userProfile) {
+                                winningName = res.data.user.userProfile.name;
+                            }
 
-                            dispatch(setWinningName(profile.name));
+                            dispatch(setWinningName(winningName));
                             setTimeout(() => {
                                 dispatch(setWinningPlayer(change.value));
 

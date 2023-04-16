@@ -3,24 +3,22 @@ import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { LAMPORTS_PER_SOL, PublicKey, Transaction, SystemProgram, Connection } from "@solana/web3.js";
 import { capitalize } from "lodash";
-import loadingImage from "../assets/img/loading_wheel.gif";
-import confirmedImage from "../assets/img/black_check.webp";
-import hamburger from "../assets/img/hamburger.webp";
-import profileImage from "../assets/img/profile.svg";
-import speakerImage from "../assets/img/speaker.svg";
-import creditService from "../services/credit.service";
 import Wallet from "./Wallet";
 import Menulist from "./Menulist";
 import Profile from "./Profile";
 import AudioSettings from "./AudioSettings";
+import ProgressButton from "./ProgressButton/ProgressButton";
+import creditService from "../services/credit.service";
 import { setCredits } from "../store/slices/accountSlice";
 import { depositAudio } from "../data/audios";
+import hamburger from "../assets/img/hamburger.webp";
+import profileImage from "../assets/img/profile.svg";
+import speakerImage from "../assets/img/speaker.svg";
 import "../assets/styles/navbar.css";
 
 const appWallet = new PublicKey(process.env.REACT_APP_DEPOSIT_WALLET);
 
 const getFormattedDate = parsedDate => {
-    console.log("Parse date", parsedDate);
     const date = new Date(parsedDate);
 
     return `${(date.getMonth() + 1).toString().padStart(2, "0")}/${date.getFullYear().toString()}`;
@@ -43,9 +41,9 @@ export default function Navbar() {
     const [withdrawConfirmed, setWithdrawConfirmed] = useState(false);
     const [transactionError, setTransactionError] = useState(false);
     const [walletSolBalance, setWalletSolBalance] = useState(0);
-    const [withdrawAmount, setWithdrawAmount] = useState();
+    const [withdrawAmount, setWithdrawAmount] = useState(0);
     const [depositAmount, setDepositAmount] = useState(0);
-    const [depositErr, setDepositErr] = useState();
+    const [depositErr, setDepositErr] = useState(null);
     const [history, setHistory] = useState([]);
 
     const endpoint = process.env.REACT_APP_ENDPOINT;
@@ -60,15 +58,28 @@ export default function Navbar() {
         });
     };
 
-    const setPendingWithdraw = event => {
-        setWithdrawAmount(event.target.value);
-    };
-
     const setPendingDeposit = event => {
+        if (!event.target.value) {
+            setDepositAmount(0);
+        }
         setDepositAmount(event.target.value);
     };
 
-    // Buttons
+    const setPendingWithdraw = event => {
+        if (!event.target.value) {
+            setWithdrawAmount(0);
+        }
+        setWithdrawAmount(event.target.value);
+    };
+
+    const setMax = () => {
+        if (accountItem === 1) {
+            setDepositAmount(walletSolBalance / LAMPORTS_PER_SOL);
+        } else if (accountItem === 2) {
+            setWithdrawAmount(credits / LAMPORTS_PER_SOL);
+        }
+    };
+
     const deposit = async () => {
         if (!depositAmount || Number(depositAmount) < 0) return;
 
@@ -250,7 +261,6 @@ export default function Navbar() {
                             <p>Wallet</p>
                         </button>
                         <div className="balance-container">
-                            {/* <div className="expand-arrow"></div> */}
                             <div className="balance">
                                 <div className="solana-image"></div>
                                 <p>{credits / LAMPORTS_PER_SOL}</p>
@@ -317,18 +327,11 @@ export default function Navbar() {
                                     </div>
                                 </div>
                                 <div className="input-container">
-                                    <input onChange={setPendingDeposit} defaultValue="0"></input>
-                                    {loading ? (
-                                        <button>
-                                            <img src={loadingImage} alt="loading"></img>
-                                        </button>
-                                    ) : depositConfirmed ? (
-                                        <button>
-                                            <img id="confirmed-image" src={confirmedImage} alt="confirmed"></img>
-                                        </button>
-                                    ) : (
-                                        <button onClick={deposit}>Deposit</button>
-                                    )}
+                                    <input onChange={setPendingDeposit} defaultValue="0" value={depositAmount} />
+                                    <button className="right-button text-uppercase me-3" onClick={setMax}>
+                                        MAX
+                                    </button>
+                                    <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={deposit} />
                                 </div>
                                 {transactionError && depositErr ? (
                                     <div className="d-flex m-auto msg-error">{depositErr}</div>
@@ -346,18 +349,11 @@ export default function Navbar() {
                                     </div>
                                 </div>
                                 <div className="input-container">
-                                    <input onChange={setPendingWithdraw} defaultValue="0"></input>
-                                    {loading ? (
-                                        <button>
-                                            <img src={loadingImage} alt="loading"></img>
-                                        </button>
-                                    ) : withdrawConfirmed ? (
-                                        <button>
-                                            <img id="confirmed-image" src={confirmedImage} alt="confirmed"></img>
-                                        </button>
-                                    ) : (
-                                        <button onClick={withdraw}>Withdraw</button>
-                                    )}
+                                    <input onChange={setPendingWithdraw} defaultValue="0" value={withdrawAmount} />
+                                    <button className="right-button text-uppercase me-3" onClick={setMax}>
+                                        MAX
+                                    </button>
+                                    <ProgressButton caption="withdraw" loading={loading} confirmed={withdrawConfirmed} handleClick={withdraw} />
                                 </div>
                                 {transactionError && <div className="d-flex m-auto msg-error">Error while withdrawing</div>}
                             </div>

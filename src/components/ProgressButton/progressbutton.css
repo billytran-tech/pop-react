@@ -1,0 +1,18 @@
+.progress-button {
+    width: 120px;
+    height: 50px;
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 800;
+    font-size: 18px;
+    text-transform: capitalize;
+    color: #f8f8ff;
+    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
+    box-shadow: inset 0px -4px 0px #8c3232;
+    border: none;
+    border-radius: 10px;
+}
+
+.confirmed-image {
+    filter: invert();
+}

@@ -108,10 +108,12 @@ export default function Arena() {
         // Connect to the game room and the chat
         // Only if you're logged in (and by logged in all you have to do is select a wallet)
         if (loggedIn && board && canvasCtx && "balloonMask" in images && "dartMask" in images) {
+            dispatch(clearDarts());
+            dispatch(clearBalloons());
             setTimeout(() => {
                 canvasRef.current.width = canvasRef.current.width;
                 canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
-            }, 100);
+            }, 500);
             gameClient.getPopGameClient(dispatch, popRoomKey, board, canvasCtx, images);
         }
     }, [popRoomKey, loggedIn, board, canvasCtx, images]);
@@ -276,11 +278,7 @@ export default function Arena() {
                                     </div>
                                 </div>
                             </div>
-                            {
-                                roundStartsIn <= lastConfirmBtnDisableSec && roundStartsIn > 0 ?
-                                    <Interface confirmDisable={true} /> :
-                                    <Interface confirmDisable={false} />
-                            }
+                            {roundStartsIn <= lastConfirmBtnDisableSec && roundStartsIn > 0 ? <Interface confirmDisable={true} /> : <Interface confirmDisable={false} />}
                         </div>
                     )}
 
