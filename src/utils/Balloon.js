@@ -64,9 +64,9 @@ export default class Balloon {
         if (this.requestId !== 0) {
             cancelAnimationFrame(this.requestId);
             this.requestId = 0;
-            this.ctx.globalCompositeOperation = "destination-out";
-            this.ctx.drawImage(this.mask, Math.round(this.px - this.dw), Math.round(this.py - this.dh));
         }
+        this.ctx.globalCompositeOperation = "destination-out";
+        this.ctx.drawImage(this.mask, Math.round(this.px - this.dw), Math.round(this.py - this.dh));
 
         this.dx = (x - this.x) / this.steps;
         this.dy = (y - this.y) / this.steps;

@@ -71,8 +71,8 @@ export default class Dart {
         if (this.requestId !== 0) {
             cancelAnimationFrame(this.requestId);
             this.requestId = 0;
-            this.clear();
         }
+        this.clear();
 
         this.dx = (x - this.x) / this.steps;
         this.dy = (y - this.y) / this.steps;
