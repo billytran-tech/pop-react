@@ -4,25 +4,16 @@ import { removePlayer, setPopRoomKey } from "../../store/slices/appSlice";
 import { roomMaxClients } from "../../utils/getPopGameClient";
 import "./sidebar.css";
 
-export default function Sidebar({ setPromptShow, setContent }) {
+export default function Sidebar() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const sessionId = useSelector(state => state.account.sessionId);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
     const popRoomKey = useSelector(state => state.app.popRoomKey);
-    const players = useSelector(state => state.app.players);
-    const gameStarted = useSelector(state => state.app.gameStarted);
     const rooms = useSelector(state => state.app.rooms);
-    const player = players[sessionId];
 
     const handleSelectRoom = key => {
         if (popRoomKey === key) return;
-        if (gameStarted && player?.startingBalloons) {
-            console.log("Already playing game");
-            setContent("Please wait until game ends");
-            setPromptShow(true);
-            return;
-        }
 
         popRoomClient?.leave();
         dispatch(setPopRoomKey(key));
