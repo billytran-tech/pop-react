@@ -24,8 +24,11 @@ export default function Leaderboard(props) {
     useEffect(() => {
         if (!props.show) return;
 
+        setPage(0);
+        setBoard(0);
+
         userService
-            .getPagedUsers(DEFAULT_USER_COUNT_PER_PAGE, page, board)
+            .getPagedUsers(DEFAULT_USER_COUNT_PER_PAGE, 0, 0, "24h")
             .then(res => {
                 setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
                 setPlayers(res.data.users);
@@ -33,7 +36,7 @@ export default function Leaderboard(props) {
             .catch(err => {});
     }, [props.show]);
 
-    const handleSelect = item => {
+    const selectBoard = item => {
         setPage(0);
         setBoard(item);
 
@@ -63,19 +66,14 @@ export default function Leaderboard(props) {
             <div className="layout"></div>
 
             <div className="leaderboard-container">
-                <ul className="leaderboard-tabs">
-                    <li className={`leaderboard-tab ${board === 0 ? "leaderboard-tab-active" : ""}`} onClick={() => handleSelect(0)}>
-                        SOL Won
-                    </li>
-                    <li className={`leaderboard-tab ${board === 1 ? "leaderboard-tab-active" : ""}`} onClick={() => handleSelect(1)}>
-                        Balloons Purchased
-                    </li>
-                    <li className={`leaderboard-tab ${board === 2 ? "leaderboard-tab-active" : ""}`} onClick={() => handleSelect(2)}>
-                        Game Won
-                    </li>
-                    <li className={`leaderboard-tab ${board === 3 ? "leaderboard-tab-active" : ""}`} onClick={() => handleSelect(3)}>
-                        SOL Wagered
-                    </li>
+                <ul className="tab-group">
+                    {["SOL Won", "Balloons Purchased", "Game Won", "SOL Wagered"].map((text, index) => {
+                        return (
+                            <li key={`board-${index}`} className={`leaderboard-tab ${board === index ? "active" : ""}`} onClick={() => selectBoard(index)}>
+                                {text}
+                            </li>
+                        );
+                    })}
                 </ul>
 
                 <div className="leaderboard-pane">

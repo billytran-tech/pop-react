@@ -19,14 +19,6 @@ input:focus {
     border-top-left-radius: 10px;
 }
 
-.input-container button img {
-    height: 100%;
-}
-
-.input-container button img#confirmed-image {
-    filter: invert();
-}
-
 .overlay {
     position: fixed;
     top: 0;
@@ -501,7 +493,7 @@ input:focus {
 
 .deposit-item .input-container input,
 .withdraw-item .input-container input {
-    width: 286px;
+    width: 195px;
     height: 50px;
 
     background: #0f2536;
@@ -522,8 +514,7 @@ input:focus {
     border: none;
 }
 
-.deposit-item .input-container button,
-.withdraw-item .input-container button {
+.input-container .right-button {
     box-sizing: border-box;
     display: flex;
     flex-direction: row;
@@ -531,18 +522,17 @@ input:focus {
     justify-content: center;
     padding: 13px 24px;
     gap: 10px;
-    width: 115px;
+    width: 70px;
     height: 50px;
     background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
     box-shadow: inset 0px -4px 0px #8c3232;
     border-radius: 0px 10px 10px 0px;
     flex: none;
-    order: 1;
     flex-grow: 0;
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 600;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 24px;
     color: white;
     border: none;
