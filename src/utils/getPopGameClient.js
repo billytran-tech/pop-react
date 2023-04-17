@@ -64,8 +64,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
 
     // Check what room we're already connected to
     if (joiningGame || popRoom?.name === popRoomKey) {
-        console.log("Already joining a game or connected to", joiningGame, popRoom?.name, popRoomKey);
-
         return;
     }
 
@@ -77,8 +75,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
         .joinOrCreate(popRoomKey, { accessToken })
         .then(room_instance => {
             const room = room_instance;
-
-            logger.debug(`Joining New Room ${popRoomKey}`);
 
             popRoom = room;
             dispatch(setPopRoomClient(popRoom));
@@ -99,8 +95,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             // Set up darts
             room.state.darts.onAdd = dart => {
                 // Do stuff for when a "Player" joins
-                logger.debug("Dart Added", dart);
-
                 const firingAudioClone = firingAudio.cloneNode(true);
                 firingAudioClone.volume = store.getState().app.soundVolume / 100;
                 firingAudioClone.muted = store.getState().app.popRoomKey !== popRoom?.name;
@@ -161,9 +155,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             // Set up player Stuff
             room.state.players.onAdd = function (player, sessionId) {
                 // Do stuff for when a "Player" joins
-                console.log("currentPlayers", store.getState().app.players);
-                console.log("Player Added", player.sessionId, player.wallet);
-
                 const currentPlayers = store.getState().app.players;
                 if (Object.keys(currentPlayers).length > 0 && currentPlayers.constructor === Object) {
                     Object.keys(currentPlayers).map(key => {
@@ -185,7 +176,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                 dispatch(setPlayers({ ...currentPlayers, [sessionId]: newPlayer }));
 
                 player.onChange = function (changes) {
-                    console.log("Player Changes", changes);
                     // Hook in stuff for when a "Player Changes"
                     const currentPlayer = Object.assign({}, store.getState().app.players[sessionId]);
                     if (!currentPlayer) return { ...currentPlayers };
@@ -199,7 +189,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
 
             // Set up Balloon Stuff
             room.state.balloons.onAdd = (balloon, sessionId) => {
-                console.log("Balloon Added", balloon);
                 dispatch(
                     setBalloons({
                         ...store.getState().app.balloons,
@@ -253,15 +242,9 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                 changes.forEach(change => {
                     if (change.field === "currentGameState") {
                         dispatch(setGameState(change.value));
-
-                        if (change.value === "game-over" && change.previousValue === "running") {
-                            console.log("Game over edge");
-                        }
                     }
 
                     if (change.field === "winningPlayer") {
-                        console.log("Winning Player", change.value);
-
                         dispatch(setWinningName(""));
 
                         if (!change.value) {
@@ -291,12 +274,10 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                     }
 
                     if (change.field === "bettingEndsAt") {
-                        console.log("Betting change value", change.value);
                         dispatch(setBettingEndsAt({ value: change.value }));
                     }
 
                     if (change.field === "balloonPrice") {
-                        console.log("Setting balloon Price");
                         dispatch(setBalloonPrice(change.value));
                     }
                 });
@@ -305,8 +286,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             // When somebody leaves the room
             room.state.players.onRemove = function (player, sessionId) {
                 // Do stuff for when a "Player" leaves
-                console.log("Player Removed", player.sessionId, player.wallet);
-
                 dispatch(removePlayer(sessionId));
                 if (player.wallet === store.getState().account.wallet.publicKey.toString()) {
                     dispatch(setPopRoomClient(null));
@@ -314,7 +293,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             };
 
             room.onMessage("error", error => {
-                console.log("Error", error);
+                console.log("Message Error", error);
             });
 
             room.onMessage("buy-balloon-success", msg => {
@@ -326,7 +305,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                 const winnerWallet = msg.winnerWallet;
                 const newCreditBalance = msg.newBalance;
 
-                console.log("Received winning message");
                 refreshWinnerBalance(winnerWallet, dispatch);
                 dispatch(setWinningWallet({ winnerWallet, newCreditBalance }));
                 dispatch(setGameStarted(false));
@@ -335,12 +313,10 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             room.onMessage("update-balance", msg => {
                 const wallet = msg.wallet;
 
-                console.log("Received balance updated message", wallet);
                 refreshWinnerBalance(wallet, dispatch);
             });
 
             room.onLeave((client, consented) => {
-                console.log("Leaving Room");
                 popRoom = undefined;
                 dispatch(setPopRoomClient(null));
             });
@@ -353,7 +329,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             dispatch(setGameStarted(false));
         })
         .finally(() => {
-            logger.debug(`Set joining room to false`);
             joiningGame = false;
         });
 

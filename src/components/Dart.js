@@ -54,8 +54,6 @@ function Dart({ dart, coordinates }) {
     if (itemPosFeed.getBufferDepth(dart.label) > 20 && !motionStarted) {
         setMotionStarted(true);
         requestAnimationFrame(animateDartMotion);
-
-        console.log("Starting Dart motion");
     }
 
     return (

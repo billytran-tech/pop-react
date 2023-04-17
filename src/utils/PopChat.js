@@ -25,8 +25,6 @@ class PopChat {
 
         const chatRoom = await gameClient.joinOrCreate(this.chatRoom || PopChat.defaultGlobal);
 
-        logger.debug(`Join chat room ${chatRoom.name}`);
-
         // Receiveing for the history backend
         chatRoom.onMessage("history-data", historyData => {
             this.chatHistory = historyData;
@@ -34,8 +32,6 @@ class PopChat {
 
         // Receive Broadcast on the frontend when someone sends a new message
         chatRoom.onMessage("chat-messages", messagePayload => {
-            logger.debug(`Received new chat messages`, messagePayload);
-
             // this.chatInAudio.play();
 
             this.addMessageToChatHistory(messagePayload.chatMessage, setChatHistory);
@@ -43,7 +39,6 @@ class PopChat {
 
         // Receive
         chatRoom.onMessage("handle-change", handleChange => {
-            logger.debug(`Receiceved new `);
             this.chatHistory.map(chatMessage => {
                 if (chatMessage.publicKey === handleChange.userPubKey) {
                     chatMessage.chatHandle = handleChange.newHandle;

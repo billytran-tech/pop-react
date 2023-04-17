@@ -17,7 +17,6 @@ function ChatBox({ chatRoomClient, messages }) {
 
     const getUserHandle = async () => {
         if (!loggedIn) return;
-        console.log("Getting User handle");
 
         userService
             .getUserByWallet(wallet.publicKey.toBase58())
@@ -54,8 +53,6 @@ function ChatBox({ chatRoomClient, messages }) {
 
         const message = chatInput.current.value;
         if (message.trim().length === 0) return;
-
-        console.log("Sending message with", client);
 
         await client.send("message", {
             jwt,

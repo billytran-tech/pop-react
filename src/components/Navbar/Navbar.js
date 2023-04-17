@@ -130,7 +130,6 @@ export default function Navbar() {
                     }, 2000);
                 })
                 .catch(err => {
-                    console.log("==> Deposit Error:", err);
                     setDepositErr(err);
                     setTransactionError(true);
                     setTimeout(() => {
@@ -141,7 +140,6 @@ export default function Navbar() {
                     setLoading(false);
                 });
         } catch (ex) {
-            console.log("deposit ex", ex);
             setLoading(false);
         }
     };
@@ -163,7 +161,6 @@ export default function Navbar() {
                 }, 2000);
             })
             .catch(err => {
-                console.log("==> Withdraw Error:", err);
                 setTransactionError(true);
                 setTimeout(() => {
                     setTransactionError(false);

@@ -38,7 +38,6 @@ export default function Room() {
         if (!popChat && loggedIn) {
             const newPopChat = new PopChat(wallet?.publicKey);
             newPopChat.setUpEvents(setChatHistory).then(chatRoomClient => {
-                logger.debug(`Setting Chat room client`, chatRoomClient);
                 setChatRoomClient(chatRoomClient);
                 setPopChat(newPopChat);
             });
