@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import Ballista from "../Ballista";
 import balloonAssets from "../../data/balloons";
 import gameClient from "../../utils/getPopGameClient";
-import { clearBalloons, clearDarts, setWinningName, setWinningWallet } from "../../store/slices/appSlice";
-import Interface from "../Interface";
+import { clearBalloons, clearDarts } from "../../store/slices/appSlice";
+import { Ballista, Interface } from "../../components";
 import { trimString } from "../../utils/trim";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
@@ -222,7 +221,7 @@ export default function Arena() {
                             <div className="active-balloons">
                                 <div className="active-balloons-left">
                                     {playersGroup1.slice(0, 5).map(player => (
-                                        <div className="active-balloons-color">
+                                        <div key={player} className="active-balloons-color">
                                             <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
                                                 <div className="player-name">{trimString(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
@@ -242,7 +241,7 @@ export default function Arena() {
 
                                 <div className="active-balloons-right">
                                     {playersGroup2.slice(0, 5).map(player => (
-                                        <div className={"active-balloons-color"}>
+                                        <div key={player} className={"active-balloons-color"}>
                                             <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
                                                 <div className="player-name">{trimString(player.chatHandle ? player.chatHandle : player.sessionId)}</div>

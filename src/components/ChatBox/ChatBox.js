@@ -1,8 +1,8 @@
 import { useRef, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import userService from "../services/user.service";
-import "../assets/styles/chatbox.css";
-import arrowRight from "../assets/img/arrow-right.svg";
+import { userService } from "../../services";
+import arrowRight from "../../assets/img/arrow-right.svg";
+import "./chatbox.css";
 
 function ChatBox({ chatRoomClient, messages }) {
     const chatInput = useRef();
@@ -17,7 +17,6 @@ function ChatBox({ chatRoomClient, messages }) {
 
     const getUserHandle = async () => {
         if (!loggedIn) return;
-        console.log("Getting User handle");
 
         userService
             .getUserByWallet(wallet.publicKey.toBase58())
@@ -54,8 +53,6 @@ function ChatBox({ chatRoomClient, messages }) {
 
         const message = chatInput.current.value;
         if (message.trim().length === 0) return;
-
-        console.log("Sending message with", client);
 
         await client.send("message", {
             jwt,

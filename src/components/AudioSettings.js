@@ -7,7 +7,7 @@ import Slider from "@mui/material/Slider";
 import VolumeUpRounded from "@mui/icons-material/VolumeUpRounded";
 import VolumeDownRounded from "@mui/icons-material/VolumeDownRounded";
 import { setMusicVolume, setSoundVolume } from "../store/slices/appSlice";
-import "../assets/styles/signup.css";
+import "../pages/Signup/signup.css";
 
 export default function AudioSettings({ show, onHide }) {
     const dispatch = useDispatch();

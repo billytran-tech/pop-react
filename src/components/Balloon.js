@@ -114,7 +114,6 @@ function Balloon({ balloon }) {
     };
 
     if (balloon.balloonState !== "unpopped" && !animationStarted) {
-        console.log("popping:", balloon.label);
         setAnimationStarted(true);
         requestAnimationFrame(runBalloonPopAnimation);
     }
@@ -158,7 +157,6 @@ function Balloon({ balloon }) {
     if (itemPosFeed.getBufferDepth(balloon.label) > 20 && !motionStarted) {
         setMotionStarted(true);
         requestAnimationFrame(animateBalloonMotion);
-        console.log("Starting balloon motion");
     }
 
     return (

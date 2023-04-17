@@ -408,43 +408,43 @@ html {
 }
 
 .balloon-counter-number .robot-balloon {
-    background-image: url("../img/balloons/robot_static.webp");
+    background-image: url("../../assets/img/balloons/robot_static.webp");
 }
 
 .balloon-counter-number .gradient-balloon {
-    background-image: url("../img/balloons/gradient_static.webp");
+    background-image: url("../../assets/img/balloons/gradient_static.webp");
 }
 
 .balloon-counter-number .solana-balloon {
-    background-image: url("../img/balloons/solana_static.webp");
+    background-image: url("../../assets/img/balloons/solana_static.webp");
 }
 
 .balloon-counter-number .yellow-balloon {
-    background-image: url("../img/balloons/yellow_static.webp");
+    background-image: url("../../assets/img/balloons/yellow_static.webp");
 }
 
 .balloon-counter-number .blue-balloon {
-    background-image: url("../img/balloons/blue_static.webp");
+    background-image: url("../../assets/img/balloons/blue_static.webp");
 }
 
 .balloon-counter-number .pink-balloon {
-    background-image: url("../img/balloons/pink_static.webp");
+    background-image: url("../../assets/img/balloons/pink_static.webp");
 }
 
 .balloon-counter-number .purple-balloon {
-    background-image: url("../img/balloons/purple_static.webp");
+    background-image: url("../../assets/img/balloons/purple_static.webp");
 }
 
 .balloon-counter-number .red-balloon {
-    background-image: url("../img/balloons/red_static.webp");
+    background-image: url("../../assets/img/balloons/red_static.webp");
 }
 
 .balloon-counter-number .green-balloon {
-    background-image: url("../img/balloons/green_static.webp");
+    background-image: url("../../assets/img/balloons/green_static.webp");
 }
 
 .balloon-counter-number .orange-balloon {
-    background-image: url("../img/balloons/orange_static.webp");
+    background-image: url("../../assets/img/balloons/orange_static.webp");
 }
 
 .balloon-counter-number p {

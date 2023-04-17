@@ -1,7 +1,9 @@
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
+
 import { useState, useEffect, useMemo, useRef, useLayoutEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import logger from "loglevel";
 import * as buffer from "buffer";
 import bs58 from "bs58";
 import { Modal } from "react-bootstrap";
@@ -18,10 +20,6 @@ import userService from "./services/user.service";
 import { Home, Room, SignUp } from "./pages";
 import gameClientObject from "./utils/getPopGameClient";
 import { gamblingAudio } from "./data/audios";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "./App.css";
-
-logger.setLevel(logger.levels.DEBUG);
 
 window.Buffer = buffer.Buffer;
 
@@ -197,14 +195,12 @@ function App() {
                     dispatch(updateRoom({ key: currentRoomKey, value: currentRoom }));
 
                     room.state.players.onAdd = function (player, sessionId) {
-                        console.log(`Player ${player?.wallet}::${sessionId} joined.`);
                         const thisRoom = Object.assign({}, rooms[currentRoomKey]);
                         thisRoom.players = room.state.players.size;
                         dispatch(updateRoom({ key: currentRoomKey, value: thisRoom }));
                     };
 
                     room.state.players.onRemove = function (player, sessionId) {
-                        console.log(`Player ${player?.wallet}::${sessionId} left.`);
                         const thisRoom = Object.assign({}, rooms[currentRoomKey]);
                         thisRoom.players = room.state.players.size;
                         dispatch(updateRoom({ key: currentRoomKey, value: thisRoom }));

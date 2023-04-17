@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Modal from "react-bootstrap/Modal";
 import { useNavigate } from "react-router-dom";
-import { Leaderboard } from "../pages";
+import { Leaderboard } from "../components";
 
 export default function Menulist(props) {
     const navigate = useNavigate();

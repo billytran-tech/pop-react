@@ -6,11 +6,7 @@ import { setGameStarted, setPopRoomKey } from "../store/slices/appSlice";
 import { setCredits } from "../store/slices/accountSlice";
 import PopChat from "../utils/PopChat";
 import MainLayout from "../layouts/MainLayout";
-import Sidebar from "../components/Sidebar/Sidebar";
-import Arena from "../components/Arena/Arena";
-import ChatBox from "../components/ChatBox";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "../App.css";
+import { Arena, ChatBox, Sidebar } from "../components";
 
 export default function Room() {
     const { roomKey } = useParams();
@@ -42,7 +38,6 @@ export default function Room() {
         if (!popChat && loggedIn) {
             const newPopChat = new PopChat(wallet?.publicKey);
             newPopChat.setUpEvents(setChatHistory).then(chatRoomClient => {
-                logger.debug(`Setting Chat room client`, chatRoomClient);
                 setChatRoomClient(chatRoomClient);
                 setPopChat(newPopChat);
             });

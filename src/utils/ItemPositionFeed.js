@@ -18,7 +18,6 @@ export class ItemPositionFeed {
     static getItemPositionFeed() {
         if (ItemPositionFeed.instance) return ItemPositionFeed.instance;
 
-        logger.info(`Creating item position feed`);
         ItemPositionFeed.instance = new ItemPositionFeed();
 
         return ItemPositionFeed.instance;

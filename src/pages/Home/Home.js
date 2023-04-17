@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { removePlayer, setGameStarted, setPlayers, setPopRoomKey } from "../store/slices/appSlice";
-import MainLayout from "../layouts/MainLayout";
-import RoomItem from "../components/RoomItem/RoomItem";
-import Ballista from "../components/Ballista";
-import gameClientObject from "../utils/getPopGameClient";
-import "../assets/styles/home.css";
+import { removePlayer, setGameStarted, setPlayers, setPopRoomKey } from "../../store/slices/appSlice";
+import MainLayout from "../../layouts/MainLayout";
+import { Ballista, RoomItem } from "../../components";
+import gameClientObject from "../../utils/getPopGameClient";
+import "./home.css";
 
 export default function Home() {
     const navigate = useNavigate();

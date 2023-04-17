@@ -2,9 +2,8 @@ import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { Modal } from "react-bootstrap";
 import Pagination from "@mui/material/Pagination";
-import userService from "../../services/user.service";
+import { userService } from "../../services";
 import { trimNumber, trimString } from "../../utils/trim";
-import "../../App.css";
 import "./leaderboard.css";
 
 const DEFAULT_USER_COUNT_PER_PAGE = 10;
