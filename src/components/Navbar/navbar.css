@@ -53,7 +53,7 @@ input:focus {
     height: 60.25px;
     left: 142px;
     top: 20px;
-    background: url("../img/pop_logo.webp");
+    background: url("../../assets/img/pop_logo.webp");
     background-position: center;
     background-size: cover;
 }
@@ -693,7 +693,7 @@ td {
     height: 30px;
     right: 15px;
     top: calc(35% - 7px / 2 - 0.5px);
-    background: url("../img/dropdown_arrow.webp");
+    background: url("../../assets/img/dropdown_arrow.webp");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -716,7 +716,7 @@ td {
 .solana-image {
     width: 32px;
     height: 32px;
-    background: url("../img/solana_image_transparent.webp");
+    background: url("../../assets/img/solana_image_transparent.webp");
     /* Inside auto layout */
     background-position: center;
     background-size: cover;

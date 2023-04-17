@@ -2,9 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { Modal } from "react-bootstrap";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
-import balloonAssets from "../data/balloons";
-import "../App.css";
-import "../assets/styles/interface.css";
+import balloonAssets from "../../data/balloons";
+import "./interface.css";
 
 const MAX_BALLOON_COUNT = 10;
 
@@ -151,7 +150,7 @@ function Interface(props) {
                             Confirm
                         </button>
                     )}
-                    {(playerBalloonColor && !props.confirmDisable) && (
+                    {playerBalloonColor && !props.confirmDisable && (
                         <button
                             type="button"
                             className="btn confirm"

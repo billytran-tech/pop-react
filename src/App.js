@@ -1,3 +1,6 @@
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
+
 import { useState, useEffect, useMemo, useRef, useLayoutEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
@@ -18,8 +21,6 @@ import userService from "./services/user.service";
 import { Home, Room, SignUp } from "./pages";
 import gameClientObject from "./utils/getPopGameClient";
 import { gamblingAudio } from "./data/audios";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "./App.css";
 
 logger.setLevel(logger.levels.DEBUG);
 

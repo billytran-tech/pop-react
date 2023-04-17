@@ -3,9 +3,9 @@ import { useSelector, useDispatch } from "react-redux";
 import Modal from "react-bootstrap/Modal";
 import CircularProgress from "@mui/material/CircularProgress";
 import { CopyToClipboard } from "react-copy-to-clipboard";
-import userService from "../services/user.service";
+import { userService } from "../services";
 import { setName } from "../store/slices/accountSlice";
-import "../assets/styles/signup.css";
+import "../pages/Signup/signup.css";
 
 export default function Profile(props) {
     const dispatch = useDispatch();

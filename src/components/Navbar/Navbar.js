@@ -3,18 +3,14 @@ import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { LAMPORTS_PER_SOL, PublicKey, Transaction, SystemProgram, Connection } from "@solana/web3.js";
 import { capitalize } from "lodash";
-import Wallet from "./Wallet";
-import Menulist from "./Menulist";
-import Profile from "./Profile";
-import AudioSettings from "./AudioSettings";
-import ProgressButton from "./ProgressButton/ProgressButton";
-import creditService from "../services/credit.service";
-import { setCredits } from "../store/slices/accountSlice";
-import { depositAudio } from "../data/audios";
-import hamburger from "../assets/img/hamburger.webp";
-import profileImage from "../assets/img/profile.svg";
-import speakerImage from "../assets/img/speaker.svg";
-import "../assets/styles/navbar.css";
+import { AudioSettings, Menulist, Profile, ProgressButton, Wallet } from "../../components";
+import { creditService } from "../../services";
+import { setCredits } from "../../store/slices/accountSlice";
+import { depositAudio } from "../../data/audios";
+import hamburger from "../../assets/img/hamburger.webp";
+import profileImage from "../../assets/img/profile.svg";
+import speakerImage from "../../assets/img/speaker.svg";
+import "./navbar.css";
 
 const appWallet = new PublicKey(process.env.REACT_APP_DEPOSIT_WALLET);
 
@@ -62,14 +58,14 @@ export default function Navbar() {
         if (!event.target.value) {
             setDepositAmount(0);
         }
-        setDepositAmount(event.target.value);
+        setDepositAmount(event.target.validity.valid ? event.target.value : depositAmount);
     };
 
     const setPendingWithdraw = event => {
         if (!event.target.value) {
             setWithdrawAmount(0);
         }
-        setWithdrawAmount(event.target.value);
+        setWithdrawAmount(event.target.validity.valid ? event.target.value : withdrawAmount);
     };
 
     const setMax = () => {
@@ -223,7 +219,7 @@ export default function Navbar() {
                 onHide={() => {
                     setAudioSettingsShown(false);
                 }}
-            ></AudioSettings>
+            />
 
             <div className="navbar d-flex flex-column">
                 <header className="navbar-header">
@@ -327,7 +323,7 @@ export default function Navbar() {
                                     </div>
                                 </div>
                                 <div className="input-container">
-                                    <input onChange={setPendingDeposit} defaultValue="0" value={depositAmount} />
+                                    <input type="text" pattern="[0-9.]*" onChange={setPendingDeposit} value={depositAmount} />
                                     <button className="right-button text-uppercase me-3" onClick={setMax}>
                                         MAX
                                     </button>
@@ -349,7 +345,7 @@ export default function Navbar() {
                                     </div>
                                 </div>
                                 <div className="input-container">
-                                    <input onChange={setPendingWithdraw} defaultValue="0" value={withdrawAmount} />
+                                    <input type="text" pattern="[0-9.]*" onChange={setPendingWithdraw} value={withdrawAmount} />
                                     <button className="right-button text-uppercase me-3" onClick={setMax}>
                                         MAX
                                     </button>
@@ -374,9 +370,9 @@ export default function Navbar() {
                                     )}
                                     {history &&
                                         history.length > 0 &&
-                                        history.map(h => {
+                                        history.map((h, i) => {
                                             return (
-                                                <tr>
+                                                <tr key={`history-${i}`}>
                                                     <td>{capitalize(h.type)}</td>
                                                     <td>{(h.amount / LAMPORTS_PER_SOL).toFixed(2)}</td>
                                                     <td>{getFormattedDate(Date.parse(h.createdAt))}</td>

@@ -1,8 +1,8 @@
 import { useRef, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import userService from "../services/user.service";
-import "../assets/styles/chatbox.css";
-import arrowRight from "../assets/img/arrow-right.svg";
+import { userService } from "../../services";
+import arrowRight from "../../assets/img/arrow-right.svg";
+import "./chatbox.css";
 
 function ChatBox({ chatRoomClient, messages }) {
     const chatInput = useRef();

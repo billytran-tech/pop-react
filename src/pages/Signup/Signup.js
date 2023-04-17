@@ -2,12 +2,11 @@ import { useState, useCallback, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Modal } from "react-bootstrap";
 import CircularProgress from "@mui/material/CircularProgress";
-import { apiUrl } from "../services/http.common";
-import userService from "../services/user.service";
-import discordIcon from "../assets/img/logo-discord.svg";
-import twitterIcon from "../assets/img/logo-twitter.svg";
-import "../App.css";
-import "../assets/styles/signup.css";
+import { apiUrl } from "../../services/http.common";
+import { userService } from "../../services";
+import discordIcon from "../../assets/img/logo-discord.svg";
+import twitterIcon from "../../assets/img/logo-twitter.svg";
+import "./signup.css";
 
 export default function SignUp(props) {
     const [username, setUserName] = useState("");
