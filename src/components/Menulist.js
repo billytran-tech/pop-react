@@ -53,6 +53,26 @@ export default function Menulist(props) {
                     >
                         FAQ
                     </button>
+                    <button
+                        type="button"
+                        className="common-red-bg text-white"
+                        onClick={() => {
+                            props.onHide();
+                            window.open("https://twitter.com/PopRoyaleNFT", "_blank");
+                        }}
+                    >
+                        Twitter
+                    </button>
+                    <button
+                        type="button"
+                        className="common-red-bg text-white"
+                        onClick={() => {
+                            props.onHide();
+                            window.open("https://discord.gg/popnft", "_blank");
+                        }}
+                    >
+                        Discord
+                    </button>
                 </ul>
 
                 <span className="position-absolute closeBtn" onClick={props.onHide}>
