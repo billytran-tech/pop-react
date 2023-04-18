@@ -17,7 +17,7 @@ const appWallet = new PublicKey(process.env.REACT_APP_DEPOSIT_WALLET);
 const getFormattedDate = parsedDate => {
     const date = new Date(parsedDate);
 
-    return `${(date.getMonth() + 1).toString().padStart(2, "0")}/${date.getFullYear().toString()}`;
+    return `${(date.getMonth() + 1).toString().padStart(2, "0")}/${(date.getDate()).toString().padStart(2, "0")}/${date.getFullYear().toString()} ${(date.getHours() + 1).toString().padStart(2, "0")}:${(date.getMinutes() + 1).toString().padStart(2, "0")}:${(date.getSeconds() + 1).toString().padStart(2, "0")}`;
 };
 
 export default function Navbar() {
