@@ -5,20 +5,12 @@ import gameClient from "../../utils/getPopGameClient";
 import { clearBalloons, clearDarts } from "../../store/slices/appSlice";
 import { Ballista, Interface } from "../../components";
 import { trimString } from "../../utils/trim";
+import { getEmptyObjectByKeys } from "../../utils/handleObject";
+import { BALLOON_COLORS } from "../../data/constants";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 import dartImage from "../../assets/img/dart.png";
 import dartMask from "../../assets/img/dart_mask.png";
-
-const colors = ["red", "yellow", "blue", "pink", "purple", "green", "orange", "robot", "gradient", "solana"];
-
-const getEmptyImages = colors => {
-    let object = {};
-    for (let i = 0; i < colors.length; i++) {
-        object[colors[i]] = [];
-    }
-    return object;
-};
 
 export default function Arena() {
     const gameStartsAtInterval = useRef();
@@ -42,14 +34,14 @@ export default function Arena() {
     const [windowSize, setWindowSize] = useState();
     const [roundStartsIn, setRoundStartsIn] = useState();
     const [canvasCtx, setCanvasCtx] = useState(null);
-    const [images, setImages] = useState(getEmptyImages(colors));
+    const [images, setImages] = useState(getEmptyObjectByKeys(BALLOON_COLORS));
     const [playerBalloonColor, setPlayerBalloonColor] = useState("");
 
     useEffect(() => {
         const ctx = canvasRef.current.getContext("2d");
         setCanvasCtx(ctx);
 
-        colors.forEach(color => {
+        BALLOON_COLORS.forEach(color => {
             let imageUrls = [
                 balloonAssets[`${color}Balloon`].poppingFrames.frame1,
                 balloonAssets[`${color}Balloon`].poppingFrames.frame2,

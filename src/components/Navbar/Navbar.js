@@ -1,24 +1,18 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { LAMPORTS_PER_SOL, PublicKey, Transaction, SystemProgram, Connection } from "@solana/web3.js";
+import { LAMPORTS_PER_SOL, Transaction, SystemProgram } from "@solana/web3.js";
 import { capitalize } from "lodash";
 import { AudioSettings, Menulist, Profile, ProgressButton, Wallet } from "../../components";
 import { creditService } from "../../services";
 import { setCredits } from "../../store/slices/accountSlice";
 import { depositAudio } from "../../data/audios";
+import { getFormattedDate } from "../../utils/trim";
+import { appWallet, conn, MIN_WITHDRAWAL_AMOUNT } from "../../data/constants";
 import hamburger from "../../assets/img/hamburger.webp";
 import profileImage from "../../assets/img/profile.svg";
 import speakerImage from "../../assets/img/speaker.svg";
 import "./navbar.css";
-
-const appWallet = new PublicKey(process.env.REACT_APP_DEPOSIT_WALLET);
-
-const getFormattedDate = parsedDate => {
-    const date = new Date(parsedDate);
-
-    return `${(date.getMonth() + 1).toString().padStart(2, "0")}/${(date.getDate()).toString().padStart(2, "0")}/${date.getFullYear().toString()} ${(date.getHours() + 1).toString().padStart(2, "0")}:${(date.getMinutes() + 1).toString().padStart(2, "0")}:${(date.getSeconds() + 1).toString().padStart(2, "0")}`;
-};
 
 export default function Navbar() {
     const navigate = useNavigate();
@@ -35,15 +29,12 @@ export default function Navbar() {
     const [loading, setLoading] = useState(false);
     const [depositConfirmed, setDepositConfirmed] = useState(false);
     const [withdrawConfirmed, setWithdrawConfirmed] = useState(false);
-    const [transactionError, setTransactionError] = useState(false);
     const [walletSolBalance, setWalletSolBalance] = useState(0);
     const [withdrawAmount, setWithdrawAmount] = useState(0);
     const [depositAmount, setDepositAmount] = useState(0);
-    const [depositErr, setDepositErr] = useState(null);
     const [history, setHistory] = useState([]);
-
-    const endpoint = process.env.REACT_APP_ENDPOINT;
-    const conn = new Connection(endpoint);
+    const [depositErr, setDepositErr] = useState("");
+    const [withdrawErr, setWithdrawErr] = useState("");
 
     const accountRef = useRef();
 
@@ -85,16 +76,16 @@ export default function Navbar() {
         }
 
         setLoading(true);
-        setTransactionError(false);
+        setDepositErr("");
         setDepositConfirmed(false);
 
         try {
             const rBlockhashResp = await conn.getLatestBlockhash();
 
             if (!rBlockhashResp) {
-                setTransactionError(true);
+                setDepositErr("Error while depositing");
                 setTimeout(() => {
-                    setTransactionError(false);
+                    setDepositErr("");
                     setLoading(false);
                 }, 2000);
             }
@@ -112,9 +103,9 @@ export default function Navbar() {
             const result = await wallet.signTransaction(depositTx);
 
             if (!result) {
-                setTransactionError(true);
+                setDepositErr("Error while depositing");
                 setTimeout(() => {
-                    setTransactionError(false);
+                    setDepositErr("");
                     setLoading(false);
                 }, 2000);
                 return;
@@ -131,9 +122,8 @@ export default function Navbar() {
                 })
                 .catch(err => {
                     setDepositErr(err);
-                    setTransactionError(true);
                     setTimeout(() => {
-                        setTransactionError(false);
+                        setDepositErr("");
                     }, 2000);
                 })
                 .finally(() => {
@@ -146,9 +136,16 @@ export default function Navbar() {
 
     const withdraw = async () => {
         if (!withdrawAmount || Number(withdrawAmount) < 0) return;
+        if (Number(withdrawAmount) < MIN_WITHDRAWAL_AMOUNT) {
+            setWithdrawErr("Withdrawal amount must be greater than 0.1 SOL");
+            setTimeout(() => {
+                setWithdrawErr("");
+            }, 2000);
+            return;
+        }
 
         setLoading(true);
-        setTransactionError(false);
+        setWithdrawErr("");
         setWithdrawConfirmed(false);
 
         creditService
@@ -161,9 +158,9 @@ export default function Navbar() {
                 }, 2000);
             })
             .catch(err => {
-                setTransactionError(true);
+                setWithdrawErr("Error while withdrawing");
                 setTimeout(() => {
-                    setTransactionError(false);
+                    setWithdrawErr("");
                 }, 2000);
             })
             .finally(() => {
@@ -173,7 +170,7 @@ export default function Navbar() {
 
     useEffect(() => {
         let handler = e => {
-            if (!accountRef.current.contains(e.target)) {
+            if (!accountRef.current || !accountRef.current.contains(e.target)) {
                 setAccountOpen(false);
             }
         };
@@ -184,7 +181,7 @@ export default function Navbar() {
             getWalletBalance();
         }
 
-        if (loggedIn && accountOpen) {
+        if (loggedIn && accountOpen && wallet.publicKey) {
             creditService.getCreditsHistory(wallet.publicKey.toBase58()).then(historyResp => {
                 setHistory(historyResp.data.history);
             });
@@ -326,11 +323,7 @@ export default function Navbar() {
                                     </button>
                                     <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={deposit} />
                                 </div>
-                                {transactionError && depositErr ? (
-                                    <div className="d-flex m-auto msg-error">{depositErr}</div>
-                                ) : (
-                                    transactionError && <div className="d-flex m-auto msg-error">Error while depositing</div>
-                                )}
+                                {depositErr && <div className="d-flex m-auto msg-error">{depositErr}</div>}
                             </div>
                         ) : accountItem === 2 ? (
                             <div className="withdraw-item">
@@ -348,7 +341,7 @@ export default function Navbar() {
                                     </button>
                                     <ProgressButton caption="withdraw" loading={loading} confirmed={withdrawConfirmed} handleClick={withdraw} />
                                 </div>
-                                {transactionError && <div className="d-flex m-auto msg-error">Error while withdrawing</div>}
+                                {withdrawErr && <div className="d-flex m-auto msg-error">{withdrawErr}</div>}
                             </div>
                         ) : (
                             <table className="mb-1">

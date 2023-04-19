@@ -103,12 +103,12 @@ function App() {
     useEffect(() => {
         // Check to see if we need to clear being logged in
         // This logic can be cleaned up
-        if (loggedIn && !wallet?.connected) {
+        if (loggedIn && !wallet.connected) {
             dispatch(setLoggedIn(false));
             localStorage.removeItem("pop-access-token");
         }
 
-        if (!loggedIn && wallet?.publicKey) {
+        if (!loggedIn && wallet.publicKey) {
             const message = new TextEncoder().encode("pop!012345678901234567890123456789");
 
             wallet.signMessage(message).then(signature => {
@@ -118,7 +118,7 @@ function App() {
                         localStorage.setItem("pop-access-token", loginResp.data.accessToken);
 
                         userService
-                            .getUserByWallet(wallet?.publicKey.toBase58())
+                            .getUserByWallet(wallet.publicKey.toBase58())
                             .then(res => {
                                 if (res.data.user.userProfile) {
                                     dispatch(setLoggedIn(true));
@@ -137,10 +137,10 @@ function App() {
                 });
             });
         }
-    }, [wallet?.publicKey, loggedIn]);
+    }, [wallet.publicKey, loggedIn]);
 
     useEffect(() => {
-        if (localStorage.getItem("pop-access-token") && wallet?.disconnecting) {
+        if (localStorage.getItem("pop-access-token") && wallet.disconnecting) {
             dispatch(setLoggedIn(false));
             dispatch(
                 setWallet({
@@ -160,7 +160,7 @@ function App() {
                 window.location.href = "/";
             }, 500);
         }
-    }, [wallet?.disconnecting]);
+    }, [wallet.disconnecting]);
 
     useEffect(() => {
         const affiliateCode = searchParams.get("affiliate");
@@ -170,15 +170,17 @@ function App() {
 
         if (!loggedIn) return;
 
-        userService
-            .getUserByWallet(wallet.publicKey.toBase58())
-            .then(res => {})
-            .catch(err => {
-                if (wallet) {
+        if (wallet.publicKey) {
+            userService
+                .getUserByWallet(wallet.publicKey.toBase58())
+                .then(res => {})
+                .catch(err => {
                     disconnect();
-                }
-            });
-    }, [wallet?.connected]);
+                });
+        } else {
+            disconnect();
+        }
+    }, [wallet.connected]);
 
     useEffect(() => {
         if (!loggedIn) return;
