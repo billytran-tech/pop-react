@@ -2,23 +2,20 @@ import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { Modal } from "react-bootstrap";
 import Pagination from "@mui/material/Pagination";
-import { userService } from "../../services";
-import { trimNumber, trimString } from "../../utils/trim";
+import { LAMPORTS_PER_SOL } from "@solana/web3.js";
+import { leaderboardService } from "../../services";
+import { trimNumber, trimString, getCleanValue } from "../../utils/trim";
+import { DEFAULT_USER_COUNT_PER_PAGE } from "../../data/constants";
 import "./leaderboard.css";
-
-const DEFAULT_USER_COUNT_PER_PAGE = 10;
-
-const getCleanValue = val => {
-    return val ? val : 0;
-};
 
 export default function Leaderboard(props) {
     const wallet = useSelector(state => state.account.wallet);
 
-    const [board, setBoard] = useState(0);
     const [players, setPlayers] = useState([]);
     const [pageCount, setPageCount] = useState(1);
     const [page, setPage] = useState(0);
+    const [board, setBoard] = useState(0);
+    const [period, setPeriod] = useState("24h");
 
     useEffect(() => {
         if (!props.show) return;
@@ -26,8 +23,8 @@ export default function Leaderboard(props) {
         setPage(0);
         setBoard(0);
 
-        userService
-            .getPagedUsers(DEFAULT_USER_COUNT_PER_PAGE, 0, 0, "24h")
+        leaderboardService
+            .getLeaderboard(DEFAULT_USER_COUNT_PER_PAGE, 0, 0, "24h")
             .then(res => {
                 setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
                 setPlayers(res.data.users);
@@ -35,12 +32,11 @@ export default function Leaderboard(props) {
             .catch(err => {});
     }, [props.show]);
 
-    const selectBoard = item => {
-        setPage(0);
-        setBoard(item);
+    const selectPage = (event, value) => {
+        setPage(value - 1);
 
-        userService
-            .getPagedUsers(DEFAULT_USER_COUNT_PER_PAGE, 0, item)
+        leaderboardService
+            .getLeaderboard(DEFAULT_USER_COUNT_PER_PAGE, value - 1, board, period)
             .then(res => {
                 setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
                 setPlayers(res.data.users);
@@ -48,11 +44,25 @@ export default function Leaderboard(props) {
             .catch(err => {});
     };
 
-    const handleChange = (event, value) => {
-        setPage(value - 1);
+    const selectBoard = item => {
+        setPage(0);
+        setBoard(item);
 
-        userService
-            .getPagedUsers(DEFAULT_USER_COUNT_PER_PAGE, value - 1, board)
+        leaderboardService
+            .getLeaderboard(DEFAULT_USER_COUNT_PER_PAGE, 0, item, period)
+            .then(res => {
+                setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
+                setPlayers(res.data.users);
+            })
+            .catch(err => {});
+    };
+
+    const selectPeriod = item => {
+        setPage(0);
+        setPeriod(item);
+
+        leaderboardService
+            .getLeaderboard(DEFAULT_USER_COUNT_PER_PAGE, 0, board, item)
             .then(res => {
                 setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
                 setPlayers(res.data.users);
@@ -70,6 +80,16 @@ export default function Leaderboard(props) {
                         return (
                             <li key={`board-${index}`} className={`leaderboard-tab ${board === index ? "active" : ""}`} onClick={() => selectBoard(index)}>
                                 {text}
+                            </li>
+                        );
+                    })}
+                </ul>
+
+                <ul className="tab-group">
+                    {["24h", "7d", "all"].map(item => {
+                        return (
+                            <li key={`period-${item}`} className={`period-tab ${period === item ? "active" : ""}`} onClick={() => selectPeriod(item)}>
+                                {item}
                             </li>
                         );
                     })}
@@ -99,12 +119,12 @@ export default function Leaderboard(props) {
                                                 {new Intl.NumberFormat("en-US").format(
                                                     trimNumber(
                                                         board === 0
-                                                            ? getCleanValue(player.solWon) / Math.pow(10, 9)
+                                                            ? getCleanValue(player.amount) / LAMPORTS_PER_SOL
                                                             : board === 1
-                                                            ? getCleanValue(player.balloonPurchased)
+                                                            ? getCleanValue(player.amount)
                                                             : board === 2
-                                                            ? getCleanValue(player.gameWon)
-                                                            : getCleanValue(player.totalSolWagered) / Math.pow(10, 9),
+                                                            ? getCleanValue(player.amount)
+                                                            : getCleanValue(player.amount) / LAMPORTS_PER_SOL,
                                                         2,
                                                     ),
                                                 )}
@@ -119,7 +139,7 @@ export default function Leaderboard(props) {
                     </table>
 
                     <div className="mt-3">
-                        <Pagination count={pageCount} page={page + 1} onChange={handleChange} showFirstButton showLastButton />
+                        <Pagination count={pageCount} page={page + 1} onChange={selectPage} showFirstButton showLastButton />
                     </div>
                 </div>
             </div>
