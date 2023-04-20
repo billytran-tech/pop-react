@@ -27,3 +27,7 @@ export const getFormattedDate = parsedDate => {
         .toString()
         .padStart(2, "0")}:${(date.getMinutes() + 1).toString().padStart(2, "0")}:${(date.getSeconds() + 1).toString().padStart(2, "0")}`;
 };
+
+export const getCleanValue = val => {
+    return val ? val : 0;
+};
