@@ -24,8 +24,8 @@ export const appSlice = createSlice({
         winningName: "",
         winningWallet: {},
         rooms: {
-            pop_0_1a: { color: "yellow", amount: 0.1, players: 0 },
             pop_0_05: { color: "red", amount: 0.05, players: 0 },
+            pop_0_1a: { color: "yellow", amount: 0.1, players: 0 },
             pop_0_1b: { color: "blue", amount: 0.1, players: 0 },
             pop_0_25: { color: "purple", amount: 0.25, players: 0 },
             pop_0_5: { color: "orange", amount: 0.5, players: 0 },
