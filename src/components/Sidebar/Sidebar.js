@@ -1,13 +1,12 @@
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { removePlayer, setPopRoomKey } from "../../store/slices/appSlice";
-import { roomMaxClients } from "../../utils/getPopGameClient";
+import { setPopRoomKey } from "../../store/slices/appSlice";
+import { MAX_PLAYERS_PER_ROOM } from "../../data/constants";
 import "./sidebar.css";
 
 export default function Sidebar() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const sessionId = useSelector(state => state.account.sessionId);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
     const popRoomKey = useSelector(state => state.app.popRoomKey);
     const rooms = useSelector(state => state.app.rooms);
@@ -17,7 +16,6 @@ export default function Sidebar() {
 
         popRoomClient?.leave();
         dispatch(setPopRoomKey(key));
-        dispatch(removePlayer(sessionId));
         navigate(`/room/${key}`);
     };
 
@@ -35,8 +33,8 @@ export default function Sidebar() {
                         >
                             <div className={`image-div ${rooms[key].color}`}></div>
                             <div className="room-amount">{rooms[key].amount} SOL</div>
-                            <div className={`room-players ${rooms[key].players >= roomMaxClients ? "room-full" : ""}`}>
-                                ({rooms[key].players}/{roomMaxClients})
+                            <div className={`room-players ${rooms[key].players >= MAX_PLAYERS_PER_ROOM ? "room-full" : ""}`}>
+                                ({rooms[key].players}/{MAX_PLAYERS_PER_ROOM})
                             </div>
                         </li>
                     );

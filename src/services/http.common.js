@@ -21,7 +21,7 @@ export const createHttp = () => {
             return response;
         },
         function (error) {
-            if (error.response.status === 401) {
+            if (!error.response || error.response.status === 401) {
                 localStorage.setItem("pop-access-token", "");
             }
 

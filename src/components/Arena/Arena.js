@@ -1,12 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import balloonAssets from "../../data/balloons";
-import gameClient from "../../utils/getPopGameClient";
-import { clearBalloons, clearDarts } from "../../store/slices/appSlice";
+import joinPopRoom from "../../utils/joinPopRoom";
 import { Ballista, Interface } from "../../components";
 import { trimString } from "../../utils/trim";
 import { getEmptyObjectByKeys } from "../../utils/handleObject";
-import { BALLOON_COLORS } from "../../data/constants";
+import { BALLOON_COLORS, LAST_CONFIRM_BTN_DISABLE_SEC } from "../../data/constants";
 import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 import dartImage from "../../assets/img/dart.png";
@@ -18,17 +17,17 @@ export default function Arena() {
     const dispatch = useDispatch();
 
     const loggedIn = useSelector(state => state.account.loggedIn);
-    const lastConfirmBtnDisableSec = useSelector(state => state.app.lastConfirmBtnDisableSec);
     const sessionId = useSelector(state => state.account.sessionId);
-    const players = useSelector(state => state.app.players);
-    const ballistas = useSelector(state => state.app.ballistas);
     const popRoomKey = useSelector(state => state.app.popRoomKey);
+    const popRoomClient = useSelector(state => state.app.popRoomClient);
     const gameState = useSelector(state => state.app.gameState);
     const balloonPrice = useSelector(state => state.app.balloonPrice);
     const bettingEndsAt = useSelector(state => state.app.bettingEndsAt);
+    const players = useSelector(state => state.app.players);
+    const ballistas = useSelector(state => state.app.ballistas);
     const winningPlayer = useSelector(state => state.app.winningPlayer);
     const winningName = useSelector(state => state.app.winningName);
-    const player = players[sessionId];
+    const myPlayer = players[sessionId];
 
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
@@ -40,6 +39,8 @@ export default function Arena() {
     useEffect(() => {
         const ctx = canvasRef.current.getContext("2d");
         setCanvasCtx(ctx);
+
+        if ("balloonMask" in images && "dartMask" in images) return;
 
         BALLOON_COLORS.forEach(color => {
             let imageUrls = [
@@ -55,10 +56,15 @@ export default function Arena() {
                 balloonAssets[`${color}Balloon`].poppingFrames.frame10,
             ];
 
-            imageUrls.forEach(imageUrl => {
-                let img = new Image();
-                img.src = imageUrl;
-                images[color].push(img);
+            setImages(currentImages => {
+                return {
+                    ...currentImages,
+                    [color]: imageUrls.map(imageUrl => {
+                        let img = new Image();
+                        img.src = imageUrl;
+                        return img;
+                    }),
+                };
             });
         });
 
@@ -99,13 +105,8 @@ export default function Arena() {
         // Connect to the game room and the chat
         // Only if you're logged in (and by logged in all you have to do is select a wallet)
         if (loggedIn && board && canvasCtx && "balloonMask" in images && "dartMask" in images) {
-            dispatch(clearDarts());
-            dispatch(clearBalloons());
-            setTimeout(() => {
-                canvasRef.current.width = canvasRef.current.width;
-                canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
-            }, 500);
-            gameClient.getPopGameClient(dispatch, popRoomKey, board, canvasCtx, images);
+            popRoomClient?.leave();
+            joinPopRoom(dispatch, popRoomKey, board, canvasCtx, images);
         }
     }, [popRoomKey, loggedIn, board, canvasCtx, images]);
 
@@ -129,7 +130,7 @@ export default function Arena() {
                 setRoundStartsIn(timeUntilGameStarts);
 
                 // Stop using this as trigger
-                if (timeUntilGameStarts < 0) clearInterval(gameStartsAtInterval);
+                if (timeUntilGameStarts < 0) clearInterval(gameStartsAtInterval.current);
             }, 150);
         }
 
@@ -140,22 +141,18 @@ export default function Arena() {
         };
     }, [windowSize, bettingEndsAt]);
 
-    // Fix undefined?
     const getSecondsUntilGameStarts = bettingEndsAt => {
         if (!bettingEndsAt?.value) return -1;
-
-        const now = new Date().getTime();
-        const timeUntilGameStarts = (bettingEndsAt?.value - now) / 1000;
-
-        return timeUntilGameStarts;
+        return (bettingEndsAt?.value - new Date().getTime()) / 1000;
     };
 
     const getTotalJackpot = () => {
         let sum = 0;
 
-        Object.values(players).forEach(player => {
-            sum = sum + player.startingBalloons * balloonPrice;
-        });
+        players &&
+            Object.values(players).forEach(player => {
+                sum += player.startingBalloons * balloonPrice;
+            });
 
         return sum;
     };
@@ -163,23 +160,24 @@ export default function Arena() {
     const getOddsToWin = () => {
         let totalBallons = 0;
 
-        Object.values(players).forEach(player => {
-            totalBallons = totalBallons + player.startingBalloons;
-        });
+        players &&
+            Object.values(players).forEach(player => {
+                totalBallons += player.startingBalloons;
+            });
 
         if (totalBallons === 0) return 1;
-        if (player.startingBalloons === 0) return 0;
+        if (myPlayer.startingBalloons === 0) return 0;
 
-        return player.startingBalloons / totalBallons;
+        return myPlayer.startingBalloons / totalBallons;
     };
 
     useEffect(() => {
-        if (player) {
-            setPlayerBalloonColor(player.balloonColor);
+        if (myPlayer) {
+            setPlayerBalloonColor(myPlayer.balloonColor);
         } else {
             setPlayerBalloonColor("");
         }
-    }, [player, gameState]);
+    }, [myPlayer, gameState]);
 
     const getWinningColor = () => {
         for (const player in players) {
@@ -189,20 +187,9 @@ export default function Arena() {
         }
     };
 
-    const playersAry = Object.keys(players).map(k => players[k]);
+    const playersAry = players && Object.keys(players).map(k => players[k]);
     const playersGroup1 = playersAry.filter((_, index) => index % 2 === 0);
     const playersGroup2 = playersAry.filter((_, index) => index % 2 === 1);
-
-    useEffect(() => {
-        dispatch(clearDarts());
-        dispatch(clearBalloons());
-        if (canvasCtx) {
-            setTimeout(() => {
-                canvasRef.current.width = canvasRef.current.width;
-                canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
-            }, 500);
-        }
-    }, [winningPlayer]);
 
     return (
         <div id="arena" className="mx-auto my-5 d-flex flex-column pe-xxl-124">
@@ -212,8 +199,8 @@ export default function Arena() {
                         <div className="m-auto betting-board">
                             <div className="active-balloons">
                                 <div className="active-balloons-left">
-                                    {playersGroup1.slice(0, 5).map(player => (
-                                        <div key={player} className="active-balloons-color">
+                                    {playersGroup1.slice(0, 5).map((player, i) => (
+                                        <div key={`playersGroup1-${i}`} className="active-balloons-color">
                                             <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
                                                 <div className="player-name">{trimString(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
@@ -232,8 +219,8 @@ export default function Arena() {
                                 </div>
 
                                 <div className="active-balloons-right">
-                                    {playersGroup2.slice(0, 5).map(player => (
-                                        <div key={player} className={"active-balloons-color"}>
+                                    {playersGroup2.slice(0, 5).map((player, i) => (
+                                        <div key={`playersGroup2-${i}`} className={"active-balloons-color"}>
                                             <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
                                                 <div className="player-name">{trimString(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
@@ -264,12 +251,12 @@ export default function Arena() {
                                     <div className="odds-to-win">
                                         <div className="odds-to-win-container">
                                             <p className="one">Your odds to win:</p>
-                                            <p className="two">{player?.startingBalloons ? `${(getOddsToWin() * 100).toFixed(2)}%` : `0%`} </p>
+                                            <p className="two">{myPlayer?.startingBalloons ? `${(getOddsToWin() * 100).toFixed(2)}%` : `0%`} </p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            {roundStartsIn <= lastConfirmBtnDisableSec && roundStartsIn > 0 ? <Interface confirmDisable={true} /> : <Interface confirmDisable={false} />}
+                            {roundStartsIn <= LAST_CONFIRM_BTN_DISABLE_SEC && roundStartsIn > 0 ? <Interface confirmDisable={true} /> : <Interface confirmDisable={false} />}
                         </div>
                     )}
 
@@ -354,7 +341,7 @@ export default function Arena() {
 
                 <div className="players">
                     <p className="players-label">Players:</p>
-                    <p className="players-amount">{Object?.values(players).length}</p>
+                    <p className="players-amount">{players ? Object?.values(players).length : 0}</p>
                 </div>
             </div>
         </div>
