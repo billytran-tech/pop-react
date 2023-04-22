@@ -111,9 +111,9 @@ export default function Leaderboard(props) {
                                 </tr>
                             )}
                             {players.length > 0 &&
-                                players.map((player, i) => {
+                                players.map(player => {
                                     return (
-                                        <tr key={`player-${i}`} className={`${wallet && wallet.publicKey && wallet.publicKey.toString() === player.wallet ? "player-active" : ""}`}>
+                                        <tr key={player.userId} className={`${wallet && wallet.publicKey && wallet.publicKey.toString() === player.wallet ? "player-active" : ""}`}>
                                             <td>{trimString(player.name)}</td>
                                             <td>
                                                 {new Intl.NumberFormat("en-US").format(
