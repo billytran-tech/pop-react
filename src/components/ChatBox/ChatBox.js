@@ -145,7 +145,7 @@ function ChatBox({ chatRoomClient, messages }) {
                     {messages &&
                         messages.map((chatMessage, index) => {
                             return (
-                                <div key={index} className="message-body">
+                                <div key={`chat-${index}`} className="message-body">
                                     <div className="avatar-image"></div>
                                     <div className="message-text">
                                         <p className="player-name">{getHandleDisplay(chatMessage.chatHandle)}</p>

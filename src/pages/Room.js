@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useParams } from "react-router-dom";
-import logger from "loglevel";
 import { setGameStarted, setPopRoomKey } from "../store/slices/appSlice";
 import { setCredits } from "../store/slices/accountSlice";
 import PopChat from "../utils/PopChat";
@@ -59,8 +58,7 @@ export default function Room() {
                 return;
             }
 
-            const now = new Date().getTime();
-            const timeUntilGameStarts = bettingEndsAt?.value - now;
+            const timeUntilGameStarts = bettingEndsAt?.value - new Date().getTime();
             if (timeUntilGameStarts > 0) {
                 dispatch(setGameStarted(true));
             } else {

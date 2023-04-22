@@ -1,16 +1,14 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { removePlayer, setGameStarted, setPlayers, setPopRoomKey } from "../../store/slices/appSlice";
+import { setPopRoomKey } from "../../store/slices/appSlice";
 import MainLayout from "../../layouts/MainLayout";
 import { Ballista, RoomItem } from "../../components";
-import gameClientObject from "../../utils/getPopGameClient";
 import "./home.css";
 
 export default function Home() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const sessionId = useSelector(state => state.account.sessionId);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
     const rooms = useSelector(state => state.app.rooms);
 
@@ -19,10 +17,7 @@ export default function Home() {
 
     useEffect(() => {
         popRoomClient?.leave();
-        dispatch(setPlayers({}));
         dispatch(setPopRoomKey(""));
-        dispatch(setGameStarted(false));
-        gameClientObject.popRoom = undefined;
     }, []);
 
     useEffect(() => {
@@ -38,9 +33,7 @@ export default function Home() {
 
     const handleSelectRoom = key => {
         popRoomClient?.leave();
-        dispatch(removePlayer(sessionId));
         dispatch(setPopRoomKey(key));
-        gameClientObject.popRoom = undefined;
         navigate(`/room/${key}`);
     };
 

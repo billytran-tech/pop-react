@@ -3,9 +3,8 @@ import { useSelector } from "react-redux";
 import { Modal } from "react-bootstrap";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import balloonAssets from "../../data/balloons";
+import { MAX_BALLOONS_PER_PLAYER } from "../../data/constants";
 import "./interface.css";
-
-const MAX_BALLOON_COUNT = 10;
 
 function Interface(props) {
     const players = useSelector(state => state.app.players);
@@ -14,16 +13,16 @@ function Interface(props) {
     const balloonPrice = useSelector(state => state.app.balloonPrice);
     const sessionId = useSelector(state => state.account.sessionId);
     const credits = useSelector(state => state.account.credits);
-    const player = players[sessionId];
+    const myPlayer = players[sessionId];
     const [balloonCount, setBalloonCount] = useState(5);
     const [playerBalloonColor, setPlayerBalloonColor] = useState("");
     const [promptShow, setPromptShow] = useState(false);
     const [errorMsg, setErrorMsg] = useState("");
 
     const maxBalloonCount = useMemo(() => {
-        if (!player) return MAX_BALLOON_COUNT;
-        return MAX_BALLOON_COUNT - player.startingBalloons;
-    }, [player?.startingBalloons]);
+        if (!myPlayer) return MAX_BALLOONS_PER_PLAYER;
+        return MAX_BALLOONS_PER_PLAYER - myPlayer.startingBalloons;
+    }, [myPlayer?.startingBalloons]);
 
     const onRemove = () => {
         if (!(balloonCount > 0)) return;
@@ -34,8 +33,8 @@ function Interface(props) {
     };
 
     const onAdd = () => {
-        if (!player) return;
-        if (balloonCount >= MAX_BALLOON_COUNT - player.startingBalloons) return;
+        if (!myPlayer) return;
+        if (balloonCount >= MAX_BALLOONS_PER_PLAYER - myPlayer.startingBalloons) return;
 
         setBalloonCount(currentBalloonCount => {
             return ++currentBalloonCount;
@@ -43,9 +42,9 @@ function Interface(props) {
     };
 
     const onConfirm = () => {
-        if (!popRoomClient || !player || !balloonCount) return;
-        if (balloonCount > MAX_BALLOON_COUNT - player.startingBalloons) {
-            setErrorMsg(`You already purchased ${player.startingBalloons}. Max is ${MAX_BALLOON_COUNT}`);
+        if (!popRoomClient || !myPlayer || !balloonCount) return;
+        if (balloonCount > MAX_BALLOONS_PER_PLAYER - myPlayer.startingBalloons) {
+            setErrorMsg(`You already purchased ${myPlayer.startingBalloons}. Max is ${MAX_BALLOONS_PER_PLAYER}`);
             setPromptShow(true);
             return;
         }
@@ -59,12 +58,12 @@ function Interface(props) {
     };
 
     useEffect(() => {
-        if (player) {
-            setPlayerBalloonColor(player.balloonColor);
+        if (myPlayer) {
+            setPlayerBalloonColor(myPlayer.balloonColor);
         } else {
             setPlayerBalloonColor("");
         }
-    }, [player, gameState]);
+    }, [myPlayer, gameState]);
 
     useEffect(() => {
         if (balloonCount > maxBalloonCount) setBalloonCount(maxBalloonCount);

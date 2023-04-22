@@ -1,7 +1,9 @@
-import * as Colyseus from "colyseus.js";
-import logger from "loglevel";
-import { wsUrl } from "../services/http.common.js";
 import {
+    setPopRoomClient,
+    setBalloonPrice,
+    setGameState,
+    setBettingEndsAt,
+    setGameStarted,
     setPlayers,
     updatePlayer,
     removePlayer,
@@ -14,35 +16,19 @@ import {
     removeDart,
     clearDarts,
     setBallista,
-    setPopRoomClient,
-    setGameState,
-    setBalloonPrice,
-    setBettingEndsAt,
     setWinningPlayer,
     setWinningName,
     setWinningWallet,
-    setGameStarted,
 } from "../store/slices/appSlice";
 import { setSessionId, setCredits } from "../store/slices/accountSlice";
 import store from "../store/store";
 import creditService from "../services/credit.service";
 import userService from "../services/user.service.js";
+import { CANVAS_SIDE, translateBalloonState, gameClient } from "../data/constants";
 import { poppingAudio, firingAudio, winningAudio } from "../data/audios.js";
 import { ROOM_FULL_FILLED_ERROR } from "../data/errors";
 import Balloon from "./Balloon";
 import Dart from "./Dart";
-
-let popGameClient;
-let joiningGame = false;
-let popRoom;
-
-export const roomMaxClients = 10;
-
-export const translateBalloonState = {
-    1: "unpopped",
-    2: "popping",
-    3: "popped",
-};
 
 const refreshWinnerBalance = (winnerPubkey, dispatch) => {
     if (winnerPubkey !== store.getState().account.wallet?.publicKey?.toBase58()) {
@@ -57,35 +43,27 @@ const refreshWinnerBalance = (winnerPubkey, dispatch) => {
 // Place to put colyseus client build up stuff?
 // A lot of this stuff needs to be collapsed into common objects just
 // to make things easier to reason about
-const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
+const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
     if (!popRoomKey) return;
 
-    const gameClient = getGameClient();
-
-    // Check what room we're already connected to
-    if (joiningGame || popRoom?.name === popRoomKey) {
-        return;
-    }
-
-    joiningGame = true;
     const accessToken = localStorage.getItem("pop-access-token"); // I'm not sure if this will be available yet
 
     // Attempt to join the game here
     gameClient
         .joinOrCreate(popRoomKey, { accessToken })
-        .then(room_instance => {
-            const room = room_instance;
-
-            popRoom = room;
-            dispatch(setPopRoomClient(popRoom));
-            dispatch(setSessionId(room.sessionId));
-            dispatch(setPlayers(room.state.players.values())); // reset players when join another room
-            dispatch(setGameState(room.state.currentGameState));
+        .then(room => {
             dispatch(clearBalloons());
             dispatch(clearDarts());
+            setTimeout(() => {
+                canvasCtx.clearRect(0, 0, CANVAS_SIDE, CANVAS_SIDE);
+            }, 500);
             dispatch(setWinningWallet({}));
             dispatch(setWinningPlayer(""));
             dispatch(setWinningName(""));
+            dispatch(setPopRoomClient(room));
+            dispatch(setSessionId(room.sessionId));
+            dispatch(setPlayers(room.state.players.values()));
+            dispatch(setGameState(room.state.currentGameState));
 
             room.onStateChange.once(state => {
                 dispatch(setBettingEndsAt({ value: state.bettingEndsAt }));
@@ -97,7 +75,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                 // Do stuff for when a "Player" joins
                 const firingAudioClone = firingAudio.cloneNode(true);
                 firingAudioClone.volume = store.getState().app.soundVolume / 100;
-                firingAudioClone.muted = store.getState().app.popRoomKey !== popRoom?.name;
+                firingAudioClone.muted = store.getState().app.popRoomKey !== popRoomKey;
                 firingAudioClone.addEventListener(
                     "ended",
                     ev => {
@@ -211,7 +189,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                                 // Play a random popping sound from the popping sounds arrays
                                 const poppingAudioClone = poppingAudio.cloneNode(true);
                                 poppingAudioClone.volume = store.getState().app.soundVolume / 100;
-                                poppingAudioClone.muted = store.getState().app.popRoomKey !== popRoom?.name;
+                                poppingAudioClone.muted = store.getState().app.popRoomKey !== popRoomKey;
                                 poppingAudioClone.addEventListener(
                                     "ended",
                                     ev => {
@@ -247,6 +225,14 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                     if (change.field === "winningPlayer") {
                         dispatch(setWinningName(""));
 
+                        setTimeout(() => {
+                            dispatch(clearBalloons({ key: popRoomKey }));
+                            dispatch(clearDarts({ key: popRoomKey }));
+                            setTimeout(() => {
+                                canvasCtx.clearRect(0, 0, CANVAS_SIDE, CANVAS_SIDE);
+                            }, 500);
+                        }, 1000);
+
                         if (!change.value) {
                             dispatch(setWinningWallet({}));
                             dispatch(setWinningPlayer(change.value));
@@ -264,7 +250,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
                                 dispatch(setWinningPlayer(change.value));
 
                                 winningAudio.volume = store.getState().app.soundVolume / 100;
-                                winningAudio.muted = store.getState().app.popRoomKey !== popRoom?.name;
+                                winningAudio.muted = store.getState().app.popRoomKey !== popRoomKey;
                                 const winningAudioPromise = winningAudio.play();
                                 if (winningAudioPromise) {
                                     winningAudioPromise.catch(e => {}).then(() => {});
@@ -287,9 +273,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             room.state.players.onRemove = function (player, sessionId) {
                 // Do stuff for when a "Player" leaves
                 dispatch(removePlayer(sessionId));
-                if (player.wallet === store.getState().account.wallet.publicKey.toString()) {
-                    dispatch(setPopRoomClient(null));
-                }
             };
 
             room.onMessage("error", error => {
@@ -317,7 +300,6 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             });
 
             room.onLeave((client, consented) => {
-                popRoom = undefined;
                 dispatch(setPopRoomClient(null));
             });
         })
@@ -327,26 +309,7 @@ const getPopGameClient = (dispatch, popRoomKey, board, canvasCtx, images) => {
             }
             console.error(reason);
             dispatch(setGameStarted(false));
-        })
-        .finally(() => {
-            joiningGame = false;
         });
-
-    return gameClient;
 };
 
-const getGameClient = () => {
-    if (!popGameClient) {
-        popGameClient = new Colyseus.Client(`${wsUrl}`);
-    }
-
-    return popGameClient;
-};
-
-const gameClientObject = {
-    getPopGameClient,
-    getGameClient,
-    popRoom,
-};
-
-export default gameClientObject;
+export default joinPopRoom;

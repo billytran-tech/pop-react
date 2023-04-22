@@ -1,5 +1,4 @@
-import logger from "loglevel";
-import gameClientObject from "./getPopGameClient";
+import { gameClient } from "../data/constants";
 
 // Handles connection to the chat room and anything else
 class PopChat {
@@ -21,8 +20,6 @@ class PopChat {
     }
 
     async setUpEvents(setChatHistory) {
-        const gameClient = gameClientObject.getGameClient();
-
         const chatRoom = await gameClient.joinOrCreate(this.chatRoom || PopChat.defaultGlobal);
 
         // Receiveing for the history backend

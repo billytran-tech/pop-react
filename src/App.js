@@ -18,7 +18,7 @@ import authService from "./services/auth.service";
 import creditService from "./services/credit.service";
 import userService from "./services/user.service";
 import { Home, Room, SignUp } from "./pages";
-import gameClientObject from "./utils/getPopGameClient";
+import { gameClient } from "./data/constants";
 import { gamblingAudio } from "./data/audios";
 
 window.Buffer = buffer.Buffer;
@@ -152,8 +152,8 @@ function App() {
                     disconnecting: false,
                 }),
             );
-            if (!gameStarted && popRoomClient) {
-                popRoomClient.leave();
+            if (!gameStarted) {
+                popRoomClient?.leave();
             }
             localStorage.removeItem("pop-access-token");
             setTimeout(() => {
@@ -185,7 +185,6 @@ function App() {
     useEffect(() => {
         if (!loggedIn) return;
 
-        const gameClient = gameClientObject.getGameClient();
         const accessToken = localStorage.getItem("pop-access-token");
 
         Object.keys(rooms).forEach(currentRoomKey => {
