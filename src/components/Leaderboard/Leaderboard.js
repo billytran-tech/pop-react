@@ -130,7 +130,7 @@ export default function Leaderboard(props) {
                                                 )}
                                             </td>
                                             <td>
-                                                {player.wallet.slice(0, 4)}...{player.wallet.slice(0, 4)}
+                                                {player.wallet.slice(0, 4)}...{player.wallet.slice(-4)}
                                             </td>
                                         </tr>
                                     );
