@@ -143,13 +143,13 @@ export default function SignUp(props) {
                             </button>
 
                             {!discordConnected && (
-                                <button type="button" className="btn gap-2 w-50 connect-btn text-white text-center" onClick={handleConnectDiscord}>
+                                <button type="button" className="btn gap-2 w-50 connect-btn" onClick={handleConnectDiscord}>
                                     <img alt="discord" src={discordIcon} width={20} className="me-1" />
                                     <span>Connect Discord</span>
                                 </button>
                             )}
                             {discordConnected && (
-                                <button type="button" className="btn gap-2 w-50 disconnect-btn text-center" onClick={handleDisconnectDiscord}>
+                                <button type="button" className="btn gap-2 w-50 disconnect-btn" onClick={handleDisconnectDiscord}>
                                     Disconnect Discord
                                 </button>
                             )}

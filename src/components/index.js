@@ -13,4 +13,4 @@ export { default as Profile } from "./Profile/Profile";
 export { default as ProgressButton } from "./ProgressButton/ProgressButton";
 export { default as RoomItem } from "./RoomItem/RoomItem";
 export { default as Sidebar } from "./Sidebar/Sidebar";
-export { default as Wallet } from "./Wallet";
+export { default as Wallet } from "./Wallet/Wallet";

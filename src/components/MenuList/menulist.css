@@ -8,9 +8,9 @@
     box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(15px);
     border-radius: 12px;
-    padding: 30px 50px;
+    padding: 30px;
     gap: 14px;
-    width: 320px;
+    width: calc(100% - 30px);
     height: 548px;
     margin: auto;
     position: absolute;
@@ -21,7 +21,7 @@
 
 .closeBtn {
     top: 9px;
-    left: 28px;
+    left: 14px;
     cursor: pointer;
 }
 
@@ -29,12 +29,30 @@
     background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
     box-shadow: inset 0px -4px 0px #8c3232;
     border-radius: 12px;
-    padding: 9px 24px 12px;
+    padding: 9px 12px 12px;
     font-style: normal;
     font-weight: 700;
-    font-size: 16px;
+    font-size: 12px;
     line-height: 24px;
     width: 100%;
+}
+
+@media (min-width: 360px) {
+    .menu-list {
+        width: 320px;
+        padding: 30px 50px;
+    }
+
+    .common-red-bg {
+        padding: 9px 24px 12px;
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 460px) {
+    .closeBtn {
+        left: 28px;
+    }
 }
 
 @media (min-width: 576px) {
@@ -49,10 +67,9 @@
     }
 
     .closeBtn {
-        top: -50px;
+        top: 0px;
         left: auto;
         right: 40px;
-        cursor: pointer;
     }
 
     .common-red-bg {

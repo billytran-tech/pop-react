@@ -56,13 +56,13 @@ ul.tab-group li {
 }
 
 .leaderboard-tab {
-    width: 80px;
+    width: 60px;
     height: 50px;
 }
 
 .period-tab {
-    width: 72px;
-    height: 30px;
+    width: 64px;
+    height: 26px;
 }
 
 .leaderboard-pane {
@@ -93,6 +93,18 @@ ul.tab-group li {
 
 .player-active {
     background-color: #dd525b;
+}
+
+@media (min-width: 360px) {
+    .leaderboard-tab {
+        width: 80px;
+        height: 50px;
+    }
+
+    .period-tab {
+        width: 72px;
+        height: 30px;
+    }
 }
 
 @media (min-width: 576px) {

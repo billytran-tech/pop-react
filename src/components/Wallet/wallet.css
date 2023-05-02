@@ -1,0 +1,11 @@
+.wallet-adapter-button {
+    font-size: 12px;
+    padding: 0 16px;
+}
+
+@media (min-width: 576px) {
+    .wallet-adapter-button {
+        font-size: 16px;
+        padding: 0 24px;
+    }
+}
