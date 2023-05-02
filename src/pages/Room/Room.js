@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useParams } from "react-router-dom";
-import { setGameStarted, setPopRoomKey } from "../store/slices/appSlice";
-import { setCredits } from "../store/slices/accountSlice";
-import PopChat from "../utils/PopChat";
-import MainLayout from "../layouts/MainLayout";
-import { Arena, ChatBox, Sidebar } from "../components";
+import { setGameStarted, setPopRoomKey } from "../../store/slices/appSlice";
+import { setCredits } from "../../store/slices/accountSlice";
+import PopChat from "../../utils/PopChat";
+import MainLayout from "../../layouts/MainLayout";
+import { Arena, ChatBox, Sidebar } from "../../components";
+import "./room.css";
 
 export default function Room() {
     const { roomKey } = useParams();
@@ -71,10 +72,12 @@ export default function Room() {
 
     return (
         <MainLayout>
-            <div className="w-100 d-flex flex-row" style={{ marginTop: "100px" }}>
-                <Sidebar />
+            <div className="room-container">
+                <div className="room-view">
+                    <Sidebar />
 
-                <Arena />
+                    <Arena />
+                </div>
 
                 <ChatBox chatRoomClient={chatRoomClient} messages={messages} />
             </div>

@@ -1,0 +1,62 @@
+.modal-content {
+    position: unset;
+}
+
+.menu-list {
+    background: #1a3c57;
+    border: 1px solid #ffffff;
+    box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(15px);
+    border-radius: 12px;
+    padding: 30px 50px;
+    gap: 14px;
+    width: 320px;
+    height: 548px;
+    margin: auto;
+    position: absolute;
+    top: 75px;
+    left: 15px;
+    z-index: 2;
+}
+
+.closeBtn {
+    top: 9px;
+    left: 28px;
+    cursor: pointer;
+}
+
+.common-red-bg {
+    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
+    box-shadow: inset 0px -4px 0px #8c3232;
+    border-radius: 12px;
+    padding: 9px 24px 12px;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    width: 100%;
+}
+
+@media (min-width: 576px) {
+    .modal-content {
+        position: relative;
+    }
+
+    .menu-list {
+        position: unset;
+        height: 500px;
+        gap: 20px;
+    }
+
+    .closeBtn {
+        top: -50px;
+        left: auto;
+        right: 40px;
+        cursor: pointer;
+    }
+
+    .common-red-bg {
+        padding: 13px 24px 16px;
+        font-size: 24px;
+    }
+}

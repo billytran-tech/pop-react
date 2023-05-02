@@ -217,8 +217,8 @@ function App() {
                 <WalletModalProvider>
                     <style>
                         {`#arena {
-                                zoom: ${ratio}
-                            }`}
+                            zoom: ${ratio}
+                        }`}
                     </style>
 
                     <div className="App" ref={appRef}>

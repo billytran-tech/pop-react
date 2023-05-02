@@ -1,9 +1,13 @@
+.modal-dialog {
+    max-width: 100%;
+}
+
 .modal-content {
-    width: 580px;
+    width: 100%;
 }
 
 .leaderboard-container {
-    width: 580px;
+    width: 100%;
     margin: 0 auto;
     color: white;
     background: #1a3c57;
@@ -12,7 +16,7 @@
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
     border-radius: 12px;
-    padding: 42px 50px 30px;
+    padding: 42px 11px 30px;
     text-align: center;
 }
 
@@ -21,7 +25,7 @@ ul.tab-group {
     flex-direction: row;
     width: auto;
     padding: 0;
-    font-size: 16px;
+    font-size: 11px;
 }
 
 ul.tab-group li {
@@ -52,12 +56,12 @@ ul.tab-group li {
 }
 
 .leaderboard-tab {
-    width: 120px;
+    width: 80px;
     height: 50px;
 }
 
 .period-tab {
-    width: 70px;
+    width: 72px;
     height: 30px;
 }
 
@@ -89,4 +93,31 @@ ul.tab-group li {
 
 .player-active {
     background-color: #dd525b;
+}
+
+@media (min-width: 576px) {
+    .modal-dialog {
+        max-width: 570px;
+    }
+
+    .modal-content {
+        width: 570px;
+    }
+
+    .leaderboard-container {
+        width: 570px;
+        padding: 42px 44px 30px;
+    }
+
+    ul.tab-group {
+        font-size: 16px;
+    }
+
+    .leaderboard-tab {
+        width: 120px;
+    }
+
+    .period-tab {
+        width: 70px;
+    }
 }

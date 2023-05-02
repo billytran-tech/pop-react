@@ -1,23 +1,45 @@
-import { useState } from "react";
 import Modal from "react-bootstrap/Modal";
 import { useNavigate } from "react-router-dom";
-import { Leaderboard } from "../components";
+import useBreakpoint from "../../hooks/useBreakpoint";
+import "./menulist.css";
 
-export default function Menulist(props) {
+export default function MenuList({ show, onHide, setModalShown }) {
     const navigate = useNavigate();
-    const [leaderboardShow, setLeaderboardShow] = useState(false);
+    const breakpoint = useBreakpoint();
 
     return (
         <>
-            <Modal {...props} aria-labelledby="contained-modal-title-vcenter" centered>
-                <div className="layout"></div>
-
+            <Modal show={show} onHide={onHide} aria-labelledby="contained-modal-title-vcenter" centered>
                 <ul className="menu-list d-flex flex-column align-items-start">
+                    {breakpoint === "xs" && (
+                        <>
+                            <button
+                                type="button"
+                                className="common-red-bg text-white"
+                                onClick={() => {
+                                    onHide();
+                                    setModalShown("Profile");
+                                }}
+                            >
+                                My Profile
+                            </button>
+                            <button
+                                type="button"
+                                className="common-red-bg text-white"
+                                onClick={() => {
+                                    onHide();
+                                    setModalShown("AudioSettings");
+                                }}
+                            >
+                                Audio Volumes
+                            </button>
+                        </>
+                    )}
                     <button
                         type="button"
                         className="common-red-bg text-white"
                         onClick={() => {
-                            props.onHide();
+                            onHide();
                             navigate("/");
                         }}
                     >
@@ -27,8 +49,8 @@ export default function Menulist(props) {
                         type="button"
                         className="common-red-bg text-white"
                         onClick={() => {
-                            props.onHide();
-                            setLeaderboardShow(true);
+                            onHide();
+                            setModalShown("Leaderboard");
                         }}
                     >
                         Leaderboard
@@ -37,7 +59,7 @@ export default function Menulist(props) {
                         type="button"
                         className="common-red-bg text-white"
                         onClick={() => {
-                            props.onHide();
+                            onHide();
                             navigate("/howtoplay");
                         }}
                     >
@@ -47,7 +69,7 @@ export default function Menulist(props) {
                         type="button"
                         className="common-red-bg text-white"
                         onClick={() => {
-                            props.onHide();
+                            onHide();
                             navigate("/faq");
                         }}
                     >
@@ -57,7 +79,7 @@ export default function Menulist(props) {
                         type="button"
                         className="common-red-bg text-white"
                         onClick={() => {
-                            props.onHide();
+                            onHide();
                             window.open("https://twitter.com/PopRoyaleNFT", "_blank");
                         }}
                     >
@@ -67,7 +89,7 @@ export default function Menulist(props) {
                         type="button"
                         className="common-red-bg text-white"
                         onClick={() => {
-                            props.onHide();
+                            onHide();
                             window.open("https://discord.gg/popnft", "_blank");
                         }}
                     >
@@ -75,7 +97,7 @@ export default function Menulist(props) {
                     </button>
                 </ul>
 
-                <span className="position-absolute closeBtn" onClick={props.onHide}>
+                <span className="position-absolute closeBtn" onClick={onHide}>
                     <svg width={50} height={50} viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                             fillRule="evenodd"
@@ -92,13 +114,6 @@ export default function Menulist(props) {
                     </svg>
                 </span>
             </Modal>
-
-            <Leaderboard
-                show={leaderboardShow}
-                onHide={() => {
-                    setLeaderboardShow(false);
-                }}
-            />
         </>
     );
 }

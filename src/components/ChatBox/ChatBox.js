@@ -135,11 +135,6 @@ function ChatBox({ chatRoomClient, messages }) {
                     )}
                 </div>
             </div>
-            <div className="send-message">
-                <div className="input-container">
-                    <input ref={chatInput} id="chat-message" placeholder="type here"></input>
-                </div>
-            </div>
             <div className="messages" id="messages" ref={ref}>
                 <div className="message-container">
                     {messages &&
@@ -154,6 +149,11 @@ function ChatBox({ chatRoomClient, messages }) {
                                 </div>
                             );
                         })}
+                </div>
+            </div>
+            <div className="send-message">
+                <div className="input-container">
+                    <input ref={chatInput} id="chat-message" placeholder="type here"></input>
                 </div>
             </div>
         </div>

@@ -192,7 +192,7 @@ export default function Arena() {
     const playersGroup2 = playersAry.filter((_, index) => index % 2 === 1);
 
     return (
-        <div id="arena" className="mx-auto my-5 d-flex flex-column pe-xxl-124">
+        <div id="arena" className="mx-auto my-5 d-flex flex-column flex-grow-1 pe-xxl-124">
             <div className="arena">
                 <div id="board" className="position-relative">
                     {gameState === "betting" && (

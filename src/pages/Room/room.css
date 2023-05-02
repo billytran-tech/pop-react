@@ -1,0 +1,21 @@
+.room-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex: 1 1 0%;
+    overflow-x: hidden;
+}
+
+.room-view {
+    position: relative;
+    display: flex;
+    -webkit-box-flex: 1;
+    flex-grow: 1;
+    overflow-x: hidden;
+}
+
+@media (min-width: 992px) {
+    .room-container {
+        width: 100%;
+    }
+}
