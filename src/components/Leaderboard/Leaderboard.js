@@ -6,9 +6,12 @@ import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { leaderboardService } from "../../services";
 import { trimNumber, trimString, getCleanValue } from "../../utils/trim";
 import { DEFAULT_USER_COUNT_PER_PAGE } from "../../data/constants";
+import useBreakpoint from "../../hooks/useBreakpoint";
 import "./leaderboard.css";
 
 export default function Leaderboard(props) {
+    const breakpoint = useBreakpoint();
+
     const wallet = useSelector(state => state.account.wallet);
 
     const [players, setPlayers] = useState([]);
@@ -72,8 +75,6 @@ export default function Leaderboard(props) {
 
     return (
         <Modal {...props} aria-labelledby="contained-modal-title-vcenter" centered>
-            <div className="layout"></div>
-
             <div className="leaderboard-container">
                 <ul className="tab-group">
                     {["SOL Won", "Balloons Purchased", "Game Won", "SOL Wagered"].map((text, index) => {
@@ -139,7 +140,7 @@ export default function Leaderboard(props) {
                     </table>
 
                     <div className="mt-3">
-                        <Pagination count={pageCount} page={page + 1} onChange={selectPage} showFirstButton showLastButton />
+                        <Pagination count={pageCount} page={page + 1} onChange={selectPage} size={`${breakpoint === "xs" ? "small" : ""}`} showFirstButton showLastButton />
                     </div>
                 </div>
             </div>

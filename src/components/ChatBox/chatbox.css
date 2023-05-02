@@ -3,22 +3,23 @@
     right: 0;
     z-index: 999;
     width: 300px;
-    height: 980px;
+    height: calc(100vh - 220px);
+    margin-right: 0px;
+
+    flex: 0 0 auto;
+    -webkit-box-pack: justify;
 
     background: rgba(38, 92, 133, 0.8);
     border-radius: 12px 0px 0px 12px;
 }
 
 .chat-box.chat-box-hidden {
-    margin-right: -300px;
+    margin-right: -310px;
 }
 
 .send-message {
-    position: absolute;
     width: 300px;
     height: 65px;
-    left: 0px;
-    top: 915px;
     border-bottom-left-radius: 12px;
     background: rgba(20, 53, 79, 0.6);
 }
@@ -55,10 +56,8 @@
 }
 
 .messages {
-    position: absolute;
     width: 100%;
-    left: 0px;
-    height: 850px;
+    height: calc(100vh - 350px);
     overflow-y: auto;
     display: flex;
     flex-direction: row-reverse;
@@ -80,10 +79,7 @@
     align-items: flex-start;
     padding: 0px;
 
-    position: absolute;
     width: 300px;
-    left: 0px;
-    top: 0px;
 }
 
 .message-body {
@@ -207,6 +203,8 @@
 }
 
 .set-handle-container .chatbox-button {
+    width: 32px;
+    height: 32px;
     display: flex;
     -webkit-box-pack: center;
     justify-content: center;
@@ -215,23 +213,18 @@
     gap: 10px;
     border-style: solid;
     border: 0px;
+    border-radius: 5px;
     cursor: pointer;
 }
 
 .set-handle-container .chatbox-button-left {
-    width: 46px;
-    height: 46px;
     background: rgb(36, 47, 66);
-    border-radius: 5px;
     transition: all 0.5s ease 0s;
     transform: translateX(-50px) rotate(180deg);
 }
 
 .set-handle-container .chatbox-button-right {
-    width: 46px;
-    height: 46px;
     background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
-    border-radius: 5px;
     transition: all 0.5s ease 0s;
     transform: translateX(0px) rotate(0deg);
 }
@@ -304,4 +297,25 @@
     border-radius: 5px;
     border: none;
     padding: 3px;
+}
+
+@media (min-width: 576px) {
+    .chat-box.chat-box-hidden {
+        margin-right: -300px;
+    }
+
+    .set-handle-container .chatbox-button {
+        width: 46px;
+        height: 46px;
+    }
+}
+
+@media (min-width: 992px) {
+    .chat-box {
+        height: calc(100vh - 100px);
+    }
+
+    .messages {
+        height: calc(100vh - 230px);
+    }
 }

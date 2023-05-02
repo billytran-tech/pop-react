@@ -3,9 +3,9 @@ import { useSelector, useDispatch } from "react-redux";
 import Modal from "react-bootstrap/Modal";
 import CircularProgress from "@mui/material/CircularProgress";
 import { CopyToClipboard } from "react-copy-to-clipboard";
-import { userService } from "../services";
-import { setName } from "../store/slices/accountSlice";
-import "../pages/Signup/signup.css";
+import { userService } from "../../services";
+import { setName } from "../../store/slices/accountSlice";
+import "./profile.css";
 
 export default function Profile(props) {
     const dispatch = useDispatch();
@@ -82,7 +82,7 @@ export default function Profile(props) {
         <Modal {...props} aria-labelledby="contained-modal-title-vcenter" centered>
             <div className="layout"></div>
 
-            <div className="signup-container d-flex flex-column">
+            <div className="profile-container d-flex flex-column">
                 <form className="was-validated">
                     <div className="mb-2">
                         <div className="d-flex align-items-center gap-2 mb-2">

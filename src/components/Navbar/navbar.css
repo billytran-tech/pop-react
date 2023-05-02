@@ -1,7 +1,120 @@
 .navbar {
     width: 100%;
+    margin: 15px;
+    padding: 0px 15px;
+    display: block;
+}
+
+.left-navbar {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.menu-container {
+    width: 92px;
+    height: 60px;
+
+    background: rgba(38, 92, 133, 0.5);
+    box-sizing: border-box;
+    box-shadow: inset 0px 3.67347px 13.7755px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6.88775px);
+    border-radius: 11px;
+    cursor: pointer;
+}
+
+.logo-div {
+    display: none;
+    width: 140px;
+    height: 50px;
+    margin: 5px 0px;
+    background: url("../../assets/img/pop_logo.webp");
+    background-position: center;
+    background-size: cover;
+    cursor: pointer;
+}
+
+.credit-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    margin: 10px auto;
+    padding: 0px;
+
+    width: 330px;
+    height: 60px;
+}
+
+.wallet-button {
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 13px 24px;
+    gap: 10px;
+
+    width: 100px;
+    height: 60px;
+
+    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
+    box-shadow: inset 0px -4px 0px #8c3232;
+    border-radius: 12px 0px 0px 12px;
+    border: none;
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.wallet-button:hover {
+    cursor: pointer;
+}
+
+.wallet-button p {
+    width: 58px;
+    height: 34px;
+
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
+
+    display: flex;
+    align-items: center;
+
+    color: #f8f8ff;
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.balance-container {
+    box-sizing: border-box;
+
+    width: 230px;
+    height: 60px;
+
+    background: rgba(38, 92, 133, 0.5);
+    box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(7.5px);
+
+    border-radius: 0px 12px 12px 0px;
+
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+}
+
+.right-navbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     position: absolute;
-    top: 0;
+    top: 5px;
+    right: 15px;
 }
 
 input:active,
@@ -27,35 +140,6 @@ input:focus {
     height: 100vh;
     background-color: rgba(0, 0, 0, 0.5);
     z-index: 10;
-}
-
-.navbar-header {
-    display: flex;
-    padding: 15px;
-    justify-content: center;
-    align-items: center;
-    width: -webkit-fill-available;
-}
-
-#wallet {
-    position: absolute;
-    right: 30px;
-}
-
-.logo-div {
-    max-width: 50px;
-    cursor: pointer;
-}
-
-.logo-div div {
-    position: absolute;
-    width: 170px;
-    height: 60.25px;
-    left: 142px;
-    top: 20px;
-    background: url("../../assets/img/pop_logo.webp");
-    background-position: center;
-    background-size: cover;
 }
 
 .navbar-balance {
@@ -201,8 +285,8 @@ input:focus {
     box-sizing: border-box;
     z-index: 100;
     position: absolute;
-    width: 500px;
-    height: 242px;
+    max-width: 500px;
+    height: 222px;
     left: 0;
     top: 0;
     right: 0;
@@ -222,57 +306,15 @@ input:focus {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
+    justify-content: center;
     padding: 0px;
-    margin: 10px 30px;
-    width: 401px;
+    margin: 10px 0px;
+    width: 100%;
     height: 50px;
 }
 
-.account-item-tabs li.one {
+.account-item-tabs li {
     box-sizing: border-box;
-    /* Auto layout */
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    padding: 13px 24px;
-    gap: 10px;
-    width: 124px;
-    height: 50px;
-    /* Inside auto layout */
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-    transition: none;
-}
-
-.account-item-tabs li.one p {
-    width: 76px;
-    height: 24px;
-
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 24px;
-    /* identical to box height, or 133% */
-
-    display: flex;
-    align-items: center;
-    text-transform: uppercase;
-
-    color: #f8f8ff;
-
-    /* Inside auto layout */
-
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-}
-
-.account-item-tabs li.two {
-    box-sizing: border-box;
-
-    /* Auto layout */
 
     display: flex;
     flex-direction: row;
@@ -280,85 +322,28 @@ input:focus {
     padding: 13px 24px;
     gap: 10px;
 
-    width: 151px;
     height: 50px;
-
-    border-radius: 12px;
-
-    /* Inside auto layout */
-
-    flex: none;
-    order: 1;
-    flex-grow: 0;
-    transition: none;
-}
-
-.account-item-tabs li.two p {
-    width: 103px;
-    height: 24px;
-
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 24px;
-    /* identical to box height, or 133% */
-
-    display: flex;
-    align-items: center;
-    text-transform: uppercase;
-
-    color: #f8f8ff;
-
-    /* Inside auto layout */
 
     flex: none;
     order: 0;
     flex-grow: 0;
-}
-
-.account-item-tabs li.three {
-    box-sizing: border-box;
-
-    /* Auto layout */
-
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    padding: 13px 24px;
-    gap: 10px;
-
-    width: 126px;
-    height: 50px;
-
-    border-radius: 12px;
-
-    /* Inside auto layout */
-
-    flex: none;
-    order: 2;
-    flex-grow: 0;
     transition: none;
 }
 
-.account-item-tabs li.three p {
-    width: 78px;
+.account-item-tabs li p {
     height: 24px;
 
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 700;
-    font-size: 18px;
+    font-size: 11px;
     line-height: 24px;
-    /* identical to box height, or 133% */
 
     display: flex;
     align-items: center;
     text-transform: uppercase;
 
     color: #f8f8ff;
-
-    /* Inside auto layout */
 
     flex: none;
     order: 0;
@@ -374,7 +359,7 @@ input:focus {
 .account-item {
     color: white;
     overflow-y: auto;
-    height: 132px;
+    height: 112px;
 }
 
 .account-item-tabs li:hover {
@@ -384,16 +369,11 @@ input:focus {
 
 .deposit-item,
 .withdraw-item {
-    display: flex;
+    display: inline-flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
     margin: 0 auto;
-    width: 401px;
-}
-
-.withdraw-item {
-    margin: 24px auto 0;
 }
 
 .deposit-item .current-balance,
@@ -412,15 +392,13 @@ input:focus {
 
 .deposit-item .current-balance p,
 .withdraw-item .current-balance p {
-    width: 111px;
     margin: 0;
 
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 600;
-    font-size: 16px;
+    font-size: 11px;
     line-height: 24px;
-    /* identical to box height, or 150% */
 
     display: flex;
     align-items: center;
@@ -428,7 +406,6 @@ input:focus {
 
     color: #ffffff;
 
-    /* Inside auto layout */
     flex: none;
     order: 0;
     flex-grow: 0;
@@ -480,12 +457,10 @@ input:focus {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
+    justify-content: center;
     padding: 0px;
     margin: 5px 0;
-    width: 401px;
     height: 50px;
-
-    /* Inside auto layout */
 
     flex: none;
     flex-grow: 0;
@@ -493,7 +468,7 @@ input:focus {
 
 .deposit-item .input-container input,
 .withdraw-item .input-container input {
-    width: 195px;
+    width: calc(100% - 150px);
     height: 50px;
 
     background: #0f2536;
@@ -522,7 +497,7 @@ input:focus {
     justify-content: center;
     padding: 13px 24px;
     gap: 10px;
-    width: 70px;
+    width: 50px;
     height: 50px;
     background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
     box-shadow: inset 0px -4px 0px #8c3232;
@@ -532,7 +507,7 @@ input:focus {
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 600;
-    font-size: 16px;
+    font-size: 11px;
     line-height: 24px;
     color: white;
     border: none;
@@ -560,7 +535,7 @@ input:focus {
 th,
 td {
     padding: 3px 12px;
-    font-size: 15px;
+    font-size: 11px;
 }
 
 .wallet-adapter-button-trigger {
@@ -588,103 +563,6 @@ td {
 .menu-toggle:hover {
     cursor: pointer;
     transform: scale(1.05);
-}
-
-.menu-container {
-    box-sizing: border-box;
-    position: absolute;
-    width: 92px;
-    height: 60px;
-    left: 20px;
-    top: 20px;
-
-    background: rgba(38, 92, 133, 0.5);
-    box-shadow: inset 0px 3.67347px 13.7755px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(6.88775px);
-    border-radius: 11px;
-    cursor: pointer;
-}
-
-.account {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    padding: 0px;
-
-    width: 336px;
-    height: 60px;
-}
-
-.wallet-container {
-    box-sizing: border-box;
-
-    /* Auto layout */
-
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    padding: 13px 24px;
-    gap: 10px;
-
-    width: 106px;
-    height: 60px;
-
-    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
-    box-shadow: inset 0px -4px 0px #8c3232;
-    border-radius: 12px 0px 0px 12px;
-    border: none;
-    /* Inside auto layout */
-
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-}
-
-.wallet-container:hover {
-    cursor: pointer;
-}
-
-.wallet-container p {
-    width: 58px;
-    height: 34px;
-
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 600;
-    font-size: 18px;
-    line-height: 24px;
-    /* or 133% */
-
-    display: flex;
-    align-items: center;
-
-    color: #f8f8ff;
-
-    /* Inside auto layout */
-
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-}
-
-.balance-container {
-    box-sizing: border-box;
-
-    width: 230px;
-    height: 60px;
-
-    background: rgba(38, 92, 133, 0.5);
-    box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(7.5px);
-    /* Note: backdrop-filter has minimal browser support */
-
-    border-radius: 0px 12px 12px 0px;
-
-    /* Inside auto layout */
-
-    flex: none;
-    order: 1;
-    flex-grow: 0;
 }
 
 .expand-arrow {
@@ -760,52 +638,99 @@ td {
     background: transparent;
 }
 
-.menu-list {
+.signup-container {
+    font-size: 12px;
     background: #1a3c57;
     border: 1px solid #ffffff;
     box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(15px);
     border-radius: 12px;
-    padding: 30px 50px;
-    gap: 20px;
-    width: 320px;
-    height: 500px;
-    margin: auto;
+    padding: 42px 30px 30px;
+    gap: 15px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
-.signup-container {
-    background: #1a3c57;
-    border: 1px solid #ffffff;
-    box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(15px);
-    border-radius: 12px;
-    padding: 42px 50px 30px;
-    gap: 15px;
+.signup-container label {
+    text-align: left;
 }
 
 .h-12 {
     height: 48px;
 }
 
-.closeBtn {
-    top: -50px;
-    right: 40px;
-    cursor: pointer;
-}
-
-.common-red-bg {
-    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
-    box-shadow: inset 0px -4px 0px #8c3232;
-    border-radius: 12px;
-    padding: 13px 24px 16px;
-    font-style: normal;
-    font-weight: 700;
-    font-size: 24px;
-    line-height: 24px;
-    width: 100%;
-}
-
 .msg-error {
     color: #dd525b;
-    font-size: 14px;
+    font-size: 10px;
+}
+
+@media (min-width: 466px) {
+    .logo-div {
+        display: block;
+    }
+}
+
+@media (min-width: 576px) {
+    .signup-container {
+        font-size: 1rem;
+        padding: 42px 50px 30px;
+    }
+
+    .account-interface-content {
+        width: 500px;
+        height: 242px;
+    }
+
+    .account-item {
+        height: 132px;
+    }
+
+    .account-item-tabs {
+        margin: 10px 30px;
+        width: 400px;
+    }
+
+    .account-item-tabs li p {
+        font-size: 18px;
+    }
+
+    .deposit-item .current-balance p,
+    .withdraw-item .current-balance p {
+        font-size: 16px;
+    }
+
+    .deposit-item .input-container,
+    .withdraw-item .input-container {
+        width: 400px;
+    }
+
+    .input-container .right-button {
+        width: 70px;
+        font-size: 16px;
+    }
+
+    .deposit-item .input-container input,
+    .withdraw-item .input-container input {
+        width: calc(100% - 190px);
+    }
+
+    .msg-error {
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 992px) {
+    .left-navbar {
+        position: absolute;
+    }
+
+    .credit-container {
+        margin-top: 0px;
+    }
 }

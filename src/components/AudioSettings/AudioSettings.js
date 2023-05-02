@@ -6,8 +6,8 @@ import Stack from "@mui/material/Stack";
 import Slider from "@mui/material/Slider";
 import VolumeUpRounded from "@mui/icons-material/VolumeUpRounded";
 import VolumeDownRounded from "@mui/icons-material/VolumeDownRounded";
-import { setMusicVolume, setSoundVolume } from "../store/slices/appSlice";
-import "../pages/Signup/signup.css";
+import { setMusicVolume, setSoundVolume } from "../../store/slices/appSlice";
+import "./audiosettings.css";
 
 export default function AudioSettings({ show, onHide }) {
     const dispatch = useDispatch();
@@ -46,13 +46,11 @@ export default function AudioSettings({ show, onHide }) {
 
     return (
         <Modal show={show} onHide={handleHide} aria-labelledby="contained-modal-title-vcenter" centered>
-            <div className="layout"></div>
-
-            <div className="signup-container d-flex flex-column">
+            <div className="modal-body d-flex flex-column">
                 <Box sx={{ width: "100%" }}>
                     <Stack spacing={2}>
                         <Stack direction="row" spacing={2}>
-                            <Stack spacing={2}>
+                            <Stack spacing={2} className="left-label">
                                 <span className="fw-bold text-white">Music</span>
                                 <span className="fw-bold text-white">Sound</span>
                             </Stack>

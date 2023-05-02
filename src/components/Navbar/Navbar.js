@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { LAMPORTS_PER_SOL, Transaction, SystemProgram } from "@solana/web3.js";
 import { capitalize } from "lodash";
-import { AudioSettings, Menulist, Profile, ProgressButton, Wallet } from "../../components";
+import { AudioSettings, Leaderboard, MenuList, Profile, ProgressButton, Wallet } from "../../components";
 import { creditService } from "../../services";
 import { setCredits } from "../../store/slices/accountSlice";
 import { depositAudio } from "../../data/audios";
@@ -17,13 +17,12 @@ import "./navbar.css";
 export default function Navbar() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
+
     const wallet = useSelector(state => state.account.wallet);
     const credits = useSelector(state => state.account.credits);
     const loggedIn = useSelector(state => state.account.loggedIn);
 
-    const [menuShown, setMenuShown] = useState(false);
-    const [profileShown, setProfileShown] = useState(false);
-    const [audioSettingsShown, setAudioSettingsShown] = useState(false);
+    const [modalShown, setModalShown] = useState("");
     const [accountOpen, setAccountOpen] = useState(false);
     const [accountItem, setAccountItem] = useState(1);
     const [loading, setLoading] = useState(false);
@@ -120,8 +119,9 @@ export default function Navbar() {
                         setDepositConfirmed(false);
                     }, 2000);
                 })
-                .catch(err => {
-                    setDepositErr(err);
+                .catch(e => {
+                    const errMsg = e.response?.data?.err;
+                    setDepositErr(errMsg && typeof errMsg === "string" ? errMsg : "Error while depositing");
                     setTimeout(() => {
                         setDepositErr("");
                     }, 2000);
@@ -157,8 +157,9 @@ export default function Navbar() {
                     setWithdrawConfirmed(false);
                 }, 2000);
             })
-            .catch(err => {
-                setWithdrawErr("Error while withdrawing");
+            .catch(e => {
+                const errMsg = e.response?.data?.err;
+                setWithdrawErr(errMsg && typeof errMsg === "string" ? errMsg : "Error while withdrawing");
                 setTimeout(() => {
                     setWithdrawErr("");
                 }, 2000);
@@ -194,87 +195,89 @@ export default function Navbar() {
 
     return (
         <>
-            <Menulist
-                show={menuShown}
+            <MenuList
+                show={modalShown === "MenuList"}
                 onHide={() => {
-                    setMenuShown(false);
+                    setModalShown("");
                 }}
+                setModalShown={setModalShown}
             />
 
-            <Profile
-                show={profileShown}
+            <Leaderboard
+                show={modalShown === "Leaderboard"}
                 onHide={() => {
-                    setProfileShown(false);
+                    setModalShown("");
                 }}
             />
 
             <AudioSettings
-                show={audioSettingsShown}
+                show={modalShown === "AudioSettings"}
                 onHide={() => {
-                    setAudioSettingsShown(false);
+                    setModalShown("");
                 }}
             />
 
-            <div className="navbar d-flex flex-column">
-                <header className="navbar-header">
-                    <div className="wrapper">
-                        <div className="menu-container">
-                            <img
-                                src={hamburger}
-                                alt="arrow"
-                                className="menu-toggle"
-                                onClick={() => {
-                                    setMenuShown(true);
-                                }}
-                            />
-                        </div>
+            <Profile
+                show={modalShown === "Profile"}
+                onHide={() => {
+                    setModalShown("");
+                }}
+            />
+
+            <header className="navbar">
+                <div className="left-navbar">
+                    <div className="menu-container">
+                        <img
+                            src={hamburger}
+                            alt="arrow"
+                            className="menu-toggle"
+                            onClick={() => {
+                                setModalShown("MenuList");
+                            }}
+                        />
                     </div>
+
                     <div
                         className="logo-div"
                         onClick={() => {
                             navigate("/");
                         }}
+                    ></div>
+                </div>
+
+                <div className="credit-container">
+                    <button
+                        className="wallet-button"
+                        onClick={() => {
+                            if (!accountOpen) {
+                                getWalletBalance();
+                            }
+                            setAccountOpen(!accountOpen);
+                        }}
                     >
-                        <div></div>
-                    </div>
+                        <p>Wallet</p>
+                    </button>
 
-                    <div className="account">
-                        <button
-                            className="wallet-container"
-                            onClick={() => {
-                                if (!accountOpen) {
-                                    getWalletBalance();
-                                }
-                                setAccountOpen(!accountOpen);
-                            }}
-                        >
-                            <p>Wallet</p>
-                        </button>
-                        <div className="balance-container">
-                            <div className="balance">
-                                <div className="solana-image"></div>
-                                <p>{credits / LAMPORTS_PER_SOL}</p>
-                            </div>
+                    <div className="balance-container">
+                        <div className="balance">
+                            <div className="solana-image"></div>
+                            <p>{credits / LAMPORTS_PER_SOL}</p>
                         </div>
                     </div>
+                </div>
 
-                    <div className="d-flex align-items-center gap-2">
-                        <div id="wallet">
-                            <div className="d-flex align-items-center gap-2">
-                                <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12" onClick={() => setAudioSettingsShown(true)}>
-                                    <img alt="speaker" src={speakerImage} width={28} />
-                                </button>
+                <div className="right-navbar">
+                    <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12 d-none d-sm-block" onClick={() => setModalShown("AudioSettings")}>
+                        <img alt="speaker" src={speakerImage} width={28} />
+                    </button>
 
-                                <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12" onClick={() => setProfileShown(true)}>
-                                    <img alt="signup" src={profileImage} width={28} />
-                                </button>
+                    <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12 d-none d-sm-block" onClick={() => setModalShown("Profile")}>
+                        <img alt="signup" src={profileImage} width={28} />
+                    </button>
 
-                                <Wallet />
-                            </div>
-                        </div>
-                    </div>
-                </header>
-            </div>
+                    <Wallet />
+                </div>
+            </header>
 
             <div className={`account-interface ${accountOpen ? "active" : "inactive"}`}>
                 <div className="overlay"></div>
