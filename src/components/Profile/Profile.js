@@ -148,23 +148,23 @@ export default function Profile(props) {
                 </form>
 
                 {saving && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto w-25" disabled>
+                    <button type="button" className="btn connect-btn" disabled>
                         <CircularProgress style={{ color: "white" }} />
                     </button>
                 )}
                 {!saving && !canSave() && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto w-25" disabled>
+                    <button type="button" className="btn connect-btn" disabled>
                         Save
                     </button>
                 )}
                 {!saving && canSave() && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto w-25" onClick={saveUserProfile}>
+                    <button type="button" className="btn connect-btn" onClick={saveUserProfile}>
                         Save
                     </button>
                 )}
             </div>
 
-            <span className="position-absolute end-0 p-2" onClick={props.onHide}>
+            <span className="position-absolute end-0 p-2" onClick={props.onHide} style={{ cursor: "pointer" }}>
                 <svg width={20} height={20} viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         fillRule="evenodd"

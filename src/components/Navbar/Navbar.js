@@ -255,7 +255,7 @@ export default function Navbar() {
                             setAccountOpen(!accountOpen);
                         }}
                     >
-                        <p>Wallet</p>
+                        Wallet
                     </button>
 
                     <div className="balance-container">
@@ -321,7 +321,7 @@ export default function Navbar() {
                                 </div>
                                 <div className="input-container">
                                     <input type="text" pattern="[0-9.]*" onChange={setPendingDeposit} value={depositAmount} />
-                                    <button className="right-button text-uppercase me-3" onClick={setMax}>
+                                    <button className="right-button text-uppercase" onClick={setMax}>
                                         MAX
                                     </button>
                                     <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={deposit} />
@@ -339,7 +339,7 @@ export default function Navbar() {
                                 </div>
                                 <div className="input-container">
                                     <input type="text" pattern="[0-9.]*" onChange={setPendingWithdraw} value={withdrawAmount} />
-                                    <button className="right-button text-uppercase me-3" onClick={setMax}>
+                                    <button className="right-button text-uppercase" onClick={setMax}>
                                         MAX
                                     </button>
                                     <ProgressButton caption="withdraw" loading={loading} confirmed={withdrawConfirmed} handleClick={withdraw} />

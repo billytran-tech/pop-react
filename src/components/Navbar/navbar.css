@@ -1,6 +1,6 @@
 .navbar {
     width: 100%;
-    margin: 15px;
+    margin: 15px 0px;
     padding: 0px 15px;
     display: block;
 }
@@ -12,7 +12,7 @@
 }
 
 .menu-container {
-    width: 92px;
+    width: 64px;
     height: 60px;
 
     background: rgba(38, 92, 133, 0.5);
@@ -41,7 +41,7 @@
     margin: 10px auto;
     padding: 0px;
 
-    width: 330px;
+    width: calc(100% - 10px);
     height: 60px;
 }
 
@@ -51,12 +51,19 @@
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    padding: 13px 24px;
+    padding: 14px 16px;
     gap: 10px;
 
-    width: 100px;
-    height: 60px;
+    width: 68px;
+    height: 54px;
 
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 24px;
+
+    color: #f8f8ff;
     background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
     box-shadow: inset 0px -4px 0px #8c3232;
     border-radius: 12px 0px 0px 12px;
@@ -71,31 +78,11 @@
     cursor: pointer;
 }
 
-.wallet-button p {
-    width: 58px;
-    height: 34px;
-
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 600;
-    font-size: 18px;
-    line-height: 24px;
-
-    display: flex;
-    align-items: center;
-
-    color: #f8f8ff;
-
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-}
-
 .balance-container {
     box-sizing: border-box;
 
-    width: 230px;
-    height: 60px;
+    width: calc(100% - 66px);
+    height: 54px;
 
     background: rgba(38, 92, 133, 0.5);
     box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
@@ -319,10 +306,10 @@ input:focus {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    padding: 13px 24px;
+    padding: 8px 10px;
     gap: 10px;
 
-    height: 50px;
+    height: 42px;
 
     flex: none;
     order: 0;
@@ -441,7 +428,7 @@ input:focus {
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 600;
-    font-size: 16px;
+    font-size: 12px;
     line-height: 24px;
     display: flex;
     align-items: center;
@@ -468,8 +455,8 @@ input:focus {
 
 .deposit-item .input-container input,
 .withdraw-item .input-container input {
-    width: calc(100% - 150px);
-    height: 50px;
+    width: calc(100% - 120px);
+    height: 42px;
 
     background: #0f2536;
     border-radius: 10px 0px 0px 10px;
@@ -496,9 +483,9 @@ input:focus {
     align-items: center;
     justify-content: center;
     padding: 13px 24px;
-    gap: 10px;
-    width: 50px;
-    height: 50px;
+    margin-right: 5px;
+    width: 42px;
+    height: 42px;
     background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
     box-shadow: inset 0px -4px 0px #8c3232;
     border-radius: 0px 10px 10px 0px;
@@ -535,7 +522,7 @@ input:focus {
 th,
 td {
     padding: 3px 12px;
-    font-size: 11px;
+    font-size: 8px;
 }
 
 .wallet-adapter-button-trigger {
@@ -550,13 +537,13 @@ td {
 }
 
 .menu-toggle {
-    height: 50px;
+    height: 44px;
     padding: 10px;
     filter: invert();
 
     transition: 0.2s all;
     z-index: 10;
-    margin-top: 2px;
+    margin-top: 6px;
     opacity: 1;
 }
 
@@ -611,17 +598,14 @@ td {
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 700;
-    font-size: 18px;
+    font-size: 12px;
     line-height: 24px;
-    /* identical to box height, or 133% */
 
     display: flex;
     align-items: center;
     text-transform: uppercase;
 
     color: #f8f8ff;
-
-    /* Inside auto layout */
 
     flex: none;
     order: 1;
@@ -662,12 +646,85 @@ td {
 
 .msg-error {
     color: #dd525b;
-    font-size: 10px;
+    font-size: 7px;
 }
 
-@media (min-width: 466px) {
+@media (min-width: 360px) {
     .logo-div {
         display: block;
+        width: 100px;
+        height: 36px;
+        margin: 12px 0px;
+    }
+
+    .credit-container {
+        width: 330px;
+    }
+
+    .wallet-button {
+        width: 100px;
+        height: 60px;
+        padding: 17px 24px;
+        font-size: 18px;
+    }
+
+    .balance-container {
+        width: 230px;
+        height: 60px;
+    }
+
+    .account-item-tabs li {
+        padding: 13px 24px;
+        height: 50px;
+    }
+
+    .input-container .right-button {
+        width: 50px;
+        height: 50px;
+        margin-right: 1rem;
+    }
+
+    .deposit-item .input-container input,
+    .withdraw-item .input-container input {
+        width: calc(100% - 150px);
+        height: 50px;
+    }
+
+    .deposit-item .current-balance div p,
+    .withdraw-item .current-balance div p {
+        font-size: 16px;
+    }
+
+    .balance p {
+        font-size: 18px;
+    }
+
+    th,
+    td {
+        font-size: 11px;
+    }
+}
+
+@media (min-width: 400px) {
+    .logo-div {
+        width: 140px;
+        height: 50px;
+        margin: 5px 0px;
+    }
+}
+
+@media (min-width: 460px) {
+    .menu-container {
+        width: 92px;
+    }
+
+    .menu-toggle {
+        height: 50px;
+        margin-top: 3px;
+    }
+
+    .msg-error {
+        font-size: 10px;
     }
 }
 

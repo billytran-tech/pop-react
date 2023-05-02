@@ -2,18 +2,18 @@ import { useState, useEffect } from "react";
 import throttle from "lodash.throttle";
 
 const getDeviceConfig = width => {
-    if (width < 576) {
-        return "xs";
-    } else if (width >= 576) {
-        return "sm";
-    } else if (width >= 768) {
-        return "md";
-    } else if (width >= 992) {
-        return "lg";
+    if (width >= 1400) {
+        return "xxl";
     } else if (width >= 1200) {
         return "xl";
-    } else if (width >= 1400) {
-        return "xxl";
+    } else if (width >= 992) {
+        return "lg";
+    } else if (width >= 768) {
+        return "md";
+    } else if (width >= 576) {
+        return "sm";
+    } else {
+        return "xs";
     }
 };
 
