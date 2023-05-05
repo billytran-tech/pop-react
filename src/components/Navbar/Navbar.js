@@ -4,8 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { LAMPORTS_PER_SOL, Transaction, SystemProgram } from "@solana/web3.js";
 import { capitalize } from "lodash";
 import { AudioSettings, Menulist, Profile, ProgressButton, Wallet } from "../../components";
-import { creditService } from "../../services";
-import { setCredits } from "../../store/slices/accountSlice";
+import { setUser } from "../../store/slices/accountSlice";
 import { depositAudio } from "../../data/audios";
 import { getFormattedDate } from "../../utils/trim";
 import { appWallet, conn, MIN_WITHDRAWAL_AMOUNT } from "../../data/constants";
@@ -13,12 +12,15 @@ import hamburger from "../../assets/img/hamburger.webp";
 import profileImage from "../../assets/img/profile.svg";
 import speakerImage from "../../assets/img/speaker.svg";
 import "./navbar.css";
+import { deposit, getUserByAuthority, getUserPaymentHistory, parseUser, signAndSendTransaction, withdraw } from "../../integration/pop-integration";
+import * as anchor from "@coral-xyz/anchor"
 
 export default function Navbar() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const wallet = useSelector(state => state.account.wallet);
-    const credits = useSelector(state => state.account.credits);
+    const program = useSelector(state => state.account.program);
+    const user = useSelector(state => state.account.user);
     const loggedIn = useSelector(state => state.account.loggedIn);
 
     const [menuShown, setMenuShown] = useState(false);
@@ -63,13 +65,13 @@ export default function Navbar() {
         if (accountItem === 1) {
             setDepositAmount(walletSolBalance / LAMPORTS_PER_SOL);
         } else if (accountItem === 2) {
-            setWithdrawAmount(credits / LAMPORTS_PER_SOL);
+            setWithdrawAmount(user.balance / LAMPORTS_PER_SOL);
         }
     };
 
-    const deposit = async () => {
+    const handleDeposit = async () => {
         if (!depositAmount || Number(depositAmount) < 0) return;
-
+        if (!program || user.authority === "") return;
         const depositAudioPromise = depositAudio.play();
         if (depositAudioPromise) {
             depositAudioPromise.catch(e => {}).then(() => {});
@@ -79,62 +81,19 @@ export default function Navbar() {
         setDepositErr("");
         setDepositConfirmed(false);
 
-        try {
-            const rBlockhashResp = await conn.getLatestBlockhash();
-
-            if (!rBlockhashResp) {
-                setDepositErr("Error while depositing");
-                setTimeout(() => {
-                    setDepositErr("");
-                    setLoading(false);
-                }, 2000);
-            }
-
-            const depositTx = new Transaction();
-            const depositIx = SystemProgram.transfer({
-                fromPubkey: wallet.publicKey,
-                toPubkey: appWallet,
-                lamports: Number(depositAmount) * LAMPORTS_PER_SOL,
-            });
-            depositTx.add(depositIx);
-            depositTx.feePayer = wallet.publicKey;
-            depositTx.recentBlockhash = rBlockhashResp.blockhash;
-
-            const result = await wallet.signTransaction(depositTx);
-
-            if (!result) {
-                setDepositErr("Error while depositing");
-                setTimeout(() => {
-                    setDepositErr("");
-                    setLoading(false);
-                }, 2000);
-                return;
-            }
-
-            creditService
-                .deposit(depositAmount, result.serialize().toString("base64"))
-                .then(resp => {
-                    dispatch(setCredits(resp.data.balance));
-                    setDepositConfirmed(true);
-                    setTimeout(() => {
-                        setDepositConfirmed(false);
-                    }, 2000);
-                })
-                .catch(err => {
-                    setDepositErr(err);
-                    setTimeout(() => {
-                        setDepositErr("");
-                    }, 2000);
-                })
-                .finally(() => {
-                    setLoading(false);
-                });
-        } catch (ex) {
-            setLoading(false);
+        const depositRes = await deposit(user.name, new anchor.BN(depositAmount * anchor.web3.LAMPORTS_PER_SOL), wallet.publicKey, program);
+        if (depositRes.data && depositRes.success) {
+            const txId = await signAndSendTransaction(depositRes.data, conn, wallet);
+        } else {
+            setDepositErr(depositRes.msg);
         }
+        const updatedUser = await getUserByAuthority(wallet.publicKey, program);
+        dispatch(setUser(parseUser(updatedUser)));
+        setDepositConfirmed(true);
+        setLoading(false);
     };
 
-    const withdraw = async () => {
+    const handleWithdraw = async () => {
         if (!withdrawAmount || Number(withdrawAmount) < 0) return;
         if (Number(withdrawAmount) < MIN_WITHDRAWAL_AMOUNT) {
             setWithdrawErr("Withdrawal amount must be greater than 0.1 SOL");
@@ -143,29 +102,22 @@ export default function Navbar() {
             }, 2000);
             return;
         }
+        if (!program || user.authority === "") return;
 
         setLoading(true);
         setWithdrawErr("");
         setWithdrawConfirmed(false);
 
-        creditService
-            .withdraw(withdrawAmount)
-            .then(resp => {
-                dispatch(setCredits(resp.data.remainingBalance));
-                setWithdrawConfirmed(true);
-                setTimeout(() => {
-                    setWithdrawConfirmed(false);
-                }, 2000);
-            })
-            .catch(err => {
-                setWithdrawErr("Error while withdrawing");
-                setTimeout(() => {
-                    setWithdrawErr("");
-                }, 2000);
-            })
-            .finally(() => {
-                setLoading(false);
-            });
+        const withdrawRes = await withdraw(user.name, new anchor.BN(withdrawAmount * anchor.web3.LAMPORTS_PER_SOL), wallet.publicKey, program);
+        if (withdrawRes.data && withdrawRes.success) {
+            const txId = await signAndSendTransaction(withdrawRes.data, conn, wallet);
+        } else {
+            setWithdrawErr(withdrawRes.msg);
+        }
+        const updatedUser = await getUserByAuthority(wallet.publicKey, program);
+        dispatch(setUser(parseUser(updatedUser)));
+        setWithdrawConfirmed(true);
+        setLoading(false);
     };
 
     useEffect(() => {
@@ -181,10 +133,10 @@ export default function Navbar() {
             getWalletBalance();
         }
 
-        if (loggedIn && accountOpen && wallet.publicKey) {
-            creditService.getCreditsHistory(wallet.publicKey.toBase58()).then(historyResp => {
-                setHistory(historyResp.data.history);
-            });
+        if (loggedIn && accountOpen && wallet.publicKey && program) {
+            getUserPaymentHistory(wallet.publicKey, program).then((res) => {
+                setHistory(res);
+            })
         }
 
         return () => {
@@ -253,7 +205,7 @@ export default function Navbar() {
                         <div className="balance-container">
                             <div className="balance">
                                 <div className="solana-image"></div>
-                                <p>{credits / LAMPORTS_PER_SOL}</p>
+                                <p>{user.balance / LAMPORTS_PER_SOL}</p>
                             </div>
                         </div>
                     </div>
@@ -321,7 +273,7 @@ export default function Navbar() {
                                     <button className="right-button text-uppercase me-3" onClick={setMax}>
                                         MAX
                                     </button>
-                                    <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={deposit} />
+                                    <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={handleDeposit} />
                                 </div>
                                 {depositErr && <div className="d-flex m-auto msg-error">{depositErr}</div>}
                             </div>
@@ -331,7 +283,7 @@ export default function Navbar() {
                                     <p>Credits:</p>
                                     <div>
                                         <div className="solana-image"></div>
-                                        <p>{credits / LAMPORTS_PER_SOL} </p>
+                                        <p>{user.balance / LAMPORTS_PER_SOL} </p>
                                     </div>
                                 </div>
                                 <div className="input-container">
@@ -339,7 +291,7 @@ export default function Navbar() {
                                     <button className="right-button text-uppercase me-3" onClick={setMax}>
                                         MAX
                                     </button>
-                                    <ProgressButton caption="withdraw" loading={loading} confirmed={withdrawConfirmed} handleClick={withdraw} />
+                                    <ProgressButton caption="withdraw" loading={loading} confirmed={withdrawConfirmed} handleClick={handleWithdraw} />
                                 </div>
                                 {withdrawErr && <div className="d-flex m-auto msg-error">{withdrawErr}</div>}
                             </div>
@@ -365,7 +317,7 @@ export default function Navbar() {
                                                 <tr key={`history-${i}`}>
                                                     <td>{capitalize(h.type)}</td>
                                                     <td>{(h.amount / LAMPORTS_PER_SOL).toFixed(2)}</td>
-                                                    <td>{getFormattedDate(Date.parse(h.createdAt))}</td>
+                                                    <td>{getFormattedDate(Date(h.createdAt))}</td>
                                                 </tr>
                                             );
                                         })}

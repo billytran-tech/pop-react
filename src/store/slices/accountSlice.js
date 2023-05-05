@@ -13,8 +13,32 @@ export const accountSlice = createSlice({
         },
         loggedIn: false,
         sessionId: "",
-        name: "",
+        user: {
+            authority: "",
+            referrer: "",
+            balance: 0,
+            solWagered: 0,
+            balloonsBought: 0,
+            wonGames: 0,
+            solWon: 0,
+            name: "",
+            discord: "",
+            twitter: "",
+            createdAt: new Date(),
+            updatedAt: new Date(),
+        },
         credits: 0,
+        config: {
+            authority: "",
+            rooms: [],
+            treasury: "",
+            balance: 0,
+            feePercent: 0,
+            referredPercent: 0,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+        },
+        program: undefined,
     },
     reducers: {
         setWallet: (state, action) => {
@@ -26,15 +50,21 @@ export const accountSlice = createSlice({
         setSessionId: (state, action) => {
             state.sessionId = action.payload;
         },
-        setName: (state, action) => {
-            state.name = action.payload;
+        setUser: (state, action) => {
+            state.user = action.payload;
         },
         setCredits: (state, action) => {
             state.credits = action.payload;
         },
+        setConfig: (state, action) => {
+            state.config = action.payload;
+        },
+        setProgram: (state, action) => {
+            state.program = action.payload;
+        }
     },
 });
 
-export const { setWallet, setLoggedIn, setSessionId, setName, setCredits } = accountSlice.actions;
+export const { setWallet, setLoggedIn, setSessionId, setName, setCredits, setConfig, setProgram, setUser } = accountSlice.actions;
 
 export default accountSlice.reducer;

@@ -12,14 +12,14 @@ import { WalletAdapterNetwork } from "@solana/wallet-adapter-base";
 import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
 import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
 import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
-import { setLoggedIn, setCredits, setWallet } from "./store/slices/accountSlice";
-import { setMusicVolume, setSoundVolume, updateRoom } from "./store/slices/appSlice";
+import { setLoggedIn, setCredits, setWallet, setConfig, setUser, setProgram } from "./store/slices/accountSlice";
+import { setMusicVolume, setSoundVolume, updateRoom, addRoom } from "./store/slices/appSlice";
 import authService from "./services/auth.service";
-import creditService from "./services/credit.service";
-import userService from "./services/user.service";
 import { Home, Room, SignUp } from "./pages";
 import { gameClient } from "./data/constants";
 import { gamblingAudio } from "./data/audios";
+import * as anchor from '@coral-xyz/anchor'
+import { getUserByAuthority, parseUser, initPopProgram, getConfig, parseConfig } from "./integration/pop-integration";
 
 window.Buffer = buffer.Buffer;
 
@@ -52,6 +52,9 @@ function App() {
     const popRoomClient = useSelector(state => state.app.popRoomClient);
     const gameStarted = useSelector(state => state.app.gameStarted);
     const rooms = useSelector(state => state.app.rooms);
+    const program = useSelector(state => state.account.program);
+    const config = useSelector(state => state.account.config);
+    const user = useSelector(state => state.account.user);
 
     const [isPlayed, setIsPlayed] = useState(false);
     const [promptShow, setPromptShow] = useState(false);
@@ -59,6 +62,9 @@ function App() {
 
     const network = WalletAdapterNetwork.Mainnet;
     const endpoint = process.env.REACT_APP_ENDPOINT;
+    const connection = new anchor.web3.Connection(endpoint, { commitment: 'confirmed' });
+    const programId = new anchor.web3.PublicKey(process.env.REACT_APP_POP_PROGRAM);
+
     const wallets = useMemo(() => [new PhantomWalletAdapter(), new SolflareWalletAdapter({ network })], [network]);
 
     useEffect(() => {
@@ -116,23 +122,24 @@ function App() {
                     // If successful set jwt in local storage and set logged in
                     if (loginResp.data?.accessToken) {
                         localStorage.setItem("pop-access-token", loginResp.data.accessToken);
-
-                        userService
-                            .getUserByWallet(wallet.publicKey.toBase58())
-                            .then(res => {
-                                if (res.data.user.userProfile) {
-                                    dispatch(setLoggedIn(true));
-
-                                    creditService.getCreditBalance(wallet.publicKey.toBase58()).then(resp => {
-                                        dispatch(setCredits(resp.data.balance));
-                                    });
-                                } else {
-                                    setPromptShow(true);
-                                }
-                            })
-                            .catch(err => {
-                                setPromptShow(true);
-                            });
+                        const popProgram = initPopProgram(connection, wallet, programId);
+                        dispatch(setProgram(popProgram));
+                        getConfig(popProgram).then((configRes) => {
+                            console.log(parseConfig(configRes))
+                            if (configRes) {
+                                dispatch(setConfig(parseConfig(configRes)));
+                                getUserByAuthority(wallet.publicKey, popProgram).then((userRes) => {
+                                    if (userRes) {
+                                        dispatch(setUser(parseUser(userRes)));
+                                        dispatch(setLoggedIn(true));
+                                    }
+                                    else {
+                                        dispatch(setLoggedIn(false));
+                                        setPromptShow(true)
+                                    }
+                                })
+                            }
+                        })
                     }
                 });
             });
@@ -152,6 +159,31 @@ function App() {
                     disconnecting: false,
                 }),
             );
+            dispatch(setProgram(undefined));
+            dispatch(setConfig({
+                authority: "",
+                rooms: [],
+                treasury: "",
+                balance: 0,
+                feePercent: 0,
+                referredPercent: 0,
+                createdAt: new Date(),
+                updatedAt: new Date(),
+            }));
+            dispatch(setUser({
+                authority: "",
+                referrer: "",
+                balance: 0,
+                solWagered: 0,
+                balloonsBought: 0,
+                wonGames: 0,
+                solWon: 0,
+                name: "",
+                discord: "",
+                twitter: "",
+                createdAt: new Date(),
+                updatedAt: new Date(),
+            }))
             if (!gameStarted) {
                 popRoomClient?.leave();
             }
@@ -169,47 +201,36 @@ function App() {
         }
 
         if (!loggedIn) return;
-
-        if (wallet.publicKey) {
-            userService
-                .getUserByWallet(wallet.publicKey.toBase58())
-                .then(res => {})
-                .catch(err => {
-                    disconnect();
-                });
-        } else {
-            disconnect();
-        }
+        if (!wallet?.publicKey) disconnect();
     }, [wallet.connected]);
 
     useEffect(() => {
-        if (!loggedIn) return;
-
+        if (!loggedIn || !program || config.authority === '') return;
         const accessToken = localStorage.getItem("pop-access-token");
-
-        Object.keys(rooms).forEach(currentRoomKey => {
+        config.rooms.forEach(curRoom => {
             gameClient
-                .joinOrCreate(currentRoomKey, { accessToken, role: "visitor" })
+                .joinOrCreate(curRoom.roomName, { accessToken, role: "visitor" })
                 .then(room => {
-                    const currentRoom = Object.assign({}, rooms[currentRoomKey]);
+                    const currentRoom = { color: curRoom.color, amount: curRoom.balloonPrice, players: 0 };
                     currentRoom.players = room.state.players.$items.size;
-                    dispatch(updateRoom({ key: currentRoomKey, value: currentRoom }));
+
+                    dispatch(addRoom({ key: curRoom.roomName, value: currentRoom }));
 
                     room.state.players.onAdd = function (player, sessionId) {
-                        const thisRoom = Object.assign({}, rooms[currentRoomKey]);
+                        const thisRoom = Object.assign({}, rooms[curRoom.roomName]);
                         thisRoom.players = room.state.players.size;
-                        dispatch(updateRoom({ key: currentRoomKey, value: thisRoom }));
+                        dispatch(updateRoom({ key: curRoom.roomName, value: thisRoom }));
                     };
 
                     room.state.players.onRemove = function (player, sessionId) {
-                        const thisRoom = Object.assign({}, rooms[currentRoomKey]);
+                        const thisRoom = Object.assign({}, rooms[curRoom.roomName]);
                         thisRoom.players = room.state.players.size;
-                        dispatch(updateRoom({ key: currentRoomKey, value: thisRoom }));
+                        dispatch(updateRoom({ key: curRoom.roomName, value: thisRoom }));
                     };
                 })
                 .catch(err => {});
         });
-    }, [loggedIn]);
+    }, [loggedIn, config]);
 
     return (
         <ConnectionProvider endpoint={endpoint}>
