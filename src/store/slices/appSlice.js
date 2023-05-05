@@ -6,15 +6,7 @@ export const appSlice = createSlice({
         musicVolume: 20,
         soundVolume: 50,
         rooms: {
-            pop_0_05: { color: "yellow", amount: 0.05, players: 0 },
-            pop_0_1a: { color: "red", amount: 0.1, players: 0 },
-            pop_0_1b: { color: "blue", amount: 0.1, players: 0 },
-            pop_0_25: { color: "purple", amount: 0.25, players: 0 },
-            pop_0_5: { color: "orange", amount: 0.5, players: 0 },
-            pop_1_0: { color: "green", amount: 1.0, players: 0 },
-            pop_2_0: { color: "robot", amount: 2.0, players: 0 },
-            pop_5_0: { color: "gradient", amount: 5.0, players: 0 },
-            pop_10_0: { color: "solana", amount: 10.0, players: 0 },
+            // pop_0_05: { color: "yellow", amount: 0.05, players: 0 },
         },
         popRoomKey: "",
         popRoomClient: null,
@@ -44,6 +36,11 @@ export const appSlice = createSlice({
         },
         updateRoom: (state, action) => {
             if (state.rooms[action.payload.key]) {
+                state.rooms[action.payload.key] = action.payload.value;
+            }
+        },
+        addRoom: (state, action) => {
+            if (!state.rooms[action.payload.key]) {
                 state.rooms[action.payload.key] = action.payload.value;
             }
         },
@@ -159,6 +156,7 @@ export const {
     setWinningPlayer,
     setWinningName,
     setWinningWallet,
+    addRoom,
     updateRoom,
 } = appSlice.actions;
 
