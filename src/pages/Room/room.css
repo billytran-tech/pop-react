@@ -13,9 +13,3 @@
     flex-grow: 1;
     overflow-x: hidden;
 }
-
-@media (min-width: 992px) {
-    .room-container {
-        width: 100%;
-    }
-}

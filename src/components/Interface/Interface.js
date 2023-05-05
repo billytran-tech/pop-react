@@ -74,7 +74,22 @@ function Interface(props) {
             <div className="interface-container">
                 <div className="balloon-container">
                     <div className="inner-balloon-container">
-                        <div className="balloon-amount">Balloon Amount</div>
+                        <div className="balloon-amount">
+                            <div>Balloon Amount</div>
+                            <div className="balloon-counter-number">
+                                <img src={playerBalloonColor ? balloonAssets[`${playerBalloonColor}Balloon`].static : balloonAssets.blankBalloon} width={45} height={60} />
+                                <p>x{playerBalloonColor ? balloonCount : 0}</p>
+                            </div>
+                        </div>
+
+                        <div className="plus-minus">
+                            <div className="plus" onClick={onAdd}>
+                                <p>+</p>
+                            </div>
+                            <div className="minus" onClick={onRemove}>
+                                <p>-</p>
+                            </div>
+                        </div>
 
                         <div className="add-balloons">
                             <div className="add-balloons-top">
@@ -124,42 +139,28 @@ function Interface(props) {
                                 <p>+MAX</p>
                             </div>
                         </div>
-
-                        <div className="balloon-counter">
-                            <div className="plus-minus">
-                                <div className="plus" onClick={onAdd}>
-                                    <p>+</p>
-                                </div>
-                                <div className="minus" onClick={onRemove}>
-                                    <p>-</p>
-                                </div>
-                            </div>
-
-                            <div className="balloon-counter-number">
-                                <img src={playerBalloonColor ? balloonAssets[`${playerBalloonColor}Balloon`].static : balloonAssets.blankBalloon} width={45} height={60} />
-                                <p>x{playerBalloonColor ? balloonCount : 0}</p>
-                            </div>
-                        </div>
                     </div>
 
                     <div className="rectangle"></div>
 
-                    {(!popRoomClient || !playerBalloonColor || props.confirmDisable) && (
-                        <button type="button" className="btn confirm" disabled>
-                            Confirm
-                        </button>
-                    )}
-                    {playerBalloonColor && !props.confirmDisable && (
-                        <button
-                            type="button"
-                            className="btn confirm"
-                            onClick={() => {
-                                onConfirm();
-                            }}
-                        >
-                            Confirm
-                        </button>
-                    )}
+                    <div className="balloon-count-confirm">
+                        {(!popRoomClient || !playerBalloonColor || props.confirmDisable) && (
+                            <button type="button" className="btn confirm" disabled>
+                                Confirm
+                            </button>
+                        )}
+                        {playerBalloonColor && !props.confirmDisable && (
+                            <button
+                                type="button"
+                                className="btn confirm"
+                                onClick={() => {
+                                    onConfirm();
+                                }}
+                            >
+                                Confirm
+                            </button>
+                        )}
+                    </div>
                 </div>
             </div>
 

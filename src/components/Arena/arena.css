@@ -20,7 +20,6 @@
     border-radius: 10px;
     margin: 0 12px;
     display: flex;
-    justify-self: center;
     padding: 0 !important;
 }
 
@@ -67,34 +66,28 @@
 
     width: 695px;
     height: 460px;
+    padding: 40px;
 
     background: rgba(38, 92, 133, 0.7);
     box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(10px);
 
     border-radius: 12px;
-    margin: 1rem 3rem;
+    margin: 1rem auto;
 
-    flex: none;
-    order: 0;
-    flex-grow: 0;
+    display: flex;
+    gap: 17px;
 }
 
-.active-balloons-right {
+.active-balloons-group {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
     gap: 20px;
 
-    position: absolute;
-    width: 287px;
     height: 380px;
-    left: 367.19px;
-    top: 40px;
 }
-
-/* Right column balloon one */
 
 .active-balloons-color {
     display: flex;
@@ -103,7 +96,6 @@
     padding: 0px;
     gap: 15px;
 
-    width: 263px;
     height: 60px;
 
     flex: none;
@@ -172,7 +164,6 @@
     padding: 0px;
     gap: 10px;
 
-    width: 203px;
     height: 60px;
 
     flex: none;
@@ -206,7 +197,6 @@
     align-items: center;
     padding: 0px;
     gap: 5px;
-    width: 203px;
     height: 26px;
     flex: none;
     order: 1;
@@ -218,9 +208,8 @@
     flex-direction: row;
     align-items: center;
     padding: 0px;
-    gap: 5px;
+    margin-right: 5px;
 
-    width: 25px;
     height: 26px;
 
     flex: none;
@@ -229,7 +218,6 @@
 }
 
 .active-balloons-color .player-information .round-balloon-amount .amount-container p {
-    width: 25px;
     height: 26px;
 
     font-family: "Open Sans";
@@ -327,31 +315,14 @@
     flex-grow: 0;
 }
 
-.active-balloons-left {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0px;
-    gap: 20px;
-
-    position: absolute;
-    width: 263px;
-    height: 380px;
-    left: 40px;
-    top: 40px;
-}
-
 .round-information {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
+    margin: auto;
 
     width: 695px;
-
-    flex: none;
-    order: 1;
-    flex-grow: 0;
 }
 
 .round-transition-information {
@@ -387,42 +358,26 @@
 }
 
 .round-starts-container {
-    flex-direction: column;
-    align-items: center;
-    padding: 0px;
-    gap: 20px;
-
-    position: absolute;
-    width: 167px;
-    height: 68px;
-    left: 85px;
-    top: 30px;
+    padding: 17px 85px;
 }
 
-.round-starts-container p.one {
-    width: 167px;
-    height: 24px;
-
+.round-starts-container .one {
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 700;
     font-size: 21px;
     line-height: 24px;
 
-    display: flex;
-    align-items: center;
     text-transform: uppercase;
 
     color: #ffffff;
-
-    flex: none;
-    order: 0;
-    flex-grow: 0;
 }
 
-.round-starts-container p.two {
-    width: 157px;
-    height: 24px;
+.round-starts-container .two {
+    height: 47px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     font-family: "Open Sans";
     font-style: normal;
@@ -430,18 +385,8 @@
     font-size: 22px;
     line-height: 24px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: 2px;
-
     color: #ffffff;
-
     text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-
-    flex: none;
-    order: 1;
-    flex-grow: 0;
 }
 
 .odds-to-win {
@@ -462,56 +407,37 @@
 }
 
 .odds-to-win-container {
-    padding: 0px;
-    gap: 20px;
-
-    position: absolute;
-    width: 215px;
-    height: 68px;
-    left: 61px;
-    top: 30px;
+    padding: 17px 64px;
 }
 
-.odds-to-win-container p.one {
-    width: 215px;
-    height: 24px;
+.odds-to-win-container .one {
+    margin-bottom: 0px;
 
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 700;
     font-size: 21px;
     line-height: 24px;
-
-    display: flex;
-    align-items: center;
     text-transform: uppercase;
-
     color: #ffffff;
-
-    flex: none;
-    order: 0;
-    flex-grow: 0;
 }
 
-.odds-to-win-container p.two {
-    height: 24px;
+.odds-to-win-container .two {
+    margin-bottom: 0px;
+    height: 47px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 800;
     font-size: 28px;
     line-height: 24px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
     text-align: center;
     color: #ffffff;
-
     text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-
-    flex: none;
-    order: 1;
-    flex-grow: 0;
 }
 
 .success-screen {
