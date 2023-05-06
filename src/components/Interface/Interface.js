@@ -144,12 +144,7 @@ function Interface(props) {
                     <div className="rectangle"></div>
 
                     <div className="balloon-count-confirm">
-                        {(!popRoomClient || !playerBalloonColor || props.confirmDisable) && (
-                            <button type="button" className="btn confirm" disabled>
-                                Confirm
-                            </button>
-                        )}
-                        {playerBalloonColor && !props.confirmDisable && (
+                        {popRoomClient && playerBalloonColor && !props.confirmDisable ? (
                             <button
                                 type="button"
                                 className="btn confirm"
@@ -157,6 +152,10 @@ function Interface(props) {
                                     onConfirm();
                                 }}
                             >
+                                Confirm
+                            </button>
+                        ) : (
+                            <button type="button" className="btn confirm" disabled>
                                 Confirm
                             </button>
                         )}
