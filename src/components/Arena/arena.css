@@ -358,7 +358,9 @@
 }
 
 .round-starts-container {
-    padding: 17px 85px;
+    width: 150px;
+    margin: auto;
+    padding: 17px 0px;
 }
 
 .round-starts-container .one {
@@ -407,7 +409,9 @@
 }
 
 .odds-to-win-container {
-    padding: 17px 64px;
+    width: 200px;
+    margin: auto;
+    padding: 17px 0px;
 }
 
 .odds-to-win-container .one {

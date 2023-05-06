@@ -223,8 +223,6 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                     }
 
                     if (change.field === "winningPlayer") {
-                        dispatch(setWinningName(""));
-
                         setTimeout(() => {
                             dispatch(clearBalloons({ key: popRoomKey }));
                             dispatch(clearDarts({ key: popRoomKey }));
@@ -239,24 +237,20 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                             return;
                         }
 
-                        userService.getUserByWallet(change.value).then(res => {
-                            let winningName = "";
-                            if (res.data.user && res.data.user.userProfile) {
-                                winningName = res.data.user.userProfile.name;
+                        setTimeout(() => {
+                            dispatch(setWinningPlayer(change.value));
+
+                            winningAudio.volume = store.getState().app.soundVolume / 100;
+                            winningAudio.muted = store.getState().app.popRoomKey !== popRoomKey;
+                            const winningAudioPromise = winningAudio.play();
+                            if (winningAudioPromise) {
+                                winningAudioPromise.catch(e => {}).then(() => {});
                             }
+                        }, 1000);
+                    }
 
-                            dispatch(setWinningName(winningName));
-                            setTimeout(() => {
-                                dispatch(setWinningPlayer(change.value));
-
-                                winningAudio.volume = store.getState().app.soundVolume / 100;
-                                winningAudio.muted = store.getState().app.popRoomKey !== popRoomKey;
-                                const winningAudioPromise = winningAudio.play();
-                                if (winningAudioPromise) {
-                                    winningAudioPromise.catch(e => {}).then(() => {});
-                                }
-                            }, 1000);
-                        });
+                    if (change.field === "winningName") {
+                        dispatch(setWinningName(change.value));
                     }
 
                     if (change.field === "bettingEndsAt") {
