@@ -12,7 +12,7 @@ function Interface(props) {
     const gameState = useSelector(state => state.app.gameState);
     const balloonPrice = useSelector(state => state.app.balloonPrice);
     const sessionId = useSelector(state => state.account.sessionId);
-    const credits = useSelector(state => state.account.credits);
+    const user = useSelector(state => state.account.user);
     const myPlayer = players[sessionId];
     const [balloonCount, setBalloonCount] = useState(5);
     const [playerBalloonColor, setPlayerBalloonColor] = useState("");
@@ -48,7 +48,7 @@ function Interface(props) {
             setPromptShow(true);
             return;
         }
-        if (balloonPrice * balloonCount > credits / LAMPORTS_PER_SOL) {
+        if (balloonPrice * balloonCount > user.balance / LAMPORTS_PER_SOL) {
             setErrorMsg(`You don't have enough credits.`);
             setPromptShow(true);
             return;
