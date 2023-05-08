@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import throttle from "lodash.throttle";
+import { throttle } from "lodash";
 
 const getDeviceConfig = width => {
     if (width >= 1400) {

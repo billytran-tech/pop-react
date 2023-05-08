@@ -61,9 +61,3 @@
     padding: 42px 50px 30px;
     gap: 15px;
 }
-
-@media (min-width: 1400px) {
-    .pe-xxl-124 {
-        padding-right: 124px;
-    }
-}
