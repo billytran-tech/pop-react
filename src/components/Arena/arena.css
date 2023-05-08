@@ -1,3 +1,11 @@
+.arena-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    margin: 3rem auto;
+    -webkit-text-size-adjust: auto;
+}
+
 .arena {
     background-position: center;
     background-repeat: no-repeat;
