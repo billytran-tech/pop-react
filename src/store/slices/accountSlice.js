@@ -54,7 +54,7 @@ export const accountSlice = createSlice({
             state.user = action.payload;
         },
         setCredits: (state, action) => {
-            state.credits = action.payload;
+            state.user.balance = action.payload;
         },
         setConfig: (state, action) => {
             state.config = action.payload;

@@ -803,7 +803,7 @@ export const signAndSendTransaction = async (
         signedTx.serialize(),
         { skipPreflight: true }
     );
-    await connection.confirmTransaction(txid);
-    return txid;
+    const result = await connection.confirmTransaction(txid, 'confirmed');
+    return {txHash: txid, success: result.value.err == null ? true : false};
 }
 

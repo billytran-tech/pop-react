@@ -1,8 +1,8 @@
 import { useRef, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { userService } from "../../services";
 import arrowRight from "../../assets/img/arrow-right.svg";
 import "./chatbox.css";
+import { getUserByAuthority } from "../../integration/pop-integration";
 
 function ChatBox({ chatRoomClient, messages }) {
     const chatInput = useRef();
@@ -10,24 +10,29 @@ function ChatBox({ chatRoomClient, messages }) {
     const loggedIn = useSelector(state => state.account.loggedIn);
     const uname = useSelector(state => state.account.name);
     const wallet = useSelector(state => state.account.wallet);
+    const program = useSelector(state => state.account.program);
 
     const [userHandle, setUserHandle] = useState();
     const [showEdit, setShowEdit] = useState(false);
     const [boxHidden, setBoxHidden] = useState(true);
 
     const getUserHandle = async () => {
-        if (!loggedIn) return;
+        if (!loggedIn || !program) return;
 
-        userService
-            .getUserByWallet(wallet.publicKey.toBase58())
-            .then(popUserResp => {
-                popUserResp
-                    ? popUserResp.data.user.userProfile.name
-                        ? setUserHandle(popUserResp.data.user.userProfile.name)
-                        : setUserHandle(popUserResp.data.user.wallet)
-                    : setUserHandle("Handle");
-            })
-            .catch(err => {});
+        getUserByAuthority(wallet?.publicKey, program).then((res) => {
+            setUserHandle(res.name);
+        })
+
+        // userService
+        //     .getUserByWallet(wallet.publicKey.toBase58())
+        //     .then(popUserResp => {
+        //         popUserResp
+        //             ? popUserResp.data.user.userProfile.name
+        //                 ? setUserHandle(popUserResp.data.user.userProfile.name)
+        //                 : setUserHandle(popUserResp.data.user.wallet)
+        //             : setUserHandle("Handle");
+        //     })
+        //     .catch(err => {});
     };
 
     // TODO: Add endpoint to update handle

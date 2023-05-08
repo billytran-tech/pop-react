@@ -22,22 +22,34 @@ import {
 } from "../store/slices/appSlice";
 import { setSessionId, setCredits } from "../store/slices/accountSlice";
 import store from "../store/store";
-import creditService from "../services/credit.service";
-import userService from "../services/user.service.js";
+// import creditService from "../services/credit.service";
+// import userService from "../services/user.service.js";
 import { CANVAS_SIDE, translateBalloonState, gameClient } from "../data/constants";
 import { poppingAudio, firingAudio, winningAudio } from "../data/audios.js";
 import { ROOM_FULL_FILLED_ERROR } from "../data/errors";
 import Balloon from "./Balloon";
 import Dart from "./Dart";
+import { getUserByAuthority, initPopProgram } from "../integration/pop-integration";
+import * as anchor from '@coral-xyz/anchor'
+
+const endpoint = process.env.REACT_APP_ENDPOINT;
+const connection = new anchor.web3.Connection(endpoint, { commitment: 'confirmed' });
+const programId = new anchor.web3.PublicKey(process.env.REACT_APP_POP_PROGRAM);
+const wallet = store.getState().account.wallet;
+const popProgram = initPopProgram(connection, wallet, programId);
 
 const refreshWinnerBalance = (winnerPubkey, dispatch) => {
     if (winnerPubkey !== store.getState().account.wallet?.publicKey?.toBase58()) {
         return;
     }
 
-    creditService.getCreditBalance(store.getState().account.wallet?.publicKey?.toBase58()).then(resp => {
-        dispatch(setCredits(resp.data.balance));
-    });
+    // creditService.getCreditBalance(store.getState().account.wallet?.publicKey?.toBase58()).then(resp => {
+    //     dispatch(setCredits(resp.data.balance));
+    // });
+
+    getUserByAuthority(store.getState().account.wallet.publicKey, popProgram).then((u) => {
+        dispatch(setCredits(u.balance.toNumber()));
+    })
 };
 
 // Place to put colyseus client build up stuff?
@@ -238,14 +250,8 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                             dispatch(setWinningPlayer(change.value));
                             return;
                         }
-
-                        userService.getUserByWallet(change.value).then(res => {
-                            let winningName = "";
-                            if (res.data.user && res.data.user.userProfile) {
-                                winningName = res.data.user.userProfile.name;
-                            }
-
-                            dispatch(setWinningName(winningName));
+                        getUserByAuthority(new anchor.web3.PublicKey(change.value), popProgram).then((winner) => {
+                            dispatch(setWinningName(winner.name));
                             setTimeout(() => {
                                 dispatch(setWinningPlayer(change.value));
 
@@ -256,7 +262,26 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                                     winningAudioPromise.catch(e => {}).then(() => {});
                                 }
                             }, 1000);
-                        });
+                        })
+
+                        // userService.getUserByWallet(change.value).then(res => {
+                        //     let winningName = "";
+                        //     if (res.data.user && res.data.user.userProfile) {
+                        //         winningName = res.data.user.userProfile.name;
+                        //     }
+
+                        //     dispatch(setWinningName(winningName));
+                        //     setTimeout(() => {
+                        //         dispatch(setWinningPlayer(change.value));
+
+                        //         winningAudio.volume = store.getState().app.soundVolume / 100;
+                        //         winningAudio.muted = store.getState().app.popRoomKey !== popRoomKey;
+                        //         const winningAudioPromise = winningAudio.play();
+                        //         if (winningAudioPromise) {
+                        //             winningAudioPromise.catch(e => {}).then(() => {});
+                        //         }
+                        //     }, 1000);
+                        // });
                     }
 
                     if (change.field === "bettingEndsAt") {
@@ -282,13 +307,14 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
             room.onMessage("buy-balloon-success", msg => {
                 // Set the user Balance
                 dispatch(setCredits(msg.balance));
+                // console.log('here')
             });
 
             room.onMessage("game-winner", msg => {
                 const winnerWallet = msg.winnerWallet;
                 const newCreditBalance = msg.newBalance;
-
-                refreshWinnerBalance(winnerWallet, dispatch);
+                console.log("msg->", msg);
+                refreshWinnerBalance(winnerWallet, dispatch);   
                 dispatch(setWinningWallet({ winnerWallet, newCreditBalance }));
                 dispatch(setGameStarted(false));
             });

@@ -3,15 +3,17 @@ import { useSelector, useDispatch } from "react-redux";
 import Modal from "react-bootstrap/Modal";
 import CircularProgress from "@mui/material/CircularProgress";
 import { CopyToClipboard } from "react-copy-to-clipboard";
-import { userService } from "../services";
-import { setName } from "../store/slices/accountSlice";
+import { setUser } from "../store/slices/accountSlice";
 import "../pages/Signup/signup.css";
+import { getUserByAuthority, getAllUsers, editUser, signAndSendTransaction, parseUser } from "../integration/pop-integration";
+import * as anchor from '@coral-xyz/anchor'
 
 export default function Profile(props) {
     const dispatch = useDispatch();
     const loggedIn = useSelector(state => state.account.loggedIn);
     const wallet = useSelector(state => state.account.wallet);
-
+    const program = useSelector(state => state.account.program);
+    const user = useSelector(state => state.account.user);
     const [thisName, setThisName] = useState("");
     const [username, setUserName] = useState("");
     const [affiliateLink, setAffiliateLink] = useState("");
@@ -20,33 +22,35 @@ export default function Profile(props) {
     const [saving, setSaving] = useState(false);
     const [unameConflinct, setUnameConflict] = useState(false);
     const [copied, setCopied] = useState(false);
+    const [existUsers, setExistUsers] = useState([]);
 
     useEffect(() => {
-        if (!loggedIn) return;
+        if (!loggedIn || !program || !user) return;
 
-        userService.getUserByWallet(wallet?.publicKey.toBase58()).then(res => {
-            const profile = res.data.user.userProfile;
-            if (!profile) return;
-
-            setThisName(profile.name);
-            setUserName(profile.name);
-            setAffiliateLink(`${window.location.origin}?affiliate=${profile.name}`);
-            setBalloonsBought(profile.balloonsBought);
-            setGamesWon(profile.gamesWon);
-        });
+        setThisName(user.name);
+        setUserName(user.name);
+        setAffiliateLink(`${window.location.origin}?affiliate=${user.authority}`);
+        setBalloonsBought(user.balloonsBought);
+        setGamesWon(user.wonGames);
     }, [props.show]);
+
+    useEffect(() => {
+        if(program) {
+            getAllUsers(program).then((users) => {
+                setExistUsers(users.map((u) => u.account))
+            })
+        }
+    }, [])
 
     useEffect(() => {
         const timeOutId = setTimeout(() => {
             if (!isValidated()) return;
-            userService
-                .getUserByName(username)
-                .then(res => {
-                    setUnameConflict(true);
-                })
-                .catch(err => {
-                    setUnameConflict(false);
-                });
+            const isExist = existUsers.find((u) => {return u.name === username});
+            if (isExist === undefined) {
+                setUnameConflict(false);
+            } else {
+                setUnameConflict(true);
+            }
         }, 500);
         return () => clearTimeout(timeOutId);
     }, [username]);
@@ -63,19 +67,23 @@ export default function Profile(props) {
         return !unameConflinct && isValidated() && !isThisName();
     }, [username]);
 
-    const saveUserProfile = () => {
-        if (unameConflinct || !isValidated() || isThisName()) return;
-
+    const saveUserProfile = async () => {
+        if (unameConflinct || !isValidated() || isThisName() || !program || !user) return;
         setSaving(true);
-
-        userService
-            .updateProfile(username)
-            .then(res => {
-                dispatch(setName(username));
-                props.onHide();
-            })
-            .catch(err => {})
-            .finally(() => setSaving(false));
+        try {
+            const editUserRes = await editUser(username, user.discord, user.twitter, new anchor.web3.PublicKey(user.authority), program);
+            if (!editUserRes.success || !editUserRes.data) return;
+            const res = await signAndSendTransaction(editUserRes.data, program.provider.connection, wallet);
+            if (res.success) {
+                getUserByAuthority(new anchor.web3.PublicKey(user.authority), program).then((res) => {
+                    dispatch(setUser(parseUser(res)));
+                    props.onHide();    
+                })
+            }
+        } catch(e) {
+            console.log(e);
+        }
+        setSaving(false)
     };
 
     return (
