@@ -35,6 +35,14 @@ export default function Arena() {
     const [canvasCtx, setCanvasCtx] = useState(null);
     const [images, setImages] = useState(getEmptyObjectByKeys(BALLOON_COLORS));
     const [playerBalloonColor, setPlayerBalloonColor] = useState("");
+    const [isIos, setIsIos] = useState();
+
+    useEffect(() => {
+        var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+            setIsIos(true);
+        }
+    }, []);
 
     useEffect(() => {
         const ctx = canvasRef.current.getContext("2d");
@@ -340,7 +348,7 @@ export default function Arena() {
                 </div>
 
                 <div className="players">
-                    <p className="players-label">Players:</p>
+                    <p className={`players-label ${isIos ? "players-label-ios" : "players-label-no-ios"}`}>Players:</p>
                     <p className="players-amount">{players ? Object?.values(players).length : 0}</p>
                 </div>
             </div>
