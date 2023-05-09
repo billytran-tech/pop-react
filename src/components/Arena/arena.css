@@ -212,20 +212,6 @@
 }
 
 .active-balloons-color .player-information .round-balloon-amount .amount-container {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding: 0px;
-    margin-right: 5px;
-
-    height: 26px;
-
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-}
-
-.active-balloons-color .player-information .round-balloon-amount .amount-container p {
     height: 26px;
 
     font-family: "Open Sans";
@@ -244,7 +230,7 @@
     flex-grow: 0;
 }
 
-.active-balloons-color .player-information .round-balloon-amount p.one {
+.active-balloons-color .player-information .round-balloon-amount .one {
     width: 12px;
     height: 26px;
 
@@ -264,7 +250,7 @@
     flex-grow: 0;
 }
 
-.active-balloons-color .player-information .round-balloon-amount p.two {
+.active-balloons-color .player-information .round-balloon-amount .two {
     height: 24px;
 
     font-family: "Open Sans";
@@ -283,7 +269,7 @@
     flex-grow: 0;
 }
 
-.active-balloons-color .player-information .round-balloon-amount p.three {
+.active-balloons-color .player-information .round-balloon-amount .three {
     width: 12px;
     height: 26px;
 
@@ -303,7 +289,7 @@
     flex-grow: 0;
 }
 
-.active-balloons-color .player-information .round-balloon-amount p.four {
+.active-balloons-color .player-information .round-balloon-amount .four {
     width: 95px;
     height: 24px;
 

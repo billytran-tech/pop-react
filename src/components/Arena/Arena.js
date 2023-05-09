@@ -213,13 +213,11 @@ export default function Arena() {
                                             <div className="player-information">
                                                 <div className="player-name">{trimString(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
                                                 <div className="round-balloon-amount">
-                                                    <div className="amount-container">
-                                                        <p>{player?.startingBalloons}</p>
-                                                    </div>
-                                                    <p className="one">x</p>
-                                                    <p className="two">{balloonPrice} SOL</p>
-                                                    <p className="three">=</p>
-                                                    <p className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</p>
+                                                    <div className="amount-container">{player?.startingBalloons}</div>
+                                                    <div className="one">x</div>
+                                                    <div className="two">{balloonPrice} SOL</div>
+                                                    <div className="three">=</div>
+                                                    <div className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -233,13 +231,11 @@ export default function Arena() {
                                             <div className="player-information">
                                                 <div className="player-name">{trimString(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
                                                 <div className="round-balloon-amount">
-                                                    <div className="amount-container">
-                                                        <p>{player?.startingBalloons}</p>
-                                                    </div>
-                                                    <p className="one">x</p>
-                                                    <p className="two">{balloonPrice} SOL</p>
-                                                    <p className="three">=</p>
-                                                    <p className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</p>
+                                                    <div className="amount-container">{player?.startingBalloons}</div>
+                                                    <div className="one">x</div>
+                                                    <div className="two">{balloonPrice} SOL</div>
+                                                    <div className="three">=</div>
+                                                    <div className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</div>
                                                 </div>
                                             </div>
                                         </div>
