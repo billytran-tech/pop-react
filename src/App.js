@@ -217,14 +217,12 @@ function App() {
                     dispatch(addRoom({ key: curRoom.roomName, value: currentRoom }));
 
                     room.state.players.onAdd = function (player, sessionId) {
-                        const thisRoom = Object.assign({}, rooms[curRoom.roomName]);
-                        thisRoom.players = room.state.players.size;
+                        const thisRoom = { color: curRoom.color, amount: curRoom.balloonPrice, players: room.state.players.size };
                         dispatch(updateRoom({ key: curRoom.roomName, value: thisRoom }));
                     };
 
                     room.state.players.onRemove = function (player, sessionId) {
-                        const thisRoom = Object.assign({}, rooms[curRoom.roomName]);
-                        thisRoom.players = room.state.players.size;
+                        const thisRoom = { color: curRoom.color, amount: curRoom.balloonPrice, players: room.state.players.size };
                         dispatch(updateRoom({ key: curRoom.roomName, value: thisRoom }));
                     };
                 })
