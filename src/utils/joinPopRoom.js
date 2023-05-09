@@ -22,8 +22,6 @@ import {
 } from "../store/slices/appSlice";
 import { setSessionId, setCredits } from "../store/slices/accountSlice";
 import store from "../store/store";
-// import creditService from "../services/credit.service";
-// import userService from "../services/user.service.js";
 import { CANVAS_SIDE, translateBalloonState, gameClient } from "../data/constants";
 import { poppingAudio, firingAudio, winningAudio } from "../data/audios.js";
 import { ROOM_FULL_FILLED_ERROR } from "../data/errors";

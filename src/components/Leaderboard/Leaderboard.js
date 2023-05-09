@@ -2,12 +2,9 @@ import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { Modal } from "react-bootstrap";
 import Pagination from "@mui/material/Pagination";
-import { LAMPORTS_PER_SOL } from "@solana/web3.js";
-import { leaderboardService } from "../../services";
-import { trimNumber, trimString, getCleanValue } from "../../utils/trim";
 import { DEFAULT_USER_COUNT_PER_PAGE } from "../../data/constants";
 import "./leaderboard.css";
-import { getAllGamePlayers, getAllUsers, parseGamePlayer, parseUser } from "../../integration/pop-integration";
+import { getAllGamePlayers, getAllUsers, parseGamePlayer } from "../../integration/pop-integration";
 
 export default function Leaderboard(props) {
     const wallet = useSelector(state => state.account.wallet);
