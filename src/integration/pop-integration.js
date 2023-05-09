@@ -641,6 +641,13 @@ export const parseGame = (
     }
 }
 
+export const getAllGamePlayers = async (
+    program,
+) => {
+    const gamePlayerData = await program.account.gamePlayer.all();
+    return gamePlayerData;
+}
+
 export const getGamePlayer = async (
     gamePlayer,
     program,

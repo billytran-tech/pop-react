@@ -7,67 +7,71 @@ import { leaderboardService } from "../../services";
 import { trimNumber, trimString, getCleanValue } from "../../utils/trim";
 import { DEFAULT_USER_COUNT_PER_PAGE } from "../../data/constants";
 import "./leaderboard.css";
+import { getAllGamePlayers, getAllUsers, parseGamePlayer, parseUser } from "../../integration/pop-integration";
 
 export default function Leaderboard(props) {
     const wallet = useSelector(state => state.account.wallet);
+    const program = useSelector(state => state.account.program);
+    const config = useSelector(state => state.account.config);
 
     const [players, setPlayers] = useState([]);
+    const [tableData, setTableData] = useState([]);
     const [pageCount, setPageCount] = useState(1);
     const [page, setPage] = useState(0);
     const [board, setBoard] = useState(0);
     const [period, setPeriod] = useState("24h");
 
     useEffect(() => {
-        if (!props.show) return;
-
-        setPage(0);
-        setBoard(0);
-
-        leaderboardService
-            .getLeaderboard(DEFAULT_USER_COUNT_PER_PAGE, 0, 0, "24h")
-            .then(res => {
-                setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
-                setPlayers(res.data.users);
-            })
-            .catch(err => {});
+        if (!props.show || !program || !config) return;
+        getAllGamePlayers(program).then(async (res) =>{
+            const users = await getAllUsers(program);
+            const gamePlayers = res.map(r => parseGamePlayer(r.account));
+            const playersData = gamePlayers.reduce((accumulatedData, currentItem) => {
+                const existPlayerIndex = accumulatedData.findIndex((item) => item.wallet == currentItem.authority);
+                if (existPlayerIndex == -1) {
+                    const user = users.find((u) => u.account.authority.toBase58() === currentItem.authority);
+                    const userName = user ? user.account.name : "";
+                    accumulatedData.push({name: userName, wallet: currentItem.authority, games: [{solWon: currentItem.profit, balloonsPurchased: currentItem.balloonsCount, gameWon: currentItem.balloonsRemain > 0 ? 1 : 0, solWagered: config.rooms[currentItem.roomid].balloonPrice*currentItem.balloonsCount, createdAt: currentItem.createdAt}]});
+                } else {
+                    accumulatedData[existPlayerIndex].games.push({solWon: currentItem.profit, balloonsPurchased: currentItem.balloonsCount, gameWon: currentItem.balloonsRemain > 0 ? 1 : 0, solWagered: config.rooms[currentItem.roomid].balloonPrice*currentItem.balloonsCount, createdAt: currentItem.createdAt});
+                }
+                return accumulatedData;
+            }, []);
+            setPlayers(playersData);
+        })
     }, [props.show]);
+
+    useEffect(() => {
+        if (!players.length) return;
+        const tableDataTemp = [];
+        const now = new Date();
+        players.map((p) => {
+            const amount = p.games.reduce((sum, currentItem) => {
+                let amount = 0;
+                if (
+                    (period == '24h' && now.getTime() - currentItem.createdAt.getTime() < 86400000) ||
+                    (period == '7d' && now.getTime() - currentItem.createdAt.getTime() < 604800000) ||
+                    period == 'all'
+                ) {
+                    if (board == 0) amount = currentItem.solWon;
+                    else if (board == 1) amount = currentItem.balloonsPurchased;
+                    else if (board == 2) amount = currentItem.gameWon;
+                    else if (board == 3) amount = currentItem.solWagered;
+                }
+                return sum + amount;
+            }, 0);
+            tableDataTemp.push({name: p.name, amount: amount, wallet: p.wallet});
+        });
+        tableDataTemp.sort((a, b) => {
+            if (a.amount < b.amount) return 1;
+            else if (a.amount > b.amount) return -1;
+            else return 0;
+        })
+        setTableData(tableDataTemp.slice(page * DEFAULT_USER_COUNT_PER_PAGE, (page + 1) * DEFAULT_USER_COUNT_PER_PAGE));
+    }, [players, page, board, period])
 
     const selectPage = (event, value) => {
         setPage(value - 1);
-
-        leaderboardService
-            .getLeaderboard(DEFAULT_USER_COUNT_PER_PAGE, value - 1, board, period)
-            .then(res => {
-                setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
-                setPlayers(res.data.users);
-            })
-            .catch(err => {});
-    };
-
-    const selectBoard = item => {
-        setPage(0);
-        setBoard(item);
-
-        leaderboardService
-            .getLeaderboard(DEFAULT_USER_COUNT_PER_PAGE, 0, item, period)
-            .then(res => {
-                setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
-                setPlayers(res.data.users);
-            })
-            .catch(err => {});
-    };
-
-    const selectPeriod = item => {
-        setPage(0);
-        setPeriod(item);
-
-        leaderboardService
-            .getLeaderboard(DEFAULT_USER_COUNT_PER_PAGE, 0, board, item)
-            .then(res => {
-                setPageCount(Math.ceil(res.data.count / DEFAULT_USER_COUNT_PER_PAGE));
-                setPlayers(res.data.users);
-            })
-            .catch(err => {});
     };
 
     return (
@@ -78,7 +82,7 @@ export default function Leaderboard(props) {
                 <ul className="tab-group">
                     {["SOL Won", "Balloons Purchased", "Game Won", "SOL Wagered"].map((text, index) => {
                         return (
-                            <li key={`board-${index}`} className={`leaderboard-tab ${board === index ? "active" : ""}`} onClick={() => selectBoard(index)}>
+                            <li key={`board-${index}`} className={`leaderboard-tab ${board === index ? "active" : ""}`} onClick={() => setBoard(index)}>
                                 {text}
                             </li>
                         );
@@ -88,7 +92,7 @@ export default function Leaderboard(props) {
                 <ul className="tab-group">
                     {["24h", "7d", "all"].map(item => {
                         return (
-                            <li key={`period-${item}`} className={`period-tab ${period === item ? "active" : ""}`} onClick={() => selectPeriod(item)}>
+                            <li key={`period-${item}`} className={`period-tab ${period === item ? "active" : ""}`} onClick={() => setPeriod(item)}>
                                 {item}
                             </li>
                         );
@@ -105,29 +109,18 @@ export default function Leaderboard(props) {
                             </tr>
                         </thead>
                         <tbody>
-                            {players.length === 0 && (
+                            {tableData.length === 0 && (
                                 <tr className="text-center">
                                     <td colSpan="3">No player exist</td>
                                 </tr>
                             )}
-                            {players.length > 0 &&
-                                players.map(player => {
+                            {tableData.length > 0 &&
+                                tableData.map(player => {
                                     return (
-                                        <tr key={player.userId} className={`${wallet && wallet.publicKey && wallet.publicKey.toString() === player.wallet ? "player-active" : ""}`}>
+                                        <tr key={player.wallet} className={`${wallet && wallet.publicKey && wallet.publicKey.toString() === player.wallet ? "player-active" : ""}`}>
                                             <td>{trimString(player.name)}</td>
                                             <td>
-                                                {new Intl.NumberFormat("en-US").format(
-                                                    trimNumber(
-                                                        board === 0
-                                                            ? getCleanValue(player.amount) / LAMPORTS_PER_SOL
-                                                            : board === 1
-                                                            ? getCleanValue(player.amount)
-                                                            : board === 2
-                                                            ? getCleanValue(player.amount)
-                                                            : getCleanValue(player.amount) / LAMPORTS_PER_SOL,
-                                                        2,
-                                                    ),
-                                                )}
+                                                {player.amount.toFixed(3)}
                                             </td>
                                             <td>
                                                 {player.wallet.slice(0, 4)}...{player.wallet.slice(-4)}
