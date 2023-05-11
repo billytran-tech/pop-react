@@ -1,14 +1,16 @@
 import { useRef, useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { setUser } from "../../store/slices/accountSlice";
 import arrowRight from "../../assets/img/arrow-right.svg";
 import "./chatbox.css";
-import { getUserByAuthority } from "../../integration/pop-integration";
+import { editUser, getUserByAuthority, parseUser, signAndSendTransaction } from "../../integration/pop-integration";
 
 function ChatBox({ chatRoomClient, messages }) {
+    const dispatch = useDispatch();
     const chatInput = useRef();
     const ref = useChatScroll(messages?.length);
     const loggedIn = useSelector(state => state.account.loggedIn);
-    const uname = useSelector(state => state.account.name);
+    const user = useSelector(state => state.account.user);
     const wallet = useSelector(state => state.account.wallet);
     const program = useSelector(state => state.account.program);
 
@@ -22,33 +24,27 @@ function ChatBox({ chatRoomClient, messages }) {
         getUserByAuthority(wallet?.publicKey, program).then((res) => {
             setUserHandle(res.name);
         })
-
-        // userService
-        //     .getUserByWallet(wallet.publicKey.toBase58())
-        //     .then(popUserResp => {
-        //         popUserResp
-        //             ? popUserResp.data.user.userProfile.name
-        //                 ? setUserHandle(popUserResp.data.user.userProfile.name)
-        //                 : setUserHandle(popUserResp.data.user.wallet)
-        //             : setUserHandle("Handle");
-        //     })
-        //     .catch(err => {});
     };
 
     // TODO: Add endpoint to update handle
     // TODO: Add some validations here
     const setHandle = async () => {
-        const jwt = localStorage.getItem("pop-access-token");
-        const handleInput = document.getElementById("handle");
+        if (!loggedIn || !program || user.authority === '') return;
 
+        const handleInput = document.getElementById("handle");
         const newHandle = handleInput.value;
         if (newHandle.trim().length === 0) return;
 
-        await chatRoomClient.send("set-handle", {
-            newHandle,
-            jwt,
-        });
-
+        const updateUserRes = await editUser(newHandle, user.discord, user.twitter, wallet.publicKey, program);
+        if (updateUserRes.success) {
+            const txId = await signAndSendTransaction(updateUserRes.data, program.provider.connection, wallet);
+            if (txId.success) {
+                getUserByAuthority(wallet.publicKey, program).then((res) => {
+                    setUser(parseUser(res));
+                })
+            }
+            console.log(txId);
+        }
         setUserHandle(newHandle);
         setShowEdit(false);
     };
@@ -128,13 +124,13 @@ function ChatBox({ chatRoomClient, messages }) {
                 <div className="your-name-container">
                     {!showEdit && (
                         <>
-                            <p>{getHandleDisplay(uname || userHandle)}</p>
+                            <p>{getHandleDisplay(user.name || userHandle)}</p>
                             <div className="edit-image" onClick={() => setShowEdit(true)}></div>
                         </>
                     )}
                     {showEdit && (
                         <>
-                            <input type="text" id="handle" defaultValue={uname || userHandle} />
+                            <input type="text" id="handle" defaultValue={user.name || userHandle} />
                             <div className="check-image" onClick={setHandle}></div>
                         </>
                     )}

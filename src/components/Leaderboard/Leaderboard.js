@@ -115,7 +115,7 @@ export default function Leaderboard(props) {
                                 tableData.map(player => {
                                     return (
                                         <tr key={player.wallet} className={`${wallet && wallet.publicKey && wallet.publicKey.toString() === player.wallet ? "player-active" : ""}`}>
-                                            <td>{trimString(player.name)}</td>
+                                            <td>{player.name}</td>
                                             <td>
                                                 {player.amount.toFixed(3)}
                                             </td>
