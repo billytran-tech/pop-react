@@ -5,6 +5,7 @@ import Pagination from "@mui/material/Pagination";
 import { DEFAULT_USER_COUNT_PER_PAGE } from "../../data/constants";
 import "./leaderboard.css";
 import { getAllGamePlayers, getAllUsers, parseGamePlayer, parseUser } from "../../integration/pop-integration";
+import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 
 export default function Leaderboard(props) {
     const wallet = useSelector(state => state.account.wallet);
@@ -49,10 +50,10 @@ export default function Leaderboard(props) {
             allUsers.map((u) => {
                 let amount = 0;
 
-                if (board == 0) amount = u.solWon;
+                if (board == 0) amount = u.solWon / LAMPORTS_PER_SOL;
                 else if (board == 1) amount = u.balloonsBought;
                 else if (board == 2) amount = u.wonGames;
-                else if (board == 3) amount = u.solWagered;
+                else if (board == 3) amount = u.solWagered / LAMPORTS_PER_SOL;
                 tableDataTemp.push({name: u.name, amount: amount, wallet: u.authority});
             });
             setPageCount(Math.ceil(allUsers.length / DEFAULT_USER_COUNT_PER_PAGE));
