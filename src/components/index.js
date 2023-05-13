@@ -1,9 +1,7 @@
 export { default as Arena } from "./Arena/Arena";
 export { default as AudioSettings } from "./AudioSettings/AudioSettings";
 export { default as Ballista } from "./Ballista";
-export { default as Balloon } from "./Balloon";
 export { default as ChatBox } from "./ChatBox/ChatBox";
-export { default as Dart } from "./Dart";
 export { default as Debug } from "./Debug";
 export { default as Interface } from "./Interface/Interface";
 export { default as Leaderboard } from "./Leaderboard/Leaderboard";

@@ -18,4 +18,6 @@ class CreditService {
     }
 }
 
-export default new CreditService();
+const creditService = new CreditService();
+
+export default creditService;
