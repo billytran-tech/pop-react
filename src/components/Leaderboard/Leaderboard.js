@@ -4,7 +4,7 @@ import { Modal } from "react-bootstrap";
 import Pagination from "@mui/material/Pagination";
 import { DEFAULT_USER_COUNT_PER_PAGE } from "../../data/constants";
 import "./leaderboard.css";
-import { getAllGamePlayers, getAllUsers, parseGamePlayer } from "../../integration/pop-integration";
+import { getAllGamePlayers, getAllUsers, parseGamePlayer, parseUser } from "../../integration/pop-integration";
 
 export default function Leaderboard(props) {
     const wallet = useSelector(state => state.account.wallet);
@@ -12,6 +12,7 @@ export default function Leaderboard(props) {
     const config = useSelector(state => state.account.config);
 
     const [players, setPlayers] = useState([]);
+    const [allUsers, setAllUsers] = useState([]);
     const [tableData, setTableData] = useState([]);
     const [pageCount, setPageCount] = useState(1);
     const [page, setPage] = useState(0);
@@ -22,6 +23,7 @@ export default function Leaderboard(props) {
         if (!props.show || !program || !config) return;
         getAllGamePlayers(program).then(async (res) =>{
             const users = await getAllUsers(program);
+            setAllUsers(users.map(u => parseUser(u.account)));
             const gamePlayers = res.map(r => parseGamePlayer(r.account));
             const playersData = gamePlayers.reduce((accumulatedData, currentItem) => {
                 const existPlayerIndex = accumulatedData.findIndex((item) => item.wallet == currentItem.authority);
@@ -42,28 +44,43 @@ export default function Leaderboard(props) {
         if (!players.length) return;
         const tableDataTemp = [];
         const now = new Date();
-        players.map((p) => {
-            const amount = p.games.reduce((sum, currentItem) => {
+        console.log(allUsers);
+        if (period == 'all') {
+            allUsers.map((u) => {
                 let amount = 0;
-                if (
-                    (period == '24h' && now.getTime() - currentItem.createdAt.getTime() < 86400000) ||
-                    (period == '7d' && now.getTime() - currentItem.createdAt.getTime() < 604800000) ||
-                    period == 'all'
-                ) {
-                    if (board == 0) amount = currentItem.solWon;
-                    else if (board == 1) amount = currentItem.balloonsPurchased;
-                    else if (board == 2) amount = currentItem.gameWon;
-                    else if (board == 3) amount = currentItem.solWagered;
-                }
-                return sum + amount;
-            }, 0);
-            tableDataTemp.push({name: p.name, amount: amount, wallet: p.wallet});
-        });
+
+                if (board == 0) amount = u.solWon;
+                else if (board == 1) amount = u.balloonsBought;
+                else if (board == 2) amount = u.wonGames;
+                else if (board == 3) amount = u.solWagered;
+                tableDataTemp.push({name: u.name, amount: amount, wallet: u.authority});
+            });
+            setPageCount(Math.ceil(allUsers.length / DEFAULT_USER_COUNT_PER_PAGE));
+        } else {
+            players.map((p) => {
+                const amount = p.games.reduce((sum, currentItem) => {
+                    let amount = 0;
+                    if (
+                        (period == '24h' && now.getTime() - currentItem.createdAt.getTime() < 86400000) ||
+                        (period == '7d' && now.getTime() - currentItem.createdAt.getTime() < 604800000)
+                    ) {
+                        if (board == 0) amount = currentItem.solWon;
+                        else if (board == 1) amount = currentItem.balloonsPurchased;
+                        else if (board == 2) amount = currentItem.gameWon;
+                        else if (board == 3) amount = currentItem.solWagered;
+                    }
+                    return sum + amount;
+                }, 0);
+                tableDataTemp.push({name: p.name, amount: amount, wallet: p.wallet});
+            });
+            setPageCount(Math.ceil(players.length / DEFAULT_USER_COUNT_PER_PAGE));
+        }
         tableDataTemp.sort((a, b) => {
             if (a.amount < b.amount) return 1;
             else if (a.amount > b.amount) return -1;
             else return 0;
         })
+        console.log('tableDataTemp', tableDataTemp)
         setTableData(tableDataTemp.slice(page * DEFAULT_USER_COUNT_PER_PAGE, (page + 1) * DEFAULT_USER_COUNT_PER_PAGE));
     }, [players, page, board, period])
 
