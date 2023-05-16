@@ -2,8 +2,6 @@ import { PublicKey, Connection } from "@solana/web3.js";
 import * as Colyseus from "colyseus.js";
 import { wsUrl } from "../services/http.common.js";
 
-export const appWallet = new PublicKey(process.env.REACT_APP_DEPOSIT_WALLET);
-
 export const endpoint = process.env.REACT_APP_ENDPOINT;
 
 export const conn = new Connection(endpoint);
