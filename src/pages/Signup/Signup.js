@@ -8,7 +8,7 @@ import twitterIcon from "../../assets/img/logo-twitter.svg";
 import "./signup.css";
 import { createUser, getAllUsers, initPopProgram, signAndSendTransaction } from "../../integration/pop-integration";
 import { useWallet } from "@solana/wallet-adapter-react";
-import * as anchor from "@coral-xyz/anchor"
+import * as anchor from "@coral-xyz/anchor";
 
 export default function SignUp(props) {
     const [username, setUserName] = useState("");
@@ -24,11 +24,13 @@ export default function SignUp(props) {
     const [popProgram, setPopProgram] = useState(undefined);
 
     const endpoint = process.env.REACT_APP_ENDPOINT;
-    const connection = new anchor.web3.Connection(endpoint, { commitment: 'confirmed' });
+    const connection = new anchor.web3.Connection(endpoint, { commitment: "confirmed" });
     const programId = new anchor.web3.PublicKey(process.env.REACT_APP_POP_PROGRAM);
     const { publicKey, signTransaction } = useWallet();
 
-    const wallet = useMemo(() => {return {publicKey: publicKey, signTransaction: signTransaction}}, [publicKey, signTransaction])
+    const wallet = useMemo(() => {
+        return { publicKey: publicKey, signTransaction: signTransaction };
+    }, [publicKey, signTransaction]);
 
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -51,10 +53,10 @@ export default function SignUp(props) {
         const program = initPopProgram(connection, wallet, programId);
         setPopProgram(program);
 
-        if(program) {
-            getAllUsers(program).then((users) => {
-                setExistUsers(users.map((u) => u.account))
-            })
+        if (program) {
+            getAllUsers(program).then(users => {
+                setExistUsers(users.map(u => u.account));
+            });
         }
     }, []);
 
@@ -76,7 +78,9 @@ export default function SignUp(props) {
     useEffect(() => {
         const timeOutId = setTimeout(() => {
             if (!isValidated()) return;
-            const isExist = existUsers.find((u) => {return u.name === username});
+            const isExist = existUsers.find(u => {
+                return u.name === username;
+            });
             if (isExist === undefined) {
                 setUnameConflict(false);
             } else {
@@ -100,21 +104,18 @@ export default function SignUp(props) {
 
         const discordToken = localStorage.getItem("discord_token");
         let createUserRes;
-        if (code !== "")
-            createUserRes = await createUser(username, discordToken ? discordToken : "", "", wallet.publicKey, popProgram, new anchor.web3.PublicKey(code));
-        else
-            createUserRes = await createUser(username, discordToken ? discordToken : "", "", wallet.publicKey, popProgram);
+        if (code !== "") createUserRes = await createUser(username, discordToken ? discordToken : "", "", wallet.publicKey, popProgram, new anchor.web3.PublicKey(code));
+        else createUserRes = await createUser(username, discordToken ? discordToken : "", "", wallet.publicKey, popProgram);
         if (createUserRes.success && createUserRes.data) {
-
             const txId = await signAndSendTransaction(createUserRes.data, connection, wallet);
-            console.log('txId', txId);
+            console.log("txId", txId);
             setRegistered(true);
             setPromptShow(true);
         } else {
             setRegistered(false);
             setPromptShow(true);
         }
-        setSaving(false)
+        setSaving(false);
     };
 
     const goToHome = () => {
@@ -164,13 +165,13 @@ export default function SignUp(props) {
                             </button>
 
                             {!discordConnected && (
-                                <button type="button" className="btn gap-2 w-50 connect-btn text-white text-center" onClick={handleConnectDiscord}>
+                                <button type="button" className="btn gap-2 w-50 connect-btn" onClick={handleConnectDiscord}>
                                     <img alt="discord" src={discordIcon} width={20} className="me-1" />
                                     <span>Connect Discord</span>
                                 </button>
                             )}
                             {discordConnected && (
-                                <button type="button" className="btn gap-2 w-50 disconnect-btn text-center" onClick={handleDisconnectDiscord}>
+                                <button type="button" className="btn gap-2 w-50 disconnect-btn" onClick={handleDisconnectDiscord}>
                                     Disconnect Discord
                                 </button>
                             )}
