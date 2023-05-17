@@ -18,7 +18,7 @@ import authService from "./services/auth.service";
 import { Home, Room, SignUp } from "./pages";
 import { gameClient } from "./data/constants";
 import { gamblingAudio } from "./data/audios";
-import * as anchor from '@coral-xyz/anchor'
+import * as anchor from "@coral-xyz/anchor";
 import { getUserByAuthority, parseUser, initPopProgram, getConfig, parseConfig } from "./integration/pop-integration";
 
 window.Buffer = buffer.Buffer;
@@ -62,7 +62,7 @@ function App() {
 
     const network = WalletAdapterNetwork.Mainnet;
     const endpoint = process.env.REACT_APP_ENDPOINT;
-    const connection = new anchor.web3.Connection(endpoint, { commitment: 'confirmed' });
+    const connection = new anchor.web3.Connection(endpoint, { commitment: "confirmed" });
     const programId = new anchor.web3.PublicKey(process.env.REACT_APP_POP_PROGRAM);
 
     const wallets = useMemo(() => [new PhantomWalletAdapter(), new SolflareWalletAdapter({ network })], [network]);
@@ -124,22 +124,21 @@ function App() {
                         localStorage.setItem("pop-access-token", loginResp.data.accessToken);
                         const popProgram = initPopProgram(connection, wallet, programId);
                         dispatch(setProgram(popProgram));
-                        getConfig(popProgram).then((configRes) => {
-                            console.log(parseConfig(configRes))
+                        getConfig(popProgram).then(configRes => {
+                            console.log(parseConfig(configRes));
                             if (configRes) {
                                 dispatch(setConfig(parseConfig(configRes)));
-                                getUserByAuthority(wallet.publicKey, popProgram).then((userRes) => {
+                                getUserByAuthority(wallet.publicKey, popProgram).then(userRes => {
                                     if (userRes) {
                                         dispatch(setUser(parseUser(userRes)));
                                         dispatch(setLoggedIn(true));
-                                    }
-                                    else {
+                                    } else {
                                         dispatch(setLoggedIn(false));
-                                        setPromptShow(true)
+                                        setPromptShow(true);
                                     }
-                                })
+                                });
                             }
-                        })
+                        });
                     }
                 });
             });
@@ -160,30 +159,34 @@ function App() {
                 }),
             );
             dispatch(setProgram(undefined));
-            dispatch(setConfig({
-                authority: "",
-                rooms: [],
-                treasury: "",
-                balance: 0,
-                feePercent: 0,
-                referredPercent: 0,
-                createdAt: new Date(),
-                updatedAt: new Date(),
-            }));
-            dispatch(setUser({
-                authority: "",
-                referrer: "",
-                balance: 0,
-                solWagered: 0,
-                balloonsBought: 0,
-                wonGames: 0,
-                solWon: 0,
-                name: "",
-                discord: "",
-                twitter: "",
-                createdAt: new Date(),
-                updatedAt: new Date(),
-            }))
+            dispatch(
+                setConfig({
+                    authority: "",
+                    rooms: [],
+                    treasury: "",
+                    balance: 0,
+                    feePercent: 0,
+                    referredPercent: 0,
+                    createdAt: new Date(),
+                    updatedAt: new Date(),
+                }),
+            );
+            dispatch(
+                setUser({
+                    authority: "",
+                    referrer: "",
+                    balance: 0,
+                    solWagered: 0,
+                    balloonsBought: 0,
+                    wonGames: 0,
+                    solWon: 0,
+                    name: "",
+                    discord: "",
+                    twitter: "",
+                    createdAt: new Date(),
+                    updatedAt: new Date(),
+                }),
+            );
             if (!gameStarted) {
                 popRoomClient?.leave();
             }
@@ -205,7 +208,7 @@ function App() {
     }, [wallet.connected]);
 
     useEffect(() => {
-        if (!loggedIn || !program || config.authority === '') return;
+        if (!loggedIn || !program || config.authority === "") return;
         const accessToken = localStorage.getItem("pop-access-token");
         config.rooms.forEach(curRoom => {
             gameClient
@@ -236,8 +239,8 @@ function App() {
                 <WalletModalProvider>
                     <style>
                         {`#arena {
-                                zoom: ${ratio}
-                            }`}
+                            zoom: ${ratio}
+                        }`}
                     </style>
 
                     <div className="App" ref={appRef}>

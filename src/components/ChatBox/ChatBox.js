@@ -21,15 +21,15 @@ function ChatBox({ chatRoomClient, messages }) {
     const getUserHandle = async () => {
         if (!loggedIn || !program) return;
 
-        getUserByAuthority(wallet?.publicKey, program).then((res) => {
+        getUserByAuthority(wallet?.publicKey, program).then(res => {
             setUserHandle(res.name);
-        })
+        });
     };
 
     // TODO: Add endpoint to update handle
     // TODO: Add some validations here
     const setHandle = async () => {
-        if (!loggedIn || !program || user.authority === '') return;
+        if (!loggedIn || !program || user.authority === "") return;
 
         const handleInput = document.getElementById("handle");
         const newHandle = handleInput.value;
@@ -39,9 +39,9 @@ function ChatBox({ chatRoomClient, messages }) {
         if (updateUserRes.success) {
             const txId = await signAndSendTransaction(updateUserRes.data, program.provider.connection, wallet);
             if (txId.success) {
-                getUserByAuthority(wallet.publicKey, program).then((res) => {
+                getUserByAuthority(wallet.publicKey, program).then(res => {
                     setUser(parseUser(res));
-                })
+                });
             }
             console.log(txId);
         }
@@ -136,11 +136,6 @@ function ChatBox({ chatRoomClient, messages }) {
                     )}
                 </div>
             </div>
-            <div className="send-message">
-                <div className="input-container">
-                    <input ref={chatInput} id="chat-message" placeholder="type here"></input>
-                </div>
-            </div>
             <div className="messages" id="messages" ref={ref}>
                 <div className="message-container">
                     {messages &&
@@ -155,6 +150,11 @@ function ChatBox({ chatRoomClient, messages }) {
                                 </div>
                             );
                         })}
+                </div>
+            </div>
+            <div className="send-message">
+                <div className="input-container">
+                    <input ref={chatInput} id="chat-message" placeholder="type here"></input>
                 </div>
             </div>
         </div>

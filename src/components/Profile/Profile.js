@@ -3,10 +3,10 @@ import { useSelector, useDispatch } from "react-redux";
 import Modal from "react-bootstrap/Modal";
 import CircularProgress from "@mui/material/CircularProgress";
 import { CopyToClipboard } from "react-copy-to-clipboard";
-import { setUser } from "../store/slices/accountSlice";
-import "../pages/Signup/signup.css";
-import { getUserByAuthority, getAllUsers, editUser, signAndSendTransaction, parseUser } from "../integration/pop-integration";
-import * as anchor from '@coral-xyz/anchor'
+import * as anchor from "@coral-xyz/anchor";
+import { setUser } from "../../store/slices/accountSlice";
+import { getUserByAuthority, getAllUsers, editUser, signAndSendTransaction, parseUser } from "../../integration/pop-integration";
+import "./profile.css";
 
 export default function Profile(props) {
     const dispatch = useDispatch();
@@ -14,6 +14,7 @@ export default function Profile(props) {
     const wallet = useSelector(state => state.account.wallet);
     const program = useSelector(state => state.account.program);
     const user = useSelector(state => state.account.user);
+
     const [thisName, setThisName] = useState("");
     const [username, setUserName] = useState("");
     const [affiliateLink, setAffiliateLink] = useState("");
@@ -35,17 +36,19 @@ export default function Profile(props) {
     }, [props.show]);
 
     useEffect(() => {
-        if(program) {
-            getAllUsers(program).then((users) => {
-                setExistUsers(users.map((u) => u.account))
-            })
+        if (program) {
+            getAllUsers(program).then(users => {
+                setExistUsers(users.map(u => u.account));
+            });
         }
-    }, [])
+    }, []);
 
     useEffect(() => {
         const timeOutId = setTimeout(() => {
             if (!isValidated()) return;
-            const isExist = existUsers.find((u) => {return u.name === username});
+            const isExist = existUsers.find(u => {
+                return u.name === username;
+            });
             if (isExist === undefined) {
                 setUnameConflict(false);
             } else {
@@ -75,22 +78,22 @@ export default function Profile(props) {
             if (!editUserRes.success || !editUserRes.data) return;
             const res = await signAndSendTransaction(editUserRes.data, program.provider.connection, wallet);
             if (res.success) {
-                getUserByAuthority(new anchor.web3.PublicKey(user.authority), program).then((res) => {
+                getUserByAuthority(new anchor.web3.PublicKey(user.authority), program).then(res => {
                     dispatch(setUser(parseUser(res)));
-                    props.onHide();    
-                })
+                    props.onHide();
+                });
             }
-        } catch(e) {
+        } catch (e) {
             console.log(e);
         }
-        setSaving(false)
+        setSaving(false);
     };
 
     return (
         <Modal {...props} aria-labelledby="contained-modal-title-vcenter" centered>
             <div className="layout"></div>
 
-            <div className="signup-container d-flex flex-column">
+            <div className="profile-container d-flex flex-column">
                 <form className="was-validated">
                     <div className="mb-2">
                         <div className="d-flex align-items-center gap-2 mb-2">
@@ -156,23 +159,23 @@ export default function Profile(props) {
                 </form>
 
                 {saving && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto w-25" disabled>
+                    <button type="button" className="btn connect-btn" disabled>
                         <CircularProgress style={{ color: "white" }} />
                     </button>
                 )}
                 {!saving && !canSave() && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto w-25" disabled>
+                    <button type="button" className="btn connect-btn" disabled>
                         Save
                     </button>
                 )}
                 {!saving && canSave() && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto w-25" onClick={saveUserProfile}>
+                    <button type="button" className="btn connect-btn" onClick={saveUserProfile}>
                         Save
                     </button>
                 )}
             </div>
 
-            <span className="position-absolute end-0 p-2" onClick={props.onHide}>
+            <span className="position-absolute end-0 p-2" onClick={props.onHide} style={{ cursor: "pointer" }}>
                 <svg width={20} height={20} viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         fillRule="evenodd"

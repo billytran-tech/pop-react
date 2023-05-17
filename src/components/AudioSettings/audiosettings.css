@@ -1,0 +1,21 @@
+.modal-body {
+    background: #1a3c57;
+    border: 1px solid #ffffff;
+    box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(15px);
+    border-radius: 12px;
+    padding: 42px 30px 30px;
+    gap: 15px;
+}
+
+@media (pointer: coarse) {
+    .left-label span {
+        padding: 7px 0;
+    }
+}
+
+@media (min-width: 576px) {
+    .modal-body {
+        padding: 42px 50px 30px;
+    }
+}

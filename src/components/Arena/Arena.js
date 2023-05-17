@@ -35,6 +35,14 @@ export default function Arena() {
     const [canvasCtx, setCanvasCtx] = useState(null);
     const [images, setImages] = useState(getEmptyObjectByKeys(BALLOON_COLORS));
     const [playerBalloonColor, setPlayerBalloonColor] = useState("");
+    const [isIos, setIsIos] = useState();
+
+    useEffect(() => {
+        var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+            setIsIos(true);
+        }
+    }, []);
 
     useEffect(() => {
         const ctx = canvasRef.current.getContext("2d");
@@ -192,46 +200,42 @@ export default function Arena() {
     const playersGroup2 = playersAry.filter((_, index) => index % 2 === 1);
 
     return (
-        <div id="arena" className="mx-auto my-5 d-flex flex-column pe-xxl-124">
+        <div id="arena" className="arena-container">
             <div className="arena">
                 <div id="board" className="position-relative">
                     {gameState === "betting" && (
                         <div className="m-auto betting-board">
                             <div className="active-balloons">
-                                <div className="active-balloons-left">
+                                <div className="active-balloons-group">
                                     {playersGroup1.slice(0, 5).map((player, i) => (
                                         <div key={`playersGroup1-${i}`} className="active-balloons-color">
                                             <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
                                                 <div className="player-name">{trimString(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
                                                 <div className="round-balloon-amount">
-                                                    <div className="amount-container">
-                                                        <p>{player?.startingBalloons}</p>
-                                                    </div>
-                                                    <p className="one">x</p>
-                                                    <p className="two">{balloonPrice} SOL</p>
-                                                    <p className="three">=</p>
-                                                    <p className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</p>
+                                                    <div className="amount-container">{player?.startingBalloons}</div>
+                                                    <div className="one">x</div>
+                                                    <div className="two">{balloonPrice} SOL</div>
+                                                    <div className="three">=</div>
+                                                    <div className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</div>
                                                 </div>
                                             </div>
                                         </div>
                                     ))}
                                 </div>
 
-                                <div className="active-balloons-right">
+                                <div className="active-balloons-group">
                                     {playersGroup2.slice(0, 5).map((player, i) => (
                                         <div key={`playersGroup2-${i}`} className={"active-balloons-color"}>
                                             <div className={`color-balloon ${player?.balloonColor}-balloon`}></div>
                                             <div className="player-information">
                                                 <div className="player-name">{trimString(player.chatHandle ? player.chatHandle : player.sessionId)}</div>
                                                 <div className="round-balloon-amount">
-                                                    <div className="amount-container">
-                                                        <p>{player?.startingBalloons}</p>
-                                                    </div>
-                                                    <p className="one">x</p>
-                                                    <p className="two">{balloonPrice} SOL</p>
-                                                    <p className="three">=</p>
-                                                    <p className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</p>
+                                                    <div className="amount-container">{player?.startingBalloons}</div>
+                                                    <div className="one">x</div>
+                                                    <div className="two">{balloonPrice} SOL</div>
+                                                    <div className="three">=</div>
+                                                    <div className="four">{(player?.startingBalloons * balloonPrice).toFixed(2)} SOL</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -239,19 +243,19 @@ export default function Arena() {
                                 </div>
                             </div>
 
-                            <div className="round-information mx-5 mb-1">
+                            <div className="round-information">
                                 <div className="round-transition-information">
                                     <div className="round-starts">
                                         <div className="round-starts-container">
-                                            <p className="one">Round Starts:</p>
-                                            <p className="two pt-3">{roundStartsIn < 0 ? "Waiting for Players.." : roundStartsIn?.toFixed(1)}</p>
+                                            <div className="one">Round Starts:</div>
+                                            <div className="two">{roundStartsIn < 0 ? "Waiting for Players.." : roundStartsIn?.toFixed(1)}</div>
                                         </div>
                                     </div>
 
                                     <div className="odds-to-win">
                                         <div className="odds-to-win-container">
-                                            <p className="one">Your odds to win:</p>
-                                            <p className="two">{myPlayer?.startingBalloons ? `${(getOddsToWin() * 100).toFixed(2)}%` : `0%`} </p>
+                                            <div className="one">Your odds to win:</div>
+                                            <div className="two">{myPlayer?.startingBalloons ? `${(getOddsToWin() * 100).toFixed(2)}%` : `0%`} </div>
                                         </div>
                                     </div>
                                 </div>
@@ -340,7 +344,7 @@ export default function Arena() {
                 </div>
 
                 <div className="players">
-                    <p className="players-label">Players:</p>
+                    <p className={`players-label ${isIos ? "players-label-ios" : "players-label-no-ios"}`}>Players:</p>
                     <p className="players-amount">{players ? Object?.values(players).length : 0}</p>
                 </div>
             </div>
