@@ -14,11 +14,26 @@ export default function Home() {
 
     const [board, setBoard] = useState();
     const [windowSize, setWindowSize] = useState();
+    const [sortedRooms, setSortedRooms] = useState();
 
     useEffect(() => {
         popRoomClient?.leave();
         dispatch(setPopRoomKey(""));
     }, []);
+
+    useEffect(() => {
+        if (rooms) {
+            const roomsTemp = {};
+            Object.keys(rooms)
+                .sort(function(a, b) {
+                    return rooms[a].amount - rooms[b].amount;
+                })
+                .forEach(function(key) {
+                    roomsTemp[key] = rooms[key];
+                });
+            setSortedRooms(roomsTemp)
+        }
+    }, [rooms])
 
     useEffect(() => {
         if (!board) {
@@ -40,19 +55,20 @@ export default function Home() {
     return (
         <MainLayout>
             <div className="room-items" id="panel">
-                {Object.keys(rooms).map(key => {
+                {
+                sortedRooms ? Object.keys(sortedRooms).map(key => {
                     return (
                         <RoomItem
                             key={key}
-                            color={rooms[key].color}
-                            amount={rooms[key].amount}
-                            players={rooms[key].players}
+                            color={sortedRooms[key].color}
+                            amount={sortedRooms[key].amount}
+                            players={sortedRooms[key].players}
                             clickFunc={() => {
                                 handleSelectRoom(key);
                             }}
                         />
                     );
-                })}
+                }): <></>}
 
                 <div className="">
                     <Ballista id={"ballista-top-left"} rotate={135} className={"position-absolute top-0 start-0"} />

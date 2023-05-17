@@ -127,6 +127,11 @@ function App() {
                         getConfig(popProgram).then((configRes) => {
                             console.log(parseConfig(configRes))
                             if (configRes) {
+                                configRes.rooms = configRes.rooms.sort((a, b) => {
+                                    if (a.balloonPrice > b.balloonPrice) return 1;
+                                    else if (a.balloonPrice < b.balloonPrice) return -1;
+                                    else return 0;
+                                })
                                 dispatch(setConfig(parseConfig(configRes)));
                                 getUserByAuthority(wallet.publicKey, popProgram).then((userRes) => {
                                     if (userRes) {
