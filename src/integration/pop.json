@@ -185,54 +185,6 @@
       ]
     },
     {
-      "name": "addGamePlayer",
-      "accounts": [
-        {
-          "name": "authority",
-          "isMut": true,
-          "isSigner": true
-        },
-        {
-          "name": "config",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "playerWallet",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "game",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "gamePlayer",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "systemProgram",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "clock",
-          "isMut": false,
-          "isSigner": false
-        }
-      ],
-      "args": [
-        {
-          "name": "ix",
-          "type": {
-            "defined": "AddGamePlayerIx"
-          }
-        }
-      ]
-    },
-    {
       "name": "editRoom",
       "accounts": [
         {
@@ -737,59 +689,6 @@
       }
     },
     {
-      "name": "GamePlayer",
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "bump",
-            "type": "u8"
-          },
-          {
-            "name": "authority",
-            "type": "publicKey"
-          },
-          {
-            "name": "gameId",
-            "type": "u64"
-          },
-          {
-            "name": "roomId",
-            "type": "u8"
-          },
-          {
-            "name": "balloonsCount",
-            "type": "u8"
-          },
-          {
-            "name": "balloonsRemain",
-            "type": "u8"
-          },
-          {
-            "name": "profit",
-            "type": "u64"
-          },
-          {
-            "name": "lost",
-            "type": "u64"
-          },
-          {
-            "name": "createdAt",
-            "type": "u64"
-          },
-          {
-            "name": "reserved",
-            "type": {
-              "array": [
-                "u128",
-                5
-              ]
-            }
-          }
-        ]
-      }
-    },
-    {
       "name": "Game",
       "type": {
         "kind": "struct",
@@ -842,8 +741,8 @@
             "name": "reserved",
             "type": {
               "array": [
-                "u128",
-                5
+                "u64",
+                2
               ]
             }
           }
@@ -921,18 +820,6 @@
     }
   ],
   "types": [
-    {
-      "name": "AddGamePlayerIx",
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "gameId",
-            "type": "u64"
-          }
-        ]
-      }
-    },
     {
       "name": "AddGameIx",
       "type": {
@@ -1282,6 +1169,6 @@
     }
   ],
   "metadata": {
-    "address": "Ci4fSXFHo499Q1GhoKYvg2pMFGLkjZXndPsyE4ifRERz"
+    "address": "3JsLxb1mF7AHr83WUY1YhGaYAzYdBRP5YoStc4ii1nwL"
   }
 }

@@ -4,6 +4,8 @@ import { Modal } from "react-bootstrap";
 import Pagination from "@mui/material/Pagination";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { DEFAULT_USER_COUNT_PER_PAGE } from "../../data/constants";
+import gamePlayerService from "../../services/gamePlayer.service";
+import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import useBreakpoint from "../../hooks/useBreakpoint";
 import { getAllGamePlayers, getAllUsers, parseGamePlayer, parseUser } from "../../integration/pop-integration";
 import "./leaderboard.css";
@@ -25,84 +27,51 @@ export default function Leaderboard(props) {
 
     useEffect(() => {
         if (!props.show || !program || !config) return;
-        getAllGamePlayers(program).then(async res => {
-            const users = await getAllUsers(program);
-            setAllUsers(users.map(u => parseUser(u.account)));
-            const gamePlayers = res.map(r => parseGamePlayer(r.account));
-            const playersData = gamePlayers.reduce((accumulatedData, currentItem) => {
-                const existPlayerIndex = accumulatedData.findIndex(item => item.wallet == currentItem.authority);
-                if (existPlayerIndex == -1) {
-                    const user = users.find(u => u.account.authority.toBase58() === currentItem.authority);
-                    const userName = user ? user.account.name : "";
-                    accumulatedData.push({
-                        name: userName,
-                        wallet: currentItem.authority,
-                        games: [
-                            {
-                                solWon: currentItem.profit,
-                                balloonsPurchased: currentItem.balloonsCount,
-                                gameWon: currentItem.balloonsRemain > 0 ? 1 : 0,
-                                solWagered: config.rooms[currentItem.roomid].balloonPrice * currentItem.balloonsCount,
-                                createdAt: currentItem.createdAt,
-                            },
-                        ],
-                    });
-                } else {
-                    accumulatedData[existPlayerIndex].games.push({
-                        solWon: currentItem.profit,
-                        balloonsPurchased: currentItem.balloonsCount,
-                        gameWon: currentItem.balloonsRemain > 0 ? 1 : 0,
-                        solWagered: config.rooms[currentItem.roomid].balloonPrice * currentItem.balloonsCount,
-                        createdAt: currentItem.createdAt,
-                    });
-                }
-                return accumulatedData;
-            }, []);
-            setPlayers(playersData);
-        });
+
+        gamePlayerService.getGamePlayers().then((res) => {
+            if (res.status == 200) {
+                const gamePlayers = res.data.data;
+                const playersData = gamePlayers.reduce((accumulatedData, currentItem) => {
+                    const existPlayerIndex = accumulatedData.findIndex((item) => item.wallet == currentItem.authority);
+                    if (existPlayerIndex == -1) {
+                        accumulatedData.push({name: currentItem.name, wallet: currentItem.authority, games: [{solWon: parseInt(currentItem.profit) / LAMPORTS_PER_SOL, balloonsPurchased: currentItem.balloonsCount, gameWon: currentItem.balloonsRemain > 0 ? 1 : 0, solWagered: parseInt(currentItem.lost) / LAMPORTS_PER_SOL, createdAt: new Date(currentItem.createdAt)}]});
+                    } else {
+                        accumulatedData[existPlayerIndex].games.push({solWon: parseInt(currentItem.profit) / LAMPORTS_PER_SOL, balloonsPurchased: currentItem.balloonsCount, gameWon: currentItem.balloonsRemain > 0 ? 1 : 0, solWagered: parseInt(currentItem.lost) / LAMPORTS_PER_SOL, createdAt: new Date(currentItem.createdAt)});
+                    }
+                    return accumulatedData;
+                }, []);
+                setPlayers(playersData);
+            }
+        })
     }, [props.show]);
 
     useEffect(() => {
         if (!players.length) return;
         const tableDataTemp = [];
         const now = new Date();
-        console.log(allUsers);
-        if (period == "all") {
-            allUsers.map(u => {
+        players.map((p) => {
+            const amount = p.games.reduce((sum, currentItem) => {
                 let amount = 0;
-
-                if (board == 0) amount = u.solWon / LAMPORTS_PER_SOL;
-                else if (board == 1) amount = u.balloonsBought;
-                else if (board == 2) amount = u.wonGames;
-                else if (board == 3) amount = u.solWagered / LAMPORTS_PER_SOL;
-                tableDataTemp.push({ name: u.name, amount: amount, wallet: u.authority });
-            });
-            setPageCount(Math.ceil(allUsers.length / DEFAULT_USER_COUNT_PER_PAGE));
-        } else {
-            players.map(p => {
-                const amount = p.games.reduce((sum, currentItem) => {
-                    let amount = 0;
-                    if (
-                        (period == "24h" && now.getTime() - currentItem.createdAt.getTime() < 86400000) ||
-                        (period == "7d" && now.getTime() - currentItem.createdAt.getTime() < 604800000)
-                    ) {
-                        if (board == 0) amount = currentItem.solWon;
-                        else if (board == 1) amount = currentItem.balloonsPurchased;
-                        else if (board == 2) amount = currentItem.gameWon;
-                        else if (board == 3) amount = currentItem.solWagered;
-                    }
-                    return sum + amount;
-                }, 0);
-                tableDataTemp.push({ name: p.name, amount: amount, wallet: p.wallet });
-            });
-            setPageCount(Math.ceil(players.length / DEFAULT_USER_COUNT_PER_PAGE));
-        }
+                if (
+                    (period == 'all') ||
+                    (period == '24h' && now.getTime() - currentItem.createdAt.getTime() < 86400000) ||
+                    (period == '7d' && now.getTime() - currentItem.createdAt.getTime() < 604800000)
+                ) {
+                    if (board == 0) amount = currentItem.solWon;
+                    else if (board == 1) amount = currentItem.balloonsPurchased;
+                    else if (board == 2) amount = currentItem.gameWon;
+                    else if (board == 3) amount = currentItem.solWagered;
+                }
+                return sum + amount;
+            }, 0);
+            tableDataTemp.push({name: p.name, amount: amount, wallet: p.wallet});
+        });
+        setPageCount(Math.ceil(players.length / DEFAULT_USER_COUNT_PER_PAGE));
         tableDataTemp.sort((a, b) => {
             if (a.amount < b.amount) return 1;
             else if (a.amount > b.amount) return -1;
             else return 0;
-        });
-        console.log("tableDataTemp", tableDataTemp);
+        })
         setTableData(tableDataTemp.slice(page * DEFAULT_USER_COUNT_PER_PAGE, (page + 1) * DEFAULT_USER_COUNT_PER_PAGE));
     }, [players, page, board, period]);
 
@@ -153,7 +122,9 @@ export default function Leaderboard(props) {
                                     return (
                                         <tr key={player.wallet} className={`${wallet && wallet.publicKey && wallet.publicKey.toString() === player.wallet ? "player-active" : ""}`}>
                                             <td>{player.name}</td>
-                                            <td>{player.amount.toFixed(3)}</td>
+                                            <td>
+                                                { board === 0 || board === 3 ? player.amount.toFixed(3) : player.amount}
+                                            </td>
                                             <td>
                                                 {player.wallet.slice(0, 4)}...{player.wallet.slice(-4)}
                                             </td>
