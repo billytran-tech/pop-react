@@ -12,6 +12,7 @@ import hamburger from "../../assets/img/hamburger.webp";
 import profileImage from "../../assets/img/profile.svg";
 import speakerImage from "../../assets/img/speaker.svg";
 import "./navbar.css";
+import fundService from "../../services/fund.service";
 import { deposit, getUserByAuthority, getUserPaymentHistory, parseUser, signAndSendTransaction, withdraw } from "../../integration/pop-integration";
 import * as anchor from "@coral-xyz/anchor"
 
@@ -83,13 +84,20 @@ export default function Navbar() {
 
         const depositRes = await deposit(user.name, new anchor.BN(depositAmount * anchor.web3.LAMPORTS_PER_SOL), wallet.publicKey, program);
         if (depositRes.data && depositRes.success) {
-            const txId = await signAndSendTransaction(depositRes.data, conn, wallet);
+            const txRes = await signAndSendTransaction(depositRes.data, conn, wallet);
+            if (txRes.success) {
+                fundService.addFund(txRes.txHash).then((res) => {
+                    console.log(res);
+                })
+                const updatedUser = await getUserByAuthority(wallet.publicKey, program);
+                dispatch(setUser(parseUser(updatedUser)));
+                setDepositConfirmed(true);
+            } else {
+                setDepositErr("Transaction is not confirmed");    
+            }
         } else {
             setDepositErr(depositRes.msg);
         }
-        const updatedUser = await getUserByAuthority(wallet.publicKey, program);
-        dispatch(setUser(parseUser(updatedUser)));
-        setDepositConfirmed(true);
         setLoading(false);
     };
 
@@ -110,13 +118,20 @@ export default function Navbar() {
 
         const withdrawRes = await withdraw(user.name, new anchor.BN(withdrawAmount * anchor.web3.LAMPORTS_PER_SOL), wallet.publicKey, program);
         if (withdrawRes.data && withdrawRes.success) {
-            const txId = await signAndSendTransaction(withdrawRes.data, conn, wallet);
+            const txRes = await signAndSendTransaction(withdrawRes.data, conn, wallet);
+            if (txRes.success) {
+                fundService.addFund(txRes.txHash).then((res) => {
+                    console.log(res);
+                })
+                const updatedUser = await getUserByAuthority(wallet.publicKey, program);
+                dispatch(setUser(parseUser(updatedUser)));
+                setWithdrawConfirmed(true);
+            } else {
+                setWithdrawErr("Transaction is not confirmed.");    
+            }
         } else {
             setWithdrawErr(withdrawRes.msg);
         }
-        const updatedUser = await getUserByAuthority(wallet.publicKey, program);
-        dispatch(setUser(parseUser(updatedUser)));
-        setWithdrawConfirmed(true);
         setLoading(false);
     };
 
@@ -134,8 +149,8 @@ export default function Navbar() {
         }
 
         if (loggedIn && accountOpen && wallet.publicKey && program) {
-            getUserPaymentHistory(wallet.publicKey, program).then((res) => {
-                setHistory(res);
+            fundService.getFunds().then((res) => {
+                setHistory(res.data.data);
             })
         }
 
@@ -205,7 +220,7 @@ export default function Navbar() {
                         <div className="balance-container">
                             <div className="balance">
                                 <div className="solana-image"></div>
-                                <p>{user.balance / LAMPORTS_PER_SOL}</p>
+                                <p>{(user.balance / LAMPORTS_PER_SOL).toFixed(3)}</p>
                             </div>
                         </div>
                     </div>
