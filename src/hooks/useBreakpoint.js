@@ -1,0 +1,34 @@
+import { useState, useEffect } from "react";
+import { throttle } from "lodash";
+
+const getDeviceConfig = width => {
+    if (width >= 1400) {
+        return "xxl";
+    } else if (width >= 1200) {
+        return "xl";
+    } else if (width >= 992) {
+        return "lg";
+    } else if (width >= 768) {
+        return "md";
+    } else if (width >= 576) {
+        return "sm";
+    } else {
+        return "xs";
+    }
+};
+
+const useBreakpoint = () => {
+    const [brkPnt, setBrkPnt] = useState(() => getDeviceConfig(window.innerWidth));
+
+    useEffect(() => {
+        const calcInnerWidth = throttle(function () {
+            setBrkPnt(getDeviceConfig(window.innerWidth));
+        }, 200);
+        window.addEventListener("resize", calcInnerWidth);
+        return () => window.removeEventListener("resize", calcInnerWidth);
+    }, []);
+
+    return brkPnt;
+};
+
+export default useBreakpoint;

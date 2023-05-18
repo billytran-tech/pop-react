@@ -2,12 +2,17 @@ import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { Modal } from "react-bootstrap";
 import Pagination from "@mui/material/Pagination";
+import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { DEFAULT_USER_COUNT_PER_PAGE } from "../../data/constants";
-import "./leaderboard.css";
 import gamePlayerService from "../../services/gamePlayer.service";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
+import useBreakpoint from "../../hooks/useBreakpoint";
+import { getAllGamePlayers, getAllUsers, parseGamePlayer, parseUser } from "../../integration/pop-integration";
+import "./leaderboard.css";
 
 export default function Leaderboard(props) {
+    const breakpoint = useBreakpoint();
+
     const wallet = useSelector(state => state.account.wallet);
     const program = useSelector(state => state.account.program);
     const config = useSelector(state => state.account.config);
@@ -62,14 +67,13 @@ export default function Leaderboard(props) {
             tableDataTemp.push({name: p.name, amount: amount, wallet: p.wallet});
         });
         setPageCount(Math.ceil(players.length / DEFAULT_USER_COUNT_PER_PAGE));
-
         tableDataTemp.sort((a, b) => {
             if (a.amount < b.amount) return 1;
             else if (a.amount > b.amount) return -1;
             else return 0;
         })
         setTableData(tableDataTemp.slice(page * DEFAULT_USER_COUNT_PER_PAGE, (page + 1) * DEFAULT_USER_COUNT_PER_PAGE));
-    }, [players, page, board, period])
+    }, [players, page, board, period]);
 
     const selectPage = (event, value) => {
         setPage(value - 1);
@@ -77,8 +81,6 @@ export default function Leaderboard(props) {
 
     return (
         <Modal {...props} aria-labelledby="contained-modal-title-vcenter" centered>
-            <div className="layout"></div>
-
             <div className="leaderboard-container">
                 <ul className="tab-group">
                     {["SOL Won", "Balloons Purchased", "Game Won", "SOL Wagered"].map((text, index) => {
@@ -133,7 +135,7 @@ export default function Leaderboard(props) {
                     </table>
 
                     <div className="mt-3">
-                        <Pagination count={pageCount} page={page + 1} onChange={selectPage} showFirstButton showLastButton />
+                        <Pagination count={pageCount} page={page + 1} onChange={selectPage} size={`${breakpoint === "xs" ? "small" : ""}`} showFirstButton showLastButton />
                     </div>
                 </div>
             </div>

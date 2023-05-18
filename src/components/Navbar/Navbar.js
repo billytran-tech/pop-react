@@ -3,30 +3,29 @@ import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { LAMPORTS_PER_SOL, Transaction, SystemProgram } from "@solana/web3.js";
 import { capitalize } from "lodash";
-import { AudioSettings, Menulist, Profile, ProgressButton, Wallet } from "../../components";
+import { AudioSettings, Leaderboard, MenuList, Profile, ProgressButton, Wallet } from "../../components";
 import { setUser } from "../../store/slices/accountSlice";
 import { depositAudio } from "../../data/audios";
 import { getFormattedDate } from "../../utils/trim";
-import { appWallet, conn, MIN_WITHDRAWAL_AMOUNT } from "../../data/constants";
+import { conn, MIN_WITHDRAWAL_AMOUNT } from "../../data/constants";
 import hamburger from "../../assets/img/hamburger.webp";
 import profileImage from "../../assets/img/profile.svg";
 import speakerImage from "../../assets/img/speaker.svg";
 import "./navbar.css";
 import fundService from "../../services/fund.service";
 import { deposit, getUserByAuthority, getUserPaymentHistory, parseUser, signAndSendTransaction, withdraw } from "../../integration/pop-integration";
-import * as anchor from "@coral-xyz/anchor"
+import * as anchor from "@coral-xyz/anchor";
 
 export default function Navbar() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
+
     const wallet = useSelector(state => state.account.wallet);
     const program = useSelector(state => state.account.program);
     const user = useSelector(state => state.account.user);
     const loggedIn = useSelector(state => state.account.loggedIn);
 
-    const [menuShown, setMenuShown] = useState(false);
-    const [profileShown, setProfileShown] = useState(false);
-    const [audioSettingsShown, setAudioSettingsShown] = useState(false);
+    const [modalShown, setModalShown] = useState("");
     const [accountOpen, setAccountOpen] = useState(false);
     const [accountItem, setAccountItem] = useState(1);
     const [loading, setLoading] = useState(false);
@@ -152,7 +151,6 @@ export default function Navbar() {
             fundService.getFunds().then((res) => {
                 setHistory(res.data.data);
             })
-        }
 
         return () => {
             document.removeEventListener("mousedown", handler);
@@ -161,50 +159,68 @@ export default function Navbar() {
 
     return (
         <>
-            <Menulist
-                show={menuShown}
+            <MenuList
+                show={modalShown === "MenuList"}
                 onHide={() => {
-                    setMenuShown(false);
+                    setModalShown("");
                 }}
+                setModalShown={setModalShown}
             />
 
-            <Profile
-                show={profileShown}
+            <Leaderboard
+                show={modalShown === "Leaderboard"}
                 onHide={() => {
-                    setProfileShown(false);
+                    setModalShown("");
                 }}
             />
 
             <AudioSettings
-                show={audioSettingsShown}
+                show={modalShown === "AudioSettings"}
                 onHide={() => {
-                    setAudioSettingsShown(false);
+                    setModalShown("");
                 }}
             />
 
-            <div className="navbar d-flex flex-column">
-                <header className="navbar-header">
-                    <div className="wrapper">
-                        <div className="menu-container">
-                            <img
-                                src={hamburger}
-                                alt="arrow"
-                                className="menu-toggle"
-                                onClick={() => {
-                                    setMenuShown(true);
-                                }}
-                            />
-                        </div>
+            <Profile
+                show={modalShown === "Profile"}
+                onHide={() => {
+                    setModalShown("");
+                }}
+            />
+
+            <header className="navbar">
+                <div className="left-navbar">
+                    <div className="menu-container">
+                        <img
+                            src={hamburger}
+                            alt="arrow"
+                            className="menu-toggle"
+                            onClick={() => {
+                                setModalShown("MenuList");
+                            }}
+                        />
                     </div>
+
                     <div
                         className="logo-div"
                         onClick={() => {
                             navigate("/");
                         }}
-                    >
-                        <div></div>
-                    </div>
+                    ></div>
+                </div>
 
+                <div className="credit-container">
+                    <button
+                        className="wallet-button"
+                        onClick={() => {
+                            if (!accountOpen) {
+                                getWalletBalance();
+                            }
+                            setAccountOpen(!accountOpen);
+                        }}
+                    >
+                        Wallet
+                    </button>
                     <div className="account">
                         <button
                             className="wallet-container"
@@ -224,24 +240,20 @@ export default function Navbar() {
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <div className="d-flex align-items-center gap-2">
-                        <div id="wallet">
-                            <div className="d-flex align-items-center gap-2">
-                                <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12" onClick={() => setAudioSettingsShown(true)}>
-                                    <img alt="speaker" src={speakerImage} width={28} />
-                                </button>
+                <div className="right-navbar">
+                    <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12 d-none d-sm-block" onClick={() => setModalShown("AudioSettings")}>
+                        <img alt="speaker" src={speakerImage} width={28} />
+                    </button>
 
-                                <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12" onClick={() => setProfileShown(true)}>
-                                    <img alt="signup" src={profileImage} width={28} />
-                                </button>
+                    <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12 d-none d-sm-block" onClick={() => setModalShown("Profile")}>
+                        <img alt="signup" src={profileImage} width={28} />
+                    </button>
 
-                                <Wallet />
-                            </div>
-                        </div>
-                    </div>
-                </header>
-            </div>
+                    <Wallet />
+                </div>
+            </header>
 
             <div className={`account-interface ${accountOpen ? "active" : "inactive"}`}>
                 <div className="overlay"></div>
@@ -285,7 +297,7 @@ export default function Navbar() {
                                 </div>
                                 <div className="input-container">
                                     <input type="text" pattern="[0-9.]*" onChange={setPendingDeposit} value={depositAmount} />
-                                    <button className="right-button text-uppercase me-3" onClick={setMax}>
+                                    <button className="right-button text-uppercase" onClick={setMax}>
                                         MAX
                                     </button>
                                     <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={handleDeposit} />
@@ -303,7 +315,7 @@ export default function Navbar() {
                                 </div>
                                 <div className="input-container">
                                     <input type="text" pattern="[0-9.]*" onChange={setPendingWithdraw} value={withdrawAmount} />
-                                    <button className="right-button text-uppercase me-3" onClick={setMax}>
+                                    <button className="right-button text-uppercase" onClick={setMax}>
                                         MAX
                                     </button>
                                     <ProgressButton caption="withdraw" loading={loading} confirmed={withdrawConfirmed} handleClick={handleWithdraw} />

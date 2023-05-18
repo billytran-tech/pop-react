@@ -19,14 +19,16 @@ html {
 }
 
 .rectangle {
-    position: absolute;
     width: 1px;
     height: 66px;
-    left: 455px;
-    top: 72px;
+    margin-top: 42px;
 
     background: #ffffff;
     border-radius: 999px;
+}
+
+.balloon-count-confirm {
+    margin-top: 39px;
 }
 
 .confirm {
@@ -46,11 +48,8 @@ html {
     padding: 6px 26px;
     gap: 10px;
 
-    position: absolute;
     width: 168px;
     height: 69px;
-    left: 481px;
-    top: 69px;
 
     background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25), 0px 4px 0px #8c3232;
@@ -80,42 +79,34 @@ html {
 }
 
 .balloon-container {
-    box-sizing: border-box;
     width: 695px;
     height: 176px;
+    padding: 30px 45px;
     background: rgba(38, 92, 133, 0.5);
     box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+    box-sizing: border-box;
     backdrop-filter: blur(7.5px);
-    /* Note: backdrop-filter has minimal browser support */
     border-radius: 12px;
-    /* Inside auto layout */
-    flex: none;
-    order: 0;
-    flex-grow: 0;
+
+    display: flex;
+    gap: 25px;
 }
 
 .inner-balloon-container {
-    position: absolute;
     width: 384.83px;
     height: 116px;
-    left: 45px;
-    top: 0px;
+
+    display: flex;
+    gap: 28px;
 }
 
 .balloon-amount {
-    position: absolute;
-    width: 152px;
-    height: 24px;
-    left: calc(50% - 152px / 2 - 113.5px);
-    top: 30px;
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 600;
     font-size: 16px;
     line-height: 24px;
-    /* identical to box height, or 150% */
-    display: flex;
-    align-items: center;
+
     text-transform: uppercase;
     color: #ffffff;
 }
@@ -125,12 +116,10 @@ html {
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
+    margin-top: 25px;
     gap: 15px;
-    position: absolute;
     width: 138px;
     height: 87px;
-    left: calc(50% - 138px / 2 + 123.33px);
-    top: 59px;
 }
 
 .add-balloons-top {
@@ -259,24 +248,15 @@ html {
     flex-grow: 0;
 }
 
-.balloon-counter {
-    width: 216.83px;
-    height: 87px;
-    left: 30px;
-    top: 59px;
-}
-
 .plus-minus {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
+    margin-top: 25px;
     gap: 15px;
-    position: absolute;
     width: 75px;
     height: 87px;
-    left: calc(50% - 75px / 2 - 13.17px);
-    top: 59px;
 }
 
 .plus {
@@ -384,11 +364,7 @@ html {
     padding: 0px;
     gap: 10px;
 
-    position: absolute;
-    width: 120.83px;
     height: 70px;
-    left: calc(50% - 120.83px / 2 - 132.08px);
-    top: 67.5px;
 }
 
 .balloon-counter-number div {
@@ -448,28 +424,17 @@ html {
 }
 
 .balloon-counter-number p {
-    width: 58px;
-    height: 24px;
+    margin-bottom: 0px;
 
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 800;
     font-size: 32px;
     line-height: 24px;
-    /* identical to box height, or 75% */
-
-    display: flex;
-    align-items: center;
 
     color: #ffffff;
-
+    text-transform: lowercase;
     text-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25);
-
-    /* Inside auto layout */
-
-    flex: none;
-    order: 1;
-    flex-grow: 0;
 }
 
 .confirm-btn {

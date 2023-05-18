@@ -1,5 +1,3 @@
-import logger from "loglevel";
-
 export class ItemPositionFeed {
     static depthBeforeAnimating = 10; // Buffers half a second of state time?
     static #instance;

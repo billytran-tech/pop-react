@@ -70,7 +70,7 @@ export default function Home() {
                     );
                 }): <></>}
 
-                <div className="">
+                <div className="ballista-items">
                     <Ballista id={"ballista-top-left"} rotate={135} className={"position-absolute top-0 start-0"} />
                     <Ballista id={"ballista-top-right"} rotate={225} className={"position-absolute top-0 end-0"} />
                     <Ballista

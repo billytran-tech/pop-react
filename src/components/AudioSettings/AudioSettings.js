@@ -6,8 +6,8 @@ import Stack from "@mui/material/Stack";
 import Slider from "@mui/material/Slider";
 import VolumeUpRounded from "@mui/icons-material/VolumeUpRounded";
 import VolumeDownRounded from "@mui/icons-material/VolumeDownRounded";
-import { setMusicVolume, setSoundVolume } from "../store/slices/appSlice";
-import "../pages/Signup/signup.css";
+import { setMusicVolume, setSoundVolume } from "../../store/slices/appSlice";
+import "./audiosettings.css";
 
 export default function AudioSettings({ show, onHide }) {
     const dispatch = useDispatch();
@@ -46,19 +46,17 @@ export default function AudioSettings({ show, onHide }) {
 
     return (
         <Modal show={show} onHide={handleHide} aria-labelledby="contained-modal-title-vcenter" centered>
-            <div className="layout"></div>
-
-            <div className="signup-container d-flex flex-column">
+            <div className="modal-body d-flex flex-column">
                 <Box sx={{ width: "100%" }}>
-                    <Stack spacing={2}>
-                        <Stack direction="row" spacing={2}>
-                            <Stack spacing={2}>
+                    <Stack spacing={1}>
+                        <Stack direction="row" spacing={1}>
+                            <Stack spacing={2} className="left-label">
                                 <span className="fw-bold text-white">Music</span>
                                 <span className="fw-bold text-white">Sound</span>
                             </Stack>
 
-                            <Stack sx={{ width: "100%" }}>
-                                <Stack spacing={2} direction="row" sx={{ mb: 1, px: 1 }} alignItems="center">
+                            <Stack spacing={1} sx={{ width: "100%" }}>
+                                <Stack spacing={2} direction="row" alignItems="center">
                                     <VolumeDownRounded htmlColor={"rgba(255,255,255,1)"} />
                                     <Slider
                                         aria-label="Volume"
@@ -86,7 +84,7 @@ export default function AudioSettings({ show, onHide }) {
                                     <VolumeUpRounded htmlColor={"rgba(255,255,255,1)"} />
                                 </Stack>
 
-                                <Stack spacing={2} direction="row" sx={{ mb: 1, px: 1 }} alignItems="center">
+                                <Stack spacing={2} direction="row" sx={{ mb: 1 }} alignItems="center">
                                     <VolumeDownRounded htmlColor={"rgba(255,255,255,1)"} />
                                     <Slider
                                         aria-label="Volume"
@@ -117,7 +115,7 @@ export default function AudioSettings({ show, onHide }) {
                         </Stack>
 
                         <Stack>
-                            <button type="button" className="btn connect-btn text-white text-center mx-auto w-25" onClick={handleSave}>
+                            <button type="button" className="btn connect-btn" onClick={handleSave}>
                                 OK
                             </button>
                         </Stack>
@@ -125,7 +123,7 @@ export default function AudioSettings({ show, onHide }) {
                 </Box>
             </div>
 
-            <span className="position-absolute end-0 p-2" onClick={handleHide}>
+            <span className="position-absolute end-0 p-2" onClick={handleHide} style={{ cursor: "pointer" }}>
                 <svg width={20} height={20} viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         fillRule="evenodd"
