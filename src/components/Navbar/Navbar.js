@@ -151,7 +151,7 @@ export default function Navbar() {
             fundService.getFunds().then((res) => {
                 setHistory(res.data.data);
             })
-
+        }
         return () => {
             document.removeEventListener("mousedown", handler);
         };
@@ -221,23 +221,10 @@ export default function Navbar() {
                     >
                         Wallet
                     </button>
-                    <div className="account">
-                        <button
-                            className="wallet-container"
-                            onClick={() => {
-                                if (!accountOpen) {
-                                    getWalletBalance();
-                                }
-                                setAccountOpen(!accountOpen);
-                            }}
-                        >
-                            <p>Wallet</p>
-                        </button>
-                        <div className="balance-container">
-                            <div className="balance">
-                                <div className="solana-image"></div>
-                                <p>{(user.balance / LAMPORTS_PER_SOL).toFixed(3)}</p>
-                            </div>
+                    <div className="balance-container">
+                        <div className="balance">
+                            <div className="solana-image"></div>
+                            <p>{(user.balance / LAMPORTS_PER_SOL).toFixed(3)}</p>
                         </div>
                     </div>
                 </div>

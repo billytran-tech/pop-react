@@ -5,7 +5,6 @@ import Pagination from "@mui/material/Pagination";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { DEFAULT_USER_COUNT_PER_PAGE } from "../../data/constants";
 import gamePlayerService from "../../services/gamePlayer.service";
-import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import useBreakpoint from "../../hooks/useBreakpoint";
 import { getAllGamePlayers, getAllUsers, parseGamePlayer, parseUser } from "../../integration/pop-integration";
 import "./leaderboard.css";
