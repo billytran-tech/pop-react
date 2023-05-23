@@ -20,14 +20,14 @@ import {
     setWinningName,
     setWinningWallet,
 } from "../store/slices/appSlice";
-import { setSessionId, setCredits } from "../store/slices/accountSlice";
+import { setSessionId, setUser, setCredits } from "../store/slices/accountSlice";
 import store from "../store/store";
 import { CANVAS_SIDE, translateBalloonState, gameClient } from "../data/constants";
 import { poppingAudio, firingAudio, winningAudio } from "../data/audios.js";
 import { ROOM_FULL_FILLED_ERROR } from "../data/errors";
 import Balloon from "./Balloon";
 import Dart from "./Dart";
-import { getUserByAuthority, initPopProgram } from "../integration/pop-integration";
+import { getUserByAuthority, initPopProgram, parseUser } from "../integration/pop-integration";
 import * as anchor from '@coral-xyz/anchor'
 
 const endpoint = process.env.REACT_APP_ENDPOINT;
@@ -41,12 +41,8 @@ const refreshWinnerBalance = (winnerPubkey, dispatch) => {
         return;
     }
 
-    // creditService.getCreditBalance(store.getState().account.wallet?.publicKey?.toBase58()).then(resp => {
-    //     dispatch(setCredits(resp.data.balance));
-    // });
-
     getUserByAuthority(store.getState().account.wallet.publicKey, popProgram).then((u) => {
-        dispatch(setCredits(u.balance.toNumber()));
+        dispatch(setUser(parseUser(u)));
     })
 };
 
