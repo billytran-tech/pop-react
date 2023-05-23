@@ -20,14 +20,14 @@ import {
     setWinningName,
     setWinningWallet,
 } from "../store/slices/appSlice";
-import { setSessionId, setUser, setCredits } from "../store/slices/accountSlice";
+import { setSessionId, setCredits } from "../store/slices/accountSlice";
 import store from "../store/store";
 import { CANVAS_SIDE, translateBalloonState, gameClient } from "../data/constants";
 import { poppingAudio, firingAudio, winningAudio } from "../data/audios.js";
 import { ROOM_FULL_FILLED_ERROR } from "../data/errors";
 import Balloon from "./Balloon";
 import Dart from "./Dart";
-import { getUserByAuthority, initPopProgram, parseUser } from "../integration/pop-integration";
+import { getUserByAuthority, initPopProgram } from "../integration/pop-integration";
 import * as anchor from '@coral-xyz/anchor'
 
 const endpoint = process.env.REACT_APP_ENDPOINT;
@@ -41,8 +41,12 @@ const refreshWinnerBalance = (winnerPubkey, dispatch) => {
         return;
     }
 
+    // creditService.getCreditBalance(store.getState().account.wallet?.publicKey?.toBase58()).then(resp => {
+    //     dispatch(setCredits(resp.data.balance));
+    // });
+
     getUserByAuthority(store.getState().account.wallet.publicKey, popProgram).then((u) => {
-        dispatch(setUser(parseUser(u)));
+        dispatch(setCredits(u.balance.toNumber()));
     })
 };
 
@@ -91,7 +95,7 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                 );
                 const firingAudioPromise = firingAudioClone.play();
                 if (firingAudioPromise) {
-                    firingAudioPromise.catch(e => {}).then(() => {});
+                    firingAudioPromise.catch(e => { }).then(() => { });
                 }
 
                 const newDart = {
@@ -205,7 +209,7 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                                 );
                                 const poppingAudioPromise = poppingAudioClone.play();
                                 if (poppingAudioPromise) {
-                                    poppingAudioPromise.catch(e => {}).then(() => {});
+                                    poppingAudioPromise.catch(e => { }).then(() => { });
                                 }
                             }
                         }
@@ -253,7 +257,7 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                                 winningAudio.muted = store.getState().app.popRoomKey !== popRoomKey;
                                 const winningAudioPromise = winningAudio.play();
                                 if (winningAudioPromise) {
-                                    winningAudioPromise.catch(e => {}).then(() => {});
+                                    winningAudioPromise.catch(e => { }).then(() => { });
                                 }
                             }, 1000);
                         })
@@ -308,7 +312,7 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                 const winnerWallet = msg.winnerWallet;
                 const newCreditBalance = msg.newBalance;
                 console.log("msg->", msg);
-                refreshWinnerBalance(winnerWallet, dispatch);   
+                refreshWinnerBalance(winnerWallet, dispatch);
                 dispatch(setWinningWallet({ winnerWallet, newCreditBalance }));
                 dispatch(setGameStarted(false));
             });
