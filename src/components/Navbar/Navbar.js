@@ -91,6 +91,10 @@ export default function Navbar() {
                 const updatedUser = await getUserByAuthority(wallet.publicKey, program);
                 dispatch(setUser(parseUser(updatedUser)));
                 setDepositConfirmed(true);
+
+                setTimeout(() => {
+                    setDepositConfirmed(false);
+                }, 2000);
             } else {
                 setDepositErr("Transaction is not confirmed");    
             }
@@ -125,6 +129,10 @@ export default function Navbar() {
                 const updatedUser = await getUserByAuthority(wallet.publicKey, program);
                 dispatch(setUser(parseUser(updatedUser)));
                 setWithdrawConfirmed(true);
+
+                setTimeout(() => {
+                    setWithdrawConfirmed(false);
+                }, 2000);
             } else {
                 setWithdrawErr("Transaction is not confirmed.");    
             }
