@@ -339,7 +339,7 @@ export default function Navbar() {
                                                 <tr key={`history-${i}`}>
                                                     <td>{capitalize(h.type)}</td>
                                                     <td>{(h.amount / LAMPORTS_PER_SOL).toFixed(2)}</td>
-                                                    <td>{getFormattedDate(Date(h.createdAt))}</td>
+                                                    <td>{getFormattedDate(Date.parse(h.createdAt))}</td>
                                                 </tr>
                                             );
                                         })}
