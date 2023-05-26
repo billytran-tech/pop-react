@@ -28,10 +28,10 @@ import { ROOM_FULL_FILLED_ERROR } from "../data/errors";
 import Balloon from "./Balloon";
 import Dart from "./Dart";
 import { getUserByAuthority, initPopProgram } from "../integration/pop-integration";
-import * as anchor from '@coral-xyz/anchor'
+import * as anchor from "@coral-xyz/anchor";
 
 const endpoint = process.env.REACT_APP_ENDPOINT;
-const connection = new anchor.web3.Connection(endpoint, { commitment: 'confirmed' });
+const connection = new anchor.web3.Connection(endpoint, { commitment: "confirmed" });
 const programId = new anchor.web3.PublicKey(process.env.REACT_APP_POP_PROGRAM);
 const wallet = store.getState().account.wallet;
 const popProgram = initPopProgram(connection, wallet, programId);
@@ -45,9 +45,9 @@ const refreshWinnerBalance = (winnerPubkey, dispatch) => {
     //     dispatch(setCredits(resp.data.balance));
     // });
 
-    getUserByAuthority(store.getState().account.wallet.publicKey, popProgram).then((u) => {
+    getUserByAuthority(store.getState().account.wallet.publicKey, popProgram).then(u => {
         dispatch(setCredits(u.balance.toNumber()));
-    })
+    });
 };
 
 // Place to put colyseus client build up stuff?
@@ -82,6 +82,8 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
 
             // Set up darts
             room.state.darts.onAdd = dart => {
+                if (store.getState().app.popRoomKey !== popRoomKey) return;
+
                 // Do stuff for when a "Player" joins
                 const firingAudioClone = firingAudio.cloneNode(true);
                 firingAudioClone.volume = store.getState().app.soundVolume / 100;
@@ -95,7 +97,7 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                 );
                 const firingAudioPromise = firingAudioClone.play();
                 if (firingAudioPromise) {
-                    firingAudioPromise.catch(e => { }).then(() => { });
+                    firingAudioPromise.catch(e => {}).then(() => {});
                 }
 
                 const newDart = {
@@ -142,6 +144,8 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
 
             // Set up player Stuff
             room.state.players.onAdd = function (player, sessionId) {
+                if (store.getState().app.popRoomKey !== popRoomKey) return;
+
                 // Do stuff for when a "Player" joins
                 const currentPlayers = store.getState().app.players;
                 if (Object.keys(currentPlayers).length > 0 && currentPlayers.constructor === Object) {
@@ -177,6 +181,8 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
 
             // Set up Balloon Stuff
             room.state.balloons.onAdd = (balloon, sessionId) => {
+                if (store.getState().app.popRoomKey !== popRoomKey) return;
+
                 dispatch(
                     setBalloons({
                         ...store.getState().app.balloons,
@@ -209,7 +215,7 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                                 );
                                 const poppingAudioPromise = poppingAudioClone.play();
                                 if (poppingAudioPromise) {
-                                    poppingAudioPromise.catch(e => { }).then(() => { });
+                                    poppingAudioPromise.catch(e => {}).then(() => {});
                                 }
                             }
                         }
@@ -227,6 +233,8 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
 
             // General Room Infomation
             room.state.onChange = changes => {
+                if (store.getState().app.popRoomKey !== popRoomKey) return;
+
                 changes.forEach(change => {
                     if (change.field === "currentGameState") {
                         dispatch(setGameState(change.value));
@@ -248,7 +256,8 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                             dispatch(setWinningPlayer(change.value));
                             return;
                         }
-                        getUserByAuthority(new anchor.web3.PublicKey(change.value), popProgram).then((winner) => {
+
+                        getUserByAuthority(new anchor.web3.PublicKey(change.value), popProgram).then(winner => {
                             dispatch(setWinningName(winner.name));
                             setTimeout(() => {
                                 dispatch(setWinningPlayer(change.value));
@@ -257,29 +266,10 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
                                 winningAudio.muted = store.getState().app.popRoomKey !== popRoomKey;
                                 const winningAudioPromise = winningAudio.play();
                                 if (winningAudioPromise) {
-                                    winningAudioPromise.catch(e => { }).then(() => { });
+                                    winningAudioPromise.catch(e => {}).then(() => {});
                                 }
                             }, 1000);
-                        })
-
-                        // userService.getUserByWallet(change.value).then(res => {
-                        //     let winningName = "";
-                        //     if (res.data.user && res.data.user.userProfile) {
-                        //         winningName = res.data.user.userProfile.name;
-                        //     }
-
-                        //     dispatch(setWinningName(winningName));
-                        //     setTimeout(() => {
-                        //         dispatch(setWinningPlayer(change.value));
-
-                        //         winningAudio.volume = store.getState().app.soundVolume / 100;
-                        //         winningAudio.muted = store.getState().app.popRoomKey !== popRoomKey;
-                        //         const winningAudioPromise = winningAudio.play();
-                        //         if (winningAudioPromise) {
-                        //             winningAudioPromise.catch(e => {}).then(() => {});
-                        //         }
-                        //     }, 1000);
-                        // });
+                        });
                     }
 
                     if (change.field === "bettingEndsAt") {
