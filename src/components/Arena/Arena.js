@@ -10,6 +10,8 @@ import "./arena.css";
 import winnerImg from "../../assets/img/winner.webp";
 import dartImage from "../../assets/img/dart.png";
 import dartMask from "../../assets/img/dart_mask.png";
+import { getUserByAuthority, parseUser } from "../../integration/pop-integration";
+import { setUser } from "../../store/slices/accountSlice";
 
 export default function Arena() {
     const gameStartsAtInterval = useRef();
@@ -17,6 +19,8 @@ export default function Arena() {
     const dispatch = useDispatch();
 
     const loggedIn = useSelector(state => state.account.loggedIn);
+    const wallet = useSelector(state => state.account.wallet);
+    const program = useSelector(state => state.account.program);
     const sessionId = useSelector(state => state.account.sessionId);
     const popRoomKey = useSelector(state => state.app.popRoomKey);
     const popRoomClient = useSelector(state => state.app.popRoomClient);
@@ -141,7 +145,11 @@ export default function Arena() {
                 if (timeUntilGameStarts < 0) clearInterval(gameStartsAtInterval.current);
             }, 150);
         }
-
+        if(bettingEndsAt?.value == null && program) {
+            getUserByAuthority(wallet.publicKey, program).then((user) => {
+                dispatch(setUser(parseUser(user)));
+            })
+        }
         return () => {
             if (gameStartsAtInterval.current) {
                 clearInterval(gameStartsAtInterval.current);
