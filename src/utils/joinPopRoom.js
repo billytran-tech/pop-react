@@ -301,7 +301,7 @@ const joinPopRoom = (dispatch, popRoomKey, board, canvasCtx, images) => {
             room.onMessage("game-winner", msg => {
                 const winnerWallet = msg.winnerWallet;
                 const newCreditBalance = msg.newBalance;
-                console.log("msg->", msg);
+                // console.log("msg->", msg);
                 refreshWinnerBalance(winnerWallet, dispatch);
                 dispatch(setWinningWallet({ winnerWallet, newCreditBalance }));
                 dispatch(setGameStarted(false));

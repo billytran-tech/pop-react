@@ -14,7 +14,7 @@ export const MIN_WITHDRAWAL_AMOUNT = 0.1;
 
 export const DEFAULT_USER_COUNT_PER_PAGE = 10;
 
-export const LAST_CONFIRM_BTN_DISABLE_SEC = 1;
+export const LAST_CONFIRM_BTN_DISABLE_SEC = 5;
 
 export const ROOM_KEYS = ["pop_0_05", "pop_0_1a", "pop_0_1b", "pop_0_25", "pop_0_5", "pop_1_0", "pop_2_0", "pop_5_0", "pop_10_0"];
 

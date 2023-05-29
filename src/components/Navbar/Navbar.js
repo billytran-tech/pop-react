@@ -86,7 +86,7 @@ export default function Navbar() {
             const txRes = await signAndSendTransaction(depositRes.data, conn, wallet);
             if (txRes.success) {
                 fundService.addFund(txRes.txHash).then((res) => {
-                    console.log(res);
+                    // console.log(res);
                 })
                 const updatedUser = await getUserByAuthority(wallet.publicKey, program);
                 dispatch(setUser(parseUser(updatedUser)));
@@ -124,7 +124,7 @@ export default function Navbar() {
             const txRes = await signAndSendTransaction(withdrawRes.data, conn, wallet);
             if (txRes.success) {
                 fundService.addFund(txRes.txHash).then((res) => {
-                    console.log(res);
+                    // console.log(res);
                 })
                 const updatedUser = await getUserByAuthority(wallet.publicKey, program);
                 dispatch(setUser(parseUser(updatedUser)));

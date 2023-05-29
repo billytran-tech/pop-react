@@ -125,7 +125,7 @@ function App() {
                         const popProgram = initPopProgram(connection, wallet, programId);
                         dispatch(setProgram(popProgram));
                         getConfig(popProgram).then(configRes => {
-                            console.log(parseConfig(configRes));
+                            // console.log(parseConfig(configRes));
                             if (configRes) {
                                 configRes.rooms = configRes.rooms.sort((a, b) => {
                                     if (a.balloonPrice > b.balloonPrice) return 1;

@@ -528,7 +528,7 @@ export const parseUser = (user) => {
 export const getUserPaymentHistory = async (wallet, program) => {
     const config = pda([POP_TAG], program.programId);
     const treasury = pda([POP_TREASURY_TAG, config.toBuffer()], program.programId);
-    console.log(treasury.toBase58())
+    // console.log(treasury.toBase58())
     const  signatures = await program.provider.connection.getConfirmedSignaturesForAddress2(treasury);
     const txIds = signatures.map((s) => s.signature);
     const parsedTxInfos = await program.provider.connection.getParsedTransactions(txIds);

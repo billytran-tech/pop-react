@@ -43,7 +43,7 @@ function ChatBox({ chatRoomClient, messages }) {
                     setUser(parseUser(res));
                 });
             }
-            console.log(txId);
+            // console.log(txId);
         }
         setUserHandle(newHandle);
         setShowEdit(false);

@@ -108,7 +108,7 @@ export default function SignUp(props) {
         else createUserRes = await createUser(username, discordToken ? discordToken : "", "", wallet.publicKey, popProgram);
         if (createUserRes.success && createUserRes.data) {
             const txId = await signAndSendTransaction(createUserRes.data, connection, wallet);
-            console.log("txId", txId);
+            // console.log("txId", txId);
             setRegistered(true);
             setPromptShow(true);
         } else {
