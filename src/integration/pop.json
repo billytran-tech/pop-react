@@ -459,6 +459,11 @@
           "isSigner": false
         },
         {
+          "name": "cosigner",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
           "name": "systemProgram",
           "isMut": false,
           "isSigner": false
@@ -591,6 +596,11 @@
           "name": "treasury",
           "isMut": true,
           "isSigner": false
+        },
+        {
+          "name": "cosigner",
+          "isMut": false,
+          "isSigner": true
         },
         {
           "name": "systemProgram",
