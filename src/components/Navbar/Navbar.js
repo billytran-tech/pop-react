@@ -24,6 +24,7 @@ export default function Navbar() {
     const program = useSelector(state => state.account.program);
     const user = useSelector(state => state.account.user);
     const loggedIn = useSelector(state => state.account.loggedIn);
+    const providerWallet = new anchor.web3.PublicKey(process.env.REACT_APP_POP_PROVIDER);
 
     const [modalShown, setModalShown] = useState("");
     const [accountOpen, setAccountOpen] = useState(false);
@@ -81,27 +82,41 @@ export default function Navbar() {
         setDepositErr("");
         setDepositConfirmed(false);
 
-        const depositRes = await deposit(user.name, new anchor.BN(depositAmount * anchor.web3.LAMPORTS_PER_SOL), wallet.publicKey, program);
+        const depositRes = await deposit(user.name, new anchor.BN(depositAmount * anchor.web3.LAMPORTS_PER_SOL), wallet.publicKey, providerWallet, program);
         if (depositRes.data && depositRes.success) {
-            const txRes = await signAndSendTransaction(depositRes.data, conn, wallet);
-            if (txRes.success) {
-                fundService.addFund(txRes.txHash).then((res) => {
-                    // console.log(res);
-                })
-                const updatedUser = await getUserByAuthority(wallet.publicKey, program);
-                dispatch(setUser(parseUser(updatedUser)));
-                setDepositConfirmed(true);
+            const tx = depositRes.data;
+            tx.feePayer = wallet.publicKey;
+            tx.recentBlockhash = (await program.provider.connection.getLatestBlockhash()).blockhash;
+            const txData = await wallet.signTransaction(tx);
 
-                setTimeout(() => {
-                    setDepositConfirmed(false);
-                }, 2000);
-            } else {
-                setDepositErr("Transaction is not confirmed");    
-            }
+            const serializedTx = txData.serialize({
+                requireAllSignatures: false,
+            });
+            const base64 = serializedTx.toString("base64");
+            fundService
+                .addFund(base64)
+                .then(async res => {
+                    // console.log(res);
+                    setDepositConfirmed(true);
+                    setTimeout(async () => {
+                        const updatedUser = await getUserByAuthority(wallet.publicKey, program);
+                        dispatch(setUser(parseUser(updatedUser)));
+                        setLoading(false);
+                    }, 2000);
+                })
+                .catch(e => {
+                    console.log(e);
+                    setLoading(false);
+                    setDepositErr("Deposit error.");
+                });
+
+            setTimeout(() => {
+                setDepositConfirmed(false);
+            }, 10000);
         } else {
             setDepositErr(depositRes.msg);
+            setLoading(false);
         }
-        setLoading(false);
     };
 
     const handleWithdraw = async () => {
@@ -119,27 +134,41 @@ export default function Navbar() {
         setWithdrawErr("");
         setWithdrawConfirmed(false);
 
-        const withdrawRes = await withdraw(user.name, new anchor.BN(withdrawAmount * anchor.web3.LAMPORTS_PER_SOL), wallet.publicKey, program);
+        const withdrawRes = await withdraw(user.name, new anchor.BN(withdrawAmount * anchor.web3.LAMPORTS_PER_SOL), wallet.publicKey, providerWallet, program);
         if (withdrawRes.data && withdrawRes.success) {
-            const txRes = await signAndSendTransaction(withdrawRes.data, conn, wallet);
-            if (txRes.success) {
-                fundService.addFund(txRes.txHash).then((res) => {
-                    // console.log(res);
-                })
-                const updatedUser = await getUserByAuthority(wallet.publicKey, program);
-                dispatch(setUser(parseUser(updatedUser)));
-                setWithdrawConfirmed(true);
+            const tx = withdrawRes.data;
+            tx.feePayer = wallet.publicKey;
+            tx.recentBlockhash = (await program.provider.connection.getLatestBlockhash()).blockhash;
+            const txData = await wallet.signTransaction(tx);
 
-                setTimeout(() => {
-                    setWithdrawConfirmed(false);
-                }, 2000);
-            } else {
-                setWithdrawErr("Transaction is not confirmed.");    
-            }
+            const serializedTx = txData.serialize({
+                requireAllSignatures: false,
+            });
+            const base64 = serializedTx.toString("base64");
+            fundService
+                .addFund(base64)
+                .then(async res => {
+                    // console.log(res);
+                    setWithdrawConfirmed(true);
+                    setTimeout(async () => {
+                        const updatedUser = await getUserByAuthority(wallet.publicKey, program);
+                        dispatch(setUser(parseUser(updatedUser)));
+                        setLoading(false);
+                    }, 2000);
+                })
+                .catch(e => {
+                    console.log(e);
+                    setLoading(false);
+                    setWithdrawErr("Withdrawal error.");
+                });
+
+            setTimeout(() => {
+                setWithdrawConfirmed(false);
+            }, 10000);
         } else {
             setWithdrawErr(withdrawRes.msg);
+            setLoading(false);
         }
-        setLoading(false);
     };
 
     useEffect(() => {
@@ -156,9 +185,9 @@ export default function Navbar() {
         }
 
         if (loggedIn && accountOpen && wallet.publicKey && program) {
-            fundService.getFunds().then((res) => {
+            fundService.getFunds().then(res => {
                 setHistory(res.data.data);
-            })
+            });
         }
         return () => {
             document.removeEventListener("mousedown", handler);
