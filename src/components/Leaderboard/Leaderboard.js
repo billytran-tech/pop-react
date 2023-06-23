@@ -8,6 +8,8 @@ import gamePlayerService from "../../services/gamePlayer.service";
 import useBreakpoint from "../../hooks/useBreakpoint";
 import { getAllGamePlayers, getAllUsers, parseGamePlayer, parseUser } from "../../integration/pop-integration";
 import "./leaderboard.css";
+import star from "../../assets/img/star.png";
+import coins from "../../assets/img/coins.png";
 
 export default function Leaderboard(props) {
     const breakpoint = useBreakpoint();
@@ -49,7 +51,7 @@ export default function Leaderboard(props) {
         const tableDataTemp = [];
         const now = new Date();
         players.map((p) => {
-            const amount = p.games.reduce((sum, currentItem) => {
+            let amount = p.games.reduce((sum, currentItem) => {
                 let amount = 0;
                 if (
                     (period == 'all') ||
@@ -63,7 +65,10 @@ export default function Leaderboard(props) {
                 }
                 return sum + amount;
             }, 0);
-            tableDataTemp.push({name: p.name, amount: amount, wallet: p.wallet});
+    
+            const displayAmount = (board == 0 || board == 3) ? parseFloat(amount).toFixed(2) + " SOL " : amount;
+    
+            tableDataTemp.push({name: p.name, amount: amount, displayAmount: displayAmount, wallet: p.wallet});
         });
         setPageCount(Math.ceil(players.length / DEFAULT_USER_COUNT_PER_PAGE));
         tableDataTemp.sort((a, b) => {
@@ -73,6 +78,7 @@ export default function Leaderboard(props) {
         })
         setTableData(tableDataTemp.slice(page * DEFAULT_USER_COUNT_PER_PAGE, (page + 1) * DEFAULT_USER_COUNT_PER_PAGE));
     }, [players, page, board, period]);
+    
 
     const selectPage = (event, value) => {
         setPage(value - 1);
@@ -81,6 +87,15 @@ export default function Leaderboard(props) {
     return (
         <Modal {...props} aria-labelledby="contained-modal-title-vcenter" centered>
             <div className="leaderboard-container">
+                <button className="close-button-leaderboard" onClick={props.onHide}>
+                    <div className="inside-close-button-leaderboard">
+                        X
+                    </div>
+                </button>
+                <div className="star-leaderboard">
+                    <img src={star} alt="star" />
+                </div>
+                <h2 className="leaderboard-header">Leaderboard</h2>
                 <ul className="tab-group">
                     {["SOL Won", "Balloons Purchased", "Game Won", "SOL Wagered"].map((text, index) => {
                         return (
@@ -91,7 +106,7 @@ export default function Leaderboard(props) {
                     })}
                 </ul>
 
-                <ul className="tab-group">
+                <ul className="tab-group-time">
                     {["24h", "7d", "all"].map(item => {
                         return (
                             <li key={`period-${item}`} className={`period-tab ${period === item ? "active" : ""}`} onClick={() => setPeriod(item)}>
@@ -122,7 +137,13 @@ export default function Leaderboard(props) {
                                         <tr key={player.wallet} className={`${wallet && wallet.publicKey && wallet.publicKey.toString() === player.wallet ? "player-active" : ""}`}>
                                             <td>{player.name}</td>
                                             <td>
-                                                { board === 0 || board === 3 ? player.amount.toFixed(3) : player.amount}
+                                                { (board === 0 || board === 3)
+                                                    ? <>
+                                                        {player.displayAmount} 
+                                                        <img src={coins} alt="icon" style={{width: '39px', height: '39px'}}/>
+                                                    </>
+                                                    : player.amount
+                                                }
                                             </td>
                                             <td>
                                                 {player.wallet.slice(0, 4)}...{player.wallet.slice(-4)}

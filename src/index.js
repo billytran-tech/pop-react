@@ -5,11 +5,14 @@ import "./index.css";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import store from "./store/store";
+import ThemeProvider from './components/contexts/ThemeProvider';
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
     <Provider store={store}>
-        <App />
+        <ThemeProvider>
+            <App />
+        </ThemeProvider>
     </Provider>,
 );
 

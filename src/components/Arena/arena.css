@@ -2,8 +2,20 @@
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    margin: 3rem auto;
+    margin: 5rem auto;
     -webkit-text-size-adjust: auto;
+}
+
+.arena-pepe {
+    z-index: -1;
+    position: absolute;
+    top: -65px;  /* Adjust as needed */
+    right: 70px; /* Adjust as needed */
+    width: 63px;  /* Adjust as needed */
+    height: 58.73px; /* Adjust as needed */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .arena {
@@ -12,14 +24,14 @@
     background-size: cover;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: left;
+    justify-content: left;
     font-size: calc(10px + 2vmin);
     color: white;
 }
 
 #board {
-    background: url("../../assets/img/wood_only_arena.webp");
+    background: url("../../assets/img/wood_only_arena.webp"), url("../../assets/img/arena.webp");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -76,15 +88,16 @@
     height: 460px;
     padding: 40px;
 
-    background: rgba(38, 92, 133, 0.7);
-    box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(10px);
+    /* background: rgba(38, 92, 133, 0.7); */
+    /* box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px); */
 
     border-radius: 12px;
     margin: 1rem auto;
 
     display: flex;
     gap: 17px;
+    justify-content: center; /* Add this property */
 }
 
 .active-balloons-group {
@@ -100,15 +113,20 @@
 .active-balloons-color {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    justify-content: center;  /* Horizontally center content */
+    align-items: center;      /* Vertically center content */
     padding: 0px;
     gap: 15px;
 
-    height: 60px;
+    width: 278.184px;
+    height: 84.598px;
 
-    flex: none;
+    flex-shrink: 0;
     order: 0;
     flex-grow: 0;
+    border-radius: 19px;
+    background: #FFFCF6;
+    box-shadow: 0px 0px 4px 2px rgba(0, 0, 0, 0.25);
 }
 
 .color-balloon {
@@ -170,9 +188,9 @@
     flex-direction: column;
     align-items: center;
     padding: 0px;
-    gap: 10px;
+    gap: 5px;
 
-    height: 60px;
+    height: 50px;
 
     flex: none;
     order: 1;
@@ -180,20 +198,18 @@
 }
 
 .active-balloons-color .player-information .player-name {
-    width: 109px;
-    height: 24px;
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 600;
+    width: 121.944px;
+    height: 18.292px;
+    color: #3E3636;
     font-size: 16px;
+    font-family: Inter;
+    font-weight: 600;
     line-height: 24px;
     display: flex;
-    justify-content: center;
+    justify-content: left;
     white-space: nowrap;
-    align-items: center;
-    text-decoration-line: underline;
-    text-transform: uppercase;
-    color: #ffffff;
+    align-items: left;
+    text-transform: capitalize;
     flex: none;
     order: 0;
     flex-grow: 0;
@@ -211,19 +227,17 @@
     flex-grow: 0;
 }
 
-.active-balloons-color .player-information .round-balloon-amount .amount-container {
-    height: 26px;
+.active-balloons-color .player-information .round-balloon-amount .amount-container {    
+    height: 18.292px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 21px;
+    color: #3E3636;
+    font-size: 16px;
+    font-family: Inter;
+    font-weight: 600;
     line-height: 24px;
 
     display: flex;
     align-items: center;
-
-    color: #ffffff;
 
     flex: none;
     order: 0;
@@ -232,18 +246,16 @@
 
 .active-balloons-color .player-information .round-balloon-amount .one {
     width: 12px;
-    height: 26px;
+    height: 18.292px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 400;
-    font-size: 21px;
+    color: #3E3636;
+    font-size: 16px;
+    font-family: Inter;
+    font-weight: 600;
     line-height: 24px;
 
     display: flex;
     align-items: center;
-
-    color: #ffffff;
 
     flex: none;
     order: 1;
@@ -251,18 +263,18 @@
 }
 
 .active-balloons-color .player-information .round-balloon-amount .two {
-    height: 24px;
+    height: 18.292px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 21px;
+    color: #3E3636;
+    font-size: 16px;
+    font-family: Inter;
+    font-weight: 600;
     line-height: 24px;
 
     display: flex;
     align-items: center;
 
-    color: #ffffff;
+    
 
     flex: none;
     order: 2;
@@ -271,18 +283,17 @@
 
 .active-balloons-color .player-information .round-balloon-amount .three {
     width: 12px;
-    height: 26px;
+    height: 18.292px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 400;
-    font-size: 21px;
+    color: #3E3636;
+    font-size: 16px;
+    font-family: Inter;
+    font-weight: 600;
     line-height: 24px;
 
     display: flex;
     align-items: center;
 
-    color: #ffffff;
 
     flex: none;
     order: 3;
@@ -291,18 +302,16 @@
 
 .active-balloons-color .player-information .round-balloon-amount .four {
     width: 95px;
-    height: 24px;
+    height: 18.292px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 21px;
+    color: #3E3636;
+    font-size: 16px;
+    font-family: Inter;
+    font-weight: 600;
     line-height: 24px;
 
     display: flex;
     align-items: center;
-
-    color: #ffffff;
 
     flex: none;
     order: 4;
@@ -358,10 +367,8 @@
 }
 
 .round-starts-container .one {
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 21px;
+    font-family: Londrina Solid;
+    font-size: 31px;
     line-height: 24px;
 
     text-transform: uppercase;
@@ -375,11 +382,10 @@
     justify-content: center;
     align-items: center;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 800;
+    font-family: Inter;
+    font-weight: 600;
     font-size: 22px;
-    line-height: 24px;
+    line-height: 22px;
 
     color: #ffffff;
     text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
@@ -411,10 +417,8 @@
 .odds-to-win-container .one {
     margin-bottom: 0px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 21px;
+    font-family: Londrina Solid;
+    font-size: 31px;
     line-height: 24px;
 
     text-transform: uppercase;
@@ -428,10 +432,9 @@
     justify-content: center;
     align-items: center;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 800;
-    font-size: 28px;
+    font-family: Inter;
+    font-weight: 600;
+    font-size: 22px;
     line-height: 24px;
 
     text-align: center;
@@ -440,14 +443,49 @@
 }
 
 .success-screen {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 378px;
+    height: 184px;
     box-sizing: border-box;
     z-index: 100;
-    background-color: rgba(38, 92, 133, 0.7);
-    box-shadow: inset 0px 4px 15px rgb(0 0 0 / 35%);
+    border-radius: 19px;
+    background: #FFFCF6;
+    box-shadow: 0px 0px 4px 2px rgba(0, 0, 0, 0.25);
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
-    border-radius: 12px;
     padding: 30px;
+}
+
+.winner-img {
+    width:  200px;
+    height: 150px;
+    position: absolute;
+    top: 35px;
+    right: 215px; 
+}
+
+.winner-header {
+    color: #F3665D;
+    font-size: 74px;
+    font-family: Londrina Solid;
+    line-height: 24px;
+    margin-left: 120px;
+    margin-bottom: 25px;
+}
+
+.winnerName {
+    color: #3E3636;
+    font-size: 26px;
+    font-family: Londrina Solid;
+    line-height: 24px;
+    margin-left: 5px;
+    margin-right: auto;
+}
+
+.winnerBalloon {
+    margin-left: 60px !important;
 }
 
 .success-screen {
@@ -461,7 +499,8 @@
     box-sizing: border-box;
 
     width: 695px;
-    margin: 15px auto;
+    margin-left: 130px;
+    margin-top: 10px;
     padding: 30px 0;
 
     background: rgba(38, 92, 133, 0.7);
@@ -477,11 +516,9 @@
 .total-jackpot .total-jackpot-title {
     width: 140px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 21px;
-    line-height: 24px;
+    font-family: Londrina Solid;
+    font-size: 34px;
+    line-height: 30px;
 
     display: flex;
     gap: 10px;
@@ -499,9 +536,7 @@
 
 .total-jackpot .total-jackpot-amount .sol-amount p {
     margin-bottom: 0;
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 800;
+    font-family: "Inter";
     font-size: 34px;
     line-height: 24px;
     display: flex;
@@ -524,9 +559,7 @@
 .total-jackpot .sol-fee {
     width: 155px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 600;
+    font-family: "Inter";
     font-size: 14px;
     line-height: 24px;
 
@@ -561,10 +594,8 @@
 .players .players-label {
     height: 24px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 600;
-    font-size: 16px;
+    font-family: Londrina Solid;
+    font-size: 22px;
     line-height: 24px;
 
     text-transform: uppercase;
@@ -592,9 +623,7 @@
     width: 19px;
     height: 24px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 700;
+    font-family: "Inter";
     font-size: 32px;
     line-height: 24px;
 

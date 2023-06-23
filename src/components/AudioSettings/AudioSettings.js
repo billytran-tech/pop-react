@@ -47,30 +47,41 @@ export default function AudioSettings({ show, onHide }) {
     return (
         <Modal show={show} onHide={handleHide} aria-labelledby="contained-modal-title-vcenter" centered>
             <div className="modal-body d-flex flex-column">
+            <button className="close-button-audio" onClick={handleSave}>
+                <div className="inside-close-button-audio">
+                    X
+                </div>
+            </button>
+            <h2 className="volume-header">Volume Control</h2>
                 <Box sx={{ width: "100%" }}>
                     <Stack spacing={1}>
-                        <Stack direction="row" spacing={1}>
+                        <Stack direction="row" spacing={1} alignItems="center">
                             <Stack spacing={2} className="left-label">
                                 <span className="fw-bold text-white">Music</span>
                                 <span className="fw-bold text-white">Sound</span>
                             </Stack>
 
-                            <Stack spacing={1} sx={{ width: "100%" }}>
+                            <Stack spacing={3} sx={{ width: "100%" }}>
                                 <Stack spacing={2} direction="row" alignItems="center">
                                     <VolumeDownRounded htmlColor={"rgba(255,255,255,1)"} />
                                     <Slider
                                         aria-label="Volume"
                                         value={musicVolume}
                                         sx={{
-                                            color: "#fff",
+                                            color: "#FFFFFF",
+                                            "& .MuiSlider-rail": {
+                                                height: 8,  
+                                              },
                                             "& .MuiSlider-track": {
                                                 border: "none",
-                                                backgroundColor: "#DD525B",
+                                                backgroundColor: "#FFFFFF",
+                                                height: 8,
                                             },
                                             "& .MuiSlider-thumb": {
                                                 width: 24,
                                                 height: 24,
-                                                backgroundColor: "#DD525B",
+                                                background: '#F3665D',
+                                                border: '4px solid #FFFFFF',
                                                 "&:before": {
                                                     boxShadow: "0 4px 8px rgba(0,0,0,0.4)",
                                                 },
@@ -91,14 +102,19 @@ export default function AudioSettings({ show, onHide }) {
                                         value={soundVolume}
                                         sx={{
                                             color: "#fff",
+                                            "& .MuiSlider-rail": {
+                                                height: 8,
+                                              },
                                             "& .MuiSlider-track": {
                                                 border: "none",
-                                                backgroundColor: "#DD525B",
+                                                backgroundColor: "#FFFFFF",
+                                                height: 8,
                                             },
                                             "& .MuiSlider-thumb": {
                                                 width: 24,
                                                 height: 24,
-                                                backgroundColor: "#DD525B",
+                                                background: '#F3665D',
+                                                border: '4px solid #FFFFFF',
                                                 "&:before": {
                                                     boxShadow: "0 4px 8px rgba(0,0,0,0.4)",
                                                 },
@@ -114,11 +130,11 @@ export default function AudioSettings({ show, onHide }) {
                             </Stack>
                         </Stack>
 
-                        <Stack>
+                        {/* <Stack>
                             <button type="button" className="btn connect-btn" onClick={handleSave}>
                                 OK
                             </button>
-                        </Stack>
+                        </Stack> */}
                     </Stack>
                 </Box>
             </div>

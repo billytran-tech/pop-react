@@ -9,7 +9,8 @@
     flex: 0 0 auto;
     -webkit-box-pack: justify;
 
-    background: rgba(38, 92, 133, 0.8);
+    /* background: rgba(38, 92, 133, 0.8); */
+    background: #FFF58A;
     border-radius: 12px 0px 0px 12px;
 }
 
@@ -220,7 +221,7 @@
 }
 
 .set-handle-container .chatbox-button-right {
-    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
+    background: #F3665D;
     transition: all 0.5s ease 0s;
     transform: translateX(0px) rotate(0deg);
 }

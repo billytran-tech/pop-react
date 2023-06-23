@@ -1,24 +1,6 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Written by Treer (gitlab.com/Treer) -->
-<svg 
-	version="1.1" 
-	xmlns="http://www.w3.org/2000/svg" 
-	xmlns:xlink="http://www.w3.org/1999/xlink" 
-	width="600" 
-	height="600"
-	fill="white">
-
-  <title>Abstract user icon</title>
-
-  <defs>
-    <clipPath id="circular-border">
-      <circle cx="300" cy="300" r="280" />
-    </clipPath>
-    <clipPath id="avoid-antialiasing-bugs">
-	  <rect width="100%" height="498" />
-    </clipPath>
-  </defs>
-  
-  <circle cx="300" cy="180" r="115" />
-  <circle cx="300" cy="510" r="205" clip-path="url(#circular-border)" />
+<svg width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.5 15.5C7.80161 15.5 4.51263 17.2857 2.41869 20.057C1.96802 20.6534 1.74268 20.9516 1.75005 21.3547C1.75575 21.666 1.95128 22.0589 2.19629 22.2511C2.51341 22.5 2.95288 22.5 3.8318 22.5H19.1683C20.0472 22.5 20.4866 22.5 20.8038 22.2511C21.0488 22.0589 21.2443 21.666 21.25 21.3547C21.2574 20.9516 21.032 20.6534 20.5814 20.057C18.4874 17.2857 15.1985 15.5 11.5 15.5Z" fill="#2C2C2C"/>
+<path d="M11.5 12C14.3995 12 16.75 9.64949 16.75 6.75C16.75 3.8505 14.3995 1.5 11.5 1.5C8.60054 1.5 6.25003 3.8505 6.25003 6.75C6.25003 9.64949 8.60054 12 11.5 12Z" fill="#2C2C2C"/>
+<path d="M11.5 15.5C7.80161 15.5 4.51263 17.2857 2.41869 20.057C1.96802 20.6534 1.74268 20.9516 1.75005 21.3547C1.75575 21.666 1.95128 22.0589 2.19629 22.2511C2.51341 22.5 2.95288 22.5 3.8318 22.5H19.1683C20.0472 22.5 20.4866 22.5 20.8038 22.2511C21.0488 22.0589 21.2443 21.666 21.25 21.3547C21.2574 20.9516 21.032 20.6534 20.5814 20.057C18.4874 17.2857 15.1985 15.5 11.5 15.5Z" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.5 12C14.3995 12 16.75 9.64949 16.75 6.75C16.75 3.8505 14.3995 1.5 11.5 1.5C8.60054 1.5 6.25003 3.8505 6.25003 6.75C6.25003 9.64949 8.60054 12 11.5 12Z" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

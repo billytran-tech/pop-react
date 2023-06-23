@@ -7,9 +7,11 @@ import { trimString } from "../../utils/trim";
 import { getEmptyObjectByKeys } from "../../utils/handleObject";
 import { BALLOON_COLORS, LAST_CONFIRM_BTN_DISABLE_SEC } from "../../data/constants";
 import "./arena.css";
-import winnerImg from "../../assets/img/winner.webp";
+import winnerImg from "../../assets/img/pepes/winnerPepe.png";
 import dartImage from "../../assets/img/dart.png";
 import dartMask from "../../assets/img/dart_mask.png";
+import arenaPepe from "../../assets/img/pepes/arenaPepe.png";
+import coins from "../../assets/img/coins.png";
 import { getUserByAuthority, parseUser } from "../../integration/pop-integration";
 import { setUser } from "../../store/slices/accountSlice";
 
@@ -211,6 +213,9 @@ export default function Arena() {
         <div id="arena" className="arena-container">
             <div className="arena">
                 <div id="board" className="position-relative">
+                    <div className="arena-pepe">
+                        <img src={arenaPepe} alt="arena-pepe" />
+                    </div>
                     {gameState === "betting" && (
                         <div className="m-auto betting-board">
                             <div className="active-balloons">
@@ -268,6 +273,7 @@ export default function Arena() {
                                     </div>
                                 </div>
                             </div>
+
                             {roundStartsIn <= LAST_CONFIRM_BTN_DISABLE_SEC && roundStartsIn > 0 ? <Interface confirmDisable={true} /> : <Interface confirmDisable={false} />}
                         </div>
                     )}
@@ -296,40 +302,46 @@ export default function Arena() {
                         </div>
                     )}
 
-                    <div className={`m-auto ${winningPlayer && gameState !== "betting" ? "" : "d-none"}`}>
-                        <div className="success-screen">
-                            <img src={winnerImg} alt="winner" />
-                            <h1>{trimString(winningName)}</h1>
-                            <div
-                                style={{
-                                    backgroundImage: `url('${
-                                        getWinningColor() === "red"
-                                            ? balloonAssets.redBalloon.static
-                                            : getWinningColor() === "blue"
-                                            ? balloonAssets.blueBalloon.static
-                                            : getWinningColor() === "pink"
-                                            ? balloonAssets.pinkBalloon.static
-                                            : getWinningColor() === "yellow"
-                                            ? balloonAssets.yellowBalloon.static
-                                            : getWinningColor() === "purple"
-                                            ? balloonAssets.purpleBalloon.static
-                                            : getWinningColor() === "green"
-                                            ? balloonAssets.greenBalloon.static
-                                            : getWinningColor() === "orange"
-                                            ? balloonAssets.orangeBalloon.static
-                                            : getWinningColor() === "robot"
-                                            ? balloonAssets.robotBalloon.static
-                                            : getWinningColor() === "solana"
-                                            ? balloonAssets.solanaBalloon.static
-                                            : balloonAssets.gradientBalloon.static
-                                    }')`,
-                                    width: "58px",
-                                    height: "75px",
-                                    backgroundSize: "cover",
-                                    backgroundRepeat: "no-repeat",
-                                    backgroundPosition: "center",
-                                }}
-                            ></div>
+                    <div className={`m-auto ${winningPlayer && gameState !== "betting" ? "" : "d-none"}`}>
+                        <div className="success-screen" style={{ display: "flex", flexDirection: "row" }}>
+                            <img className="winner-img" src={winnerImg} alt="winner" />
+                            <div style={{ display: "flex", flexDirection: "column", alignItems: "center"}}>
+                            <div className="winner-header">Winner!</div>
+                                <div style={{ display: "flex", flexDirection: "row", alignItems: "center" }}>
+                                    {/* <h1>{trimString(winningName)}</h1> */}
+                                    <img
+                                        className="winnerBalloon"
+                                        src={
+                                            getWinningColor() === "red"
+                                                ? balloonAssets.redBalloon.static
+                                                : getWinningColor() === "blue"
+                                                ? balloonAssets.blueBalloon.static
+                                                : getWinningColor() === "pink"
+                                                ? balloonAssets.pinkBalloon.static
+                                                : getWinningColor() === "yellow"
+                                                ? balloonAssets.yellowBalloon.static
+                                                : getWinningColor() === "purple"
+                                                ? balloonAssets.purpleBalloon.static
+                                                : getWinningColor() === "green"
+                                                ? balloonAssets.greenBalloon.static
+                                                : getWinningColor() === "orange"
+                                                ? balloonAssets.orangeBalloon.static
+                                                : getWinningColor() === "robot"
+                                                ? balloonAssets.robotBalloon.static
+                                                : getWinningColor() === "solana"
+                                                ? balloonAssets.solanaBalloon.static
+                                                : balloonAssets.gradientBalloon.static
+                                        }
+                                        alt="Balloon"
+                                        style={{
+                                            width: "37px",
+                                            height: "46px",
+                                            marginLeft: "10px" // adjust as needed
+                                        }}
+                                    />
+                                    <div className="winnerName">{trimString(winningName)}</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -346,7 +358,7 @@ export default function Arena() {
                 <div className="total-jackpot-amount">
                     <div className="sol-amount">
                         <p>{getTotalJackpot().toFixed(2)}</p>
-                        <div className="solana-image"></div>
+                        <img src={coins} alt="icon" style={{width: '39px', height: '39px'}}/>
                     </div>
                     <div className="sol-fee">House fee - {(getTotalJackpot() * 0.05).toFixed(3)} SOL</div>
                 </div>

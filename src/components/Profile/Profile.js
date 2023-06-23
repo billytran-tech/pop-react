@@ -94,11 +94,18 @@ export default function Profile(props) {
             <div className="layout"></div>
 
             <div className="profile-container d-flex flex-column">
+            <div className="profile-content">
+                <button className="close-button-profile" onClick={props.onHide}>
+                    <div className="inside-close-button-profile">
+                        X
+                    </div>
+                </button>
                 <form className="was-validated">
+                <h2 className="profile-header">Profile</h2>
                     <div className="mb-2">
-                        <div className="d-flex align-items-center gap-2 mb-2">
-                            <label htmlFor="username" className="fw-bold text-white">
-                                Username<span className="text-danger">*</span>
+                        <div className="d-flex align-items-center gap-2">
+                            <label htmlFor="username" className="text-white">
+                                Username:<span className="text-danger">*</span>
                             </label>
                             <input
                                 type="text"
@@ -115,22 +122,28 @@ export default function Profile(props) {
                                 required
                             />
                         </div>
-                        {unameConflinct && !isThisName() && <div className="invalid-feedback text-center">The username already taken.</div>}
-                        {!unameConflinct && !isThisName() && !isValidated() && <div className="invalid-feedback text-center">The letters can be taken from a-zA-Z0-9_-</div>}
+                        <div className="error-placeholder">
+                            {unameConflinct && !isThisName() && 
+                                <div className="invalid-feedback text-center">The username already taken.</div>
+                            }
+                            {!unameConflinct && !isThisName() && !isValidated() && 
+                                <div className="invalid-feedback text-center">The letters can be taken from a-zA-Z0-9_-</div>
+                            }
+                        </div>
                     </div>
 
-                    <div className="d-flex justify-content-between gap-2 mb-3">
-                        <label className="fw-bold text-white">Balloons Purchased:</label>
-                        <span className="fw-bold text-white">{balloonsBought}</span>
+                    <div className="d-flex justify-content-between gap-2 mb-4">
+                        <label className="text-white">Balloons Purchased:</label>
+                        <span className="text-white">{balloonsBought}</span>
                     </div>
 
-                    <div className="d-flex justify-content-between gap-2 mb-3">
-                        <label className="fw-bold text-white">Games Won:</label>
-                        <span className="fw-bold text-white">{gamesWon}</span>
+                    <div className="d-flex justify-content-between gap-2 mb-4">
+                        <label className="text-white">Games Won:</label>
+                        <span className="text-white">{gamesWon}</span>
                     </div>
 
                     <div>
-                        <label htmlFor="affiliateCode" className="fw-bold text-white">
+                        <label htmlFor="affiliateCode" className="text-white">
                             Affiliate Code:
                         </label>
                         <div className="d-flex justify-content-between gap-2 mb-2">
@@ -150,29 +163,31 @@ export default function Profile(props) {
                                     }, 5000);
                                 }}
                             >
-                                <button type="button" className="btn connect-btn text-white text-center" style={{ width: 100 }}>
+                                <button type="button" className="btn-copy" style={{ width: 100 }}>
                                     {copied ? "Copied" : "Copy"}
                                 </button>
                             </CopyToClipboard>
                         </div>
                     </div>
                 </form>
-
-                {saving && (
-                    <button type="button" className="btn connect-btn" disabled>
-                        <CircularProgress style={{ color: "white" }} />
-                    </button>
-                )}
-                {!saving && !canSave() && (
-                    <button type="button" className="btn connect-btn" disabled>
-                        Save
-                    </button>
-                )}
-                {!saving && canSave() && (
-                    <button type="button" className="btn connect-btn" onClick={saveUserProfile}>
-                        Save
-                    </button>
-                )}
+                <div className="save-btn">
+                    {saving && (
+                        <button type="button" className="btn-save" disabled>
+                            <CircularProgress style={{ color: "white" }} />
+                        </button>
+                    )}
+                    {!saving && !canSave() && (
+                        <button type="button" className="btn-save" disabled>
+                            Save
+                        </button>
+                    )}
+                    {!saving && canSave() && (
+                        <button type="button" className="btn-save" onClick={saveUserProfile}>
+                            Save
+                        </button>
+                    )}
+                </div>
+            </div>
             </div>
 
             <span className="position-absolute end-0 p-2" onClick={props.onHide} style={{ cursor: "pointer" }}>

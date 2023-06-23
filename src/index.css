@@ -13,10 +13,19 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden !important;
-    background: url("./assets/img/arena.webp");
-    background-position: center;
+    /* background: url("./assets/img/arena.webp"); */
+    /* background: #363737 !important; */
+    /* background-position: center;
     background-repeat: repeat;
-    background-size: cover;
+    background-size: cover; */
+}
+
+.light-theme {
+    background: #B5DFE9;
+}
+
+.dark-theme {
+    background: #363737;
 }
 
 code {

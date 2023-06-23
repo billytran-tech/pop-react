@@ -34,9 +34,8 @@ html {
 .confirm {
     box-sizing: border-box;
     text-transform: uppercase;
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 800;
+    font-family: Inter;
+    font-weight: 600;
     font-size: 24px;
     line-height: 24px;
     color: #f8f8ff;
@@ -51,8 +50,8 @@ html {
     width: 168px;
     height: 69px;
 
-    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25), 0px 4px 0px #8c3232;
+    background: #F3665D !important;
+    box-shadow: 0px 4px 0px rgba(0, 0, 0, 0.25), 0px 4px 6px #8c3232;
     border-radius: 10px;
 }
 
@@ -62,7 +61,7 @@ html {
 .add-balloons-five:active,
 .add-balloons-ten:active,
 .add-balloons-bottom:active {
-    background: linear-gradient(180deg, #c03c3c 0%, #dd525b 100%);
+    background: #F3665D;
     box-shadow: 0px 4px 0px rgba(0, 0, 0, 0.25), 0px 4px 6px #8c3232;
 }
 
@@ -101,10 +100,8 @@ html {
 }
 
 .balloon-amount {
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 600;
-    font-size: 16px;
+    font-family: Londrina Solid;
+    font-size: 26px;
     line-height: 24px;
 
     text-transform: uppercase;
@@ -146,7 +143,7 @@ html {
     gap: 10px;
     width: 57px;
     height: 36px;
-    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
+    background: #F3665D;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25), 0px 4px 0px #8c3232;
     border-radius: 10px;
     /* Inside auto layout */
@@ -158,9 +155,8 @@ html {
 .add-balloons-five p {
     width: 29px;
     height: 24px;
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 800;
+    font-family: Inter;
+    font-weight: 600;
     font-size: 24px;
     line-height: 24px;
     /* identical to box height, or 100% */
@@ -183,7 +179,7 @@ html {
     gap: 10px;
     width: 71px;
     height: 36px;
-    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
+    background: #F3665D;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25), 0px 4px 0px #8c3232;
     border-radius: 10px;
     /* Inside auto layout */
@@ -195,9 +191,8 @@ html {
 .add-balloons-ten p {
     width: 43px;
     height: 24px;
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 800;
+    font-family: Inter;
+    font-weight: 600;
     font-size: 24px;
     line-height: 24px;
     /* identical to box height, or 100% */
@@ -220,7 +215,7 @@ html {
     gap: 10px;
     width: 138px;
     height: 36px;
-    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
+    background: #F3665D;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25), 0px 4px 0px #8c3232;
     border-radius: 10px;
     /* Inside auto layout */
@@ -233,9 +228,8 @@ html {
     /* +MAX */
     width: 73px;
     height: 24px;
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 800;
+    font-family: Inter;
+    font-weight: 600;
     font-size: 24px;
     line-height: 24px;
     /* identical to box height, or 100% */
@@ -273,7 +267,7 @@ html {
     width: 75px;
     height: 36px;
 
-    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
+    background: #F3665D;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25), 0px 4px 0px #8c3232;
     border-radius: 10px;
 
@@ -286,11 +280,10 @@ html {
 
 .plus p {
     width: 19px;
-    height: 24px;
+    height: 20px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 800;
+    font-family: Inter;
+    font-weight: 600;
     font-size: 32px;
     line-height: 24px;
     /* identical to box height, or 75% */
@@ -323,7 +316,7 @@ html {
     width: 75px;
     height: 36px;
 
-    background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
+    background: #F3665D;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25), 0px 4px 0px #8c3232;
     border-radius: 10px;
 
@@ -336,11 +329,10 @@ html {
 
 .minus p {
     width: 11px;
-    height: 24px;
+    height: 26px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 800;
+    font-family: Inter;
+    font-weight: 600;
     font-size: 32px;
     line-height: 24px;
     /* identical to box height, or 75% */
@@ -426,9 +418,8 @@ html {
 .balloon-counter-number p {
     margin-bottom: 0px;
 
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 800;
+    font-family: Inter;
+    font-weight: 600;
     font-size: 32px;
     line-height: 24px;
 
@@ -437,7 +428,7 @@ html {
     text-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25);
 }
 
-.confirm-btn {
+/* .confirm-btn {
     background: linear-gradient(180deg, #dd525b 0%, #c03c3c 100%);
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25), 0px 4px 0px #8c3232;
-}
+} */

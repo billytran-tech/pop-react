@@ -21,6 +21,7 @@ import { gamblingAudio } from "./data/audios";
 import * as anchor from "@coral-xyz/anchor";
 import { getUserByAuthority, parseUser, initPopProgram, getConfig, parseConfig } from "./integration/pop-integration";
 
+
 window.Buffer = buffer.Buffer;
 
 const bestWidth = 1024;

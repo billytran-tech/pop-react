@@ -5,7 +5,10 @@
     position: relative;
     padding: 10px;
     margin: 15px auto;
-    background: none;
+    background: url("../../assets/img/wood_only_arena.webp"), url("../../assets/img/arena.webp") !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
 }
 
 .ballista-items {
@@ -25,7 +28,7 @@
         padding: 90px;
         margin: 70px auto;
 
-        background: url("../../assets/img/wood_only_arena.webp");
+        background: url("../../assets/img/wood_only_arena.webp"), url("../../assets/img/arena.webp");
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;

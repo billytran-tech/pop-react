@@ -6,6 +6,25 @@
     padding: 0px;
 }
 
+.header.dark {
+    margin-top: 25px;
+    margin-left: 2rem;
+    color: #FFF;
+    font-size: 30px;
+    font-family: Londrina Solid;
+    line-height: 24px;
+}
+
+.header.light {
+    margin-top: 25px;
+    margin-left: 2rem;
+    color: #475467;
+    font-size: 30px;
+    font-family: Londrina Solid;
+    line-height: 24px;
+}
+
+
 @media (max-width: 991px) {
     .game-tabs {
         display: none;
@@ -16,14 +35,21 @@
 .game-tabs .game-tab-active {
     box-sizing: border-box;
 
-    width: 120px;
-    height: 120px;
-    margin: 1em;
+    border-radius: 19px;
+    box-shadow: 0px 0px 4px 2px rgba(0, 0, 0, 0.25);
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    width: 315px;
+    height: 81px;
+    margin: 2em;
     padding: 10px;
 
-    background: rgba(38, 92, 133, 0.5);
+    /* background: rgba(38, 92, 133, 0.5);
     box-shadow: inset 0px 3.67347px 13.7755px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(6.88775px);
+    backdrop-filter: blur(6.88775px); */
 
     border-radius: 11px;
 
@@ -35,15 +61,29 @@
 .game-tabs .game-tab:hover,
 .game-tabs .game-tab-active:hover {
     cursor: pointer !important;
-    background-color: rgba(38, 92, 133, 0.627);
+    /* background-color: rgba(38, 92, 133, 0.627); */
 }
 
-.game-tab-active {
-    background-color: rgba(38, 92, 133, 0.836) !important;
+.game-tab-active.dark {
+    border: 5px solid white;
+    /* background-color: rgba(38, 92, 133, 0.836) !important; */
+}
+
+.game-tab-active.light {
+    border: 5px solid #475467;
+    /* background-color: rgba(38, 92, 133, 0.836) !important; */
+}
+
+.room-info {
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
 }
 
 .game-tabs li .image-div {
-    margin: 0 auto;
+    margin-left: 10px;
     width: 39px;
     height: 51px;
     background-repeat: no-repeat;
@@ -51,58 +91,93 @@
     background-position: center;
 }
 
+.game-tabs .game-tab.color-yellow {
+    background: #FFF58A;
+}
+
+.game-tabs .game-tab.color-blue {
+    background: #5480F0;
+}
+
+.game-tabs .game-tab.color-purple {
+    background: #3DC9EB;
+}
+
+.game-tabs .game-tab.color-orange {
+    background: #F09D50;
+}
+
+.game-tabs .game-tab.color-green {
+    background: #66CB64;
+}
+
+.game-tabs .game-tab.color-robot {
+    background: #9B9B9B;
+}
+
+.game-tabs .game-tab.color-gradient {
+    background: #9B9B9B;
+}
+
+.game-tabs .game-tab.color-solana {
+    background: #9B9B9B;
+}
+
+.game-tabs .game-tab.color-red {
+    background: #F3665D;
+}
+
 .game-tabs li .image-div.yellow {
-    background-image: url("../../assets/img/balloons/yellow_static.webp");
+    background-image: url("../../assets/img/pepes/Pepe1.png");
 }
 
 .game-tabs li .image-div.blue {
-    background-image: url("../../assets/img/balloons/blue_static.webp");
-}
-
-.game-tabs li .image-div.red {
-    background-image: url("../../assets/img/balloons/red_static.webp");
+    background-image: url("../../assets/img/pepes/Pepe2.png");
 }
 
 .game-tabs li .image-div.purple {
-    background-image: url("../../assets/img/balloons/purple_static.webp");
-}
-
-.game-tabs li .image-div.pink {
-    background-image: url("../../assets/img/balloons/pink_static.webp");
-}
-
-.game-tabs li .image-div.green {
-    background-image: url("../../assets/img/balloons/green_static.webp");
+    background-image: url("../../assets/img/pepes/Pepe3.png");
 }
 
 .game-tabs li .image-div.orange {
-    background-image: url("../../assets/img/balloons/orange_static.webp");
+    background-image: url("../../assets/img/pepes/Pepe4.png");
+}
+
+.game-tabs li .image-div.green {
+    background-image: url("../../assets/img/pepes/Pepe5.png");
 }
 
 .game-tabs li .image-div.robot {
-    background-image: url("../../assets/img/balloons/robot_static.webp");
+    background-image: url("../../assets/img/pepes/Pepe6.png");
 }
 
 .game-tabs li .image-div.gradient {
-    background-image: url("../../assets/img/balloons/gradient_static.webp");
+    background-image: url("../../assets/img/pepes/Pepe7.png");
 }
 
 .game-tabs li .image-div.solana {
-    background-image: url("../../assets/img/balloons/solana_static.webp");
+    background-image: url("../../assets/img/pepes/Pepe7.png");
+}
+
+.game-tabs li .image-div.red {
+    background-image: url("../../assets/img/pepes/Pepe7.png");
 }
 
 .game-tabs li .room-amount {
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 22px;
+    color: #3E3636;
+    font-size: 14px;
+    font-family: Inter;
+    font-weight: 600;
+    line-height: 24px;
     text-align: center;
-    color: #ffffff;
 }
 
 .game-tabs li .room-players {
-    color: white;
+    color: #3E3636;
+    font-size: 14px;
+    font-family: Inter;
+    font-weight: 600;
+    line-height: 24px;
 }
 
 .game-tabs-items {

@@ -1,9 +1,11 @@
 import { useSelector, useDispatch } from "react-redux";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { setPopRoomKey } from "../../store/slices/appSlice";
 import { MAX_PLAYERS_PER_ROOM } from "../../data/constants";
 import "./sidebar.css";
+
+import { ThemeContext } from '../contexts/ThemeContext';
 
 export default function Sidebar() {
     const navigate = useNavigate();
@@ -11,6 +13,8 @@ export default function Sidebar() {
     const popRoomClient = useSelector(state => state.app.popRoomClient);
     const popRoomKey = useSelector(state => state.app.popRoomKey);
     const rooms = useSelector(state => state.app.rooms);
+
+    const { theme } = useContext(ThemeContext);
 
     const [sortedRooms, setSortedRooms] = useState();
 
@@ -37,21 +41,24 @@ export default function Sidebar() {
     }, [rooms])
 
     return (
-        <div className="game-tabs">
+        <div className={`game-tabs ${theme}`}>
+            <div className={`header ${theme}`}>Lobbies</div>
             <ul className="game-tabs-items">
                 {sortedRooms ? Object.keys(sortedRooms).map(key => {
                     return (
                         <li
                             key={key}
-                            className={popRoomKey === key ? `game-tab-active` : `game-tab`}
+                            className={`game-tab ${popRoomKey === key ? "game-tab-active" : ""} color-${sortedRooms[key].color} ${theme}`}
                             onClick={() => {
                                 handleSelectRoom(key);
                             }}
                         >
                             <div className={`image-div ${sortedRooms[key].color}`}></div>
-                            <div className="room-amount">{sortedRooms[key].amount} SOL</div>
-                            <div className={`room-players ${sortedRooms[key].players >= MAX_PLAYERS_PER_ROOM ? "room-full" : ""}`}>
-                                ({sortedRooms[key].players}/{MAX_PLAYERS_PER_ROOM})
+                            <div className="room-info">
+                                <div className="room-amount">Betting - {sortedRooms[key].amount} SOL min</div>
+                                <div className={`room-players ${sortedRooms[key].players >= MAX_PLAYERS_PER_ROOM ? "room-full" : ""}`}>
+                                   Players - {sortedRooms[key].players}/{MAX_PLAYERS_PER_ROOM}
+                                </div>
                             </div>
                         </li>
                     );

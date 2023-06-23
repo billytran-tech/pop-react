@@ -1,6 +1,19 @@
 .wallet-adapter-button {
-    font-size: 12px;
-    padding: 0 16px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 50px;
+    gap: 15px;
+
+    /* position: absolute; */
+    width: 218px;
+    height: 44px;
+    left: 1196px;
+    top: 60px;
+
+    background: #533ACC;
+    border-radius: 10px;
 }
 
 @media (min-width: 576px) {

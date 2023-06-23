@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useContext } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { LAMPORTS_PER_SOL, Transaction, SystemProgram } from "@solana/web3.js";
@@ -8,13 +8,16 @@ import { setUser } from "../../store/slices/accountSlice";
 import { depositAudio } from "../../data/audios";
 import { getFormattedDate } from "../../utils/trim";
 import { conn, MIN_WITHDRAWAL_AMOUNT } from "../../data/constants";
-import hamburger from "../../assets/img/hamburger.webp";
+import hamburger from "../../assets/img/hamburger.png";
 import profileImage from "../../assets/img/profile.svg";
 import speakerImage from "../../assets/img/speaker.svg";
+import popLogo from "../../assets/img/pop_logo.png";
+import coins from "../../assets/img/coins.png";
 import "./navbar.css";
 import fundService from "../../services/fund.service";
 import { deposit, getUserByAuthority, getUserPaymentHistory, parseUser, signAndSendTransaction, withdraw } from "../../integration/pop-integration";
 import * as anchor from "@coral-xyz/anchor";
+import { ThemeContext } from '../contexts/ThemeContext';
 
 export default function Navbar() {
     const navigate = useNavigate();
@@ -39,7 +42,11 @@ export default function Navbar() {
     const [depositErr, setDepositErr] = useState("");
     const [withdrawErr, setWithdrawErr] = useState("");
 
+    const { theme, toggleTheme } = useContext(ThemeContext);
+
     const accountRef = useRef();
+
+
 
     const getWalletBalance = () => {
         if (!loggedIn) return;
@@ -172,13 +179,13 @@ export default function Navbar() {
     };
 
     useEffect(() => {
-        let handler = e => {
-            if (!accountRef.current || !accountRef.current.contains(e.target)) {
-                setAccountOpen(false);
-            }
-        };
+        // let handler = e => {
+        //     if (!accountRef.current || !accountRef.current.contains(e.target)) {
+        //         setAccountOpen(false);
+        //     }
+        // };
 
-        document.addEventListener("mousedown", handler);
+        // document.addEventListener("mousedown", handler);
 
         if (!walletSolBalance) {
             getWalletBalance();
@@ -189,9 +196,9 @@ export default function Navbar() {
                 setHistory(res.data.data);
             });
         }
-        return () => {
-            document.removeEventListener("mousedown", handler);
-        };
+        // return () => {
+        //     document.removeEventListener("mousedown", handler);
+        // };
     }, [wallet?.connected, loggedIn, accountOpen]);
 
     return (
@@ -227,26 +234,27 @@ export default function Navbar() {
 
             <header className="navbar">
                 <div className="left-navbar">
-                    <div className="menu-container">
                         <img
                             src={hamburger}
                             alt="arrow"
-                            className="menu-toggle"
+                            className={`menu-toggle ${theme}`}
                             onClick={() => {
                                 setModalShown("MenuList");
                             }}
                         />
-                    </div>
-
-                    <div
+                    {/* <div
                         className="logo-div"
                         onClick={() => {
                             navigate("/");
                         }}
-                    ></div>
+                    ></div> */}
                 </div>
 
-                <div className="credit-container">
+                <div className="logo-center">
+                    <img alt="logo" src={popLogo} width={251} />
+                </div>
+
+                {/* <div className="credit-container">
                     <button
                         className="wallet-button"
                         onClick={() => {
@@ -264,24 +272,50 @@ export default function Navbar() {
                             <p>{(user.balance / LAMPORTS_PER_SOL).toFixed(3)}</p>
                         </div>
                     </div>
-                </div>
+                    <div className="logo-center">
+                        <img alt="logo" src={popLogo} width={251} />
+                    </div>
+                </div> */}
+
+                
 
                 <div className="right-navbar">
-                    <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12 d-none d-sm-block" onClick={() => setModalShown("AudioSettings")}>
+                    
+                    <button className={`theme ${theme}`} onClick={toggleTheme}>{'⬤'}</button>
+                    
+                    <button className="speaker" onClick={() => setModalShown("AudioSettings")}>
                         <img alt="speaker" src={speakerImage} width={28} />
                     </button>
 
-                    <button className="wallet-adapter-button-trigger text-white py-2 px-2 h-12 d-none d-sm-block" onClick={() => setModalShown("Profile")}>
+                    <button className="profile" onClick={() => setModalShown("Profile")}>
                         <img alt="signup" src={profileImage} width={28} />
                     </button>
 
+                    <button className="deposit" onClick={() => {
+                            if (!accountOpen) {
+                                getWalletBalance();
+                            }
+                            setAccountOpen(!accountOpen);
+                        }}>
+                        Deposit
+                    </button>
+                    
                     <Wallet />
+                    
+                    
                 </div>
             </header>
 
             <div className={`account-interface ${accountOpen ? "active" : "inactive"}`}>
                 <div className="overlay"></div>
                 <div className="account-interface-content" ref={accountRef}>
+                <button className="close-button-wallet" onClick={() => {setAccountOpen(!accountOpen)}}>
+                    <div className="inside-close-button-wallet">
+                        X
+                    </div>
+                </button>
+                <div className="account-content">
+                    <h2 className="wallet-header">WALLET</h2>
                     <ul className="account-item-tabs">
                         <li
                             className={accountItem === 1 ? `tab-active one` : `tab one`}
@@ -315,7 +349,6 @@ export default function Navbar() {
                                 <div className="current-balance">
                                     <p>Sol Balance:</p>
                                     <div>
-                                        <div className="solana-image"></div>
                                         <p>{Math.floor(1000 * (walletSolBalance / LAMPORTS_PER_SOL)) / 1000}</p>
                                     </div>
                                 </div>
@@ -333,7 +366,6 @@ export default function Navbar() {
                                 <div className="current-balance">
                                     <p>Credits:</p>
                                     <div>
-                                        <div className="solana-image"></div>
                                         <p>{user.balance / LAMPORTS_PER_SOL} </p>
                                     </div>
                                 </div>
@@ -347,7 +379,7 @@ export default function Navbar() {
                                 {withdrawErr && <div className="d-flex m-auto msg-error">{withdrawErr}</div>}
                             </div>
                         ) : (
-                            <table className="mb-1">
+                            <table>
                                 <thead>
                                     <tr>
                                         <th>Type</th>
@@ -367,7 +399,12 @@ export default function Navbar() {
                                             return (
                                                 <tr key={`history-${i}`}>
                                                     <td>{capitalize(h.type)}</td>
-                                                    <td>{(h.amount / LAMPORTS_PER_SOL).toFixed(2)}</td>
+                                                    <td>
+                                                        <>
+                                                            {(h.amount / LAMPORTS_PER_SOL).toFixed(2)}
+                                                            <img src={coins} alt="icon" style={{width: '29px', height: '29px'}}/>
+                                                        </>
+                                                    </td>
                                                     <td>{getFormattedDate(Date.parse(h.createdAt))}</td>
                                                 </tr>
                                             );
@@ -376,6 +413,7 @@ export default function Navbar() {
                             </table>
                         )}
                     </div>
+                </div>
                 </div>
             </div>
         </>
