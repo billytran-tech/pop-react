@@ -297,7 +297,10 @@ export default function Navbar() {
                             }
                             setAccountOpen(!accountOpen);
                         }}>
-                        Deposit
+                        <div className="balance-container">
+                            <span className="balance">{(user.balance / LAMPORTS_PER_SOL).toFixed(2)}</span>
+                            <img src={coins} alt="icon" style={{width: '29px', height: '29px'}}/>
+                        </div>
                     </button>
                     
                     <Wallet />

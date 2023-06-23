@@ -323,6 +323,16 @@ input:focus {
     margin: 0 auto;
 }
 
+.deposit .balance-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deposit .balance {
+    margin-right: -15px;
+}
+
 .current-balance {
     display: flex;
     flex-direction: row;
@@ -502,7 +512,7 @@ td {
     padding: 16px 28px;
     gap: 12px;
 
-    width: 86px;
+    width: 100px;
     height: 44px;
 
     /* Base/White */
