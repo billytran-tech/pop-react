@@ -1,6 +1,7 @@
 .navbar {
+    position: relative;
     width: 100%;
-    margin: 40px 0px;
+    margin: 20px 0px;
     padding: 0px 15px;
     display: block;
 }
@@ -630,7 +631,7 @@ td {
 
 .logo-center {
     position: absolute;
-    top: -15px;
+    top: 0px;
     left: 50%;
     transform: translateX(-50%);
 }
