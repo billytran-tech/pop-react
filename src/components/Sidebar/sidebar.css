@@ -114,7 +114,7 @@
 }
 
 .game-tabs .game-tab.color-gradient {
-    background: #9B9B9B;
+    background: linear-gradient(90deg, #944AFB 0%, #07CC92 100%);
 }
 
 .game-tabs .game-tab.color-solana {
@@ -154,11 +154,11 @@
 }
 
 .game-tabs li .image-div.solana {
-    background-image: url("../../assets/img/pepes/Pepe7.png");
+    background-image: url("../../assets/img/pepes/Pepe8.png");
 }
 
 .game-tabs li .image-div.red {
-    background-image: url("../../assets/img/pepes/Pepe7.png");
+    background-image: url("../../assets/img/pepes/Pepe9.png");
 }
 
 .game-tabs li .room-amount {
