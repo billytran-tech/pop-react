@@ -340,6 +340,8 @@ export default function Arena() {
                         </div>
                     )}
 
+{/* <div className={`m-auto ${winningPlayer && gameState !== "betting" ? "" : "d-none"}`}> */}
+
                     <div className={`m-auto ${winningPlayer && gameState !== "betting" ? "" : "d-none"}`}>
                         <div className="success-screen" style={{ display: "flex", flexDirection: "row" }}>
                             <img className="winner-img" src={winnerImg} alt="winner" />
@@ -378,6 +380,9 @@ export default function Arena() {
                                         }}
                                     />
                                     <div className="winnerName">{trimString(winningName)}</div>
+                                    <div className="winningAmount">
+                                        <p>Winnings {getTotalJackpot().toFixed(2)} SOL <img src={coins} alt="icon" style={{width: 'px', height: '32px'}}/></p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -397,7 +402,7 @@ export default function Arena() {
 
                 <div className="total-jackpot-amount">
                     <div className="sol-amount">
-                        <p>{getTotalJackpot().toFixed(2)}</p>
+                        <p>{getTotalJackpot().toFixed(2)} SOL</p>
                         <img src={coins} alt="icon" style={{width: '39px', height: '39px'}}/>
                     </div>
                     <div className="sol-fee">House fee - {(getTotalJackpot() * 0.05).toFixed(3)} SOL</div>

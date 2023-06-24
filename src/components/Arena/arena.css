@@ -498,6 +498,19 @@
     margin-right: auto;
 }
 
+.winningAmount {
+    position: absolute;
+    top: 140px;
+    right: 30px;
+    color: #3E3636;
+    color: #3E3636;
+    font-size: 20px;
+    font-family: Londrina Solid;
+    line-height: 24px;
+    margin-left: 5px;
+    margin-right: auto;
+}
+
 .winnerBalloon {
     margin-left: 60px !important;
 }
