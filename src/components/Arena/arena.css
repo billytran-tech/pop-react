@@ -1,16 +1,23 @@
 .parent-container {
+    width: 100%;
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
+    overflow: visible;
 }
 
 .arena-container {
     display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-    margin-top: 5rem;
-    margin-right: 3rem;
-    margin-left: 3rem;
+    /* flex-direction: column; */
+    /* flex-grow: 1; */
+    /* margin-top: 5rem; */
+    margin: auto;
+    /* margin-right: 3rem;
+    margin-left: 3rem; */
     -webkit-text-size-adjust: auto;
+}
+
+.right-container {
+    margin-right: 1rem;
 }
 
 .arena-pepe {
@@ -30,9 +37,9 @@
     background-repeat: no-repeat;
     background-size: cover;
     display: flex;
-    flex-direction: column;
+    /* flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: center; */
     font-size: calc(10px + 2vmin);
     color: white;
 }
@@ -45,9 +52,9 @@
     width: 935px;
     height: 935px;
     border-radius: 10px;
-    margin: 0 12px;
+    /* margin: 0 12px; */
     display: flex;
-    padding: 0 !important;
+    /* padding: 0 !important; */
 }
 
 .betting-board {

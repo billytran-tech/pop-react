@@ -387,7 +387,7 @@ export default function Arena() {
                 </div>
             </div>
         </div>
-        <div>
+        <div className="right-container">
             <div className={`total-jackpot-header ${theme}`}>Current Betting</div>
             <div className="total-jackpot">
                 <div className="total-jackpot-title">
