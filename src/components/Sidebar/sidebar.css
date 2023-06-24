@@ -7,7 +7,6 @@
 }
 
 .header.dark {
-    margin-top: 25px;
     margin-left: 2rem;
     color: #FFF;
     font-size: 30px;
@@ -16,7 +15,6 @@
 }
 
 .header.light {
-    margin-top: 25px;
     margin-left: 2rem;
     color: #475467;
     font-size: 30px;

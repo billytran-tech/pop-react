@@ -18,10 +18,12 @@ export default function Room() {
     const bettingEndsAt = useSelector(state => state.app.bettingEndsAt);
     const winningWallet = useSelector(state => state.app.winningWallet);
 
-    const [chatRoomClient, setChatRoomClient] = useState();
-    const [popChat, setPopChat] = useState();
-    const [messages, setMessages] = useState([]);
-    const [chatHistory, setChatHistory] = useState([]);
+    //chat moved to arena 
+    
+    // const [chatRoomClient, setChatRoomClient] = useState();
+    // const [popChat, setPopChat] = useState();
+    // const [messages, setMessages] = useState([]);
+    // const [chatHistory, setChatHistory] = useState([]);
 
     useEffect(() => {
         if (popRoomKey !== roomKey) {
@@ -29,19 +31,19 @@ export default function Room() {
         }
     }, []);
 
-    useEffect(() => {
-        setMessages(popChat?.chatHistory);
-    }, [chatHistory]);
+    // useEffect(() => {
+    //     setMessages(popChat?.chatHistory);
+    // }, [chatHistory]);
 
     useEffect(() => {
         // This could probably be idempotent too
-        if (!popChat && loggedIn) {
-            const newPopChat = new PopChat(wallet?.publicKey);
-            newPopChat.setUpEvents(setChatHistory).then(chatRoomClient => {
-                setChatRoomClient(chatRoomClient);
-                setPopChat(newPopChat);
-            });
-        }
+        // if (!popChat && loggedIn) {
+        //     const newPopChat = new PopChat(wallet?.publicKey);
+        //     newPopChat.setUpEvents(setChatHistory).then(chatRoomClient => {
+        //         setChatRoomClient(chatRoomClient);
+        //         setPopChat(newPopChat);
+        //     });
+        // }
 
         // Handle the winning wallet being set, then clear it
         // TODO: Revisit this
@@ -79,7 +81,7 @@ export default function Room() {
                     <Arena />
                 </div>
 
-                <ChatBox chatRoomClient={chatRoomClient} messages={messages} />
+                {/* <ChatBox chatRoomClient={chatRoomClient} messages={messages} /> */}
             </div>
         </MainLayout>
     );

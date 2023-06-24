@@ -4,6 +4,7 @@ import { setUser } from "../../store/slices/accountSlice";
 import arrowRight from "../../assets/img/arrow-right.svg";
 import "./chatbox.css";
 import { editUser, getUserByAuthority, parseUser, signAndSendTransaction } from "../../integration/pop-integration";
+import send from "../../assets/img/send.png";
 
 function ChatBox({ chatRoomClient, messages }) {
     const dispatch = useDispatch();
@@ -16,7 +17,7 @@ function ChatBox({ chatRoomClient, messages }) {
 
     const [userHandle, setUserHandle] = useState();
     const [showEdit, setShowEdit] = useState(false);
-    const [boxHidden, setBoxHidden] = useState(true);
+    // const [boxHidden, setBoxHidden] = useState(true);
 
     const getUserHandle = async () => {
         if (!loggedIn || !program) return;
@@ -111,16 +112,16 @@ function ChatBox({ chatRoomClient, messages }) {
     }
 
     return (
-        <div className={`chat-box ${boxHidden ? "chat-box-hidden" : ""}`}>
+        <div className="chat-box">
             <div className="set-handle-container">
-                <div
+                {/* <div
                     className={`chatbox-button ${boxHidden ? "chatbox-button-left" : "chatbox-button-right"}`}
                     onClick={() => {
                         setBoxHidden(!boxHidden);
                     }}
                 >
                     <img src={arrowRight} />
-                </div>
+                </div> */}
                 <div className="your-name-container">
                     {!showEdit && (
                         <>
@@ -153,9 +154,12 @@ function ChatBox({ chatRoomClient, messages }) {
                 </div>
             </div>
             <div className="send-message">
-                <div className="input-container">
-                    <input ref={chatInput} id="chat-message" placeholder="type here"></input>
-                </div>
+            <div className="input-button-container">
+                <input ref={chatInput} id="chat-message" placeholder="type here"></input>
+                <button className="send-button" onClick={() => sendMessageToChatRoom(chatRoomClient, chatInput)}>
+                    <img src={send} alt="send" />
+                </button>
+            </div>
             </div>
         </div>
     );

@@ -15,6 +15,9 @@ import coins from "../../assets/img/coins.png";
 import { getUserByAuthority, parseUser } from "../../integration/pop-integration";
 import { setUser } from "../../store/slices/accountSlice";
 
+import { ChatBox } from "../../components";
+import PopChat from "../../utils/PopChat";
+
 export default function Arena() {
     const gameStartsAtInterval = useRef();
     const canvasRef = useRef();
@@ -42,6 +45,36 @@ export default function Arena() {
     const [images, setImages] = useState(getEmptyObjectByKeys(BALLOON_COLORS));
     const [playerBalloonColor, setPlayerBalloonColor] = useState("");
     const [isIos, setIsIos] = useState();
+
+    const [chatRoomClient, setChatRoomClient] = useState();
+    const [popChat, setPopChat] = useState();
+    const [messages, setMessages] = useState([]);
+    const [chatHistory, setChatHistory] = useState([]);
+
+    useEffect(() => {
+        setMessages(popChat?.chatHistory);
+    }, [chatHistory]);
+
+    useEffect(() => {
+        // This could probably be idempotent too
+        if (!popChat && loggedIn) {
+            const newPopChat = new PopChat(wallet?.publicKey);
+            newPopChat.setUpEvents(setChatHistory).then(chatRoomClient => {
+                setChatRoomClient(chatRoomClient);
+                setPopChat(newPopChat);
+            });
+        }
+
+        // Handle the winning wallet being set, then clear it
+        // TODO: Revisit this
+        // if (winningWallet) {
+        //     if (wallet.publicKey === winningWallet.winnerWallet) {
+        //         dispatch(setCredits(winningWallet.newCreditBalance));
+        //     }
+        // }
+    }, [wallet?.publicKey, popRoomKey, loggedIn, wallet?.disconnecting, gameState]);
+
+
 
     useEffect(() => {
         var userAgent = navigator.userAgent || navigator.vendor || window.opera;
@@ -210,6 +243,7 @@ export default function Arena() {
     const playersGroup2 = playersAry.filter((_, index) => index % 2 === 1);
 
     return (
+        <div className="parent-container">
         <div id="arena" className="arena-container">
             <div className="arena">
                 <div id="board" className="position-relative">
@@ -348,7 +382,9 @@ export default function Arena() {
                     <canvas ref={canvasRef} width={935} height={935} className="position-absolute top-0 left-0" />
                 </div>
             </div>
-
+        </div>
+        <div>
+            <div className="total-jackpot-header">Current Betting</div>
             <div className="total-jackpot">
                 <div className="total-jackpot-title">
                     <img src={playerBalloonColor ? balloonAssets[`${playerBalloonColor}Balloon`].static : balloonAssets.blankBalloon} width={45} height={60} />
@@ -368,6 +404,9 @@ export default function Arena() {
                     <p className="players-amount">{players ? Object?.values(players).length : 0}</p>
                 </div>
             </div>
+            <div className="chatbox-header">Chat</div>
+            <ChatBox chatRoomClient={chatRoomClient} messages={messages} />
+        </div>
         </div>
     );
 }
