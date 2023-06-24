@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useContext } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import balloonAssets from "../../data/balloons";
 import joinPopRoom from "../../utils/joinPopRoom";
@@ -18,10 +18,14 @@ import { setUser } from "../../store/slices/accountSlice";
 import { ChatBox } from "../../components";
 import PopChat from "../../utils/PopChat";
 
+import { ThemeContext } from '../contexts/ThemeContext';
+
 export default function Arena() {
     const gameStartsAtInterval = useRef();
     const canvasRef = useRef();
     const dispatch = useDispatch();
+
+    const { theme } = useContext(ThemeContext);
 
     const loggedIn = useSelector(state => state.account.loggedIn);
     const wallet = useSelector(state => state.account.wallet);
@@ -384,7 +388,7 @@ export default function Arena() {
             </div>
         </div>
         <div>
-            <div className="total-jackpot-header">Current Betting</div>
+            <div className={`total-jackpot-header ${theme}`}>Current Betting</div>
             <div className="total-jackpot">
                 <div className="total-jackpot-title">
                     <img src={playerBalloonColor ? balloonAssets[`${playerBalloonColor}Balloon`].static : balloonAssets.blankBalloon} width={45} height={60} />
@@ -404,7 +408,7 @@ export default function Arena() {
                     <p className="players-amount">{players ? Object?.values(players).length : 0}</p>
                 </div>
             </div>
-            <div className="chatbox-header">Chat</div>
+            <div className={`chatbox-header ${theme}`}>Chat</div>
             <ChatBox chatRoomClient={chatRoomClient} messages={messages} />
         </div>
         </div>

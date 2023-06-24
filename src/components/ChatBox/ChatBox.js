@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState} from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { setUser } from "../../store/slices/accountSlice";
 import arrowRight from "../../assets/img/arrow-right.svg";

@@ -502,8 +502,38 @@
     align-items: center;
 }
 
-.total-jackpot-header {
-    color: var(--gray-600, #475467);
+.total-jackpot-header.light {
+    color: #475467;
+    font-size: 30px;
+    font-family: Londrina Solid;
+    line-height: 24px;
+    margin: 2rem auto 0;
+    margin-bottom: 2rem;
+    text-align: right;
+}
+
+.total-jackpot-header.dark {
+    color: #FFF;
+    font-size: 30px;
+    font-family: Londrina Solid;
+    line-height: 24px;
+    margin: 2rem auto 0;
+    margin-bottom: 2rem;
+    text-align: right;
+}
+
+.chatbox-header.light {
+    color: #475467;
+    font-size: 30px;
+    font-family: Londrina Solid;
+    line-height: 24px;
+    margin: 2rem auto 0;
+    margin-bottom: 2rem;
+    text-align: right;
+}
+
+.chatbox-header.dark {
+    color: #FFF;
     font-size: 30px;
     font-family: Londrina Solid;
     line-height: 24px;
