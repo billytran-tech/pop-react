@@ -33,19 +33,19 @@
 }
 
 .room-item .room-img.yellow {
-    background-image: url("../../assets/img/pepes/Pepe2.png");
+    background-image: url("../../assets/img/pepes/Pepe5.png");
 }
 
 .room-item .room-img.blue {
-    background-image: url("../../assets/img/pepes/Pepe2.png");
-}
-
-.room-item .room-img.red {
-    background-image: url("../../assets/img/pepes/Pepe9.png");
+    background-image: url("../../assets/img/pepes/Pepe5.png");
 }
 
 .room-item .room-img.purple {
-    background-image: url("../../assets/img/pepes/Pepe3.png");
+    background-image: url("../../assets/img/pepes/Pepe6.png");
+}
+
+.room-item .room-img.orange {
+    background-image: url("../../assets/img/pepes/Pepe7.png");
 }
 
 /* .room-item .room-img.pink {
@@ -53,15 +53,12 @@
 } */
 
 .room-item .room-img.green {
-    background-image: url("../../assets/img/pepes/Pepe5.png");
+    background-image: url("../../assets/img/pepes/Pepe8.png");
 }
 
-.room-item .room-img.orange {
-    background-image: url("../../assets/img/pepes/Pepe4.png");
-}
 
 .room-item .room-img.robot {
-    background-image: url("../../assets/img/pepes/Pepe6.png");
+    background-image: url("../../assets/img/pepes/Pepe9.png");
 }
 
 .room-item .room-img.gradient {
@@ -70,6 +67,10 @@
 
 .room-item .room-img.solana {
     background-image: url("../../assets/img/pepes/Pepe8.png");
+}
+
+.room-item .room-img.red {
+    background-image: url("../../assets/img/pepes/Pepe9.png");
 }
 
 .room-item .room-amount {

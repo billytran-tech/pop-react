@@ -159,14 +159,14 @@ export default function SignUp(props) {
 
                     <div className="d-flex flex-column gap-1 w-100">
                         <div className="d-flex align-items-center gap-4 py-2">
-                            <button type="button" className="btn w-50 connect-btn text-white text-center">
-                                <img alt="discord" src={twitterIcon} width={20} className="me-1" />
+                            <button type="button" className="connect-btn">
+                                <img alt="discord" src={twitterIcon} width={20} className="me-1 icon" />
                                 <span>Connect Twitter</span>
                             </button>
 
                             {!discordConnected && (
-                                <button type="button" className="btn gap-2 w-50 connect-btn" onClick={handleConnectDiscord}>
-                                    <img alt="discord" src={discordIcon} width={20} className="me-1" />
+                                <button type="button" className="connect-btn" onClick={handleConnectDiscord}>
+                                    <img alt="discord" src={discordIcon} width={20} className="me-1 icon" />
                                     <span>Connect Discord</span>
                                 </button>
                             )}
@@ -196,17 +196,17 @@ export default function SignUp(props) {
                 </form>
 
                 {saving && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto mt-2" disabled>
+                    <button type="button" className="btn connect-btn text-center mx-auto mt-2" disabled>
                         <CircularProgress style={{ color: "white" }} />
                     </button>
                 )}
                 {!saving && !canSave() && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto mt-2" disabled>
+                    <button type="button" className="connect-btn" disabled>
                         Register
                     </button>
                 )}
                 {!saving && canSave() && (
-                    <button type="button" className="btn connect-btn text-white text-center mx-auto mt-2" onClick={saveUserProfile}>
+                    <button type="button" className="connect-btn" onClick={saveUserProfile}>
                         Register
                     </button>
                 )}
@@ -214,10 +214,10 @@ export default function SignUp(props) {
 
             <Modal show={promptShow} backdrop="static" aria-labelledby="contained-modal-title-vcenter" centered>
                 <div className="prompt-container d-flex flex-column align-items-center">
-                    <span className="fw-bold text-white">{registered ? "Your account created." : "Your sign up failed, try again."}</span>
+                    <span className="fw-bold text-white">{registered ? "Your account has been created." : "Your sign up failed, try again."}</span>
                     <button
                         type="button"
-                        className="btn w-50 connect-btn text-white text-center"
+                        className="connect-btn"
                         onClick={() => {
                             if (registered) goToHome();
                             else setPromptShow(false);

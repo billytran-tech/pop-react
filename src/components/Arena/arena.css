@@ -18,6 +18,9 @@
 
 .right-container {
     margin-right: 1rem;
+    margin-left: 2rem;
+    width:  100%;
+    max-width: 600px;
 }
 
 .arena-pepe {
@@ -565,7 +568,7 @@
 .total-jackpot {
     box-sizing: border-box;
 
-    width: 450px;
+    width: 100%;
     height: 150px;
 
     border-radius: 19px;
@@ -587,7 +590,7 @@
     line-height: 30px;
 
     display: flex;
-    gap: 10px;
+    /* gap: 10px; */
     align-items: center;
     text-align: center;
     text-transform: uppercase;
@@ -595,9 +598,13 @@
     color: #2C2C2C;
 }
 
+.total-jackpot-title img {
+    margin-left: 10px;
+}
+
 .total-jackpot .total-jackpot-amount .sol-amount {
     display: flex;
-    gap: 10px;
+    /* gap: 10px; */
 }
 
 .total-jackpot .total-jackpot-amount .sol-amount p {
@@ -622,6 +629,7 @@
     flex-grow: 0;
 }
 
+
 .total-jackpot .sol-fee {
     width: 155px;
 
@@ -645,7 +653,7 @@
     align-items: baseline;
     padding: 0px;
     margin-top: 10px;
-    gap: 14px;
+    gap: 5px;
 
     width: 95px;
     height: 24px;
@@ -673,17 +681,17 @@
     flex-grow: 0;
 }
 
-.players .players-label-no-ios {
+/* .players .players-label-no-ios {
     width: 71px;
 
     display: flex;
     align-items: center;
-}
+} */
 
-.players .players-label-ios {
+/* .players .players-label-ios {
     width: 100%;
     margin-right: 5px;
-}
+} */
 
 .players .players-amount {
     width: 19px;
@@ -701,4 +709,34 @@
     flex: none;
     order: 1;
     flex-grow: 0;
+}
+
+/* reduce font size on smaller screens */
+@media (max-width: 1650px) {
+    .total-jackpot .total-jackpot-title {
+        font-size: 22px;
+    }
+    .total-jackpot .total-jackpot-amount .sol-amount p {
+        font-size: 18px;
+    }
+
+    .total-jackpot .sol-fee {
+        font-size: 12px;       
+    }
+
+    .players .players-label {
+        font-size: 18px;
+    }
+
+    .players .players-amount {
+        font-size: 20px;
+        align-items: left;
+    }
+
+    .right-container {
+        margin-right: 1rem;
+        margin-left: auto;
+        width:  35%;
+        max-width: 550px;
+    }
 }

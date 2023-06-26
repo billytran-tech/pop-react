@@ -265,7 +265,7 @@ function App() {
                             <span className="fw-bold text-white">You have to make an account!</span>
                             <button
                                 type="button"
-                                className="btn w-50 connect-btn text-white text-center"
+                                className="btn-ok"
                                 onClick={() => {
                                     window.location.href = "/signup";
                                 }}

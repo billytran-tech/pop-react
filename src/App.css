@@ -48,12 +48,41 @@
 }
 
 .prompt-container {
-    background: #1a3c57;
-    border: 1px solid #ffffff;
-    box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
+    border-radius: 10px;
+    border: 5px solid #FFF;
+    background: #F3665D;
+    width: 694px;
+    margin: auto;
+    color: #FFF;
+    font-size: 24px;
+    font-family: "inter";
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
     border-radius: 12px;
     padding: 42px 50px 30px;
     gap: 15px;
+}
+
+.btn-ok {
+    border-radius: 8px;
+    border: 1px solid var(--gray-300, #D0D5DD);
+    background: var(--base-white, #FFF);
+    /* Shadow/xs */
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    display: flex;
+    width: 155px;
+    height: 44px;
+    padding: 16px 28px;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    color: #2C2C2C;
+    font-size: 26px;
+    font-family: Londrina Solid;
+    line-height: 24px;
+}
+
+.btn-ok:hover {
+    opacity: 0.8;
 }
