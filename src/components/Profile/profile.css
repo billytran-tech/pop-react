@@ -167,3 +167,16 @@
         padding: 42px 50px 30px;
     }
 } */
+
+@media only screen and (max-width: 768px) {
+    .profile-container {
+        width: 90%;
+        padding: 0px;
+        font-size: 30px;
+    }
+
+    .profile-header{
+        margin-top: 10px;
+        font-size: 44px;
+    }
+}

@@ -284,7 +284,7 @@ input:focus {
 }
 
 .account-item {
-    width: 600px !important;
+    width: 600px;
     color: white;
     overflow-y: auto;
     height: 112px;
@@ -750,6 +750,105 @@ td {
     color: #dd525b;
     font-size: 7px;
 }
+
+@media only screen and (max-width: 768px) {
+    .signup-container {
+        width: 90%; /* Adjust width to be a percentage of the viewport width */
+        padding: 20px; /* Reduce padding */
+        border-radius: 8px; /* Adjust border radius */
+        transform: translateY(-50%) translateX(-50%); /* Center horizontally */
+        left: 50%; /* Center horizontally */
+    }
+
+    .navbar {
+        position: relative;
+        width: 100%;
+        margin: 5px 0px;
+        padding: 0px 5px;
+        display: block;
+    }
+
+    .account-interface-content {
+        width: 90%;
+        height: 293px;
+        padding: 0px;
+    }
+
+    .account-item-tabs {
+        padding: 0px;
+        margin: 5px 0px;
+    }
+
+    .account-item-tabs li p {
+        font-size: 26px;
+    }
+
+    .input-container {
+        justify-content: left;
+    }
+    
+    .input-container input {
+        width: 35%;
+    }
+
+    .input-container .right-button {
+        font-size: 26px;
+        width: 10%;
+    }
+    
+    /* .deposit {
+        width: 18%;
+        font-size: 13px;
+    } */
+
+    .profile {
+        /* padding: 1px 25px;
+        gap: 1px;
+        width: 30px; */
+        display: none;
+    }
+
+    .speaker {
+        /* padding: 1px 25px;
+        gap: 1px;
+        width: 30px; */
+        display: none;
+    }
+
+    .theme{
+        padding: 1px 25px;
+        gap: 1px;
+        /* position: absolute; */
+        width: 30px;
+    }
+    
+    .right-navbar {
+        top: 0px;
+        /* right: -50px; */
+    }
+
+    .left-navbar {
+        display: flex;
+        flex-direction: row;
+        gap: 0rem;
+        /* margin-top: 10px; */
+    }
+
+    .logo-center {
+        position: relative;
+        top: 10px;
+    }
+
+    .menu-toggle.dark,
+    .menu-toggle.light  {
+        padding: 10px;
+        margin-top: 0px;
+    }
+
+
+    
+}
+
 
 /* @media (min-width: 360px) {
     .logo-div {

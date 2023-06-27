@@ -204,6 +204,33 @@ ul.tab-group li {
     background-color: #dd525b;
 }
 
+@media only screen and (max-width: 768px) {
+    .leaderboard-container {
+        width: 95%;
+        height: 553px;
+        padding: 0px;
+    }
+
+    .leaderboard-header{
+        font-size: 44px;
+        /* line-height: 34px; */
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    ul.tab-group li {
+        width: 100%;
+        font-size: 22px;
+        line-height: 20px;
+    }
+
+    .leaderboard-pane {
+        padding: 0px;
+        font-size: 34px;
+        line-height: 34px;
+    }
+}
+
 /* @media (min-width: 360px) {
     .leaderboard-tab {
         width: 80px;

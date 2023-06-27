@@ -322,6 +322,13 @@
     padding: 3px;
 }
 
+@media only screen and (max-width: 768px) {
+    .chat-box {
+        height: 65vh;
+        margin-bottom: 40vh;
+    }
+}
+
 /* @media (min-width: 300px) {
     .chat-box,
     .set-handle-container {

@@ -3,6 +3,8 @@ import Modal from "react-bootstrap/Modal";
 import useBreakpoint from "../../hooks/useBreakpoint";
 import "./menulist.css";
 import { useState } from "react";
+import profileImage from "../../assets/img/profile.svg";
+import speakerImage from "../../assets/img/speaker.svg";
 
 export default function MenuList({ show, onHide, setModalShown }) {
     const navigate = useNavigate();
@@ -35,26 +37,28 @@ export default function MenuList({ show, onHide, setModalShown }) {
 
                     {breakpoint === "xs" && (
                         <>
-                            <button
+                            <div
                                 type="button"
-                                className="common-red-bg text-white"
+                                className="mobile-menu"
                                 onClick={() => {
                                     onHide();
                                     setModalShown("Profile");
                                 }}
                             >
+                                <img alt="signup" src={profileImage} width={22} className="mobile-image"/>
                                 My Profile
-                            </button>
-                            <button
+                            </div>
+                            <div
                                 type="button"
-                                className="common-red-bg text-white"
+                                className="mobile-menu"
                                 onClick={() => {
                                     onHide();
                                     setModalShown("AudioSettings");
                                 }}
                             >
+                                <img alt="speaker" src={speakerImage} width={22}className="mobile-image"/>
                                 Audio Volumes
-                            </button>
+                            </div>
                         </>
                     )}
                     <div

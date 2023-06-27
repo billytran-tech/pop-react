@@ -173,7 +173,7 @@ function Interface(props) {
                     <span className="fw-bold text-white h5">{errorMsg}</span>
                     <button
                         type="button"
-                        className="btn w-50 confirm-btn text-white text-center"
+                        className="btn-ok"
                         onClick={() => {
                             setPromptShow(false);
                         }}

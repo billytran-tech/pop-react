@@ -340,7 +340,7 @@ export default function Arena() {
                         </div>
                     )}
 
-{/* <div className={`m-auto ${winningPlayer && gameState !== "betting" ? "" : "d-none"}`}> */}
+                    {/* <div className={`m-auto ${winningPlayer && gameState !== "betting" ? "" : "d-none"}`}> */}
 
                     <div className={`m-auto ${winningPlayer && gameState !== "betting" ? "" : "d-none"}`}>
                         <div className="success-screen" style={{ display: "flex", flexDirection: "row" }}>

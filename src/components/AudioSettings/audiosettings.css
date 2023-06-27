@@ -75,3 +75,14 @@
         padding: 42px 50px 30px;
     }
 } */
+
+@media only screen and (max-width: 768px) {
+    .modal-body {
+        width: 90%;
+        height: 90%;
+    }
+
+    .volume-header{
+        font-size: 44px;
+    }
+}

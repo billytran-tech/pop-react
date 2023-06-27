@@ -9,8 +9,6 @@
     /* position: absolute; */
     width: 218px;
     height: 44px;
-    left: 1196px;
-    top: 60px;
 
     background: #533ACC;
     border-radius: 10px;
@@ -20,5 +18,15 @@
     .wallet-adapter-button {
         font-size: 16px;
         padding: 0 24px;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .wallet-adapter-button {
+        padding: 0px 5px;
+        gap: 0px;
+        font-size: smaller;
+        width: 100%;
+        height: 44px;
     }
 }

@@ -740,3 +740,30 @@
         max-width: 550px;
     }
 }
+
+@media only screen and (max-width: 768px) {
+    .parent-container {
+        flex-direction: column;
+    }
+
+    .right-container {
+        margin: auto;
+        width:  95%;
+        max-width: 95%;
+    }
+
+    .total-jackpot-header.light,
+    .total-jackpot-header.dark {
+        line-height: 24px;
+        margin: 0rem auto 0;
+        margin-bottom: 1rem;
+        text-align: right;
+    }
+    
+    .chatbox-header.dark,
+    .chatbox-header.light {
+        margin-bottom: 1rem;
+    }
+
+
+}
