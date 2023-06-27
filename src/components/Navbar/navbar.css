@@ -636,6 +636,10 @@ td {
     transform: translateX(-50%);
 }
 
+.popLogoCenter {
+    width: 251px;
+}
+
 .wallet-adapter-button-trigger {
     box-sizing: border-box;
 
@@ -836,7 +840,11 @@ td {
 
     .logo-center {
         position: relative;
-        top: 10px;
+        top: 20px;
+    }
+
+    .popLogoCenter {
+        width: 150px;
     }
 
     .menu-toggle.dark,

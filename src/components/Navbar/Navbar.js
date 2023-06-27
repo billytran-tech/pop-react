@@ -251,7 +251,7 @@ export default function Navbar() {
                 </div>
 
                 <div className="logo-center">
-                    <img alt="logo" src={popLogo} width={251} />
+                    <img alt="logo" src={popLogo} className="popLogoCenter"/>
                 </div>
 
                 {/* <div className="credit-container">

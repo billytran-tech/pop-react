@@ -396,7 +396,7 @@ export default function Arena() {
             <div className={`total-jackpot-header ${theme}`}>Current Betting</div>
             <div className="total-jackpot">
                 <div className="total-jackpot-title">
-                    <img src={playerBalloonColor ? balloonAssets[`${playerBalloonColor}Balloon`].static : balloonAssets.blankBalloon} width={45} height={60} />
+                    <img src={playerBalloonColor ? balloonAssets[`${playerBalloonColor}Balloon`].static : balloonAssets.blankBalloon} className="playersBalloon"/>
                     <span>Total Jackpot</span>
                 </div>
 
