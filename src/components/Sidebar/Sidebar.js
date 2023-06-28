@@ -26,6 +26,20 @@ export default function Sidebar() {
         navigate(`/room/${key}`);
     };
 
+    // useEffect(() => {
+    //     if (rooms) {
+    //         const roomsTemp = {};
+    //         Object.keys(rooms)
+    //             .sort(function(a, b) {
+    //                 return rooms[a].amount - rooms[b].amount;
+    //             })
+    //             .forEach(function(key) {
+    //                 roomsTemp[key] = rooms[key];
+    //             });
+    //         setSortedRooms(roomsTemp)
+    //     }
+    // }, [rooms])
+
     useEffect(() => {
         if (rooms) {
             const roomsTemp = {};
@@ -33,6 +47,7 @@ export default function Sidebar() {
                 .sort(function(a, b) {
                     return rooms[a].amount - rooms[b].amount;
                 })
+                .slice(0, -3)  // Exclude the last 3 rooms these have to be removed via admin pannel once snowy comes back
                 .forEach(function(key) {
                     roomsTemp[key] = rooms[key];
                 });
