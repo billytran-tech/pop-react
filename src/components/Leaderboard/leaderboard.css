@@ -222,6 +222,10 @@ ul.tab-group li {
         margin-bottom: 20px;
     }
 
+    .tab-group-time {
+        max-width: 80%;
+    }
+
     ul.tab-group li {
         width: 100%;
         font-size: 22px;
