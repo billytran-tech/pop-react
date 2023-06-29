@@ -91,7 +91,7 @@
 
 .tab-group-time {
     display: flex;   
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;    
     list-style: none;        
     padding: 0;
@@ -101,12 +101,16 @@
     font-weight: 400;
     font-size: 26px;
     line-height: 24px;
-    color: #FFFFFF;        
+    color: #FFFFFF;
+    white-space: nowrap;
+    max-width: 60%;
+    margin: 0 auto;
 }
 
 .period-tab {
-    cursor: pointer;    
-    margin: 0 10px;          
+    cursor: pointer;
+    flex-grow: 1;
+    text-align: center;
 }
 
 .period-tab.active {

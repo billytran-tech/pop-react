@@ -50,13 +50,18 @@ export default function Leaderboard(props) {
         if (!players.length) return;
         const tableDataTemp = [];
         const now = new Date();
+    
+        const dayOfWeek = now.getDay(); // 0 (for Sunday) through 6 (for Saturday)
+        const startOfWeek = new Date(now - (dayOfWeek - 1) * 24 * 60 * 60 * 1000); // Monday
+        const endOfWeek = new Date(now + (7 - dayOfWeek) * 24 * 60 * 60 * 1000); // Sunday
+    
         players.map((p) => {
             let amount = p.games.reduce((sum, currentItem) => {
                 let amount = 0;
                 if (
                     (period == 'all') ||
                     (period == '24h' && now.getTime() - currentItem.createdAt.getTime() < 86400000) ||
-                    (period == '7d' && now.getTime() - currentItem.createdAt.getTime() < 604800000)
+                    (period == 'week mo-su' && currentItem.createdAt.getTime() >= startOfWeek.getTime() && currentItem.createdAt.getTime() <= endOfWeek.getTime())
                 ) {
                     if (board == 0) amount = currentItem.solWon;
                     else if (board == 1) amount = currentItem.balloonsPurchased;
@@ -78,6 +83,7 @@ export default function Leaderboard(props) {
         })
         setTableData(tableDataTemp.slice(page * DEFAULT_USER_COUNT_PER_PAGE, (page + 1) * DEFAULT_USER_COUNT_PER_PAGE));
     }, [players, page, board, period]);
+    
     
 
     const selectPage = (event, value) => {
@@ -107,7 +113,7 @@ export default function Leaderboard(props) {
                 </ul>
 
                 <ul className="tab-group-time">
-                    {["24h", "7d", "all"].map(item => {
+                    {["24h", "week mo-su", "all"].map(item => {
                         return (
                             <li key={`period-${item}`} className={`period-tab ${period === item ? "active" : ""}`} onClick={() => setPeriod(item)}>
                                 {item}
