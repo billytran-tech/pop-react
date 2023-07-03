@@ -62,19 +62,19 @@ export default function Leaderboard(props) {
                 let amount = 0;
                 const createdAt = moment(currentItem.createdAt);
                 if (
-                    (period == 'all') ||
-                    (period == '24h' && now.diff(createdAt, 'milliseconds') < 86400000) || // Using local time for 24h stats
-                    (period == 'week mo-su' && createdAt.clone().tz('America/Chicago').isBetween(startOfWeek, endOfWeek)) // Using Central Time for weekly stats
+                    (period === 'all') ||
+                    (period === '24h' && now.diff(createdAt, 'milliseconds') < 86400000) || // Using local time for 24h stats
+                    (period === 'week mo-su' && createdAt.clone().tz('America/Chicago').isBetween(startOfWeek, endOfWeek)) // Using Central Time for weekly stats
                 ) {
-                    if (board == 0) amount = currentItem.solWon;
-                    else if (board == 1) amount = currentItem.balloonsPurchased;
-                    else if (board == 2) amount = currentItem.gameWon;
-                    else if (board == 3) amount = currentItem.solWagered;
+                    if (board === 0) amount = currentItem.solWon;
+                    else if (board === 1) amount = currentItem.balloonsPurchased;
+                    else if (board === 2) amount = currentItem.gameWon;
+                    else if (board === 3) amount = currentItem.solWagered;
                 }
                 return sum + amount;
             }, 0);
     
-            const displayAmount = (board == 0 || board == 3) ? parseFloat(amount).toFixed(2) + " SOL " : amount;
+            const displayAmount = (board === 0 || board === 3) ? parseFloat(amount).toFixed(2) + " SOL " : amount;
     
             tableDataTemp.push({name: p.name, amount: amount, displayAmount: displayAmount, wallet: p.wallet});
         });
