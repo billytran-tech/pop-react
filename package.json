@@ -31,6 +31,8 @@
     "lodash": "^4.17.21",
     "loglevel": "^1.8.1",
     "mocha": "^10.2.0",
+    "moment": "^2.29.4",
+    "moment-timezone": "^0.5.43",
     "phaser": "^3.55.2",
     "react": "^18.2.0",
     "react-bootstrap": "^2.7.0",
