@@ -342,7 +342,7 @@ export default function Arena() {
 
                     {/* <div className={`m-auto ${winningPlayer && gameState !== "betting" ? "" : "d-none"}`}> */}
 
-                    <div className={`m-auto ${winningPlayer && gameState !== "betting" ? "" : "d-none"}`}>
+                    <div className={`m-auto ${winningName && winningPlayer && gameState !== "betting" ? "" : "d-none"}`}>
                         <div className="success-screen" style={{ display: "flex", flexDirection: "row" }}>
                             <img className="winner-img" src={winnerImg} alt="winner" />
                             <div style={{ display: "flex", flexDirection: "column", alignItems: "center"}}>
