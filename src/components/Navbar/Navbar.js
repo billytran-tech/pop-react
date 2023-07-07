@@ -17,7 +17,7 @@ import "./navbar.css";
 import fundService from "../../services/fund.service";
 import { deposit, getUserByAuthority, getUserPaymentHistory, parseUser, signAndSendTransaction, withdraw } from "../../integration/pop-integration";
 import * as anchor from "@coral-xyz/anchor";
-import { ThemeContext } from '../contexts/ThemeContext';
+import { ThemeContext } from "../contexts/ThemeContext";
 
 export default function Navbar() {
     const navigate = useNavigate();
@@ -45,8 +45,6 @@ export default function Navbar() {
     const { theme, toggleTheme } = useContext(ThemeContext);
 
     const accountRef = useRef();
-
-
 
     const getWalletBalance = () => {
         if (!loggedIn) return;
@@ -104,22 +102,24 @@ export default function Navbar() {
                 .addFund(base64)
                 .then(async res => {
                     // console.log(res);
-                    setDepositConfirmed(true);
                     setTimeout(async () => {
                         const updatedUser = await getUserByAuthority(wallet.publicKey, program);
                         dispatch(setUser(parseUser(updatedUser)));
-                        setLoading(false);
                     }, 2000);
                 })
                 .catch(e => {
                     console.log(e);
-                    setLoading(false);
                     setDepositErr("Deposit error.");
                 });
 
             setTimeout(() => {
+                setLoading(false);
+                setDepositConfirmed(true);
+            }, 20000);
+
+            setTimeout(() => {
                 setDepositConfirmed(false);
-            }, 10000);
+            }, 23000);
         } else {
             setDepositErr(depositRes.msg);
             setLoading(false);
@@ -234,14 +234,14 @@ export default function Navbar() {
 
             <header className="navbar">
                 <div className="left-navbar">
-                        <img
-                            src={hamburger}
-                            alt="arrow"
-                            className={`menu-toggle ${theme}`}
-                            onClick={() => {
-                                setModalShown("MenuList");
-                            }}
-                        />
+                    <img
+                        src={hamburger}
+                        alt="arrow"
+                        className={`menu-toggle ${theme}`}
+                        onClick={() => {
+                            setModalShown("MenuList");
+                        }}
+                    />
                     {/* <div
                         className="logo-div"
                         onClick={() => {
@@ -251,7 +251,7 @@ export default function Navbar() {
                 </div>
 
                 <div className="logo-center">
-                    <img alt="logo" src={popLogo} className="popLogoCenter"/>
+                    <img alt="logo" src={popLogo} className="popLogoCenter" />
                 </div>
 
                 {/* <div className="credit-container">
@@ -277,12 +277,11 @@ export default function Navbar() {
                     </div>
                 </div> */}
 
-                
-
                 <div className="right-navbar">
-                    
-                    <button className={`theme ${theme}`} onClick={toggleTheme}>{'⬤'}</button>
-                    
+                    <button className={`theme ${theme}`} onClick={toggleTheme}>
+                        {"⬤"}
+                    </button>
+
                     <button className="speaker" onClick={() => setModalShown("AudioSettings")}>
                         <img alt="speaker" src={speakerImage} width={28} />
                     </button>
@@ -291,132 +290,136 @@ export default function Navbar() {
                         <img alt="signup" src={profileImage} width={28} />
                     </button>
 
-                    <button className="deposit" onClick={() => {
+                    <button
+                        className="deposit"
+                        onClick={() => {
                             if (!accountOpen) {
                                 getWalletBalance();
                             }
                             setAccountOpen(!accountOpen);
-                        }}>
+                        }}
+                    >
                         <div className="balance-container">
                             <span className="balance">{(user.balance / LAMPORTS_PER_SOL).toFixed(2)}</span>
-                            <img src={coins} alt="icon" style={{width: '29px', height: '29px'}}/>
+                            <img src={coins} alt="icon" style={{ width: "29px", height: "29px" }} />
                         </div>
                     </button>
-                    
+
                     <Wallet />
-                    
-                    
                 </div>
             </header>
 
             <div className={`account-interface ${accountOpen ? "active" : "inactive"}`}>
                 <div className="overlay"></div>
                 <div className="account-interface-content" ref={accountRef}>
-                <button className="close-button-wallet" onClick={() => {setAccountOpen(!accountOpen)}}>
-                    <div className="inside-close-button-wallet">
-                        X
-                    </div>
-                </button>
-                <div className="account-content">
-                    <h2 className="wallet-header">WALLET</h2>
-                    <ul className="account-item-tabs">
-                        <li
-                            className={accountItem === 1 ? `tab-active one` : `tab one`}
-                            onClick={() => {
-                                setAccountItem(1);
-                            }}
-                        >
-                            <p>Deposit</p>
-                        </li>
-                        <li
-                            className={accountItem === 2 ? `tab-active two` : `tab two`}
-                            onClick={() => {
-                                setAccountItem(2);
-                            }}
-                        >
-                            <p>Withdraw</p>
-                        </li>
-                        <li
-                            className={accountItem === 3 ? `tab-active three` : `tab three`}
-                            onClick={() => {
-                                setAccountItem(3);
-                            }}
-                        >
-                            <p>History</p>
-                        </li>
-                    </ul>
+                    <button
+                        className="close-button-wallet"
+                        onClick={() => {
+                            setAccountOpen(!accountOpen);
+                        }}
+                    >
+                        <div className="inside-close-button-wallet">X</div>
+                    </button>
+                    <div className="account-content">
+                        <h2 className="wallet-header">WALLET</h2>
+                        <ul className="account-item-tabs">
+                            <li
+                                className={accountItem === 1 ? `tab-active one` : `tab one`}
+                                onClick={() => {
+                                    setAccountItem(1);
+                                }}
+                            >
+                                <p>Deposit</p>
+                            </li>
+                            <li
+                                className={accountItem === 2 ? `tab-active two` : `tab two`}
+                                onClick={() => {
+                                    setAccountItem(2);
+                                }}
+                            >
+                                <p>Withdraw</p>
+                            </li>
+                            <li
+                                className={accountItem === 3 ? `tab-active three` : `tab three`}
+                                onClick={() => {
+                                    setAccountItem(3);
+                                }}
+                            >
+                                <p>History</p>
+                            </li>
+                        </ul>
 
-                    <div className="account-item">
-                        {accountItem === 1 ? (
-                            <div className="deposit-item">
-                                <div className="current-balance">
-                                    <p>Sol Balance:</p>
-                                    <div>
-                                        <p>{Math.floor(1000 * (walletSolBalance / LAMPORTS_PER_SOL)) / 1000}</p>
+                        <div className="account-item">
+                            {accountItem === 1 ? (
+                                <div className="deposit-item">
+                                    <div className="current-balance">
+                                        <p>Sol Balance:</p>
+                                        <div>
+                                            <p>{Math.floor(1000 * (walletSolBalance / LAMPORTS_PER_SOL)) / 1000}</p>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="input-container">
-                                    <input type="text" pattern="[0-9.]*" onChange={setPendingDeposit} value={depositAmount} />
-                                    <button className="right-button text-uppercase" onClick={setMax}>
-                                        MAX
-                                    </button>
-                                    <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={handleDeposit} />
-                                </div>
-                                {depositErr && <div className="d-flex m-auto msg-error">{depositErr}</div>}
-                            </div>
-                        ) : accountItem === 2 ? (
-                            <div className="withdraw-item">
-                                <div className="current-balance">
-                                    <p>Credits:</p>
-                                    <div>
-                                        <p>{user.balance / LAMPORTS_PER_SOL} </p>
+                                    <div className="input-container">
+                                        <input type="text" pattern="[0-9.]*" onChange={setPendingDeposit} value={depositAmount} />
+                                        <button className="right-button text-uppercase" onClick={setMax}>
+                                            MAX
+                                        </button>
+                                        <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={handleDeposit} />
                                     </div>
+                                    {depositErr && <div className="d-flex m-auto msg-error">{depositErr}</div>}
                                 </div>
-                                <div className="input-container">
-                                    <input type="text" pattern="[0-9.]*" onChange={setPendingWithdraw} value={withdrawAmount} />
-                                    <button className="right-button text-uppercase" onClick={setMax}>
-                                        MAX
-                                    </button>
-                                    <ProgressButton caption="withdraw" loading={loading} confirmed={withdrawConfirmed} handleClick={handleWithdraw} />
+                            ) : accountItem === 2 ? (
+                                <div className="withdraw-item">
+                                    <div className="current-balance">
+                                        <p>Credits:</p>
+                                        <div>
+                                            <p>{user.balance / LAMPORTS_PER_SOL} </p>
+                                        </div>
+                                    </div>
+                                    <div className="input-container">
+                                        <input type="text" pattern="[0-9.]*" onChange={setPendingWithdraw} value={withdrawAmount} />
+                                        <button className="right-button text-uppercase" onClick={setMax}>
+                                            MAX
+                                        </button>
+                                        <ProgressButton caption="withdraw" loading={loading} confirmed={withdrawConfirmed} handleClick={handleWithdraw} />
+                                    </div>
+                                    {withdrawErr && <div className="d-flex m-auto msg-error">{withdrawErr}</div>}
                                 </div>
-                                {withdrawErr && <div className="d-flex m-auto msg-error">{withdrawErr}</div>}
-                            </div>
-                        ) : (
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Type</th>
-                                        <th>Amount</th>
-                                        <th>Time</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {(!history || history.length === 0) && (
+                            ) : (
+                                <table>
+                                    <thead>
                                         <tr>
-                                            <td colSpan={3}>No history exist</td>
+                                            <th>Type</th>
+                                            <th>Amount</th>
+                                            <th>Time</th>
                                         </tr>
-                                    )}
-                                    {history &&
-                                        history.length > 0 &&
-                                        history.map((h, i) => {
-                                            return (
-                                                <tr key={`history-${i}`}>
-                                                    <td>{capitalize(h.type)}</td>
-                                                    <td>
-                                                        <>
-                                                            {(h.amount / LAMPORTS_PER_SOL).toFixed(2)}
-                                                            <img src={coins} alt="icon" style={{width: '29px', height: '29px'}}/>
-                                                        </>
-                                                    </td>
-                                                    <td>{getFormattedDate(Date.parse(h.createdAt))}</td>
-                                                </tr>
-                                            );
-                                        })}
-                                </tbody>
-                            </table>
-                        )}
+                                    </thead>
+                                    <tbody>
+                                        {(!history || history.length === 0) && (
+                                            <tr>
+                                                <td colSpan={3}>No history exist</td>
+                                            </tr>
+                                        )}
+                                        {history &&
+                                            history.length > 0 &&
+                                            history.map((h, i) => {
+                                                return (
+                                                    <tr key={`history-${i}`}>
+                                                        <td>{capitalize(h.type)}</td>
+                                                        <td>
+                                                            <>
+                                                                {(h.amount / LAMPORTS_PER_SOL).toFixed(2)}
+                                                                <img src={coins} alt="icon" style={{ width: "29px", height: "29px" }} />
+                                                            </>
+                                                        </td>
+                                                        <td>{getFormattedDate(Date.parse(h.createdAt))}</td>
+                                                    </tr>
+                                                );
+                                            })}
+                                    </tbody>
+                                </table>
+                            )}
+                        </div>
                     </div>
-                </div>
                 </div>
             </div>
         </>
