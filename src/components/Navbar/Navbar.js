@@ -126,6 +126,59 @@ export default function Navbar() {
         }
     };
 
+    const handlePromoDeposit = async () => {
+        if (!depositAmount || Number(depositAmount) < 0) return;
+        if (!program || user.authority === "") return;
+        const depositAudioPromise = depositAudio.play();
+        if (depositAudioPromise) {
+            depositAudioPromise.catch(e => {}).then(() => {});
+        }
+
+        setLoading(true);
+        setDepositErr("");
+        setDepositConfirmed(false);
+
+        const promoDepositRes = await deposit(user.name, new anchor.BN(depositAmount * anchor.web3.LAMPORTS_PER_SOL), wallet.publicKey, providerWallet, program);
+        if (depositRes.data && depositRes.success) {
+            const tx = depositRes.data;
+            tx.feePayer = wallet.publicKey;
+            tx.recentBlockhash = (await program.provider.connection.getLatestBlockhash()).blockhash;
+            const txData = await wallet.signTransaction(tx);
+
+            const serializedTx = txData.serialize({
+                requireAllSignatures: false,
+            });
+            const base64 = serializedTx.toString("base64");
+            fundService
+                .addFund(base64)
+                .then(async res => {
+                    // console.log(res);
+                    setTimeout(async () => {
+                        const updatedUser = await getUserByAuthority(wallet.publicKey, program);
+                        dispatch(setUser(parseUser(updatedUser)));
+                    }, 2000);
+                })
+                .catch(e => {
+                    console.log(e);
+                    setDepositErr("Deposit error.");
+                });
+
+            setTimeout(() => {
+                setLoading(false);
+                setDepositConfirmed(true);
+            }, 20000);
+
+            setTimeout(() => {
+                setDepositConfirmed(false);
+            }, 23000);
+        } else {
+            setDepositErr(depositRes.msg);
+            setLoading(false);
+        }
+    };
+
+
+
     const handleWithdraw = async () => {
         if (!withdrawAmount || Number(withdrawAmount) < 0) return;
         if (Number(withdrawAmount) < MIN_WITHDRAWAL_AMOUNT) {

@@ -4,6 +4,8 @@ window.Buffer = buffer.Buffer;
 import * as anchor from "@coral-xyz/anchor";
 import { bs58 } from "@coral-xyz/anchor/dist/cjs/utils/bytes";
 import idl from "./pop.json";
+import { findTokenAddress } from "../utils/solana.js";
+import { TOKEN_PROGRAM_ID } from "@solana/spl-token";
 
 /// constants for seeds
 export const POP_TAG = Buffer.from("POP_TAG");
@@ -23,6 +25,7 @@ export const TWITTER_URL_LEN = 300;
 /// constants for addresses
 export const BACKEND_PROVIDER_WALLET = "FFbRMZZgtBivfErsZmDdwYwaXVD8Sc5nJXkMicAG16xr";
 export const ADMINS = ["FFbRMZZgtBivfErsZmDdwYwaXVD8Sc5nJXkMicAG16xr"];
+export const POP_TOKEN_ADDRESS = new PublicKey("HeQ6m4Ew5RzroTE9M96uSnbS2an22WyiyPQNkYiEzR7f");
 
 /// constants for platform configrations
 export const PERCENT_DENOMINATOR = 1000; // 76 -> 7.6%
@@ -356,6 +359,45 @@ export const deposit = async (name, amount, authority, cosigner, program) => {
                 user,
                 treasury,
                 cosigner,
+                ...defaults,
+            })
+            .instruction();
+        tx.add(ix);
+        result = { success: true, data: tx, msg: "" };
+    } catch (e) {
+        result = { success: false, data: null, msg: e.message };
+    } finally {
+        return result;
+    }
+};
+
+export const promoDeposit = async (name, amount, authority, cosigner, program) => {
+    if (name.length > PLAYER_NAME_LEN) return { success: false, data: null, msg: "Invalid Parameter." };
+    let result = { success: false, data: null, msg: "" };
+    try {
+        const config = pda([POP_TAG], program.programId);
+        const treasury = pda([POP_TREASURY_TAG, config.toBuffer()], program.programId);
+        const ata_pop_user = await findTokenAddress(wallet.publicKey, POP_TOKEN_ADDRESS);
+        const ata_pop_treasury = await findTokenAddress(treasury, POP_TOKEN_ADDRESS);
+        const pop_token_mint = POP_TOKEN_ADDRESS;
+        const token_program = TOKEN_PROGRAM_ID;
+        const user = pda([POP_USER_TAG, authority.toBuffer()], program.programId);
+        const tx = new anchor.web3.Transaction();
+        const ix = await program.methods
+            .deposit({
+                name,
+                amount,
+            })
+            .accounts({
+                authority,
+                config,
+                user,
+                treasury,
+                cosigner,
+                ata_pop_user,
+                ata_pop_treasury,
+                pop_token_mint,
+                token_program,
                 ...defaults,
             })
             .instruction();
