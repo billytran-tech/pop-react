@@ -384,7 +384,7 @@ export const promoDeposit = async (name, amount, authority, cosigner, program) =
         const user = pda([POP_USER_TAG, authority.toBuffer()], program.programId);
         const tx = new anchor.web3.Transaction();
         const ix = await program.methods
-            .deposit({
+            .promoDeposit({
                 name,
                 amount,
             })
