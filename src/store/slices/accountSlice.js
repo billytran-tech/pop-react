@@ -61,7 +61,7 @@ export const accountSlice = createSlice({
         },
         setProgram: (state, action) => {
             state.program = action.payload;
-        }
+        },
     },
 });
 

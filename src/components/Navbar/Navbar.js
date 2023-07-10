@@ -15,7 +15,7 @@ import popLogo from "../../assets/img/pop_logo.png";
 import coins from "../../assets/img/coins.png";
 import "./navbar.css";
 import fundService from "../../services/fund.service";
-import { deposit, getUserByAuthority, getUserPaymentHistory, parseUser, signAndSendTransaction, withdraw } from "../../integration/pop-integration";
+import { deposit, promoDeposit, getUserByAuthority, getUserPaymentHistory, parseUser, signAndSendTransaction, withdraw } from "../../integration/pop-integration";
 import * as anchor from "@coral-xyz/anchor";
 import { ThemeContext } from "../contexts/ThemeContext";
 
@@ -138,9 +138,10 @@ export default function Navbar() {
         setDepositErr("");
         setDepositConfirmed(false);
 
-        const promoDepositRes = await deposit(user.name, new anchor.BN(depositAmount * anchor.web3.LAMPORTS_PER_SOL), wallet.publicKey, providerWallet, program);
-        if (depositRes.data && depositRes.success) {
-            const tx = depositRes.data;
+        const promoDepositRes = await promoDeposit(user.name, new anchor.BN(depositAmount * anchor.web3.LAMPORTS_PER_SOL), wallet.publicKey, providerWallet, program);
+        if (promoDepositRes.data && promoDepositRes.success) {
+            console.log("success");
+            const tx = promoDepositRes.data;
             tx.feePayer = wallet.publicKey;
             tx.recentBlockhash = (await program.provider.connection.getLatestBlockhash()).blockhash;
             const txData = await wallet.signTransaction(tx);
@@ -172,12 +173,10 @@ export default function Navbar() {
                 setDepositConfirmed(false);
             }, 23000);
         } else {
-            setDepositErr(depositRes.msg);
+            setDepositErr(promoDepositRes.msg);
             setLoading(false);
         }
     };
-
-
 
     const handleWithdraw = async () => {
         if (!withdrawAmount || Number(withdrawAmount) < 0) return;
@@ -416,7 +415,7 @@ export default function Navbar() {
                                         <button className="right-button text-uppercase" onClick={setMax}>
                                             MAX
                                         </button>
-                                        <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={handleDeposit} />
+                                        <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={handlePromoDeposit} />
                                     </div>
                                     {depositErr && <div className="d-flex m-auto msg-error">{depositErr}</div>}
                                 </div>

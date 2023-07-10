@@ -4,8 +4,9 @@ window.Buffer = buffer.Buffer;
 import * as anchor from "@coral-xyz/anchor";
 import { bs58 } from "@coral-xyz/anchor/dist/cjs/utils/bytes";
 import idl from "./pop.json";
-import { findTokenAddress } from "../utils/solana.js";
+import { findTokenAddress } from "../utils/Solana";
 import { TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { PublicKey } from "@solana/web3.js";
 
 /// constants for seeds
 export const POP_TAG = Buffer.from("POP_TAG");
@@ -377,10 +378,11 @@ export const promoDeposit = async (name, amount, authority, cosigner, program) =
     try {
         const config = pda([POP_TAG], program.programId);
         const treasury = pda([POP_TREASURY_TAG, config.toBuffer()], program.programId);
-        const ata_pop_user = await findTokenAddress(wallet.publicKey, POP_TOKEN_ADDRESS);
-        const ata_pop_treasury = await findTokenAddress(treasury, POP_TOKEN_ADDRESS);
-        const pop_token_mint = POP_TOKEN_ADDRESS;
-        const token_program = TOKEN_PROGRAM_ID;
+        console.log(treasury.toBase58());
+        const ataPopUser = await findTokenAddress(authority, POP_TOKEN_ADDRESS);
+        const ataPopTreasury = await findTokenAddress(treasury, POP_TOKEN_ADDRESS);
+        const popTokenMint = POP_TOKEN_ADDRESS;
+        const tokenProgram = TOKEN_PROGRAM_ID;
         const user = pda([POP_USER_TAG, authority.toBuffer()], program.programId);
         const tx = new anchor.web3.Transaction();
         const ix = await program.methods
@@ -394,10 +396,10 @@ export const promoDeposit = async (name, amount, authority, cosigner, program) =
                 user,
                 treasury,
                 cosigner,
-                ata_pop_user,
-                ata_pop_treasury,
-                pop_token_mint,
-                token_program,
+                ataPopUser,
+                ataPopTreasury,
+                popTokenMint,
+                tokenProgram,
                 ...defaults,
             })
             .instruction();
@@ -405,6 +407,7 @@ export const promoDeposit = async (name, amount, authority, cosigner, program) =
         result = { success: true, data: tx, msg: "" };
     } catch (e) {
         result = { success: false, data: null, msg: e.message };
+        console.log(e.message);
     } finally {
         return result;
     }

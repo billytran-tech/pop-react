@@ -21,6 +21,20 @@ export default function Home() {
         dispatch(setPopRoomKey(""));
     }, []);
 
+    useEffect(() => {
+        if (rooms) {
+            const roomsTemp = {};
+            Object.keys(rooms)
+                .sort(function (a, b) {
+                    return rooms[a].amount - rooms[b].amount;
+                })
+                .forEach(function (key) {
+                    roomsTemp[key] = rooms[key];
+                });
+            setSortedRooms(roomsTemp);
+        }
+    }, [rooms]);
+
     // useEffect(() => {
     //     if (rooms) {
     //         const roomsTemp = {};
@@ -28,27 +42,13 @@ export default function Home() {
     //             .sort(function(a, b) {
     //                 return rooms[a].amount - rooms[b].amount;
     //             })
+    //             .slice(0, -3)  // Exclude the last 3 rooms these have to be removed via admin pannel once snowy comes back
     //             .forEach(function(key) {
     //                 roomsTemp[key] = rooms[key];
     //             });
     //         setSortedRooms(roomsTemp)
     //     }
     // }, [rooms])
-
-    useEffect(() => {
-        if (rooms) {
-            const roomsTemp = {};
-            Object.keys(rooms)
-                .sort(function(a, b) {
-                    return rooms[a].amount - rooms[b].amount;
-                })
-                .slice(0, -3)  // Exclude the last 3 rooms these have to be removed via admin pannel once snowy comes back
-                .forEach(function(key) {
-                    roomsTemp[key] = rooms[key];
-                });
-            setSortedRooms(roomsTemp)
-        }
-    }, [rooms])
 
     useEffect(() => {
         if (!board) {
@@ -70,20 +70,23 @@ export default function Home() {
     return (
         <MainLayout>
             <div className="room-items" id="panel">
-                {
-                sortedRooms ? Object.keys(sortedRooms).map(key => {
-                    return (
-                        <RoomItem
-                            key={key}
-                            color={sortedRooms[key].color}
-                            amount={sortedRooms[key].amount}
-                            players={sortedRooms[key].players}
-                            clickFunc={() => {
-                                handleSelectRoom(key);
-                            }}
-                        />
-                    );
-                }): <></>}
+                {sortedRooms ? (
+                    Object.keys(sortedRooms).map(key => {
+                        return (
+                            <RoomItem
+                                key={key}
+                                color={sortedRooms[key].color}
+                                amount={sortedRooms[key].amount}
+                                players={sortedRooms[key].players}
+                                clickFunc={() => {
+                                    handleSelectRoom(key);
+                                }}
+                            />
+                        );
+                    })
+                ) : (
+                    <></>
+                )}
 
                 <div className="ballista-items">
                     <Ballista id={"ballista-top-left"} rotate={135} className={"position-absolute top-0 start-0"} />

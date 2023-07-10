@@ -21,7 +21,6 @@ import { gamblingAudio } from "./data/audios";
 import * as anchor from "@coral-xyz/anchor";
 import { getUserByAuthority, parseUser, initPopProgram, getConfig, parseConfig } from "./integration/pop-integration";
 
-
 window.Buffer = buffer.Buffer;
 
 const bestWidth = 1024;
@@ -126,13 +125,14 @@ function App() {
                         const popProgram = initPopProgram(connection, wallet, programId);
                         dispatch(setProgram(popProgram));
                         getConfig(popProgram).then(configRes => {
-                            // console.log(parseConfig(configRes));
+                            console.log(parseConfig(configRes));
                             if (configRes) {
                                 configRes.rooms = configRes.rooms.sort((a, b) => {
                                     if (a.balloonPrice > b.balloonPrice) return 1;
                                     else if (a.balloonPrice < b.balloonPrice) return -1;
                                     else return 0;
-                                })
+                                });
+                                console.log(parseConfig(configRes));
                                 dispatch(setConfig(parseConfig(configRes)));
                                 getUserByAuthority(wallet.publicKey, popProgram).then(userRes => {
                                     if (userRes) {
@@ -215,11 +215,13 @@ function App() {
 
     useEffect(() => {
         if (!loggedIn || !program || config.authority === "") return;
+        console.log(config.rooms);
         const accessToken = localStorage.getItem("pop-access-token");
         config.rooms.forEach(curRoom => {
             gameClient
                 .joinOrCreate(curRoom.roomName, { accessToken, role: "visitor" })
                 .then(room => {
+                    console.log(room);
                     const currentRoom = { color: curRoom.color, amount: curRoom.balloonPrice, players: 0 };
                     currentRoom.players = room.state.players.$items.size;
 
@@ -235,7 +237,9 @@ function App() {
                         dispatch(updateRoom({ key: curRoom.roomName, value: thisRoom }));
                     };
                 })
-                .catch(err => {});
+                .catch(err => {
+                    console.log(err);
+                });
         });
     }, [loggedIn, config]);
 
