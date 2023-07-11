@@ -29,7 +29,7 @@ export default function Navbar() {
     const user = useSelector(state => state.account.user);
     const loggedIn = useSelector(state => state.account.loggedIn);
     const providerWallet = new anchor.web3.PublicKey(process.env.REACT_APP_POP_PROVIDER);
-
+    const [popBalance, setPopBalance] = useState(0);
     const [modalShown, setModalShown] = useState("");
     const [accountOpen, setAccountOpen] = useState(false);
     const [accountItem, setAccountItem] = useState(1);
