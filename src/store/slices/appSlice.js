@@ -35,13 +35,11 @@ export const appSlice = createSlice({
             state.soundVolume = action.payload;
         },
         updateRoom: (state, action) => {
-            console.log("Updating room..");
             if (state.rooms[action.payload.key]) {
                 state.rooms[action.payload.key] = action.payload.value;
             }
         },
         addRoom: (state, action) => {
-            console.log("Adding room..");
             if (!state.rooms[action.payload.key]) {
                 state.rooms[action.payload.key] = action.payload.value;
             }

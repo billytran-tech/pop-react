@@ -8,6 +8,7 @@ import { setUser } from "../../store/slices/accountSlice";
 import { depositAudio } from "../../data/audios";
 import { getFormattedDate } from "../../utils/trim";
 import { conn, MIN_WITHDRAWAL_AMOUNT } from "../../data/constants";
+import { findTokenAddress } from "../../utils/Solana.js";
 import hamburger from "../../assets/img/hamburger.png";
 import profileImage from "../../assets/img/profile.svg";
 import speakerImage from "../../assets/img/speaker.svg";
@@ -352,7 +353,7 @@ export default function Navbar() {
                         }}
                     >
                         <div className="balance-container">
-                            <span className="balance">{(user.balance / LAMPORTS_PER_SOL).toFixed(2)}</span>
+                            <span className="balance">{((user.balance + user.promoBalance) / LAMPORTS_PER_SOL).toFixed(2)}</span>
                             <img src={coins} alt="icon" style={{ width: "29px", height: "29px" }} />
                         </div>
                     </button>
@@ -415,7 +416,7 @@ export default function Navbar() {
                                         <button className="right-button text-uppercase" onClick={setMax}>
                                             MAX
                                         </button>
-                                        <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={handlePromoDeposit} />
+                                        <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={handleDeposit} />
                                     </div>
                                     {depositErr && <div className="d-flex m-auto msg-error">{depositErr}</div>}
                                 </div>
@@ -424,7 +425,9 @@ export default function Navbar() {
                                     <div className="current-balance">
                                         <p>Credits:</p>
                                         <div>
-                                            <p>{user.balance / LAMPORTS_PER_SOL} </p>
+                                            <p>
+                                                {user.balance / LAMPORTS_PER_SOL} {} ({user.promoBalance / LAMPORTS_PER_SOL} Promo)
+                                            </p>
                                         </div>
                                     </div>
                                     <div className="input-container">

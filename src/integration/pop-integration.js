@@ -459,6 +459,7 @@ export const parseConfig = config => {
         }),
         treasury: config.treasury.toBase58(),
         balance: config.balance.toNumber() / anchor.web3.LAMPORTS_PER_SOL,
+        promoBalance: config.promoBalance.toNumber() / anchor.web3.LAMPORTS_PER_SOL,
         feePercent: (config.feePercent.toNumber() / PERCENT_DENOMINATOR) * 100,
         referredPercent: (config.referredPercent.toNumber() / PERCENT_DENOMINATOR) * 100,
 
@@ -475,6 +476,7 @@ export const getUser = async (user, program) => {
 export const getUserByAuthority = async (authority, program) => {
     const user = pda([POP_USER_TAG, authority.toBuffer()], program.programId);
     const userData = await program.account.user.fetchNullable(user);
+    console.log(userData);
     return userData;
 };
 
@@ -502,6 +504,7 @@ export const parseUser = user => {
         authority: user.authority.toBase58(),
         referrer: user.referrer.toBase58(),
         balance: user.balance.toNumber(),
+        promoBalance: user.promoBalance.toNumber(),
         solWagered: user.solWagered.toNumber(),
         balloonsBought: user.balloonsBought.toNumber(),
         wonGames: user.wonGames.toNumber(),
@@ -509,7 +512,6 @@ export const parseUser = user => {
         name: user.name,
         discord: user.discord,
         twitter: user.twitter,
-
         createdAt: new Date(user.createdAt.toNumber() * 1000),
         updatedAt: new Date(user.updatedAt.toNumber() * 1000),
     };

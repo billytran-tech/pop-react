@@ -125,17 +125,16 @@ function App() {
                         const popProgram = initPopProgram(connection, wallet, programId);
                         dispatch(setProgram(popProgram));
                         getConfig(popProgram).then(configRes => {
-                            console.log(parseConfig(configRes));
                             if (configRes) {
                                 configRes.rooms = configRes.rooms.sort((a, b) => {
                                     if (a.balloonPrice > b.balloonPrice) return 1;
                                     else if (a.balloonPrice < b.balloonPrice) return -1;
                                     else return 0;
                                 });
-                                console.log(parseConfig(configRes));
                                 dispatch(setConfig(parseConfig(configRes)));
                                 getUserByAuthority(wallet.publicKey, popProgram).then(userRes => {
                                     if (userRes) {
+                                        console.log(userRes);
                                         dispatch(setUser(parseUser(userRes)));
                                         dispatch(setLoggedIn(true));
                                     } else {
@@ -171,6 +170,7 @@ function App() {
                     rooms: [],
                     treasury: "",
                     balance: 0,
+                    promoBalance: 0,
                     feePercent: 0,
                     referredPercent: 0,
                     createdAt: new Date(),
@@ -182,6 +182,7 @@ function App() {
                     authority: "",
                     referrer: "",
                     balance: 0,
+                    promoBalance: 0,
                     solWagered: 0,
                     balloonsBought: 0,
                     wonGames: 0,
@@ -215,13 +216,11 @@ function App() {
 
     useEffect(() => {
         if (!loggedIn || !program || config.authority === "") return;
-        console.log(config.rooms);
         const accessToken = localStorage.getItem("pop-access-token");
         config.rooms.forEach(curRoom => {
             gameClient
                 .joinOrCreate(curRoom.roomName, { accessToken, role: "visitor" })
                 .then(room => {
-                    console.log(room);
                     const currentRoom = { color: curRoom.color, amount: curRoom.balloonPrice, players: 0 };
                     currentRoom.players = room.state.players.$items.size;
 

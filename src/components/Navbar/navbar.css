@@ -178,7 +178,7 @@ input:focus {
     margin: auto;
     padding: 20px;
 
-    background: #F3665D;
+    background: #f3665d;
     border: 5px solid #ffffff;
     box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(15px);
@@ -192,13 +192,13 @@ input:focus {
 
 .close-button-wallet {
     position: absolute;
-    top: -30px;  /* Adjust as needed */
+    top: -30px; /* Adjust as needed */
     right: -30px; /* Adjust as needed */
-    width: 63px;  /* Adjust as needed */
+    width: 63px; /* Adjust as needed */
     height: 58.73px; /* Adjust as needed */
     border-radius: 50%;
-    background-color: #F3665D;
-    border: 4px solid #FFFFFF;
+    background-color: #f3665d;
+    border: 4px solid #ffffff;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -206,29 +206,28 @@ input:focus {
     font-size: 24px;
 }
 
-.inside-close-button-wallet{
-    font-family: 'Londrina Solid', cursive;
+.inside-close-button-wallet {
+    font-family: "Londrina Solid", cursive;
     font-style: normal;
     font-weight: 400;
     font-size: 44px;
     line-height: 52px;
-    color: #FFFFFF;
+    color: #ffffff;
 }
 
-.inside-close-button-wallet:hover{
+.inside-close-button-wallet:hover {
     opacity: 0.8;
 }
 
-
-.wallet-header{
+.wallet-header {
     text-align: center;
-    font-family: 'Londrina Solid', cursive;
+    font-family: "Londrina Solid", cursive;
     font-style: normal;
     font-weight: 400;
     font-size: 54px;
     line-height: 64px;
 
-    color: #FFFFFF;
+    color: #ffffff;
 }
 
 .account-item-tabs {
@@ -257,9 +256,8 @@ input:focus {
     transition: none;
 }
 
-
 .account-item-tabs li p {
-    font-family: 'Londrina Solid', cursive;
+    font-family: "Londrina Solid", cursive;
     font-style: normal;
     font-weight: 400;
     font-size: 34px;
@@ -269,7 +267,7 @@ input:focus {
     align-items: center;
     text-transform: uppercase;
 
-    color: #FFFFFF;
+    color: #ffffff;
 
     flex: none;
     order: 0;
@@ -290,10 +288,10 @@ input:focus {
     height: 112px;
     justify-content: left;
     text-align: left;
-    
+
     /* This will affect the scrollbar properties */
     scrollbar-width: thin;
-    scrollbar-color: #888 #F3665D; /* Adjust colors as needed */
+    scrollbar-color: #888 #f3665d; /* Adjust colors as needed */
 }
 
 /* This is for Chrome, Safari, and Opera */
@@ -302,13 +300,13 @@ input:focus {
 }
 
 .account-item::-webkit-scrollbar-track {
-    background: #FFFFFF; /* Adjust color as needed */
+    background: #ffffff; /* Adjust color as needed */
 }
 
 .account-item::-webkit-scrollbar-thumb {
-    background-color: #F3665D; /* Adjust color as needed */
-    border-radius: 20px; 
-    border: 3px solid #FFFFFF; /* This will create a "gutter" effect */
+    background-color: #f3665d; /* Adjust color as needed */
+    border-radius: 20px;
+    border: 3px solid #ffffff; /* This will create a "gutter" effect */
 }
 
 .account-item-tabs li:hover {
@@ -316,7 +314,8 @@ input:focus {
     cursor: pointer;
 }
 
-.deposit-item, .withdraw-item {
+.deposit-item,
+.withdraw-item {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -344,7 +343,7 @@ input:focus {
 
 .current-balance p {
     margin: 0;
-    font-family: 'Londrina Solid', cursive;
+    font-family: "Londrina Solid", cursive;
     font-style: normal;
     font-weight: 400;
     font-size: 22px;
@@ -360,7 +359,6 @@ input:focus {
     flex-direction: row;
     padding: 0px;
     gap: 10px;
-    width: 66px;
     height: 24px;
 }
 
@@ -383,9 +381,9 @@ input:focus {
     width: 293px;
     height: 46px;
     border-radius: 8px;
-    background: #FFFFFF;
+    background: #ffffff;
     padding-left: 5px;
-    font-family: 'Poppins', sans-serif;
+    font-family: "Poppins", sans-serif;
     font-style: normal;
     font-weight: 500;
     font-size: 18px;
@@ -396,16 +394,15 @@ input:focus {
     border: none;
 }
 
-
 .input-container .right-button {
     box-sizing: border-box;
 
-    font-family: 'Londrina Solid', cursive;
+    font-family: "Londrina Solid", cursive;
     font-style: normal;
     font-weight: 400;
     font-size: 26px;
     line-height: 24px;
-    color: #2C2C2C;
+    color: #2c2c2c;
 
     display: flex;
     flex-direction: row;
@@ -420,9 +417,9 @@ input:focus {
     left: 745px;
     top: 396px;
 
-    background: #FFFFFF;
+    background: #ffffff;
 
-    border: 1px solid #D0D5DD;
+    border: 1px solid #d0d5dd;
 
     box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
     border-radius: 8px;
@@ -454,22 +451,22 @@ input:focus {
 
 .account-item thead {
     text-align: left;
-    font-family: 'Londrina Solid';
+    font-family: "Londrina Solid";
     font-style: normal;
     font-weight: 400;
     font-size: 22px;
     line-height: 26px;
 
-    color: #FFFFFF;
+    color: #ffffff;
 }
 
 .account-item tbody {
-    font-family: 'Poppins';
+    font-family: "Poppins";
     font-style: normal;
     font-weight: 500;
     font-size: 18px;
     line-height: 27px;
-    color: #FFFFFF;
+    color: #ffffff;
     padding-top: 40px;
     height: 57px;
 }
@@ -493,10 +490,9 @@ input:focus {
     width: 33%;
 }
 
-
 th,
 td {
-    color: #FFF;
+    color: #fff;
     font-size: 22px;
     font-family: Londrina Solid;
 }
@@ -517,9 +513,9 @@ td {
     height: 44px;
 
     /* Base/White */
-    background: #FFFFFF;
+    background: #ffffff;
     /* Gray/300 */
-    border: 1px solid #D0D5DD;
+    border: 1px solid #d0d5dd;
     /* Shadow/xs */
     box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
     border-radius: 8px;
@@ -529,14 +525,14 @@ td {
     order: 0;
     flex-grow: 0;
 
-    font-family: 'Poppins', sans-serif;
+    font-family: "Poppins", sans-serif;
     font-style: normal;
     font-weight: 600;
     font-size: 16px;
     line-height: 28px;
 }
 
-.profile{
+.profile {
     /* Button */
     box-sizing: border-box;
 
@@ -555,16 +551,16 @@ td {
     top: 60px;
 
     /* Base/White */
-    background: #FFFFFF;
+    background: #ffffff;
     /* Gray/300 */
 
-    border: 1px solid #D0D5DD;
+    border: 1px solid #d0d5dd;
     /* Shadow/xs */
     box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
     border-radius: 8px;
 }
 
-.theme{
+.theme {
     /* Button */
     box-sizing: border-box;
 
@@ -619,10 +615,10 @@ td {
 
     /* Base/White */
 
-    background: #FFFFFF;
+    background: #ffffff;
     /* Gray/300 */
 
-    border: 1px solid #D0D5DD;
+    border: 1px solid #d0d5dd;
     /* Shadow/xs */
 
     box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
@@ -644,7 +640,7 @@ td {
     box-sizing: border-box;
 
     /* Auto layout */
-    
+
     background: linear-gradient(180deg, #534ab2 0%, #342c85 100%);
     box-shadow: inset 0px -4px 0px #28216c;
     border-radius: 12px;
@@ -730,8 +726,8 @@ td {
 
 .signup-container {
     border-radius: 10px;
-    border: 5px solid #FFF;
-    background: #F3665D;
+    border: 5px solid #fff;
+    background: #f3665d;
     width: 694px;
     backdrop-filter: blur(15px);
     border-radius: 12px;
@@ -790,7 +786,7 @@ td {
     .input-container {
         justify-content: left;
     }
-    
+
     .input-container input {
         width: 35%;
     }
@@ -799,7 +795,7 @@ td {
         font-size: 26px;
         width: 10%;
     }
-    
+
     /* .deposit {
         width: 18%;
         font-size: 13px;
@@ -819,13 +815,13 @@ td {
         display: none;
     }
 
-    .theme{
+    .theme {
         padding: 1px 25px;
         gap: 1px;
         /* position: absolute; */
         width: 30px;
     }
-    
+
     .right-navbar {
         top: 0px;
         /* right: -50px; */
@@ -848,15 +844,11 @@ td {
     }
 
     .menu-toggle.dark,
-    .menu-toggle.light  {
+    .menu-toggle.light {
         padding: 10px;
         margin-top: 0px;
     }
-
-
-    
 }
-
 
 /* @media (min-width: 360px) {
     .logo-div {

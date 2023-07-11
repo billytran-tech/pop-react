@@ -48,7 +48,7 @@ function Interface(props) {
             setPromptShow(true);
             return;
         }
-        if (balloonPrice * balloonCount > user.balance / LAMPORTS_PER_SOL) {
+        if (balloonPrice * balloonCount > (user.balance + user.promoBalance) / LAMPORTS_PER_SOL) {
             setErrorMsg(`You don't have enough credits.`);
             setPromptShow(true);
             return;
