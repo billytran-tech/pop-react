@@ -24,6 +24,11 @@ export const translateBalloonState = {
     3: "popped",
 };
 
+export const EXCLUDED_USERS = [
+    "Not_Toast",
+    "toastyboi",
+  ];
+
 export const MAX_PLAYERS_PER_ROOM = 10;
 
 export const MAX_BALLOONS_PER_PLAYER = 10;

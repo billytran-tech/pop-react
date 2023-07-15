@@ -11,6 +11,7 @@ import "./leaderboard.css";
 import star from "../../assets/img/star.png";
 import coins from "../../assets/img/coins.png";
 import moment from 'moment-timezone';
+import { EXCLUDED_USERS } from "../../data/constants";
 
 export default function Leaderboard(props) {
     const breakpoint = useBreakpoint();
@@ -52,19 +53,21 @@ export default function Leaderboard(props) {
         const tableDataTemp = [];
     
         const now = moment();
-        const nowCentral = now.clone().tz('America/Chicago'); // Use Central Time for weekly stats
+        const nowCentral = now.clone().tz('America/New_York'); // Use Eastern Standard Time for weekly stats
         const dayOfWeek = nowCentral.day();
         const startOfWeek = dayOfWeek === 0 ? moment(nowCentral).subtract(6, 'days').startOf('day') : moment(nowCentral).subtract(dayOfWeek - 1, 'days').startOf('day');
         const endOfWeek = dayOfWeek === 0 ? moment(nowCentral).endOf('day') : moment(nowCentral).add(7 - dayOfWeek, 'days').endOf('day');
     
         players.map((p) => {
+            if (EXCLUDED_USERS.includes(p.name)) return; // skip the Excluded users 
+    
             let amount = p.games.reduce((sum, currentItem) => {
                 let amount = 0;
                 const createdAt = moment(currentItem.createdAt);
                 if (
                     (period === 'all') ||
                     (period === '24h' && now.diff(createdAt, 'milliseconds') < 86400000) || // Using local time for 24h stats
-                    (period === 'week mo-su' && createdAt.clone().tz('America/Chicago').isBetween(startOfWeek, endOfWeek)) // Using Central Time for weekly stats
+                    (period === 'week mo-su' && createdAt.clone().tz('America/New_York').isBetween(startOfWeek, endOfWeek)) // Use Eastern Standard Time for weekly stats
                 ) {
                     if (board === 0) amount = currentItem.solWon;
                     else if (board === 1) amount = currentItem.balloonsPurchased;
@@ -86,7 +89,6 @@ export default function Leaderboard(props) {
         })
         setTableData(tableDataTemp.slice(page * DEFAULT_USER_COUNT_PER_PAGE, (page + 1) * DEFAULT_USER_COUNT_PER_PAGE));
     }, [players, page, board, period]);
-
     
     
     
