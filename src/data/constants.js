@@ -38,3 +38,5 @@ export const POP_GAME_STATES = {
     intermission: "intermission", // The summary time after a round has run
     gameOver: "game-over",
 };
+
+export const EXCLUDED_USERS = ["Not_Toast", "toastyboi"];

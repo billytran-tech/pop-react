@@ -19,6 +19,7 @@ import fundService from "../../services/fund.service";
 import { deposit, promoDeposit, getUserByAuthority, getUserPaymentHistory, parseUser, signAndSendTransaction, withdraw } from "../../integration/pop-integration";
 import * as anchor from "@coral-xyz/anchor";
 import { ThemeContext } from "../contexts/ThemeContext";
+import { PublicKey } from "@solana/web3.js";
 
 export default function Navbar() {
     const navigate = useNavigate();
@@ -33,6 +34,7 @@ export default function Navbar() {
     const [modalShown, setModalShown] = useState("");
     const [accountOpen, setAccountOpen] = useState(false);
     const [accountItem, setAccountItem] = useState(1);
+    const [depositChoice, setDepositChoice] = useState("sol");
     const [loading, setLoading] = useState(false);
     const [depositConfirmed, setDepositConfirmed] = useState(false);
     const [withdrawConfirmed, setWithdrawConfirmed] = useState(false);
@@ -43,15 +45,25 @@ export default function Navbar() {
     const [depositErr, setDepositErr] = useState("");
     const [withdrawErr, setWithdrawErr] = useState("");
 
+    const POP_TOKEN_ADDRESS = new PublicKey("HeQ6m4Ew5RzroTE9M96uSnbS2an22WyiyPQNkYiEzR7f");
+
     const { theme, toggleTheme } = useContext(ThemeContext);
 
     const accountRef = useRef();
 
-    const getWalletBalance = () => {
+    const getWalletBalance = async () => {
         if (!loggedIn) return;
         conn.getBalance(wallet.publicKey).then(bal => {
             setWalletSolBalance(bal);
         });
+        const popBalance = await findTokenAddress(wallet.publicKey, POP_TOKEN_ADDRESS)
+            .then(popTokenWallet => conn.getTokenAccountBalance(popTokenWallet))
+            .catch(error => {
+                console.log("POP token account does not exist.");
+                return { value: { amount: 0, decimals: 0 } };
+            });
+        const pop = (popBalance.value.amount / 10 ** popBalance.value.decimals).toFixed(2);
+        setPopBalance(pop);
     };
 
     const setPendingDeposit = event => {
@@ -70,7 +82,7 @@ export default function Navbar() {
 
     const setMax = () => {
         if (accountItem === 1) {
-            setDepositAmount(walletSolBalance / LAMPORTS_PER_SOL);
+            setDepositAmount(depositChoice === "sol" ? walletSolBalance / LAMPORTS_PER_SOL : popBalance);
         } else if (accountItem === 2) {
             setWithdrawAmount(user.balance / LAMPORTS_PER_SOL);
         }
@@ -405,18 +417,37 @@ export default function Navbar() {
                         <div className="account-item">
                             {accountItem === 1 ? (
                                 <div className="deposit-item">
-                                    <div className="current-balance">
-                                        <p>Sol Balance:</p>
-                                        <div>
-                                            <p>{Math.floor(1000 * (walletSolBalance / LAMPORTS_PER_SOL)) / 1000}</p>
+                                    <div style={{ display: "flex" }}>
+                                        <div className={`current-balance real ${depositChoice === "sol" ? "selected" : ""}`} onClick={() => setDepositChoice("sol")}>
+                                            <p>Sol Balance:</p>
+                                            <div>
+                                                <p>{Math.floor(1000 * (walletSolBalance / LAMPORTS_PER_SOL)) / 1000}</p>
+                                            </div>
                                         </div>
+                                        {popBalance != 0 ? (
+                                            <>
+                                                <div className="current-balance">|</div>
+                                                <div className={`current-balance real ${depositChoice === "pop" ? "selected" : ""}`} onClick={() => setDepositChoice("pop")}>
+                                                    <p>$POP Balance:</p>
+                                                    <div>
+                                                        <p>{popBalance}</p>
+                                                    </div>
+                                                </div>
+                                            </>
+                                        ) : null}
                                     </div>
+
                                     <div className="input-container">
                                         <input type="text" pattern="[0-9.]*" onChange={setPendingDeposit} value={depositAmount} />
                                         <button className="right-button text-uppercase" onClick={setMax}>
                                             MAX
                                         </button>
-                                        <ProgressButton caption="deposit" loading={loading} confirmed={depositConfirmed} handleClick={handleDeposit} />
+                                        <ProgressButton
+                                            caption="deposit"
+                                            loading={loading}
+                                            confirmed={depositConfirmed}
+                                            handleClick={depositChoice === "sol" ? handleDeposit : handlePromoDeposit}
+                                        />
                                     </div>
                                     {depositErr && <div className="d-flex m-auto msg-error">{depositErr}</div>}
                                 </div>
@@ -426,7 +457,7 @@ export default function Navbar() {
                                         <p>Credits:</p>
                                         <div>
                                             <p>
-                                                {user.balance / LAMPORTS_PER_SOL} {} ({user.promoBalance / LAMPORTS_PER_SOL} Promo)
+                                                {user.balance / LAMPORTS_PER_SOL} {} {user.promoBalance != 0 ? <>({user.promoBalance / LAMPORTS_PER_SOL} Promo)</> : null}
                                             </p>
                                         </div>
                                     </div>

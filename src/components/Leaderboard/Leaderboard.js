@@ -10,7 +10,8 @@ import { getAllGamePlayers, getAllUsers, parseGamePlayer, parseUser } from "../.
 import "./leaderboard.css";
 import star from "../../assets/img/star.png";
 import coins from "../../assets/img/coins.png";
-import moment from 'moment-timezone';
+import moment from "moment-timezone";
+import { EXCLUDED_USERS } from "../../data/constants";
 
 export default function Leaderboard(props) {
     const breakpoint = useBreakpoint();
@@ -30,41 +31,71 @@ export default function Leaderboard(props) {
     useEffect(() => {
         if (!props.show || !program || !config) return;
 
-        gamePlayerService.getGamePlayers().then((res) => {
+        gamePlayerService.getGamePlayers().then(res => {
             if (res.status == 200) {
                 const gamePlayers = res.data.data;
                 const playersData = gamePlayers.reduce((accumulatedData, currentItem) => {
-                    const existPlayerIndex = accumulatedData.findIndex((item) => item.wallet == currentItem.authority);
+                    const existPlayerIndex = accumulatedData.findIndex(item => item.wallet == currentItem.authority);
                     if (existPlayerIndex == -1) {
-                        accumulatedData.push({name: currentItem.name, wallet: currentItem.authority, games: [{solWon: parseInt(currentItem.profit) / LAMPORTS_PER_SOL, balloonsPurchased: currentItem.balloonsCount, gameWon: currentItem.balloonsRemain > 0 ? 1 : 0, solWagered: parseInt(currentItem.lost) / LAMPORTS_PER_SOL, createdAt: new Date(currentItem.createdAt)}]});
+                        accumulatedData.push({
+                            name: currentItem.name,
+                            wallet: currentItem.authority,
+                            games: [
+                                {
+                                    solWon: parseInt(currentItem.profit) / LAMPORTS_PER_SOL,
+                                    balloonsPurchased: currentItem.balloonsCount,
+                                    gameWon: currentItem.balloonsRemain > 0 ? 1 : 0,
+                                    solWagered: parseInt(currentItem.lost) / LAMPORTS_PER_SOL,
+                                    createdAt: new Date(currentItem.createdAt),
+                                },
+                            ],
+                        });
                     } else {
-                        accumulatedData[existPlayerIndex].games.push({solWon: parseInt(currentItem.profit) / LAMPORTS_PER_SOL, balloonsPurchased: currentItem.balloonsCount, gameWon: currentItem.balloonsRemain > 0 ? 1 : 0, solWagered: parseInt(currentItem.lost) / LAMPORTS_PER_SOL, createdAt: new Date(currentItem.createdAt)});
+                        accumulatedData[existPlayerIndex].games.push({
+                            solWon: parseInt(currentItem.profit) / LAMPORTS_PER_SOL,
+                            balloonsPurchased: currentItem.balloonsCount,
+                            gameWon: currentItem.balloonsRemain > 0 ? 1 : 0,
+                            solWagered: parseInt(currentItem.lost) / LAMPORTS_PER_SOL,
+                            createdAt: new Date(currentItem.createdAt),
+                        });
                     }
                     return accumulatedData;
                 }, []);
                 setPlayers(playersData);
             }
-        })
+        });
     }, [props.show]);
 
     useEffect(() => {
         if (!players.length) return;
         const tableDataTemp = [];
-    
+
         const now = moment();
-        const nowCentral = now.clone().tz('America/Chicago'); // Use Central Time for weekly stats
+        const nowCentral = now.clone().tz("America/New_York"); // Use Eastern Standard Time for weekly stats
         const dayOfWeek = nowCentral.day();
-        const startOfWeek = dayOfWeek === 0 ? moment(nowCentral).subtract(6, 'days').startOf('day') : moment(nowCentral).subtract(dayOfWeek - 1, 'days').startOf('day');
-        const endOfWeek = dayOfWeek === 0 ? moment(nowCentral).endOf('day') : moment(nowCentral).add(7 - dayOfWeek, 'days').endOf('day');
-    
-        players.map((p) => {
+        const startOfWeek =
+            dayOfWeek === 0
+                ? moment(nowCentral).subtract(6, "days").startOf("day")
+                : moment(nowCentral)
+                      .subtract(dayOfWeek - 1, "days")
+                      .startOf("day");
+        const endOfWeek =
+            dayOfWeek === 0
+                ? moment(nowCentral).endOf("day")
+                : moment(nowCentral)
+                      .add(7 - dayOfWeek, "days")
+                      .endOf("day");
+
+        players.map(p => {
+            if (EXCLUDED_USERS.includes(p.name)) return; // skip the Excluded users
+
             let amount = p.games.reduce((sum, currentItem) => {
                 let amount = 0;
                 const createdAt = moment(currentItem.createdAt);
                 if (
-                    (period === 'all') ||
-                    (period === '24h' && now.diff(createdAt, 'milliseconds') < 86400000) || // Using local time for 24h stats
-                    (period === 'week mo-su' && createdAt.clone().tz('America/Chicago').isBetween(startOfWeek, endOfWeek)) // Using Central Time for weekly stats
+                    period === "all" ||
+                    (period === "24h" && now.diff(createdAt, "milliseconds") < 86400000) || // Using local time for 24h stats
+                    (period === "week mo-su" && createdAt.clone().tz("America/New_York").isBetween(startOfWeek, endOfWeek)) // Use Eastern Standard Time for weekly stats
                 ) {
                     if (board === 0) amount = currentItem.solWon;
                     else if (board === 1) amount = currentItem.balloonsPurchased;
@@ -73,23 +104,19 @@ export default function Leaderboard(props) {
                 }
                 return sum + amount;
             }, 0);
-    
-            const displayAmount = (board === 0 || board === 3) ? parseFloat(amount).toFixed(2) + " SOL " : amount;
-    
-            tableDataTemp.push({name: p.name, amount: amount, displayAmount: displayAmount, wallet: p.wallet});
+
+            const displayAmount = board === 0 || board === 3 ? parseFloat(amount).toFixed(2) + " SOL " : amount;
+
+            tableDataTemp.push({ name: p.name, amount: amount, displayAmount: displayAmount, wallet: p.wallet });
         });
         setPageCount(Math.ceil(players.length / DEFAULT_USER_COUNT_PER_PAGE));
         tableDataTemp.sort((a, b) => {
             if (a.amount < b.amount) return 1;
             else if (a.amount > b.amount) return -1;
             else return 0;
-        })
+        });
         setTableData(tableDataTemp.slice(page * DEFAULT_USER_COUNT_PER_PAGE, (page + 1) * DEFAULT_USER_COUNT_PER_PAGE));
     }, [players, page, board, period]);
-
-    
-    
-    
 
     const selectPage = (event, value) => {
         setPage(value - 1);
@@ -99,9 +126,7 @@ export default function Leaderboard(props) {
         <Modal {...props} aria-labelledby="contained-modal-title-vcenter" centered>
             <div className="leaderboard-container">
                 <button className="close-button-leaderboard" onClick={props.onHide}>
-                    <div className="inside-close-button-leaderboard">
-                        X
-                    </div>
+                    <div className="inside-close-button-leaderboard">X</div>
                 </button>
                 <div className="star-leaderboard">
                     <img src={star} alt="star" />
@@ -148,13 +173,14 @@ export default function Leaderboard(props) {
                                         <tr key={player.wallet} className={`${wallet && wallet.publicKey && wallet.publicKey.toString() === player.wallet ? "player-active" : ""}`}>
                                             <td>{player.name}</td>
                                             <td>
-                                                { (board === 0 || board === 3)
-                                                    ? <>
-                                                        {player.displayAmount} 
-                                                        <img src={coins} alt="icon" style={{width: '39px', height: '39px'}}/>
+                                                {board === 0 || board === 3 ? (
+                                                    <>
+                                                        {player.displayAmount}
+                                                        <img src={coins} alt="icon" style={{ width: "39px", height: "39px" }} />
                                                     </>
-                                                    : player.amount
-                                                }
+                                                ) : (
+                                                    player.amount
+                                                )}
                                             </td>
                                             <td>
                                                 {player.wallet.slice(0, 4)}...{player.wallet.slice(-4)}

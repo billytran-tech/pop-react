@@ -334,11 +334,11 @@ input:focus {
 }
 
 .current-balance {
+    margin-right: 10px;
     display: flex;
     flex-direction: row;
-    align-items: flex-end;
+    align-items: center;
     gap: 10px;
-    width: 250px;
 }
 
 .current-balance p {
@@ -352,6 +352,15 @@ input:focus {
     align-items: center;
     text-transform: uppercase;
     color: #ffffff;
+}
+
+.current-balance.selected {
+    border-bottom: 2px solid white;
+    cursor: pointer;
+}
+
+.current-balance.real:hover {
+    cursor: pointer;
 }
 
 .current-balance div {
