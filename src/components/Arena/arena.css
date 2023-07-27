@@ -102,7 +102,7 @@
     box-sizing: border-box;
 
     width: 695px;
-    height: 460px;
+    height: 500px;
     padding: 40px;
 
     /* background: rgba(38, 92, 133, 0.7); */
@@ -353,18 +353,17 @@
     gap: 21px;
 
     width: 695px;
-    height: 128px;
+    height: 90px;
 
     flex: none;
     order: 1;
-    flex-grow: 0;
 }
 
 .round-starts {
     box-sizing: border-box;
 
     width: 337px;
-    height: 128px;
+    height: 90px;
 
     background: rgba(38, 92, 133, 0.7);
     box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
@@ -385,8 +384,8 @@
 
 .round-starts-container .one {
     font-family: Londrina Solid;
-    font-size: 31px;
-    line-height: 24px;
+    font-size: 26px;
+    line-height: 22px;
 
     text-transform: uppercase;
 
@@ -412,7 +411,7 @@
     box-sizing: border-box;
 
     width: 337px;
-    height: 128px;
+    height: 90px;
 
     background: rgba(38, 92, 133, 0.7);
     box-shadow: inset 0px 4px 15px rgba(0, 0, 0, 0.35);
@@ -435,7 +434,7 @@
     margin-bottom: 0px;
 
     font-family: Londrina Solid;
-    font-size: 31px;
+    font-size: 26px;
     line-height: 24px;
 
     text-transform: uppercase;
