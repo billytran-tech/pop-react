@@ -736,10 +736,6 @@
                         "type": "u64"
                     },
                     {
-                        "name": "promoBalance",
-                        "type": "u64"
-                    },
-                    {
                         "name": "feeVault",
                         "type": "publicKey"
                     },
@@ -764,9 +760,19 @@
                         "type": "u64"
                     },
                     {
+                        "name": "promoBalance",
+                        "type": "u64"
+                    },
+                    {
                         "name": "reserved",
                         "type": {
-                            "array": ["u128", 5]
+                            "array": ["u128", 4]
+                        }
+                    },
+                    {
+                        "name": "reservedU64",
+                        "type": {
+                            "array": ["u64", 1]
                         }
                     }
                 ]
@@ -852,10 +858,6 @@
                         "type": "u64"
                     },
                     {
-                        "name": "promoBalance",
-                        "type": "u64"
-                    },
-                    {
                         "name": "solWagered",
                         "type": "u64"
                     },
@@ -892,9 +894,19 @@
                         "type": "u64"
                     },
                     {
+                        "name": "promoBalance",
+                        "type": "u64"
+                    },
+                    {
                         "name": "reserved",
                         "type": {
-                            "array": ["u128", 5]
+                            "array": ["u128", 4]
+                        }
+                    },
+                    {
+                        "name": "reservedU64",
+                        "type": {
+                            "array": ["u64", 1]
                         }
                     }
                 ]
@@ -1269,6 +1281,6 @@
         }
     ],
     "metadata": {
-        "address": "C3YeKivAB18RYjMPSCnpFSz2Kgxpb4bbbMh2oLbTtLaQ"
+        "address": "36fu4uRm3LPTqjHCmeuJguhj15duYib8DHotEvniEU8A"
     }
 }
