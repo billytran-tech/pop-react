@@ -73,9 +73,9 @@ export default function Leaderboard(props) {
         const now = moment();
         const nowCentral = now.clone().tz("America/New_York"); // Use Eastern Standard Time for weekly stats
 
-        // Calculate start and end of the 24-hour period (12pm to 12pm EST)
-        const startOf24h = moment(nowCentral).startOf('day').add(12, 'hours');
-        const endOf24h = moment(nowCentral).startOf('day').add(1, 'days').add(12, 'hours');
+        // Calculate start and end of the 24-hour period (12am to 11:59:59pm EST)
+        const startOf24h = moment(nowCentral).startOf('day');  // 12:00 am
+        const endOf24h = moment(nowCentral).endOf('day');  // 11:59:59 pm
 
         // Calculate start and end of the week period
         const dayOfWeek = nowCentral.day();
@@ -100,7 +100,7 @@ export default function Leaderboard(props) {
                 const createdAt = moment(currentItem.createdAt);
                 if (
                     period === "all" ||
-                    (period === "24h" && createdAt.clone().tz("America/New_York").isBetween(startOf24h, endOf24h)) || // Use EST for 24h stats 12pm to 12pm
+                    (period === "24h" && createdAt.clone().tz("America/New_York").isBetween(startOf24h, endOf24h, 'seconds', '[)')) || // Use EST for 24h stats. '[)' means include start, exclude end
                     (period === "week mo-su" && createdAt.clone().tz("America/New_York").isBetween(startOfWeek, endOfWeek)) // Use Eastern Standard Time for weekly stats
                 ) {
                     if (board === 0) amount = currentItem.solWon;
