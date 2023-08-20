@@ -53,11 +53,11 @@ function Interface(props) {
             setPromptShow(true);
             return;
         }
-        if (balloonPrice * balloonCount < 0.2 && balloonCount < 2) {
-            setErrorMsg(`You need to buy more than 2 balloons.`);
-            setPromptShow(true);
-            return;
-        }
+        // if (balloonPrice * balloonCount < 0.2 && balloonCount < 2) {
+        //     setErrorMsg(`You need to buy more than 2 balloons.`);
+        //     setPromptShow(true);
+        //     return;
+        // }
         const authToken = localStorage.getItem("pop-access-token");
         popRoomClient.send("buy-balloons", { balloonCount, authToken });
     };
